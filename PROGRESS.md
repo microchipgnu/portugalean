@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-10. The repository is private; nothing has been published or announced.
+Last updated 2026-12-10. The repository was made public on this date.
 
 ## Milestones
 
