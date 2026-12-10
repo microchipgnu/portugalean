@@ -11,10 +11,10 @@ Last updated 2026-12-10. The repository was made public on this date.
 | 3 | Ingestion pipeline for the initial corpus | done for the nine codes; catalog of the known universe partial (2,260 of 6,120 headers) |
 | 4 | Reference parser and resolver, dependency graph | done: 12,812 references, incoming and outgoing queries |
 | 5 | Static analysis with the eight classifications | done |
-| 6 | Lean 4 verification | done: 27,205 provisions, 110 theorems, axiom audit clean |
-| 7 | Reports (JSON and Markdown) and manual cross-check | done: 27 of 27 candidates cross-checked, 40 resolved references sampled |
+| 6 | Lean 4 verification | done: 27,205 provisions, 115 theorems, axiom audit clean |
+| 7 | Reports (JSON and Markdown) and manual cross-check | done: 32 of 32 candidates cross-checked, 40 resolved references sampled |
 | 8 | Monitoring | design only, in docs/architecture.md, as the brief asks |
-| 9 | Tests, CI, documented commands | 35 tests; CI runs them, the Lean check and the schema checks on every push |
+| 9 | Tests, CI, documented commands | 45 tests; CI runs them, the Lean check and the schema checks on every push |
 | 10 | Final report | delivered with this state |
 
 ## Measured results (snapshot 2026-12-10)
@@ -25,22 +25,22 @@ From `reports/2026-12-10/report.json`.
 |---|---:|
 | Instruments / provisions / articles | 9 / 28,467 / 6,065 |
 | References | 12,812 |
-| resolved | 9,442 |
+| resolved | 9,415 |
 | unsupported | 2,138 |
 | ambiguous | 800 |
 | external_named / not_ingested / eu | 235 / 88 / 18 |
-| historical | 63 |
-| resolved_revoked | 19 |
+| historical | 85 |
+| resolved_revoked | 24 |
 | target_missing | 8 |
 | unverifiable_structure | 1 |
 | parser_error | 0 |
-| Defect candidates | 27 |
-| verified structural defects | 20 (7 missing targets, 13 repealed targets) |
-| potential defects | 7 (6 with a transitional clause in the repealing act, 1 not encodable in Lean) |
-| Review verdicts | 21 confirmed, 6 uncertain, 0 rejected |
+| Defect candidates | 32 |
+| verified structural defects | 22 (7 missing targets, 15 repealed targets) |
+| potential defects | 10 (7 with a transitional clause in the repealing act, 2 whose repeal no act states in words, 1 not encodable in Lean) |
+| Review verdicts | 23 confirmed, 9 uncertain, 0 rejected |
 | Resolved-reference sample | 40 read, 40 correct |
-| Data anomalies | 223 |
-| Lean | 110 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound` only |
+| Data anomalies | 321 |
+| Lean | 115 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound` only |
 
 ## Decisions taken along the way
 
@@ -55,6 +55,13 @@ From `reports/2026-12-10/report.json`.
 - A defect is "verified" only with a Lean theorem, a passing audited build and a confirmed
   review. An AI review is labelled as such everywhere it appears.
 - Repealed targets whose repealing act keeps the old rule applicable stay potential defects.
+- After comparing results with [pt_lean](https://github.com/luistodobom/pt_lean), which reads
+  DRE's amendment notes, three of its ideas were taken up, written from scratch here: an
+  article whose latest note is a repeal counts as repealed even where DRE's state field says
+  in force (98 articles in the nine codes, 5 new candidates); a repeal that is published but
+  not yet in effect leaves the article in force and is reported separately; and an act
+  outside the nine codes is also known by the name under which it approves its code.
+  Citations inside clauses that amend or repeal what they cite are `historical`.
 - The full-text dataset was first kept out of Git because DRE states no licence. It was
   committed on 2026-12-10, after the owner confirmed permission to crawl and to redistribute.
 - Manifest hashes of dataset files are taken over the uncompressed content: gzip output
@@ -62,7 +69,7 @@ From `reports/2026-12-10/report.json`.
 
 ## Open, in order of value
 
-1. **A lawyer reads the 27 findings.** The review file is prepared for it: one paragraph of
+1. **A lawyer reads the 32 findings.** The review file is prepared for it: one paragraph of
    reasons and the URLs of the acts per finding.
 2. **Widen the corpus to every consolidated diploma.** `python -m ptlaw fetch --all`
    downloads all 6,120 (some hours at one request per second, resumable) and completes the

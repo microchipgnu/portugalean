@@ -29,6 +29,8 @@ TABLES = {
     "provision": "instrument_id, ord",
     "amendment": "provision_id, seq",
     "extraction_issue": "instrument_id, provision_id, code, detail",
+    # The resolver says of an act outside the corpus whether DRE consolidates it.
+    "catalog": "tipo, key",
 }
 
 
@@ -117,7 +119,7 @@ def import_snapshot(as_of: str, *, db_path: Path | None = None, in_dir: Path | N
             columns = [row[1] for row in conn.execute(f"PRAGMA table_info({table})")]
             conn.executemany(
                 f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})",
-                [tuple(row.get(column) for column in columns) for row in tables[table]],
+                [tuple(row.get(column) for column in columns) for row in tables.get(table, [])],
             )
     conn.close()
     log(f"import: {source} -> " + ", ".join(f"{len(rows)} {table}" for table, rows in tables.items()))

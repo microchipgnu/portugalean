@@ -40,13 +40,27 @@ _ARTNUM = rf"\d{{1,4}}{_ORD}{_SUFFIX}?"
 _LIST_SEP = r"(?:\s*,\s*(?:e\s+|ou\s+)?|\s+e\s+|\s+ou\s+|\s+a\s+|\s+até\s+(?:ao\s+)?)"
 
 _ART = re.compile(
-    rf"\b(?P<head>artigos?|arts?\.)\s+(?P<list>(?:{_ARTNUM}|\d{{1,4}}{_SUFFIX}?)(?:{_LIST_SEP}{_ARTNUM})*)"
+    rf"\b(?P<head>artigos?|arts?\.(?:\s?[ºo°]s?)?)\s+(?P<list>(?:{_ARTNUM}|\d{{1,4}}{_SUFFIX}?)(?:{_LIST_SEP}{_ARTNUM})*)"
     rf"(?P<open>\s+e\s+seguintes)?",
     re.IGNORECASE,
 )
 _ART_UNICO = re.compile(r"\bartigo\s+único\b", re.IGNORECASE)
 
-_NUMVAL = r"\d{1,3}(?:\.[ºo°])?\)?(?![\d/]|\s?\d{3}\b)"
+# Not a número: "n.º 35/2014" (an act), "n.os 22-A/2007" (acts in a plural list: "Leis
+# n.os 22-A/2007, de 29 de Junho, 66-A/2007 ..."), "n.º 7.3" (a decimal label: "ação n.º 7.3").
+_NUMVAL = r"\d{1,3}(?:\.[ºo°])?\)?(?![\d/]|-[A-Z]\b|\.\d|\s?\d{3}\b)"
+# A noun right before "n.º" owns the number: "2.ª série, n.º 43", "medida n.º 7", "verba
+# n.º 26 da Tabela", "declaração modelo n.º 3", "Decretos-Leis n.os 93-A/76", "Eixo
+# prioritário n.º 1", "Diário do Governo, n.º 122". Every word here was read in a sentence
+# of the consolidated corpus where the number was not a número of an article.
+_NUMBER_OWNERS = re.compile(
+    r"(?:\b(?:leis?|decretos?(?:-leis?)?|portarias?|despachos?|avisos?|regulamentar(?:es)?|normativos?|ministros|"
+    r"república|governo|rec?tificação|orgânica|regulamentos?|resoluç(?:ão|ões)|recomendaç(?:ão|ões)|série|"
+    r"(?:sub)?a[cç]{1,2}(?:ão|ões)|medidas?|verbas?|modelo|oficial|tabelas?|anexos?|mapas?|quadros?|(?:sub)?programas?|"
+    r"prioritário|área|operaç(?:ão|ões)|exemplar|acta|ata|baliza|internacional|contabilidade|contabilísticas?|"
+    r"fitossanitárias|regional|processos?|ofícios?|circular(?:es)?|normas?|dire[c]?triz(?:es)?)|ONU|NIMF)[\s,(«]*$",
+    re.IGNORECASE,
+)
 _NUM = re.compile(
     rf"(?<![A-Za-zÀ-ÿ])(?P<head>n\.\s?[ºo°]s|n\.\s?os|números|n\.\s?[ºo°]|número)\s+"
     rf"(?P<list>{_NUMVAL}(?:{_LIST_SEP}{_NUMVAL})*)(?P<open>\s+e\s+seguintes)?",
@@ -97,7 +111,7 @@ ACT_TYPES = (
 _ACT_TYPE_ALT = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name, _ in ACT_TYPES)
 _ACT = re.compile(
     rf"\b(?P<type>{_ACT_TYPE_ALT})\s+n\.\s?[ºo°]\s*"
-    rf"(?P<number>(?:\d{{1,3}}[ .]\d{{3}}|\d{{1,6}})(?:-[A-Z]{{1,2}})?)(?:/(?P<year>\d{{2,4}}))?(?:/[AM])?(?![\d/])"
+    rf"(?P<number>(?:\d{{1,3}}[ .]\d{{3}}|\d{{1,6}})(?:-[A-Z]{{1,2}})?)(?:/(?P<year>\d{{2,4}}))?(?:/(?P<region>[AM]))?(?![\d/])"
     + _DATE,
     re.IGNORECASE,
 )
@@ -130,7 +144,8 @@ _SELF = re.compile(
 # "mesmo Código", "referido diploma", "citada lei", "daquele Código"
 _ANAPHOR = re.compile(
     r"\b(?:(?:mesm[oa]|referid[oa]|citad[oa]|aludid[oa]|dit[oa]|respetiv[oa]|respectiv[oa])\s+|(?:daquel[ea]|naquel[ea]|d?ess[ea]|ness[ea])\s+)"
-    r"(?P<kind>código|diploma|lei|decreto-lei|decreto|estatuto|regulamento|regime|diretiva|directiva|convenção|tratado|portaria)\b",
+    r"(?P<kind>código|diploma|lei|decreto-lei|decreto|estatuto|regulamento|regime|diretiva|directiva|convenção|tratado|portaria"
+    r"|resolução|despacho|deliberação|acordo|protocolo|aviso)\b",
     re.IGNORECASE,
 )
 
@@ -191,6 +206,12 @@ def _items(text: str, offset: int, value_pattern: str, convert) -> list[Item]:
     return items
 
 
+def name_at(text: str, position: int) -> str | None:
+    """The instrument name that starts at ``position``, as far as a citation of it is read."""
+    match = _NAMED.match(text, position)
+    return match.group("name") if match else None
+
+
 def known_names_pattern(names: dict[str, str]) -> re.Pattern | None:
     """Compile the names the caller knows (name -> its key), longest first.
 
@@ -244,6 +265,8 @@ def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
     for match in _ART_UNICO.finditer(text):
         found.append(Token("artigo", match.start(), match.end(), [Item("unico", match.start(), match.end())]))
     for match in _NUM.finditer(text):
+        if _NUMBER_OWNERS.search(text, max(0, match.start() - 40), match.start()):
+            continue
         plural = match.group("head").lower().endswith("s")
         listing = match.group("list")
         if not plural and not _LIST_THEN_OF.match(text, match.end("list")):
@@ -349,6 +372,8 @@ def _act_info(match: re.Match) -> dict:
         year = "19" + year
     return {
         "class": "act", "type": acronym, "number": number, "year": int(year) if year else None,
+        # Açores and Madeira number their decrees independently: "n.º 12/2014/A".
+        "region": (match.group("region") or "").lower(),
         "text": match.group(0),
     }  # fmt: skip
 

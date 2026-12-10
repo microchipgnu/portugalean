@@ -39,7 +39,7 @@ in one status:
 | `not_ingested` | a numbered national act that is not in the corpus |
 | `external_named` | an instrument cited by a name that is not in the corpus |
 | `eu` | a European Union act |
-| `historical` | the citing article is itself repealed, or an approving law speaks of the code as it then stood |
+| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, or the clause amends or repeals what it cites |
 | `unsupported` | a pattern recognised and deliberately not resolved |
 | `unverifiable_structure` | the target article could not be split reliably |
 | `parser_error` | the resolver failed on the article (none in the current run) |
@@ -59,6 +59,18 @@ Rules that keep false positives out, each found by reading real cases:
 - **Approving decrees speak of the past.** Their unqualified article numbers are
   `ambiguous`; their named references to the code are low confidence, and `historical`
   when the provision has since been repealed.
+- **A clause that changes what it cites is not a reference to today's text.** `São revogados
+  os artigos 14.º a 18.º-A ... do Decreto Legislativo Regional n.º 5/2003/A`, `Os artigos
+  162.º ... e 173.º do Decreto-Lei n.º 314/78 ... passam a ter a seguinte redacção`, and
+  anything under a heading such as `Norma revogatória` or `Alteração ao ...`: a repealed or
+  missing target there is `historical`. `na sua redação atual` does not make a clause amending.
+- **Names outside the nine codes come from the acts themselves.** An instrument is known by
+  DRE's designation and by the name under which its own summary or first articles approve
+  it (`Aprova o Código de Procedimento e de Processo Tributário`), never from a sentence
+  that speaks of another act (`... que aprova o Código ...`). Such a name means what the act
+  annexes, not the decree's own articles. Names are compared without the letters the 1990
+  spelling agreement dropped (`Infracções`, `Infrações`). A name carried by two instruments
+  means the one that still has articles in force; if both or neither do, it is `ambiguous`.
 - **A repealed parent explains a missing child.** `alínea a) do n.º 2` where n.º 2 is
   repealed is a reference to a repealed provision, not to a missing one.
 - **Unreliable structure is not evidence.** If the structure parser saw an irregularity in
@@ -128,11 +140,11 @@ A reviewer then reads that evidence and records a verdict in `datasets/reviews/<
 | Verdict | Meaning |
 |---|---|
 | `confirmed` | the citation is printed in an official act, no later printing changes it, the target is missing or repealed in the official text, and no transitional rule keeps it alive |
-| `uncertain` | the structural fact holds, but the repealing act keeps the repealed rule applicable to some cases, so the reference may still be doing its job |
+| `uncertain` | the structural fact holds, but the repealing act keeps the repealed rule applicable to some cases, or does not name the provision it is taken to repeal, so the reference may still be doing its job |
 | `rejected` | the finding is wrong |
 
-For snapshot 2026-12-10 all 27 candidates were reviewed: 21 confirmed, 6 uncertain, none
-rejected. The citing words were found in an act as published for all 27. **The reviewer was
+For snapshot 2026-12-10 all 32 candidates were reviewed: 23 confirmed, 9 uncertain, none
+rejected. The citing words were found in an act as published for all 32. **The reviewer was
 an AI agent, not a lawyer**, and each record says so. The verdict table is in
 `scripts/make_reviews.py`, with one paragraph of reasons per finding.
 
@@ -194,7 +206,7 @@ Not checked by Lean, and therefore trusted:
 1. a source guard: no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`,
    `implemented_by`, `extern`, `partial` or `csimp` anywhere under `verification/`;
 2. `lake build` with the pinned toolchain (`leanprover/lean4:v4.36.0`, no dependencies);
-3. `#print axioms` for all 110 theorems: only `propext`, `Classical.choice` and `Quot.sound`
+3. `#print axioms` for all 115 theorems: only `propext`, `Classical.choice` and `Quot.sound`
    may appear, which are the axioms `decide` and `omega` rely on.
 
 Data theorems are closed by `decide +kernel`, which evaluates in the kernel itself and

@@ -7,20 +7,20 @@
   "provisions": 28467,
   "articles": 6065,
   "references": 12812,
-  "resolved": 9442,
-  "resolved_to_a_repealed_or_suspended_provision": 19,
+  "resolved": 9415,
+  "resolved_to_a_repealed_or_suspended_provision": 24,
   "target_missing": 8,
   "ambiguous": 800,
   "unresolved": 2480,
-  "historical": 63,
+  "historical": 85,
   "by_status": {
-   "resolved": 9442,
+   "resolved": 9415,
    "unsupported": 2138,
    "ambiguous": 800,
    "external_named": 235,
    "not_ingested": 88,
-   "historical": 63,
-   "resolved_revoked": 19,
+   "historical": 85,
+   "resolved_revoked": 24,
    "eu": 18,
    "target_missing": 8,
    "unverifiable_structure": 1
@@ -30,12 +30,13 @@
    "ambiguous_reference": 800,
    "external_reference": 253,
    "missing_source_data": 89,
-   "valid_historical_reference": 63,
-   "verified_structural_defect": 20,
-   "potential_defect": 7
+   "valid_historical_reference": 85,
+   "verified_structural_defect": 22,
+   "potential_defect": 10
   },
   "data_anomalies": {
    "identifier_format": 154,
+   "status_note_conflict": 98,
    "status_text_conflict": 31,
    "entry_into_force_before_version": 14,
    "structure_anomaly": 11,
@@ -45,10 +46,11 @@
    "unparsed_amendment_note": 1,
    "unreadable_article_label": 1
   },
-  "defect_candidates": 27,
-  "verified_structural_defects": 20,
-  "mechanically_verified_findings": 26,
-  "resolved_references_whose_target_article_changed_after_the_citing_article": 1563
+  "defect_candidates": 32,
+  "verified_structural_defects": 22,
+  "mechanically_verified_findings": 31,
+  "resolved_references_whose_target_article_changed_after_the_citing_article": 1560,
+  "resolved_references_to_a_provision_whose_repeal_is_published": 0
  },
  "coverage": {
   "consolidated_diplomas_listed_by_dre": 6120,
@@ -62,18 +64,18 @@
     "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
     "last_consolidated": "2026-06-23",
-    "content_hash": "60294ebc92e0707ea3bef9b5bd6e70fd73f96466cccc25ada4378da8affa56d4",
+    "content_hash": "d82ccfd705a87081311404d8fbd502d9f1951313252471ada0f022aa92eb291c",
     "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
     "provisions": 6945,
     "articles": 2405,
-    "articles_in_force": 2361,
+    "articles_in_force": 2271,
     "references": 1181,
-    "resolved": 1005,
+    "resolved": 987,
     "lean": {
      "namespace": "PtLaw.Data.Cc",
      "provisions_encoded": 6455,
-     "references_checked": 1052,
-     "theorems": 9
+     "references_checked": 1036,
+     "theorems": 12
     }
    },
    {
@@ -125,18 +127,18 @@
     "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675",
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
     "last_consolidated": "2026-11-05",
-    "content_hash": "cc2256c130ec59ddc233564eaf15e13fc2f3f679d5e7d99ba78caa1145b66ed4",
+    "content_hash": "81f1dfaf99f39a81afd12c991eb6b2c10fd9dcb5e8c7339d0a1755fb72213e9f",
     "raw_sha256": "259514e197037940a0a132415089e24230285ec91a72343a7297a7861b7104df",
     "provisions": 1471,
     "articles": 167,
-    "articles_in_force": 167,
+    "articles_in_force": 165,
     "references": 1697,
-    "resolved": 897,
+    "resolved": 894,
     "lean": {
      "namespace": "PtLaw.Data.Civa",
      "provisions_encoded": 1423,
-     "references_checked": 899,
-     "theorems": 10
+     "references_checked": 898,
+     "theorems": 12
     }
    },
    {
@@ -146,11 +148,11 @@
     "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675",
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-1995-185720",
     "last_consolidated": "2026-08-19",
-    "content_hash": "e0dc08b4baf2b823f4e405794fb1c11a4f160207d868b63e3773a0dbfac0269f",
+    "content_hash": "b44b70fe8b626c61c91623065d6187810bfd186f0f89bb3e6701042eddbe861d",
     "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
     "provisions": 2281,
     "articles": 445,
-    "articles_in_force": 436,
+    "articles_in_force": 435,
     "references": 1012,
     "resolved": 880,
     "lean": {
@@ -173,7 +175,7 @@
     "articles": 1155,
     "articles_in_force": 1150,
     "references": 1615,
-    "resolved": 1468,
+    "resolved": 1467,
     "lean": {
      "namespace": "PtLaw.Data.Cpc",
      "provisions_encoded": 4924,
@@ -188,17 +190,17 @@
     "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075",
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562",
     "last_consolidated": "2026-08-06",
-    "content_hash": "4559ef34956eca1570218a88acfa46a57a9c4ce2d463719deda0b14aacc374dd",
+    "content_hash": "0130159a17f28ac5201b27fc982e9747225d63dfad557cf46c4bb25039a1dfd9",
     "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
     "provisions": 3299,
     "articles": 581,
-    "articles_in_force": 569,
+    "articles_in_force": 564,
     "references": 1270,
-    "resolved": 1130,
+    "resolved": 1125,
     "lean": {
      "namespace": "PtLaw.Data.Cpp",
      "provisions_encoded": 3181,
-     "references_checked": 1104,
+     "references_checked": 1099,
      "theorems": 10
     }
    },
@@ -250,7 +252,7 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "build_and_audit_passed": true,
-  "theorems_audited": 110,
+  "theorems_audited": 115,
   "axioms": [
    "Classical.choice",
    "Quot.sound",
@@ -266,14 +268,14 @@
     "uid": "e8237bdedc"
    }
   ],
-  "manifest_sha256": "a6374b9bd01263035b72041ca300b18b0bb8f2714703db3b0c4c9e6d06e41478"
+  "manifest_sha256": "aeff48778b231cca553c235313d3c085bd3c458a9527a04a80f942f0f9c1307e"
  },
  "review": {
   "file": "datasets/reviews/2026-12-10.json",
-  "findings_reviewed": 27,
+  "findings_reviewed": 32,
   "verdicts": {
-   "uncertain": 6,
-   "confirmed": 21
+   "uncertain": 9,
+   "confirmed": 23
   },
   "reviewers": [
    "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer"
@@ -291,8 +293,8 @@
   }
  },
  "graph": {
-  "articles_with_outgoing_references": 2006,
-  "article_to_article_edges": 4016,
+  "articles_with_outgoing_references": 1995,
+  "article_to_article_edges": 3998,
   "mutual_pairs": 90,
   "mutual_pairs_sample": [
    [
@@ -354,6 +356,7 @@
   ],
   "articles_citing_themselves_by_number": 0
  },
+ "pending_repeals": [],
  "defects": [
   {
    "rank": 1,
@@ -1721,6 +1724,172 @@
   },
   {
    "rank": 17,
+   "id": "F-0532df0083",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2025-03-27",
+    "instrument": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+    "path": "Diploma > Anexo IV > Capítulo V > Secção III > Artigo 45.º > n.º 1",
+    "provision": "pt/dec-lei/102/2008#b1/art-45/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "quote": "artigos 41.º ou 43.º",
+   "context": "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os ⟦artigos 41.º ou 43.º⟧, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "43",
+    "body": 1,
+    "instrument": "pt/dec-lei/102/2008",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/102/2008#b1/art-43",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo IV > Capítulo V > Secção III > Artigo 43.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-03-27",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2025-03-27"
+   },
+   "explanation": "Artigo 45.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Civa.repealed_0532df0083"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-0532df0083",
+    "note": "Código do IVA art. 45.º n.º 1 cites 'artigos 41.º ou 43.º'. Printed so in the republication by Decreto-Lei n.º 102/2008; Decreto-Lei n.º 197/2012 prints n.º 1 as unchanged. Lei n.º 66-B/2012 art. 199.º: 'São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA.' DRE's state field still marks art. 43.º as in force and shows its old wording; its amendment note records the repeal. Art. 41.º remains.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+      "printed": [
+       "1 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+      "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 18,
+   "id": "F-0a62535224",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2025-03-27",
+    "instrument": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+    "path": "Diploma > Anexo IV > Capítulo V > Secção III > Artigo 48.º > n.º 1",
+    "provision": "pt/dec-lei/102/2008#b1/art-48/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "quote": "artigos 41.º ou 43.º",
+   "context": "…to das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das declarações a que se referem os ⟦artigos 41.º ou 43.º⟧, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "43",
+    "body": 1,
+    "instrument": "pt/dec-lei/102/2008",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/102/2008#b1/art-43",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo IV > Capítulo V > Secção III > Artigo 43.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-03-27",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2025-03-27"
+   },
+   "explanation": "Artigo 48.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Civa.repealed_0a62535224"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+     "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-0a62535224",
+    "note": "Código do IVA art. 48.º n.º 1 cites 'artigos 41.º ou 43.º'. Printed so in Decreto-Lei n.º 197/2012 of August 2012. Lei n.º 66-B/2012 art. 199.º repealed art. 43.º of the code that December and did not amend art. 48.º. Art. 41.º remains.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+     "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+      "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 19,
    "id": "F-234249c1d0",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -1809,7 +1978,7 @@
    }
   },
   {
-   "rank": 18,
+   "rank": 20,
    "id": "F-8904c51fbd",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -1930,7 +2099,7 @@
    }
   },
   {
-   "rank": 19,
+   "rank": 21,
    "id": "F-bf3e00b0f3",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -2034,7 +2203,7 @@
    }
   },
   {
-   "rank": 20,
+   "rank": 22,
    "id": "F-e27f3b59f9",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -2155,7 +2324,7 @@
    }
   },
   {
-   "rank": 21,
+   "rank": 23,
    "id": "F-e8237bdedc",
    "classification": "potential_defect",
    "rule": "nonexistent_target",
@@ -2244,7 +2413,7 @@
    }
   },
   {
-   "rank": 22,
+   "rank": 24,
    "id": "F-0062c1fd4d",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2360,7 +2529,7 @@
    }
   },
   {
-   "rank": 23,
+   "rank": 25,
    "id": "F-1da97549cd",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2491,7 +2660,153 @@
    }
   },
   {
-   "rank": 24,
+   "rank": 26,
+   "id": "F-30559bec94",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2013-06-26",
+    "instrument": "Código de Processo Civil - CPC",
+    "path": "Diploma > Anexo > Livro V > Título XV > Capítulo III > Artigo 999.º",
+    "provision": "pt/lei/41/2013#b1/art-999",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "quote": "artigos 1776.º e 1777.º do Código Civil",
+   "context": "Não cabe recurso do convite à alteração dos acordos previstos nos ⟦artigos 1776.º e 1777.º do Código Civil⟧.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "1777",
+    "body": 1,
+    "instrument": "pt/dec-lei/47344/1966",
+    "instrument_as_written": "Código Civil",
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "named_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/47344/1966#b1/art-1777",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro IV > Título II > Capítulo XII > Secção I > Subsecção II > Artigo 1777.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2013-06-26",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2008-10-31"
+   },
+   "explanation": "Artigo 999.º cites \"artigos 1776.º e 1777.º do Código Civil\"; the provision it points at (Artigo 1777.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cc.repealed_30559bec94"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/272-2001-621556",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/496-1977-300030",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-30559bec94",
+    "note": "Código de Processo Civil art. 999.º cites 'artigos 1776.º e 1777.º do Código Civil'. Printed so in Lei n.º 41/2013 and not amended since. Decreto-Lei n.º 272/2001 art. 21.º: 'São revogados: a) O artigo 1777.º do Código Civil', in force from 1 January 2002, twelve years before the code that cites it. Its art. 22.º keeps the earlier rules for cases pending on that date; whether any such case can still exist is not a question of text. DRE's state field still marks art. 1777.º as in force; its amendment note records the repeal. Art. 1776.º remains.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código de Processo Civil - CPC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406",
+     "pdf": "https://files.diariodarepublica.pt/1s/2013/06/12100/0351803665.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 272/2001 - Diário da República n.º 238/2001, Série I-A de 2001-10-13",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/272-2001-621556",
+      "pdf": "https://files.diariodarepublica.pt/1s/2001/10/238a00/64736477.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) O artigo 1777.º do Código Civil;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 27,
+   "id": "F-3a286b1821",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "1966-11-25",
+    "instrument": "Código Civil - CC",
+    "path": "Diploma > Anexo > Livro III > Título V > Capítulo III > Artigo 1531.º > n.º 1",
+    "provision": "pt/dec-lei/47344/1966#b1/art-1531/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "quote": "artigos 1505.º e 1506.º",
+   "context": "1. Ao pagamento das prestações anuais é aplicável o disposto nos ⟦artigos 1505.º e 1506.º⟧, com as necessárias adaptações.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "1505",
+    "body": 1,
+    "instrument": "pt/dec-lei/47344/1966",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/47344/1966#b1/art-1505",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro III > Título IV > Capítulo III > Secção II > Artigo 1505.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "1966-11-25",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "1976-04-02"
+   },
+   "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1505.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cc.repealed_3a286b1821"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-3a286b1821",
+    "note": "Código Civil art. 1531.º n.º 1 (direito de superfície) cites 'artigos 1505.º e 1506.º'. Printed so in the Código Civil of 1966 and never amended. Art. 1505.º belongs to the chapter on enfiteuse. Decreto-Lei n.º 195-A/76 (art. 1.º: 'É abolida a enfiteuse a que se acham sujeitos os prédios rústicos') and Decreto-Lei n.º 233/76 (art. 1.º: 'É extinta a enfiteuse relativa a prédios urbanos'; 'Deixa de ser admissível a enfiteuse') abolished it without naming the articles and without a repeal clause. DRE's amendment notes record the article as repealed by those acts; its state field says in force. Whether the rule on the time and place of payment still applies to the direito de superfície through this citation is a legal question.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código Civil - CC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+     "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": []
+   }
+  },
+  {
+   "rank": 28,
    "id": "F-494664459c",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2595,7 +2910,7 @@
    }
   },
   {
-   "rank": 25,
+   "rank": 29,
    "id": "F-5694c3d251",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2726,7 +3041,7 @@
    }
   },
   {
-   "rank": 26,
+   "rank": 30,
    "id": "F-848a2a8a6b",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2847,7 +3162,7 @@
    }
   },
   {
-   "rank": 27,
+   "rank": 31,
    "id": "F-d1009dbe49",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2958,6 +3273,72 @@
      }
     ]
    }
+  },
+  {
+   "rank": 32,
+   "id": "F-ecf88700db",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "1966-11-25",
+    "instrument": "Código Civil - CC",
+    "path": "Diploma > Anexo > Livro III > Título V > Capítulo III > Artigo 1531.º > n.º 1",
+    "provision": "pt/dec-lei/47344/1966#b1/art-1531/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "quote": "artigos 1505.º e 1506.º",
+   "context": "1. Ao pagamento das prestações anuais é aplicável o disposto nos ⟦artigos 1505.º e 1506.º⟧, com as necessárias adaptações.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "1506",
+    "body": 1,
+    "instrument": "pt/dec-lei/47344/1966",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/47344/1966#b1/art-1506",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro III > Título IV > Capítulo III > Secção II > Artigo 1506.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "1966-11-25",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "1976-04-02"
+   },
+   "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1506.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cc.repealed_ecf88700db"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-ecf88700db",
+    "note": "Código Civil art. 1531.º n.º 1 cites 'artigos 1505.º e 1506.º'. Same situation as art. 1505.º: art. 1506.º (solidarity of several senhorios or enfiteutas) is recorded by DRE as repealed by Decreto-Lei n.º 195-A/76 and Decreto-Lei n.º 233/76, which abolish enfiteuse without naming the article.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código Civil - CC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+     "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": []
+   }
   }
  ],
  "limitations": [
@@ -2968,6 +3349,7 @@
   "A reference that resolves is not thereby correct: a citation that points at an existing but wrong provision is invisible to structural analysis.",
   "'Repealed target' is a statement about text. Repealing acts often keep a repealed rule applicable to earlier facts; where the cross-check found such a clause, the finding stays a potential defect.",
   "The snapshot contains wordings already published but not yet in force on the snapshot date; they are listed under data anomalies.",
+  "Whether an article is repealed comes from DRE's state field and, where the two disagree, from DRE's amendment notes: an article whose latest note is a repeal already in effect is treated as repealed, and one whose repeal takes effect after the snapshot date as in force. Both cases are listed under data anomalies.",
   "The cross-check and its verdicts were made by an AI agent reading official texts. No lawyer has reviewed them.",
   "Lean proves properties of the encoded dataset (existence, absence, status, uniqueness of identifiers). It does not prove that the dataset matches the Diário da República, nor that the reference parser read the sentence correctly."
  ]

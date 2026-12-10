@@ -10,7 +10,8 @@ Verdicts:
              citing número changes it, and the target is missing or repealed in the
              official text, with no transitional rule that keeps it alive
   uncertain  the structural fact holds, but the repealing act keeps the repealed rule
-             applicable to some cases, so the reference may still be doing its job
+             applicable to some cases, or does not name the provision it is taken to
+             repeal, so the reference may still be doing its job
   rejected   the finding is wrong
 """
 
@@ -50,12 +51,18 @@ VERDICTS = {
     "8904c51fbd": (C, "Código do IVA art. 78.º n.º 6 cites 'alíneas b) e c) do n.º 1 do artigo 67.º'. Printed so in the republication by Decreto-Lei n.º 102/2008; five later acts print n.º 6 as unchanged. Decreto-Lei n.º 49/2025 repealed alínea c). Alínea b) remains."),
     "bf3e00b0f3": (C, "CIRS art. 92.º n.º 3 a) cites 'alíneas a), b) e c) do n.º 6 do artigo 10.º'. The republication by Lei n.º 82-E/2014 prints this citation and, in art. 10.º n.º 6, 'c) (Revogada).' Alíneas a) and b) remain."),
     "e27f3b59f9": (C, "Código do IRC art. 90.º n.º 10 cites 'alíneas b) e c) do n.º 1'. Lei n.º 114/2017: 'É revogada a alínea c) do n.º 1 do artigo 90.º do Código do IRC'; that law and Lei n.º 12/2022 print n.º 10 as unchanged. Alínea b) remains."),
+    "0532df0083": (C, "Código do IVA art. 45.º n.º 1 cites 'artigos 41.º ou 43.º'. Printed so in the republication by Decreto-Lei n.º 102/2008; Decreto-Lei n.º 197/2012 prints n.º 1 as unchanged. Lei n.º 66-B/2012 art. 199.º: 'São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA.' DRE's state field still marks art. 43.º as in force and shows its old wording; its amendment note records the repeal. Art. 41.º remains."),
+    "0a62535224": (C, "Código do IVA art. 48.º n.º 1 cites 'artigos 41.º ou 43.º'. Printed so in Decreto-Lei n.º 197/2012 of August 2012. Lei n.º 66-B/2012 art. 199.º repealed art. 43.º of the code that December and did not amend art. 48.º. Art. 41.º remains."),
     # ---- repealed, but kept applicable to some cases by the repealing act ------------
     "0062c1fd4d": (U, "CIRS art. 72.º-A n.º 1 cites n.º 10 of art. 72.º, repealed by Lei n.º 82/2023. That law's transitional rule keeps 'os n.os 10 e 12 do artigo 72.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents. The other números in the same list (3, 4, 6) exist but art. 72.º has been renumbered several times since this sentence was written."),
     "1da97549cd": (U, "CIRS art. 72.º n.º 13 cites n.º 10 of the same article (Lei n.º 21/2023), repealed by Lei n.º 82/2023, which prints '13 - [...]'. The same law keeps n.os 10 and 12 applicable to taxpayers already registered as non-habitual residents."),
     "5694c3d251": (U, "CIRS art. 72.º n.º 13 cites n.º 12 of the same article. Same situation as n.º 10: repealed by Lei n.º 82/2023 and kept applicable by its transitional rule."),
     "494664459c": (U, "CIRS art. 81.º n.º 10 cites n.º 8 of the same article (Lei n.º 2/2020), repealed by Lei n.º 82/2023, which prints '10 - [...]' and keeps 'os n.os 4 a 8 do artigo 81.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents."),
     "d1009dbe49": (U, "CIRS art. 101.º-B n.º 4 cites 'n.os 4 a 6 do artigo 81.º'. Lei n.º 2/2020 repealed n.º 6 and keeps arts. 22.º, 72.º and 81.º 'na redação anterior' applicable to existing non-habitual residents."),
+    "30559bec94": (U, "Código de Processo Civil art. 999.º cites 'artigos 1776.º e 1777.º do Código Civil'. Printed so in Lei n.º 41/2013 and not amended since. Decreto-Lei n.º 272/2001 art. 21.º: 'São revogados: a) O artigo 1777.º do Código Civil', in force from 1 January 2002, twelve years before the code that cites it. Its art. 22.º keeps the earlier rules for cases pending on that date; whether any such case can still exist is not a question of text. DRE's state field still marks art. 1777.º as in force; its amendment note records the repeal. Art. 1776.º remains."),
+    # ---- recorded by DRE as repealed by acts that do not name the provision -----------
+    "3a286b1821": (U, "Código Civil art. 1531.º n.º 1 (direito de superfície) cites 'artigos 1505.º e 1506.º'. Printed so in the Código Civil of 1966 and never amended. Art. 1505.º belongs to the chapter on enfiteuse. Decreto-Lei n.º 195-A/76 (art. 1.º: 'É abolida a enfiteuse a que se acham sujeitos os prédios rústicos') and Decreto-Lei n.º 233/76 (art. 1.º: 'É extinta a enfiteuse relativa a prédios urbanos'; 'Deixa de ser admissível a enfiteuse') abolished it without naming the articles and without a repeal clause. DRE's amendment notes record the article as repealed by those acts; its state field says in force. Whether the rule on the time and place of payment still applies to the direito de superfície through this citation is a legal question."),
+    "ecf88700db": (U, "Código Civil art. 1531.º n.º 1 cites 'artigos 1505.º e 1506.º'. Same situation as art. 1505.º: art. 1506.º (solidarity of several senhorios or enfiteutas) is recorded by DRE as repealed by Decreto-Lei n.º 195-A/76 and Decreto-Lei n.º 233/76, which abolish enfiteuse without naming the article."),
     "848a2a8a6b": (U, "Código do IRC art. 90.º n.º 9 cites 'alíneas a) a d) do n.º 2'. Lei n.º 12/2022 repealed alínea d) but art. 329.º n.º 2 b) keeps the repealed provisions (other than art. 106.º) 'em vigor até à cessação da produção dos respetivos efeitos'."),
 }
 

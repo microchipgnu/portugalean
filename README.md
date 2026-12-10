@@ -23,15 +23,15 @@ the acts as published.
 | Instruments | 9 (Constituição, Código Civil, Código Penal, Código do Trabalho, CPC, CPP, CIRS, CIRC, CIVA) |
 | Provisions | 28,467 |
 | References extracted | 12,812 |
-| Resolved to a provision in force | 9,442 |
+| Resolved to a provision in force | 9,415 |
 | Ambiguous | 800 |
 | Outside the corpus or not analysed | 2,480 |
-| Historical | 63 |
-| Defect candidates | 27 |
-| Verified structural defects | 20 |
-| Potential defects left for legal review | 7 |
+| Historical | 85 |
+| Defect candidates | 32 |
+| Verified structural defects | 22 |
+| Potential defects left for legal review | 10 |
 
-All 27 candidates are listed with their evidence in
+All 32 candidates are listed with their evidence in
 [`reports/2026-12-10/report.md`](reports/2026-12-10/report.md). Three examples:
 
 - Código do Trabalho, art. 463.º n.º 3 cites "alínea e) do número anterior"; n.º 2 has no
@@ -52,7 +52,7 @@ Requirements: Python 3.12 or later (standard library only) and, for the proofs,
 No API keys, no cloud services.
 
 ```
-make test       # parsers, the pipeline on a 17-article fixture, the Lean kernel on that fixture
+make test       # parsers, the pipeline on a 20-article fixture, the Lean kernel on that fixture
 make check      # build and audit the Lean proofs for the nine codes (about 15 s)
 make all        # fetch from DRE (one request per second, cached), then the whole pipeline
 make offline    # the same from datasets/snapshots/<date>, without network
@@ -95,6 +95,10 @@ review against the acts as published confirmed it.
 | [AGENTS.md](AGENTS.md) | notes for people and coding agents changing the code |
 
 Inspired by [lean-dutch-law](https://github.com/degrootruben/lean-dutch-law).
+Reading DRE's amendment notes for repeals, keeping apart repeals that are published but not
+yet in effect, and learning an act's name from the sentence that approves it are ideas taken
+from [pt_lean](https://github.com/luistodobom/pt_lean) after comparing results; none of its
+code is used.
 
 ## Licence
 

@@ -206,6 +206,17 @@ def fetch_catalog(client: DreClient, raw_dir: Path, *, limit: int | None = None,
     return {"sitemap": len(refs), "already_cached": len(done), "fetched": fetched, "unresolved": missing}
 
 
+def cached_entries(raw_dir: Path, as_of: str) -> list[CorpusEntry]:
+    """Every diploma with a snapshot for ``as_of`` in the raw cache: the corpus entries
+    first, then the others in the order of their DRE keys."""
+    known = {(entry.tipo, entry.key): entry for entry in CORPUS}
+    entries = []
+    for meta_path in sorted((raw_dir / "cons").glob(f"*/{as_of}.meta.json")):
+        tipo, key = meta_path.parent.name.split("__")
+        entries.append(known.get((tipo, key)) or CorpusEntry(f"{tipo}/{key}", tipo, key, "", ()))
+    return sorted(entries, key=lambda entry: (entry not in CORPUS, entry.tipo, entry.key))
+
+
 def _permanent(message: str) -> bool:
     """DRE's deterministic answers: asking again returns the same thing."""
     return message.startswith("No consolidated diploma") or "has no fragments" in message

@@ -7,7 +7,7 @@ What the results do not show, and what a reader should check before relying on t
 - **The consolidated text has no legal value.** Decreto-Lei n.º 83/2016, art. 2.º, describes
   it as "texto consolidado, sem valor legal". It is an editorial product of INCM. An error
   in the consolidation appears here as an error in the law. The cross-check against the acts
-  as published covers the 27 defect candidates and nothing else.
+  as published covers the 32 defect candidates and nothing else.
 - **DRE has no documented API.** The pipeline uses the internal endpoints of the website
   (docs/research.md, Part 2). They can change without notice; the client then stops with an
   error instead of ingesting something else.
@@ -24,7 +24,12 @@ What the results do not show, and what a reader should check before relying on t
   articles of the Código de Processo Civil whose wording enters into force on 2027-06-10.
   They are flagged (`not_yet_in_force`), not removed.
 - **DRE's metadata is not always consistent.** 31 articles are marked in force while their
-  whole text is "(Revogado.)" (treated as repealed, and flagged); 14 have an entry into
+  whole text is "(Revogado.)" (treated as repealed, and flagged); 98 more are marked in force
+  and keep their wording while DRE's own latest amendment note says "Revogado pelo/a ..."
+  (treated as repealed, and flagged `status_note_conflict`). The note is DRE's editorial
+  reading: for the chapter on enfiteuse of the Código Civil the acts it names abolish the
+  institute without naming the articles. Where the article's text has a "(Revogado.)" inside,
+  the note may concern that part alone and the state field is followed; 14 have an entry into
   force earlier than the date of their own wording; the Constitution's ELI is malformed.
 - **Repeal dates exist only for articles.** A repealed número or alínea is recognised by its
   text, "(Revogado.)"; DRE does not say when or by which act. The cross-check finds that in

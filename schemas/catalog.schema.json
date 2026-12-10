@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Catalog entry",
+ "description": "A consolidated diploma that DRE lists, by its header: what is needed to say that a cited act exists at DRE although its text is not in the corpus.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "tipo",
+  "key",
+  "acronimo",
+  "numero",
+  "ano",
+  "designacao",
+  "titulo",
+  "eli",
+  "data_publicacao",
+  "link_sitemap",
+  "error"
+ ],
+ "properties": {
+  "tipo": {
+   "type": "string"
+  },
+  "key": {
+   "type": "string"
+  },
+  "acronimo": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "numero": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ano": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "designacao": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "titulo": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "eli": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "data_publicacao": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "link_sitemap": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "error": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

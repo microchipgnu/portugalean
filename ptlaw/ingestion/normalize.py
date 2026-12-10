@@ -22,7 +22,7 @@ import sqlite3
 from collections import Counter
 
 from ptlaw import paths
-from ptlaw.corpus import CorpusEntry
+from ptlaw.corpus import CORPUS, CorpusEntry
 from ptlaw.db import connect
 from ptlaw.ingestion.fetch import _SITEMAP_LOC, canonical_json, load_snapshot, sha256_hex
 from ptlaw.parsers.structure import parse_article
@@ -36,9 +36,10 @@ FRAGMENT_KINDS = {
 # DRE's VersaoEstadoId. 2 was seen only on provisions "Suspenso pelo/a ...".
 STATUS = {6: "in_force", 4: "revoked", 2: "suspended"}
 _ONLY_REVOKED = re.compile(r"\(?\s*Revogad[oa]s?\s*\.?\s*\)?\.?", re.IGNORECASE)
+_REVOKED_UNIT = re.compile(r"\(\s*Revogad[oa]s?\b", re.IGNORECASE)
 
 _NO_DATE = "1900-01-01"
-_ELI_CONS = re.compile(r"/eli/([^/]+)/([^/]+)/(\d{4})/[a-z]+/cons/")
+_ELI_CONS = re.compile(r"/eli/([^/]+)/([^/]+)/(\d{4})/([a-z]+)/cons/")
 _ARTICLE_NAME = re.compile(
     r"Artigo\s+(\d+)\s*\.?\s*[ºo°]?\s*(?:-\s*([A-Z]{1,3}))?\s*\.?", re.IGNORECASE
 )
@@ -68,7 +69,11 @@ def instrument_id(header: dict, entry: CorpusEntry) -> str:
     eli = header["ConsolidadaConteudoDetalhe"]["DiplomaFrag"].get("ELI", "")
     match = _ELI_CONS.search(eli)
     if match:
-        return f"pt/{match.group(1)}/{match.group(2).lower()}/{match.group(3)}"
+        # The fourth ELI segment is the jurisdiction: p (the Republic), a (Açores), m (Madeira).
+        # The regions number their decrees independently: Decreto Legislativo Regional
+        # n.º 12/2014/A and n.º 12/2014/M are different acts.
+        region = "" if match.group(4) == "p" else f"/{match.group(4)}"
+        return f"pt/{match.group(1)}/{match.group(2).lower()}/{match.group(3)}{region}"
     return f"pt/{entry.tipo}/{entry.key}"
 
 
@@ -164,6 +169,34 @@ def parse_amendment(raw: str) -> dict:
     }
 
 
+def article_status(
+    state: str, text: str, version_date: str | None, valid_from: str | None, notes: list[dict], as_of: str
+) -> tuple[str, str | None, tuple[str, str] | None]:
+    """An article's status on ``as_of`` and the date of its repeal, from DRE's state field,
+    its text and its amendment notes (newest first, as DRE lists them); plus the issue to
+    record when the state field was not followed."""
+    only_marker = _ONLY_REVOKED.fullmatch(re.sub(r"<[^>]+>", "", text).strip())
+    repeal = notes[0] if notes and notes[0]["action"] == "revogado" else None
+    if state == "in_force" and only_marker:
+        # The text is what a reader of the law sees; the state is kept in dre_estado.
+        return "revoked", valid_from or version_date, ("status_text_conflict", "DRE marks the article in force (VersaoEstadoId 6) but its whole text is '(Revogado.)'; treated as repealed")
+    takes_effect = (repeal or {}).get("effective_date") or (valid_from if state == "revoked" else None)
+    if (repeal or state == "revoked") and (takes_effect or "") > as_of and not only_marker:
+        # DRE sets the state to "revoked" when the repeal is published, and keeps the
+        # wording. Until the repeal takes effect the article is the law, and citing it is
+        # right. (Decreto-Lei n.º 278/87: repealed by Decreto-Lei n.º 73/2020 from 2027-01-01.)
+        conflict = ("repeal_pending", f"DRE marks the article repealed (VersaoEstadoId 4); the repeal takes effect on {takes_effect}, after the snapshot date {as_of}; treated as in force")
+        return "in_force", takes_effect, conflict if state == "revoked" else None
+    if state == "in_force" and repeal and not _REVOKED_UNIT.search(text):
+        # "Revogado pelo/a Artigo 7.º do/a Decreto-Lei n.º 195-A/76" on Código Civil
+        # art. 1499.º, whose state still says "in force": the abolition of enfiteuse.
+        # Where the text has "2 - (Revogado.)", the note may speak of that número alone
+        # (Decreto Legislativo Regional n.º 41/2008/A, art. 75.º): there the state stands.
+        by = " ".join(filter(None, (repeal["amending_article"], repeal["amending_title"])))
+        return "revoked", repeal["effective_date"], ("status_note_conflict", f"DRE marks the article in force (VersaoEstadoId 6) but its latest amendment note is a repeal ({by}); treated as repealed"[:300])
+    return state, (valid_from or version_date) if state == "revoked" else None, None
+
+
 def normalize_instrument(conn: sqlite3.Connection, entry: CorpusEntry, as_of: str) -> dict:
     header, snapshot, meta = load_snapshot(paths.RAW_DIR, entry, as_of)
     detail = header["ConsolidadaConteudoDetalhe"]
@@ -214,13 +247,14 @@ def normalize_instrument(conn: sqlite3.Connection, entry: CorpusEntry, as_of: st
 
         text = version.get("Texto") or ""
         version_date, valid_from = _date(version.get("DataVersao")), _date(version.get("DataEntradaVigor"))
-        if kind == "artigo" and status == "in_force" and _ONLY_REVOKED.fullmatch(re.sub(r"<[^>]+>", "", text).strip()):
-            # DRE's state field says "in force", its text says "(Revogado.)". The text
-            # is what a reader of the law sees; the state is kept in dre_estado.
-            status = "revoked"
-            issues.append((prov_id, "status_text_conflict", "DRE marks the article in force (VersaoEstadoId 6) but its whole text is '(Revogado.)'; treated as repealed"))
-        if kind == "artigo" and valid_from and valid_from > as_of:
-            issues.append((prov_id, "not_yet_in_force", f"wording of {version_date} enters into force on {valid_from}, after the snapshot date {as_of}; DRE serves it already"))
+        notes = [parse_amendment(raw) for raw in fragment["item"]["AlteracoesList"]["List"]]
+        repealed_on = (valid_from or version_date) if status == "revoked" else None
+        if kind == "artigo":
+            status, repealed_on, conflict = article_status(status, text, version_date, valid_from, notes, as_of)
+            if conflict:
+                issues.append((prov_id, *conflict))
+            if valid_from and valid_from > as_of and not (conflict and conflict[0] == "repeal_pending"):
+                issues.append((prov_id, "not_yet_in_force", f"wording of {version_date} enters into force on {valid_from}, after the snapshot date {as_of}; DRE serves it already"))
         if kind == "artigo" and valid_from and version_date and valid_from < version_date:
             issues.append((prov_id, "entry_into_force_before_version", f"entry into force {valid_from} precedes the date of the version, {version_date}"))
         row = {
@@ -235,7 +269,7 @@ def normalize_instrument(conn: sqlite3.Connection, entry: CorpusEntry, as_of: st
             "version_date": version_date, "valid_from": valid_from,
             "effects_date": _date(version.get("DataProducaoEfeitos")),
             "suspended_date": _date(version.get("DataSuspensao")),
-            "repealed_on": (valid_from or version_date) if status == "revoked" else None,
+            "repealed_on": repealed_on,
             "dre_fragment_id": version["FragmentoId"], "dre_version_id": version["Id"],
             "dre_identificacao": version.get("Identificacao") or None,
             "dre_tipo_fragmento": version["TipoFragmentoId"], "dre_estado": version["VersaoEstadoId"],
@@ -244,8 +278,8 @@ def normalize_instrument(conn: sqlite3.Connection, entry: CorpusEntry, as_of: st
         rows.append(row)
         ord_counter += 1
 
-        for seq, raw in enumerate(fragment["item"]["AlteracoesList"]["List"]):
-            parsed = parse_amendment(raw)
+        for seq, parsed in enumerate(notes):
+            raw = parsed["raw"]
             if parsed["action"] == "other":
                 issues.append((prov_id, "unparsed_amendment_note", raw[:200]))
             amendments.append((
@@ -349,7 +383,9 @@ def _principal_body(entry: CorpusEntry, bodies: list[dict]) -> int:
     made a different body the largest would show up as a manifest diff.
     """
     if not bodies:
-        raise ValueError(f"{entry.slug}: no articles found")
+        if entry in CORPUS:
+            raise ValueError(f"{entry.slug}: no articles found")
+        return 0  # a portaria that only approves a table has no articles; its text is kept
     return max(bodies, key=lambda body: body["articles"])["body"]
 
 
@@ -366,6 +402,10 @@ def _check_identificacao(issues, prov_id, name, identificacao, designation) -> N
 
 def _replace_instrument(conn, instrument, rows, amendments, issues) -> None:
     inst_id = instrument["id"]
+    other = conn.execute("SELECT dre_tipo, dre_key FROM instrument WHERE id = ?", (inst_id,)).fetchone()
+    if other is not None and (other["dre_tipo"], other["dre_key"]) != (instrument["dre_tipo"], instrument["dre_key"]):
+        # Two DRE records must never share an id: the second would replace the first.
+        raise ValueError(f"{inst_id} is already {other['dre_tipo']}/{other['dre_key']}; {instrument['dre_tipo']}/{instrument['dre_key']} maps to the same id")
     with conn:
         for table in ("amendment",):
             conn.execute(f"DELETE FROM {table} WHERE provision_id IN (SELECT id FROM provision WHERE instrument_id = ?)", (inst_id,))
@@ -414,12 +454,25 @@ def load_catalog(conn: sqlite3.Connection) -> int:
     return len(records)
 
 
-def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, log=print) -> dict:
+def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, keep_going: bool = False, log=print) -> dict:
+    """Normalize ``entries``. With ``keep_going`` a diploma that cannot be normalized is
+    listed in the manifest as not ingested and the others go on; without it, it stops the run."""
     conn = connect(paths.DB_PATH)
-    instruments = []
-    for entry in entries:
-        summary = normalize_instrument(conn, entry, as_of)
+    instruments, failed = [], []
+    for index, entry in enumerate(entries, 1):
+        try:
+            summary = normalize_instrument(conn, entry, as_of)
+        except Exception as exc:
+            if not keep_going:
+                raise
+            failed.append({"tipo": entry.tipo, "key": entry.key, "error": f"{type(exc).__name__}: {exc}"})
+            log(f"  {entry.slug}: NOT normalized: {failed[-1]['error']}")
+            continue
         instruments.append(summary)
+        if keep_going:
+            if index % 500 == 0:
+                log(f"  normalize: {index}/{len(entries)}")
+            continue
         log(
             f"  {entry.slug}: {summary['articles']} articles, {summary['derived_units']} derived units, "
             f"bodies {[(b['label'], b['articles']) for b in summary['bodies']]}, issues {summary['extraction_issues']}"
@@ -431,6 +484,7 @@ def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, log=print) -> di
         "as_of": as_of,
         "source": "Diário da República Eletrónico (diariodarepublica.pt), Legislação Consolidada",
         "instruments": instruments,
+        "not_normalized": failed,
         # The known universe: what DRE lists as consolidated, and how much of that list
         # has had its header fetched. The instruments above are the ingested subset.
         "catalog_listed": len(_SITEMAP_LOC.findall(sitemap.read_text("utf-8"))) if sitemap.exists() else None,
@@ -439,7 +493,7 @@ def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, log=print) -> di
     paths.MANIFESTS_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = paths.MANIFESTS_DIR / f"{as_of}.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    log(f"normalize: {len(instruments)} instruments -> {paths.DB_PATH}; manifest {manifest_path}")
+    log(f"normalize: {len(instruments)} instruments{f', {len(failed)} NOT normalized' if failed else ''} -> {paths.DB_PATH}; manifest {manifest_path}")
     conn.close()
     return manifest
 

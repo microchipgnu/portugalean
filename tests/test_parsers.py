@@ -2,7 +2,7 @@
 
 import unittest
 
-from ptlaw.ingestion.normalize import article_designation, parse_amendment
+from ptlaw.ingestion.normalize import article_designation, article_status, parse_amendment
 from ptlaw.parsers.references import build_citations, tokenize
 from ptlaw.parsers.structure import parse_article
 
@@ -116,6 +116,30 @@ class Normalizer(unittest.TestCase):
 
     def test_unknown_note_is_kept_not_guessed(self):
         self.assertEqual(parse_amendment("Ver nota do editor"), {"action": "other", "raw": "Ver nota do editor"})
+
+    def test_state_says_in_force_and_the_latest_note_says_repealed(self):
+        # Código Civil, artigo 1499.º (enfiteuse): VersaoEstadoId 6, the wording kept.
+        notes = [
+            parse_amendment("Revogado pelo/a Artigo 1.º do/a [L]Decreto-Lei n.º 233/76  - Diário do Governo n.º 79/1976, Série I de 1976-04-02[/L]"),
+            parse_amendment("Revogado pelo/a Artigo 7.º do/a [L]Decreto-Lei n.º 195-A/76  - Diário do Governo n.º 64/1976, 2º Suplemento, Série I de 1976-03-16[/L], em vigor a partir de 1976-03-16"),
+        ]
+        status, repealed_on, issue = article_status("in_force", "O senhorio tem direito: \na) A receber anualmente o foro", "1976-04-02", None, notes, "2026-12-10")
+        self.assertEqual((status, repealed_on, issue[0]), ("revoked", None, "status_note_conflict"))
+        self.assertIn("Artigo 1.º Decreto-Lei n.º 233/76", issue[1])
+
+    def test_a_repeal_note_may_speak_of_one_numero_only(self):
+        # Decreto Legislativo Regional n.º 41/2008/A, artigo 75.º: n.º 5 is still the law.
+        notes = [parse_amendment("Revogado pelo/a Artigo 5.º do/a [L]Decreto Legislativo Regional n.º 15/2025/A  - Diário da República n.º 78/2025, Série I de 2025-04-22[/L], em vigor a partir de 2025-04-23, produz efeitos a partir de 2025-01-01")]
+        text = "1 - (Revogado.)\n2 - (Revogado.)\n3 - (Revogado.)\n4 - (Revogado.)\n5 - O número de objectivos e competências a fixar nos parâmetros de avaliação e respectivas ponderações devem ser previamente estabelecidos\n6 - (Revogado.)"
+        self.assertEqual(article_status("in_force", text, "2025-04-22", "2025-04-23", notes, "2026-12-10"), ("in_force", None, None))
+
+    def test_a_published_repeal_that_has_not_taken_effect(self):
+        # Decreto-Lei n.º 278/87, artigo 1.º: VersaoEstadoId 4 already, repealed from 2027.
+        notes = [parse_amendment("Revogado pelo/a Artigo 52.º do/a [L]Decreto-Lei n.º 73/2020  - Diário da República n.º 186/2020, Série I de 2020-09-23[/L], em vigor a partir de 2027-01-01")]
+        text = "O presente diploma tem por objecto a regulamentação do exercício da pesca marítima e da cultura de espécies marinhas"
+        status, repealed_on, issue = article_status("revoked", text, "2020-09-23", "2027-01-01", notes, "2026-12-10")
+        self.assertEqual((status, repealed_on, issue[0]), ("in_force", "2027-01-01", "repeal_pending"))
+        self.assertEqual(article_status("revoked", text, "2020-09-23", "2027-01-01", notes, "2027-01-01")[:2], ("revoked", "2027-01-01"))
 
 
 if __name__ == "__main__":

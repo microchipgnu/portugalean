@@ -6,20 +6,25 @@
    "rows": 4730,
    "sha256_of_content": "f56b194bdda6200f59e1f8c75a416e5688fa2439bfe3678da463bcff58d86824"
   },
+  "catalog.jsonl.gz": {
+   "bytes_of_content": 1068311,
+   "rows": 2260,
+   "sha256_of_content": "3e09135c5953ed0f872d35074d44c6d10cc1c424cf986bb611a0be1ca7e1c79c"
+  },
   "extraction_issue.jsonl.gz": {
-   "bytes_of_content": 43331,
-   "rows": 223,
-   "sha256_of_content": "6b7401de28b8d9cf58ffb5fe8abee3572573df0a05e38d3536380c7048b4881e"
+   "bytes_of_content": 78266,
+   "rows": 321,
+   "sha256_of_content": "d10b482bfd59066d08db347019151c00a6804b5f60e22c76771a8c3855d7bb14"
   },
   "instrument.jsonl.gz": {
    "bytes_of_content": 12086,
    "rows": 9,
-   "sha256_of_content": "fd68416cd4db8d5ef2c49bdda2c2f8a7e2bd959391860746b8248ec1e019481b"
+   "sha256_of_content": "7c997f316dafe2fb4be05d650376d4218eca5a3410c81718b08519d4f803835f"
   },
   "provision.jsonl.gz": {
-   "bytes_of_content": 29187881,
+   "bytes_of_content": 29188703,
    "rows": 28467,
-   "sha256_of_content": "891293254d0b8983230c336171fd99807797c07ea70dc553329d0dc9f9131f9c"
+   "sha256_of_content": "dfb56d7986e8e433d5b6efac2df8277019eb079237e90ccb7881846da6cfe549"
   }
  },
  "schema": "ptlaw-snapshot/1"

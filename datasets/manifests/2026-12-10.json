@@ -51,7 +51,7 @@
    "publication_date": "1966-11-25",
    "retrieved_at": "2026-12-10T16:21:20Z",
    "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
-   "content_hash": "60294ebc92e0707ea3bef9b5bd6e70fd73f96466cccc25ada4378da8affa56d4",
+   "content_hash": "d82ccfd705a87081311404d8fbd502d9f1951313252471ada0f022aa92eb291c",
    "fragments": 2895,
    "provisions": 6945,
    "articles": 2405,
@@ -76,6 +76,7 @@
    ],
    "principal_body": 1,
    "extraction_issues": {
+    "status_note_conflict": 90,
     "identifier_format": 34,
     "entry_into_force_before_version": 6
    }
@@ -92,7 +93,7 @@
    "publication_date": "1995-03-15",
    "retrieved_at": "2026-12-10T16:21:22Z",
    "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
-   "content_hash": "e0dc08b4baf2b823f4e405794fb1c11a4f160207d868b63e3773a0dbfac0269f",
+   "content_hash": "b44b70fe8b626c61c91623065d6187810bfd186f0f89bb3e6701042eddbe861d",
    "fragments": 548,
    "provisions": 2281,
    "articles": 445,
@@ -118,7 +119,8 @@
    "principal_body": 1,
    "extraction_issues": {
     "identifier_format": 11,
-    "entry_into_force_before_version": 1
+    "entry_into_force_before_version": 1,
+    "status_note_conflict": 1
    }
   },
   {
@@ -214,7 +216,7 @@
    "publication_date": "1987-02-17",
    "retrieved_at": "2026-12-10T16:21:28Z",
    "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
-   "content_hash": "4559ef34956eca1570218a88acfa46a57a9c4ce2d463719deda0b14aacc374dd",
+   "content_hash": "0130159a17f28ac5201b27fc982e9747225d63dfad557cf46c4bb25039a1dfd9",
    "fragments": 699,
    "provisions": 3299,
    "articles": 581,
@@ -241,7 +243,8 @@
    "extraction_issues": {
     "entry_into_force_before_version": 2,
     "identifier_format": 32,
-    "structure_anomaly": 7
+    "structure_anomaly": 7,
+    "status_note_conflict": 5
    }
   },
   {
@@ -349,7 +352,7 @@
    "publication_date": "2008-06-20",
    "retrieved_at": "2026-12-10T16:21:34Z",
    "raw_sha256": "259514e197037940a0a132415089e24230285ec91a72343a7297a7861b7104df",
-   "content_hash": "cc2256c130ec59ddc233564eaf15e13fc2f3f679d5e7d99ba78caa1145b66ed4",
+   "content_hash": "81f1dfaf99f39a81afd12c991eb6b2c10fd9dcb5e8c7339d0a1755fb72213e9f",
    "fragments": 214,
    "provisions": 1471,
    "articles": 167,
@@ -385,10 +388,12 @@
     "structure_anomaly": 2,
     "duplicate_unit": 1,
     "identifier_format": 20,
+    "status_note_conflict": 2,
     "unreadable_article_label": 1
    }
   }
  ],
+ "not_normalized": [],
  "catalog_listed": 6120,
  "catalog_entries": 2260
 }

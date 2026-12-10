@@ -8,7 +8,9 @@ The articles are chosen for what they exercise: a citation of an alínea that do
 exist (Código do Trabalho, arts. 285.º and 463.º), a relative citation left pointing
 at a repealed número by a renumbering (Código de Processo Civil, art. 249.º), a
 citation that was not updated when its target moved (Código Civil, art. 1937.º, next
-to art. 2195.º, which was), a shared head (Código de Processo Civil, art. 1102.º), and
+to art. 2195.º, which was), a shared head (Código de Processo Civil, art. 1102.º),
+articles that DRE's notes say are repealed while its state field says in force (Código
+Civil, arts. 1505.º and 1506.º, cited by art. 1531.º), and
 citations of acts outside the corpus (Código Civil art. 1775.º, Código de Processo
 Civil art. 730.º, Código do Trabalho art. 334.º).
 """
@@ -30,7 +32,7 @@ from ptlaw.ingestion.normalize import _hash  # noqa: E402
 
 ARTICLES = {
     "pt/lei/7/2009": ["3", "285", "334", "462", "463", "498"],
-    "pt/dec-lei/47344/1966": ["1775", "1937", "2192", "2194", "2195"],
+    "pt/dec-lei/47344/1966": ["1505", "1506", "1531", "1775", "1937", "2192", "2194", "2195"],
     "pt/lei/41/2013": ["248", "249", "730", "1097", "1098", "1102"],
 }
 

@@ -30,6 +30,8 @@ from ptlaw.db import connect
 DATA_RULES = {
     # code -> (classification, what it means)
     "status_text_conflict": (M.MISSING_SOURCE_DATA, "conflicting status metadata"),
+    "status_note_conflict": (M.MISSING_SOURCE_DATA, "conflicting status metadata"),
+    "repeal_pending": (M.MISSING_SOURCE_DATA, "conflicting temporal metadata"),
     "not_yet_in_force": (M.MISSING_SOURCE_DATA, "conflicting temporal metadata"),
     "entry_into_force_before_version": (M.MISSING_SOURCE_DATA, "conflicting temporal metadata"),
     "identifier_format": (M.MISSING_SOURCE_DATA, "inconsistent identifier"),

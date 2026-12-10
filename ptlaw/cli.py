@@ -45,6 +45,11 @@ def cmd_catalog(args) -> None:
 def cmd_normalize(args) -> None:
     from ptlaw.ingestion.normalize import normalize_corpus
 
+    if args.all:
+        from ptlaw.ingestion.fetch import cached_entries
+
+        normalize_corpus(cached_entries(paths.RAW_DIR, args.as_of), args.as_of, keep_going=True)
+        return
     normalize_corpus(_entries(args.only), args.as_of)
 
 
@@ -126,7 +131,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--limit", type=int, help="with --all: stop after this many diplomas")
     p = add("catalog", cmd_catalog, "fetch the header of every consolidated diploma DRE lists", net=True)
     p.add_argument("--limit", type=int, help="stop after this many new headers")
-    add("normalize", cmd_normalize, "raw snapshots -> provisions in build/ptlaw.sqlite", as_of=True, only=True)
+    p = add("normalize", cmd_normalize, "raw snapshots -> provisions in build/ptlaw.sqlite", as_of=True, only=True)
+    p.add_argument("--all", action="store_true", help="every diploma in the raw cache, not only the corpus")
     add("export", cmd_export, "write the normalized dataset to datasets/snapshots/<as-of>", as_of=True)
     add("import", cmd_import, "load datasets/snapshots/<as-of> into build/ptlaw.sqlite (no network)", as_of=True)
     add("references", cmd_references, "extract and resolve references")

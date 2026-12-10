@@ -30,6 +30,7 @@ LIMITATIONS = [
     "A reference that resolves is not thereby correct: a citation that points at an existing but wrong provision is invisible to structural analysis.",
     "'Repealed target' is a statement about text. Repealing acts often keep a repealed rule applicable to earlier facts; where the cross-check found such a clause, the finding stays a potential defect.",
     "The snapshot contains wordings already published but not yet in force on the snapshot date; they are listed under data anomalies.",
+    "Whether an article is repealed comes from DRE's state field and, where the two disagree, from DRE's amendment notes: an article whose latest note is a repeal already in effect is treated as repealed, and one whose repeal takes effect after the snapshot date as in force. Both cases are listed under data anomalies.",
     "The cross-check and its verdicts were made by an AI agent reading official texts. No lawyer has reviewed them.",
     "Lean proves properties of the encoded dataset (existence, absence, status, uniqueness of identifiers). It does not prove that the dataset matches the Diário da República, nor that the reference parser read the sentence correctly.",
 ]
@@ -128,6 +129,17 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
         "SELECT count(*) FROM reference r JOIN provision a ON a.id = r.source_article_id JOIN provision t ON t.id = r.target_id"
         " JOIN provision ta ON ta.id = t.article_id WHERE r.status = 'resolved' AND ta.id != a.id AND ta.version_date > a.version_date"
     ).fetchone()[0]
+    # In force on the snapshot date with a repeal date: the repeal is published and takes
+    # effect later. Citing such a provision is right today and stops being right then.
+    pending = [dict(row) for row in conn.execute(
+        "SELECT ti.id AS instrument, ti.name AS name, ta.repealed_on AS takes_effect, count(*) AS \"references\","
+        " count(DISTINCT r.source_article_id) AS citing_articles,"
+        " count(DISTINCT CASE WHEN a.instrument_id != ti.id THEN a.instrument_id END) AS other_citing_instruments"
+        " FROM reference r JOIN provision t ON t.id = r.target_id JOIN provision ta ON ta.id = coalesce(t.article_id, t.id)"
+        " JOIN instrument ti ON ti.id = ta.instrument_id JOIN provision a ON a.id = r.source_article_id"
+        " WHERE r.status = 'resolved' AND ta.status = 'in_force' AND ta.repealed_on IS NOT NULL"
+        " GROUP BY ti.id, ta.repealed_on ORDER BY ta.repealed_on, ti.id"
+    )]  # fmt: skip
     theorems_on_candidates = sum(1 for d in defects if d["formal"] and d["formal"]["kernel_checked"])
     provisions = conn.execute("SELECT count(*) FROM provision").fetchone()[0]
     encoded = sum((entry.get("provisions") or 0) for entry in (lean_manifest.get("instruments") or {}).values())
@@ -155,6 +167,7 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
             "verified_structural_defects": classes[M.VERIFIED_DEFECT],
             "mechanically_verified_findings": theorems_on_candidates,
             "resolved_references_whose_target_article_changed_after_the_citing_article": amended_after,
+            "resolved_references_to_a_provision_whose_repeal_is_published": sum(entry["references"] for entry in pending),
         },
         "coverage": {
             "consolidated_diplomas_listed_by_dre": manifest.get("catalog_listed"),
@@ -177,6 +190,7 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
             "resolved_sample": {k: v for k, v in (review_file.get("resolved_sample") or {}).items() if k != "uids"},
         },
         "graph": graph.cycle_summary(conn),
+        "pending_repeals": pending,
         "defects": defects,
         "limitations": LIMITATIONS,
     }
@@ -223,7 +237,7 @@ def markdown(report: dict) -> str:
         f"| Target does not exist | {c['target_missing']} |",
         f"| Ambiguous | {c['ambiguous']:,} |",
         f"| Unresolved (other instruments, EU law, unsupported patterns) | {c['unresolved']:,} |",
-        f"| Historical (the citing article is itself repealed, or an approving law speaking of the code as it stood) | {c['historical']} |",
+        f"| Historical (the citing article is itself repealed, or the clause amends or repeals what it cites) | {c['historical']:,} |",
         f"| Defect candidates | {c['defect_candidates']} |",
         f"| Verified structural defects | {c['verified_structural_defects']} |",
         f"| Candidates with a kernel-checked Lean theorem | {c['mechanically_verified_findings']} |",
@@ -300,6 +314,11 @@ def markdown(report: dict) -> str:
         "",
         f"References affected by amendments: {c['resolved_references_whose_target_article_changed_after_the_citing_article']:,} resolved references point at an article whose current wording is newer than the citing article's. Most are harmless; they are the place to look for citations that still resolve but no longer mean what they did.",
         "",
+        f"Repeals already published: {c['resolved_references_to_a_provision_whose_repeal_is_published']:,} resolved references point at a provision that is in force on {report['snapshot']} and whose repeal takes effect later. They are right today and will cite a repealed provision from that day on.",
+        "",
+        *(["| Instrument | Repeal takes effect | References | Citing articles | Other instruments citing |", "|---|---|---:|---:|---:|"] if report["pending_repeals"] else []),
+        *[f"| {entry['name']} (`{entry['instrument']}`) | {entry['takes_effect']} | {entry['references']} | {entry['citing_articles']} | {entry['other_citing_instruments']} |" for entry in report["pending_repeals"]],
+        *([""] if report["pending_repeals"] else []),
         "## Limitations",
         "",
         *[f"- {line}" for line in report["limitations"]],

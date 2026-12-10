@@ -12,7 +12,7 @@ from ptlaw import paths, schema
 from ptlaw.analysis import graph
 from ptlaw.analysis import model as M
 from ptlaw.analysis.findings import analyze
-from ptlaw.analysis.pipeline import extract_and_resolve, reference_uid
+from ptlaw.analysis.pipeline import _AMENDING_HEADING, _OPERATIVE, _approved_names, _name_key, extract_and_resolve, reference_uid
 from ptlaw.ingestion.dre import DreError
 from ptlaw.ingestion.export import export_snapshot, import_snapshot
 from ptlaw.ingestion.fetch import fetch_all
@@ -57,6 +57,15 @@ class Pipeline(unittest.TestCase):
     def test_renumbering_left_a_relative_citation_on_a_repealed_numero(self):
         ref = self.ws.reference("b1/art-249/n-7", "número anterior")
         self.assertEqual((ref["status"], ref["target_id"]), (M.RESOLVED_REVOKED, f"{CPC}#b1/art-249/n-6"))
+
+    def test_target_repealed_by_a_note_that_the_state_field_missed(self):
+        # "Ao pagamento das prestações anuais é aplicável o disposto nos artigos 1505.º e 1506.º"
+        conn = self.ws.db()
+        rows = conn.execute("SELECT status, target_article FROM reference WHERE source_id = ? ORDER BY target_article", (f"{CC}#b1/art-1531/n-1",)).fetchall()
+        issues = conn.execute("SELECT count(*) FROM extraction_issue WHERE code = 'status_note_conflict' AND provision_id IN (?, ?)", (f"{CC}#b1/art-1505", f"{CC}#b1/art-1506")).fetchone()[0]
+        conn.close()
+        self.assertEqual([tuple(row) for row in rows], [(M.RESOLVED_REVOKED, "1505"), (M.RESOLVED_REVOKED, "1506")])
+        self.assertEqual(issues, 2)
 
     def test_shared_head_missing_under_both_readings(self):
         ref = self.ws.reference("b1/art-1102/n-1/al-c", "alínea e) do n.º 2")
@@ -196,6 +205,44 @@ class Pipeline(unittest.TestCase):
         self.assertIn("F-9ed284142f", (out / "report.md").read_text(encoding="utf-8"))
         findings = [json.loads(line) for line in gzip.open(out / "findings.jsonl.gz", "rt", encoding="utf-8")]
         self.assertEqual([e for row in findings for e in schema.errors(row, schema.load("finding"))], [])
+
+
+class Names(unittest.TestCase):
+    def test_name_under_which_an_act_approves_its_code(self):
+        # Sumário of Decreto-Lei n.º 433/99; DRE lists it as "Código de Procedimento e Processo Tributário - CPPT".
+        self.assertEqual(_approved_names("Aprova o Código de Procedimento e de Processo Tributário"), ["Código de Procedimento e de Processo Tributário"])
+        # Lei n.º 15/2001, artigo 1.º
+        self.assertEqual(
+            _approved_names("1 - É aprovado o Regime Geral das Infracções Tributárias anexo à presente lei e que dela faz parte integrante."),
+            ["Regime Geral das Infracções Tributárias"],
+        )
+        # Sumário of Decreto-Lei n.º 287/2003: two codes approved, a third only amended.
+        self.assertEqual(
+            _approved_names(
+                "No uso da autorização legislativa concedida pela Lei n.º 26/2003, de 30 de Julho, aprova o Código do Imposto Municipal sobre Imóveis e o "
+                "Código do Imposto Municipal sobre as Transmissões Onerosas de Imóveis, altera o Código do Imposto do Selo, altera o Estatuto dos Benefícios Fiscais"
+            ),
+            ["Código do Imposto Municipal sobre Imóveis", "Código do Imposto Municipal sobre as Transmissões Onerosas de Imóveis"],
+        )
+
+    def test_an_act_that_speaks_of_another_acts_code_names_nothing(self):
+        self.assertEqual(_approved_names("Altera o Decreto-Lei n.º 433/99, de 26 de outubro, que aprova o Código de Procedimento e de Processo Tributário"), [])
+        self.assertEqual(_approved_names("É aprovado o Estatuto, anexo ao presente diploma"), [])
+
+    def test_names_are_compared_across_the_spelling_agreement(self):
+        self.assertEqual(_name_key("Regime Geral das Infracções Tributárias"), _name_key("Regime Geral das Infrações Tributárias"))
+        self.assertNotEqual(_name_key("Código de Processo Civil"), _name_key("Código de Processo Penal"))
+
+    def test_clauses_that_amend_or_repeal_what_they_cite(self):
+        # Decreto Legislativo Regional n.º 37/2008/A, artigo 82.º; Decreto-Lei n.º 185/93, artigo 2.º
+        self.assertTrue(_OPERATIVE.search("1 - São revogados o n.º 5 do artigo 4.º, os artigos 14.º a 18.º-A, 32.º, 33.º e 33.º-A do Decreto Legislativo Regional n.º 5/2003/A, de 11 de Março."))
+        self.assertTrue(_OPERATIVE.search("Os artigos 162.º, 163.º, 164.º, 166.º, 167.º, 169.º, 170.º, 172.º e 173.º do Decreto-Lei n.º 314/78, de 27 de Outubro, passam a ter a seguinte redacção:"))
+        self.assertTrue(_AMENDING_HEADING.search("Norma revogatória"))
+        self.assertTrue(_AMENDING_HEADING.search("Alteração ao Decreto-Lei n.º 12/2004, de 9 de Janeiro"))
+        # Decreto-Lei n.º 92/2017, artigo 12.º, n.º 3; Lei n.º 35/2012, artigo 6.º: ordinary references.
+        self.assertFalse(_OPERATIVE.search("é aplicável o disposto no n.º 5 do artigo 106.º da Lei das Comunicações Eletrónicas, aprovada pela Lei n.º 5/2004, de 10 de fevereiro."))
+        self.assertFalse(_OPERATIVE.search("a que se refere o n.º 3 do artigo 99.º da Lei n.º 5/2004, de 10 de fevereiro, alterada e republicada pela Lei n.º 51/2011, de 13 de setembro"))
+        self.assertFalse(_AMENDING_HEADING.search("Custos líquidos do serviço universal"))
 
 
 class Schema(unittest.TestCase):

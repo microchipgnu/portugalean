@@ -2083,9 +2083,140 @@
    "Alterado pelo/a Artigo 278.º do/a [L]Lei n.º 12/2022  - Diário da República n.º 122/2022, Série I de 2022-06-27[/L], em vigor a partir de 2022-06-28"
   ]
  },
+ "0532df0083": {
+  "finding": "F-0532df0083",
+  "rank": 23,
+  "rule": "repealed_target",
+  "explanation": "Artigo 45.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+  "quote": "artigos 41.º ou 43.º",
+  "window": "ssão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
+  "source_article": "pt/dec-lei/102/2008#b1/art-45",
+  "citing_text": [
+   {
+    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
+    "found": false,
+    "citation_alone_found": false,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [
+     "1 - ..."
+    ],
+    "contexts": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 2,
+    "citing_numero_as_printed": [
+     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os ",
+     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os "
+    ],
+    "contexts": [
+     "Artigo 45.º Registo das operações em caso de emissão de facturas 1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as facturas, documentos equivalentes e guias ou nota"
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+    "amending_article": "Artigo 199.º",
+    "blocks": [
+     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
+     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "amending_article": null,
+    "blocks": [
+     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/102/2008#b1/art-43",
+  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
+  ]
+ },
+ "0a62535224": {
+  "finding": "F-0a62535224",
+  "rank": 24,
+  "rule": "repealed_target",
+  "explanation": "Artigo 48.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+  "quote": "artigos 41.º ou 43.º",
+  "window": "ras e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
+  "source_article": "pt/dec-lei/102/2008#b1/art-48",
+  "citing_text": [
+   {
+    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [
+     "1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das d"
+    ],
+    "contexts": [
+     "Artigo 48.º [...] 1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as faturas, guias ou notas de devolução e outros doc"
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+    "amending_article": "Artigo 199.º",
+    "blocks": [
+     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
+     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "amending_article": null,
+    "blocks": [
+     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/102/2008#b1/art-43",
+  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
+  ]
+ },
  "1da97549cd": {
   "finding": "F-1da97549cd",
-  "rank": 23,
+  "rank": 25,
   "rule": "repealed_target",
   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 10) is repealed.",
   "quote": "n.os 9, 10 e 12",
@@ -2228,9 +2359,139 @@
    "Alterado pelo/a Artigo 278.º do/a [L]Lei n.º 12/2022  - Diário da República n.º 122/2022, Série I de 2022-06-27[/L], em vigor a partir de 2022-06-28"
   ]
  },
+ "30559bec94": {
+  "finding": "F-30559bec94",
+  "rank": 26,
+  "rule": "repealed_target",
+  "explanation": "Artigo 999.º cites \"artigos 1776.º e 1777.º do Código Civil\"; the provision it points at (Artigo 1777.º) is repealed.",
+  "quote": "artigos 1776.º e 1777.º do Código Civil",
+  "window": "Não cabe recurso do convite à alteração dos acordos previstos nos artigos 1776.º e 1777.º do Código Civil.",
+  "source_article": "pt/lei/41/2013#b1/art-999",
+  "citing_text": [
+   {
+    "act": "Código de Processo Civil - CPC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406",
+    "pdf": "https://files.diariodarepublica.pt/1s/2013/06/12100/0351803665.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [],
+    "contexts": [
+     "Artigo 999.º Irrecorribilidade do convite à alteração dos acordos Não cabe recurso do convite à alteração dos acordos previstos nos artigos 1776.º e 1777.º do Código Civil. CAPÍTULO IV Processos de suprimento"
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Decreto-Lei n.º 272/2001 - Diário da República n.º 238/2001, Série I-A de 2001-10-13",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/272-2001-621556",
+    "pdf": "https://files.diariodarepublica.pt/1s/2001/10/238a00/64736477.pdf",
+    "amending_article": "Artigo 21.º",
+    "blocks": [],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "a) O artigo 1777.º do Código Civil;"
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Decreto-Lei n.º 496/77 - Diário da República n.º 273/1977, 1º Suplemento, Série I de 1977-11-25",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/496-1977-300030",
+    "pdf": "https://files.diariodarepublica.pt/1s/1977/11/27301/00010050.pdf",
+    "amending_article": "Artigo 98.º",
+    "blocks": [
+     "ARTIGO 1777.º\n\n(Segunda conferência)\n\nSe os cônjuges renovarem o pedido de divórcio nos termos do n.º 1 do artigo anterior, o juiz convocá-los-á para uma segunda conferência, em que tentará conciliá-los; pode ainda o juiz marcar prazo aos cônjuges para alterarem os acordos previstos no n.º 2 do artigo 1775.º, sob pena de o pedido ficar sem efeito."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código Civil - CC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf",
+    "amending_article": null,
+    "blocks": [
+     "ARTIGO 1777.º\n\n(Aplicabilidade aos casamentos católicos)\n\nO disposto na presente secção é aplicável, ainda que os cônjuges sejam casados catòlicamente.\n\nSUBSECÇÃO II\n\nSeparação litigiosa"
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/47344/1966#b1/art-1777",
+  "target_consolidated": "Se os cônjuges renovarem o pedido de divórcio nos termos do n.º 1 do artigo anterior, o juiz convocá-los-á para uma segunda conferência, em que tentará conciliá-los; pode ainda o juiz marcar prazo aos cônjuges para alterarem os acordos previstos no n.º 2 do artigo 1775.º, sob pena de o pedido ficar sem efeito.\r\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 21.º do/a [L]Decreto-Lei n.º 272/2001  - Diário da República n.º 238/2001, Série I-A de 2001-10-13[/L], em vigor a partir de 2002-01-01",
+   "Alterado pelo/a Artigo 98.º do/a [L]Decreto-Lei n.º 496/77  - Diário da República n.º 273/1977, 1º Suplemento, Série I de 1977-11-25[/L], em vigor a partir de 1978-04-01"
+  ]
+ },
+ "3a286b1821": {
+  "finding": "F-3a286b1821",
+  "rank": 27,
+  "rule": "repealed_target",
+  "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1505.º) is repealed.",
+  "quote": "artigos 1505.º e 1506.º",
+  "window": "1. Ao pagamento das prestações anuais é aplicável o disposto nos artigos 1505.º e 1506.º, com as necessárias adaptações.",
+  "source_article": "pt/dec-lei/47344/1966#b1/art-1531",
+  "citing_text": [
+   {
+    "act": "Código Civil - CC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [],
+    "contexts": [
+     "ARTIGO 1531.º (Pagamento das prestações anuais) 1. Ao pagamento das prestações anuais é aplicável o disposto nos artigos 1505.º e 1506.º, com as necessárias adaptações. 2. Havendo mora no cumprimento, o proprietário do solo tem o direito de exigir o triplo das prestações em dívida."
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Decreto-Lei n.º 233/76 - Diário do Governo n.º 79/1976, Série I de 1976-04-02",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/233-1976-500705",
+    "pdf": "https://files.diariodarepublica.pt/1s/1976/04/07900/06580659.pdf",
+    "amending_article": "Artigo 1.º",
+    "blocks": [],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   },
+   {
+    "act": "Decreto-Lei n.º 195-A/76 - Diário do Governo n.º 64/1976, 2º Suplemento, Série I de 1976-03-16",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/195-a-1976-415443",
+    "pdf": "https://files.diariodarepublica.pt/1s/1976/03/06402/00040004.pdf",
+    "amending_article": "Artigo 7.º",
+    "blocks": [],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código Civil - CC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf",
+    "amending_article": null,
+    "blocks": [
+     "ARTIGO 1505.º\n\n(Tempo e lugar do pagamento)\n\n1. O foro é pago no lugar e no tempo convencionados.\n\n2. Não havendo convenção sobre o lugar do pagamento, o foro é pago na residência do senhorio, se este morar no concelho da situação do prédio ou no da residência do enfiteuta; em qualquer outro caso, o foro é pago na residência do enfiteuta, a não ser que o senhorio tenha quem o represente em algum dos concelhos referidos.\n\n3. Não havendo convenção sobre o tempo do pagamento, o foro, se consistir em frutos, é pago no fim da respectiva colheita; em qualquer outro caso, é pago no fim de cada ano, contado desde a data da constituição da enfiteuse, ou, se a data não for conhecida, na forma costumada."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/47344/1966#b1/art-1505",
+  "target_consolidated": "1. O foro é pago no lugar e no tempo convencionados.\n2. Não havendo convenção sobre o lugar do pagamento, o foro é pago na residência do senhorio, se este morar no concelho da situação do prédio ou no da residência do enfiteuta; em qualquer outro caso, o foro é pago na residência do enfiteuta, a não ser que o senhorio tenha quem o represente em algum dos concelhos referidos. \n3. Não havendo convenção sobre o tempo do pagamento, o foro, se consistir em frutos, é pago no fim da respectiva colheita; em qualquer outro caso, é pago no fim de cada ano, contado desde a data da constituição da enfiteuse, ou, se a data não for conhecida, na forma costumada.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 1.º do/a [L]Decreto-Lei n.º 233/76  - Diário do Governo n.º 79/1976, Série I de 1976-04-02[/L]",
+   "Revogado pelo/a Artigo 7.º do/a [L]Decreto-Lei n.º 195-A/76  - Diário do Governo n.º 64/1976, 2º Suplemento, Série I de 1976-03-16[/L], em vigor a partir de 1976-03-16"
+  ]
+ },
  "494664459c": {
   "finding": "F-494664459c",
-  "rank": 24,
+  "rank": 28,
   "rule": "repealed_target",
   "explanation": "Artigo 81.º, n.º 10 cites \"n.os 1 e 8\"; the provision it points at (n.º 8) is repealed.",
   "quote": "n.os 1 e 8",
@@ -2335,7 +2596,7 @@
  },
  "5694c3d251": {
   "finding": "F-5694c3d251",
-  "rank": 25,
+  "rank": 29,
   "rule": "repealed_target",
   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 12) is repealed.",
   "quote": "n.os 9, 10 e 12",
@@ -2480,7 +2741,7 @@
  },
  "848a2a8a6b": {
   "finding": "F-848a2a8a6b",
-  "rank": 26,
+  "rank": 30,
   "rule": "repealed_target",
   "explanation": "Artigo 90.º, n.º 9 cites \"alíneas a) a d) do n.º 2\"; the provision it points at (alínea d)) is repealed.",
   "quote": "alíneas a) a d) do n.º 2",
@@ -2609,7 +2870,7 @@
  },
  "d1009dbe49": {
   "finding": "F-d1009dbe49",
-  "rank": 27,
+  "rank": 31,
   "rule": "repealed_target",
   "explanation": "Artigo 101.º-B, n.º 4 cites \"n.os 4 a 6 do artigo 81.º\"; the provision it points at (n.º 6) is repealed.",
   "quote": "n.os 4 a 6 do artigo 81.º",
@@ -2722,6 +2983,69 @@
    "Alterado pelo/a Artigo 230.º do/a [L]Lei n.º 82/2023  - Diário da República n.º 250/2023, Série I de 2023-12-29[/L], em vigor a partir de 2024-01-01",
    "Alterado pelo/a Artigo 326.º do/a [L]Lei n.º 2/2020  - Diário da República n.º 64/2020, Série I de 2020-03-31[/L], em vigor a partir de 2020-04-01",
    "Alterado pelo/a Artigo 2.º do/a [L]Lei n.º 119/2019  - Diário da República n.º 179/2019, Série I de 2019-09-18[/L], em vigor a partir de 2019-10-01"
+  ]
+ },
+ "ecf88700db": {
+  "finding": "F-ecf88700db",
+  "rank": 32,
+  "rule": "repealed_target",
+  "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1506.º) is repealed.",
+  "quote": "artigos 1505.º e 1506.º",
+  "window": "1. Ao pagamento das prestações anuais é aplicável o disposto nos artigos 1505.º e 1506.º, com as necessárias adaptações.",
+  "source_article": "pt/dec-lei/47344/1966#b1/art-1531",
+  "citing_text": [
+   {
+    "act": "Código Civil - CC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [],
+    "contexts": [
+     "ARTIGO 1531.º (Pagamento das prestações anuais) 1. Ao pagamento das prestações anuais é aplicável o disposto nos artigos 1505.º e 1506.º, com as necessárias adaptações. 2. Havendo mora no cumprimento, o proprietário do solo tem o direito de exigir o triplo das prestações em dívida."
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Decreto-Lei n.º 233/76 - Diário do Governo n.º 79/1976, Série I de 1976-04-02",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/233-1976-500705",
+    "pdf": "https://files.diariodarepublica.pt/1s/1976/04/07900/06580659.pdf",
+    "amending_article": "Artigo 1.º",
+    "blocks": [],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   },
+   {
+    "act": "Decreto-Lei n.º 195-A/76 - Diário do Governo n.º 64/1976, 2º Suplemento, Série I de 1976-03-16",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/195-a-1976-415443",
+    "pdf": "https://files.diariodarepublica.pt/1s/1976/03/06402/00040004.pdf",
+    "amending_article": "Artigo 7.º",
+    "blocks": [],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código Civil - CC as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf",
+    "amending_article": null,
+    "blocks": [
+     "ARTIGO 1506.º\n\n(Solidariedade dos senhorios e dos enfiteutas)\n\nSendo dois ou mais os senhorios ou os enfiteutas do mesmo prazo, é aplicável ao pagamento do foro o regime das obrigações solidárias, enquanto durar a comunhão.\n\nSECÇÃO III\n\nOutros direitos e encargos"
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/47344/1966#b1/art-1506",
+  "target_consolidated": "Sendo dois ou mais os senhorios ou os enfiteutas do mesmo prazo, é aplicável ao pagamento do foro o regime das obrigações solidárias, enquanto durar a comunhão.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 1.º do/a [L]Decreto-Lei n.º 233/76  - Diário do Governo n.º 79/1976, Série I de 1976-04-02[/L]",
+   "Revogado pelo/a Artigo 7.º do/a [L]Decreto-Lei n.º 195-A/76  - Diário do Governo n.º 64/1976, 2º Suplemento, Série I de 1976-03-16[/L], em vigor a partir de 1976-03-16"
   ]
  }
 }

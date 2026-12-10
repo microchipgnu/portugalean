@@ -38,7 +38,7 @@ DRE ──fetch──▶ data/raw ──normalize──▶ build/ptlaw.sqlite �
 | `datasets/manifests/` | per snapshot: hashes, counts, bodies, issues | yes |
 | `datasets/reviews/` | verdicts of the manual cross-check | yes |
 | `datasets/fixtures/` | seventeen real articles, used by the tests | yes |
-| `datasets/snapshots/` | the normalized dataset with full text (4 MB) | yes, see docs/limitations.md |
+| `datasets/snapshots/` | the normalized dataset with full text, and the catalog of the diplomas DRE lists (4 MB) | yes, see docs/limitations.md |
 | `datasets/crosscheck/` | what the acts as published print for each defect candidate: the evidence behind the verdicts | yes |
 | `reports/<as-of>/` | `report.md`, `report.json`, `findings.jsonl.gz` | yes |
 | `data/raw/` | everything fetched from DRE | no |
@@ -64,8 +64,9 @@ fits without a schema change. Only codes are ingested so far.
   article, so the original text is never rewritten.
 
 Per provision: canonical id, instrument, parent, enclosing article, kind, label as printed,
-normalized designation, epígrafe, original Portuguese text, path, status (`in_force`,
-`revoked`, `suspended`), `version_date` (date of the act that produced the wording),
+normalized designation, epígrafe, original Portuguese text, path, status on the snapshot
+date (`in_force`, `revoked`, `suspended`; `in_force` with a `repealed_on` date means the
+repeal is published and takes effect on that later day), `version_date` (date of the act that produced the wording),
 `valid_from` (entry into force), `effects_date`, `suspended_date`, `repealed_on`, DRE's own
 ids (`dre_fragment_id`, `dre_version_id`) and a content hash.
 

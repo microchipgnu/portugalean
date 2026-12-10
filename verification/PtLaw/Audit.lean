@@ -17,7 +17,10 @@ import PtLaw
 #print axioms PtLaw.Data.Cc.sources_exist
 #print axioms PtLaw.Data.Cc.exceptions_eq
 #print axioms PtLaw.Data.Cc.refs_resolve
+#print axioms PtLaw.Data.Cc.repealed_3a286b1821
+#print axioms PtLaw.Data.Cc.repealed_ecf88700db
 #print axioms PtLaw.Data.Cc.repealed_179b0e8a3d
+#print axioms PtLaw.Data.Cc.repealed_30559bec94
 #print axioms PtLaw.Data.Circ.tree_wf
 #print axioms PtLaw.Data.Circ.keys_unique
 #print axioms PtLaw.Data.Circ.tree_closed
@@ -58,6 +61,8 @@ import PtLaw
 #print axioms PtLaw.Data.Civa.sources_exist
 #print axioms PtLaw.Data.Civa.exceptions_eq
 #print axioms PtLaw.Data.Civa.refs_resolve
+#print axioms PtLaw.Data.Civa.repealed_0532df0083
+#print axioms PtLaw.Data.Civa.repealed_0a62535224
 #print axioms PtLaw.Data.Civa.repealed_8904c51fbd
 #print axioms PtLaw.Data.Civa.repealed_f7d695ec87
 #print axioms PtLaw.Data.Cp.tree_wf
