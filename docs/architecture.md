@@ -38,7 +38,8 @@ DRE ──fetch──▶ data/raw ──normalize──▶ build/ptlaw.sqlite �
 | `datasets/manifests/` | per snapshot: hashes, counts, bodies, issues | yes |
 | `datasets/reviews/` | verdicts of the manual cross-check | yes |
 | `datasets/fixtures/` | seventeen real articles, used by the tests | yes |
-| `datasets/snapshots/` | the normalized dataset with full text (4 MB) | no, see docs/limitations.md |
+| `datasets/snapshots/` | the normalized dataset with full text (4 MB) | yes, see docs/limitations.md |
+| `datasets/crosscheck/` | what the acts as published print for each defect candidate: the evidence behind the verdicts | yes |
 | `reports/<as-of>/` | `report.md`, `report.json`, `findings.jsonl.gz` | yes |
 | `data/raw/` | everything fetched from DRE | no |
 | `build/` | the SQLite database, cross-check evidence, Lean check result | no |

@@ -77,7 +77,13 @@ RESOLVED_SAMPLE_NOTES = {
 
 
 def main() -> int:
-    cross = json.loads((ROOT / "build" / "crosscheck.json").read_text(encoding="utf-8"))
+    cross_path = ROOT / "build" / "crosscheck.json"
+    cross = json.loads(cross_path.read_text(encoding="utf-8"))
+    # The evidence the verdicts rest on is kept next to them, so that the report can be
+    # rebuilt from the repository alone.
+    evidence = ROOT / "datasets" / "crosscheck" / f"{AS_OF}.json"
+    evidence.parent.mkdir(parents=True, exist_ok=True)
+    evidence.write_bytes(cross_path.read_bytes())
     unknown = sorted(set(VERDICTS) - set(cross))
     pending = sorted(set(cross) - set(VERDICTS))
     if unknown:

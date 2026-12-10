@@ -4,14 +4,18 @@ import gzip
 import hashlib
 import json
 import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
 from ptlaw import paths, schema
 from ptlaw.analysis import graph
 from ptlaw.analysis import model as M
 from ptlaw.analysis.findings import analyze
 from ptlaw.analysis.pipeline import extract_and_resolve, reference_uid
+from ptlaw.ingestion.dre import DreError
 from ptlaw.ingestion.export import export_snapshot, import_snapshot
+from ptlaw.ingestion.fetch import fetch_all
 from ptlaw.reports.build import build_reports
 from ptlaw.verification.leangen import generate
 from tests.support import AS_OF, FIXTURE, Workspace, quiet
@@ -202,6 +206,57 @@ class Schema(unittest.TestCase):
         found = schema.errors({"id": "X", "rank": 0, "kind": "c", "extra": 1}, spec)
         self.assertEqual(len(found), 4, found)
         self.assertEqual(schema.errors({"rank": True}, spec), ["$: missing 'id'", "$.rank: expected integer or null, got bool"])
+
+
+
+class _FakeDre:
+    """Stands in for DRE: three listed diplomas, one of which does not exist."""
+
+    module_version = "test"
+    sitemap = "".join(f"<loc>https://diariodarepublica.pt/dr/legislacao-consolidada/lei/{key}</loc>" for key in ("2001-1", "2002-2", "2003-3"))
+
+    def __init__(self, broken=()):
+        self.requests_made = 0
+        self.broken = set(broken)
+
+    def get_text(self, _url):
+        return self.sitemap
+
+    def consolidated_header(self, tipo, key):
+        self.requests_made += 1
+        if key in self.broken:
+            raise DreError("Giving up on https://diariodarepublica.pt after 6 attempts: timed out")
+        if key == "2002-2":
+            raise DreError(f"No consolidated diploma at {tipo}/{key} (empty default record)")
+        return {"ConsolidadaConteudoDetalhe": {"DiplomaFrag": {"DiplomaLegisId": "7", "Designacao": f"Lei {key}"}}}
+
+    def consolidated_snapshot(self, _tipo, key, _as_of, _header):
+        self.requests_made += 1
+        return {"LegConsBase": {"List": [{"Id": key}]}}
+
+
+class FetchAll(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp(prefix="ptlaw-fetch-"))
+        self.addCleanup(shutil.rmtree, self.raw, True)
+
+    def test_a_second_run_asks_dre_for_nothing(self):
+        first = _FakeDre()
+        result = fetch_all(first, self.raw, AS_OF, log=quiet)
+        self.assertEqual((result["downloaded"], result["failed"], result["left"]), (2, 1, 0))
+        self.assertEqual(first.requests_made, 5)  # two diplomas at two requests, one at one
+        headers = [json.loads(line) for line in (self.raw / "catalog" / "headers.jsonl").read_text("utf-8").splitlines()]
+        self.assertEqual([h["key"] for h in headers], ["2001-1", "2003-3"])
+
+        second = _FakeDre()
+        fetch_all(second, self.raw, AS_OF, log=quiet)
+        self.assertEqual(second.requests_made, 0)
+
+    def test_failures_in_a_row_stop_the_run_and_are_retried_later(self):
+        with self.assertRaisesRegex(DreError, "stopped after 2 failures in a row"):
+            fetch_all(_FakeDre(broken={"2001-1", "2002-2"}), self.raw, AS_OF, max_streak=2, log=quiet)
+        healthy = _FakeDre()
+        self.assertEqual(fetch_all(healthy, self.raw, AS_OF, log=quiet)["downloaded"], 2)
 
 
 if __name__ == "__main__":

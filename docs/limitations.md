@@ -11,15 +11,15 @@ What the results do not show, and what a reader should check before relying on t
 - **DRE has no documented API.** The pipeline uses the internal endpoints of the website
   (docs/research.md, Part 2). They can change without notice; the client then stops with an
   error instead of ingesting something else.
-- **No licence, and no rule on automated access.** DRE's legal notice states neither. Since
-  2023 the law lets INCM "celebrar acordos, com ou sem contrapartidas financeiras, para acesso
-  automatizado" (docs/research.md, section 1). Two consequences for this repository:
-  - the normalized dataset with full text (`datasets/snapshots/`, 4 MB) is **not committed**.
-    Whether it may be redistributed is a question for the project owner, and probably for INCM;
-  - the pipeline keeps to one request per second and caches everything, but nobody has agreed
-    to it. Scheduled, repeated crawling should not start before that is clarified.
-  What is committed contains no legislative text beyond short quotations in the reports and
-  seventeen articles in `datasets/fixtures/`.
+- **DRE's site states no licence and no rule on automated access.** Since 2023 the law lets
+  INCM "celebrar acordos, com ou sem contrapartidas financeiras, para acesso automatizado"
+  (docs/research.md, section 1). The project owner states that they have permission to crawl
+  DRE and to redistribute the text, which is public legislation. On that basis:
+  - the normalized dataset with full text is committed under `datasets/snapshots/`. It is
+    INCM's consolidated text, unchanged; it is not an official version and has no legal value;
+  - the pipeline keeps to one request per second, caches everything and never fetches in
+    parallel.
+  Anyone reusing the dataset elsewhere should check the terms that apply to them.
 - **Snapshots contain the future.** The text "as in force on 2026-12-10" includes nine
   articles of the Código de Processo Civil whose wording enters into force on 2027-06-10.
   They are flagged (`not_yet_in_force`), not removed.
@@ -35,8 +35,8 @@ What the results do not show, and what a reader should check before relying on t
 - **Nine instruments** out of the 6,120 consolidated diplomas DRE lists. 341 references name
   something outside them (235 named instruments, 88 numbered acts, 18 EU acts); they are
   reported as external or missing source data. Whether those targets exist is unknown.
-- **The catalog is partial**: headers for 2,260 of 6,120 diplomas. The crawl was stopped to
-  keep the load on DRE low and resumes with `python -m ptlaw catalog`. Until it is complete,
+- **The catalog is partial** in this snapshot: headers for 2,260 of 6,120 diplomas.
+  `python -m ptlaw fetch --all` completes it while it downloads every diploma. Until it is complete,
   a numbered act cannot always be matched to a consolidated diploma.
 - **One snapshot.** Earlier wordings of provisions are not ingested. A reference in a
   transitional rule to "the wording before Lei X" cannot be checked.

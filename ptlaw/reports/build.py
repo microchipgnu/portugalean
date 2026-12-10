@@ -77,6 +77,9 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
     review_path = paths.DATASETS_DIR / "reviews" / f"{as_of}.json"
     review_file = json.loads(review_path.read_text("utf-8")) if review_path.exists() else {}
     cross_path = paths.BUILD_DIR / "crosscheck.json"
+    if not cross_path.exists():
+        # No cross-check was run here: use the evidence committed with the verdicts.
+        cross_path = paths.DATASETS_DIR / "crosscheck" / f"{as_of}.json"
     cross = json.loads(cross_path.read_text("utf-8")) if cross_path.exists() else {}
 
     status = Counter(dict(conn.execute("SELECT status, count(*) FROM reference GROUP BY status").fetchall()))

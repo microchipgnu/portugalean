@@ -55,7 +55,8 @@ From `reports/2026-12-10/report.json`.
 - A defect is "verified" only with a Lean theorem, a passing audited build and a confirmed
   review. An AI review is labelled as such everywhere it appears.
 - Repealed targets whose repealing act keeps the old rule applicable stay potential defects.
-- The full-text dataset is not committed, because DRE states no licence.
+- The full-text dataset was first kept out of Git because DRE states no licence. It was
+  committed on 2026-12-10, after the owner confirmed permission to crawl and to redistribute.
 - Manifest hashes of dataset files are taken over the uncompressed content: gzip output
   differs between Python builds (found by running the tests on two versions).
 
@@ -63,18 +64,15 @@ From `reports/2026-12-10/report.json`.
 
 1. **A lawyer reads the 27 findings.** The review file is prepared for it: one paragraph of
    reasons and the URLs of the acts per finding.
-2. **Decide on redistribution and automated access** (docs/limitations.md): whether to
-   commit `datasets/snapshots/`, and whether to ask INCM about scheduled access.
-3. **Finish the catalog** (`python -m ptlaw catalog`, about 65 minutes at one request per
-   second), then match numbered acts to consolidated diplomas so that `not_ingested`
-   references can name their target.
-4. **Widen the corpus** to the instruments the nine codes cite most; the `external_named`
-   and `not_ingested` findings give the list.
-5. **Measure recall** of the reference grammar on a hand-annotated sample of articles.
-6. **Resolve the alíneas of lists that follow a shared head**, and references to chapters,
+2. **Widen the corpus to every consolidated diploma.** `python -m ptlaw fetch --all`
+   downloads all 6,120 (some hours at one request per second, resumable) and completes the
+   catalog. Normalizing them and resolving references across them comes next, so that the
+   `external_named` and `not_ingested` references can be checked.
+3. **Measure recall** of the reference grammar on a hand-annotated sample of articles.
+4. **Resolve the alíneas of lists that follow a shared head**, and references to chapters,
    sections and annexes.
-7. **Second snapshot and diff**, the first step of the monitoring design.
-8. Add a linter.
+5. **Second snapshot and diff**, the first step of the monitoring design.
+6. Add a linter.
 
 ## Environment notes
 

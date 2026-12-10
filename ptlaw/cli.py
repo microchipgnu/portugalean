@@ -22,9 +22,12 @@ def _entries(slugs: list[str] | None):
 
 def cmd_fetch(args) -> None:
     from ptlaw.ingestion.dre import DreClient
-    from ptlaw.ingestion.fetch import fetch_snapshot
+    from ptlaw.ingestion.fetch import fetch_all, fetch_snapshot
 
     client = DreClient(min_interval=args.interval)
+    if args.all:
+        print(fetch_all(client, paths.RAW_DIR, args.as_of, limit=args.limit, log=lambda line: print(line, flush=True)))
+        return
     print(f"fetch: consolidated texts as in force on {args.as_of}")
     for entry in _entries(args.only):
         fetch_snapshot(client, paths.RAW_DIR, entry, args.as_of, force=args.force)
@@ -119,6 +122,8 @@ def main(argv: list[str] | None = None) -> None:
 
     p = add("fetch", cmd_fetch, "download consolidated texts from DRE into data/raw", as_of=True, only=True, net=True)
     p.add_argument("--force", action="store_true", help="re-download even if cached or unchanged")
+    p.add_argument("--all", action="store_true", help="every consolidated diploma DRE lists, not only the corpus (hours; resumable)")
+    p.add_argument("--limit", type=int, help="with --all: stop after this many diplomas")
     p = add("catalog", cmd_catalog, "fetch the header of every consolidated diploma DRE lists", net=True)
     p.add_argument("--limit", type=int, help="stop after this many new headers")
     add("normalize", cmd_normalize, "raw snapshots -> provisions in build/ptlaw.sqlite", as_of=True, only=True)

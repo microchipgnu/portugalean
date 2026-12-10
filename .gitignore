@@ -6,8 +6,3 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
-
-# The normalized dataset holds the full consolidated text as INCM publishes it. DRE
-# states no reuse licence, so it is not committed until that question is settled
-# (docs/limitations.md). `python -m ptlaw export` writes it here.
-datasets/snapshots/

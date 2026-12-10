@@ -60,7 +60,8 @@ result and the review file, so it runs after them.
   `scripts/make_reviews.py` afterwards, which reports verdicts whose finding has gone.
 - Generated Lean data is committed so that CI can check proofs without network. After any
   change that alters references, run `make lean check` and commit the result with it.
-- `datasets/snapshots/`, `data/` and `build/` are not committed.
+- `data/` and `build/` are not committed. `datasets/snapshots/<as-of>/` is: after a change
+  that alters the dataset, run `make export` and commit it with the rest.
 
 ## Performance notes for Lean
 

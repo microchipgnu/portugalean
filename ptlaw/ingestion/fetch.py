@@ -6,6 +6,7 @@ Layout (under ``data/raw/dre``, never committed):
     cons/<tipo>__<key>/<as-of>.snapshot.json.gz every fragment in force on <as-of>
     cons/<tipo>__<key>/<as-of>.meta.json        provenance: URL, time, hashes
     catalog/headers.jsonl                       one header per consolidated diploma
+    catalog/fetch-errors-<as-of>.jsonl          diplomas `fetch --all` could not download
     catalog/sitemap.xml                         DRE's list of consolidated diplomas
 
 Downloads are resumable (a finished snapshot is never fetched twice) and
@@ -23,7 +24,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-from ptlaw.corpus import CorpusEntry
+from ptlaw.corpus import CORPUS, CorpusEntry
 from ptlaw.ingestion.dre import CONSOLIDATED_SITEMAP, DreClient, DreError
 
 Log = Callable[[str], None]
@@ -203,6 +204,68 @@ def fetch_catalog(client: DreClient, raw_dir: Path, *, limit: int | None = None,
             if index % 200 == 0:
                 log(f"  catalog: {index}/{len(todo)}")
     return {"sitemap": len(refs), "already_cached": len(done), "fetched": fetched, "unresolved": missing}
+
+
+def _permanent(message: str) -> bool:
+    """DRE's deterministic answers: asking again returns the same thing."""
+    return message.startswith("No consolidated diploma") or "has no fragments" in message
+
+
+def fetch_all(
+    client: DreClient, raw_dir: Path, as_of: str, *, limit: int | None = None, max_streak: int = 5, log: Log = print
+) -> dict:
+    """Cache the snapshot of every consolidated diploma in DRE's sitemap, one after the other.
+
+    Resumable: a diploma with a snapshot, or with a deterministic error on record, is
+    skipped. A diploma that fails is recorded and the run goes on; ``max_streak``
+    failures in a row that are not deterministic stop it, because that is what a
+    block or a changed contract looks like, and repeating the requests would not help.
+    """
+    refs = consolidated_sitemap(client, raw_dir)
+    known = {(entry.tipo, entry.key): entry for entry in CORPUS}
+    headers_path = raw_dir / "catalog" / "headers.jsonl"
+    errors_path = raw_dir / "catalog" / f"fetch-errors-{as_of}.jsonl"
+
+    def recorded(path: Path) -> dict[tuple[str, str], dict]:
+        if not path.exists():
+            return {}
+        with open(path, encoding="utf-8") as handle:
+            return {(r["tipo"], r["key"]): r for r in map(json.loads, handle)}
+
+    in_catalog = {ref for ref, record in recorded(headers_path).items() if "error" not in record}
+    gave_up = {ref for ref, record in recorded(errors_path).items() if _permanent(record["error"])}
+    todo = [ref for ref in refs if ref not in gave_up and not (entry_dir(raw_dir, *ref) / f"{as_of}.meta.json").exists()]
+    done = len(refs) - len(todo)
+    if limit is not None:
+        todo = todo[:limit]
+    log(f"fetch --all: {len(refs)} in sitemap, {done} done, fetching {len(todo)} as in force on {as_of}")
+
+    downloaded = failed = streak = 0
+    with open(headers_path, "a", encoding="utf-8") as headers, open(errors_path, "a", encoding="utf-8") as errors:
+        for index, (tipo, key) in enumerate(todo, 1):
+            entry = known.get((tipo, key)) or CorpusEntry(f"{tipo}/{key}", tipo, key, "", ())
+            try:
+                fetch_snapshot(client, raw_dir, entry, as_of, log=lambda _line: None)
+            except DreError as exc:
+                errors.write(json.dumps({"tipo": tipo, "key": key, "error": str(exc), "retrieved_at": _now()}, ensure_ascii=False, sort_keys=True) + "\n")
+                errors.flush()
+                failed += 1
+                streak = 0 if _permanent(str(exc)) else streak + 1
+                if streak >= max_streak:
+                    raise DreError(f"fetch --all stopped after {streak} failures in a row; the last one: {exc}") from exc
+            else:
+                downloaded += 1
+                streak = 0
+                if (tipo, key) not in in_catalog:
+                    # The header was fetched for the snapshot anyway: the catalog costs no request.
+                    header = json.loads((entry_dir(raw_dir, tipo, key) / f"{as_of}.header.json").read_text("utf-8"))
+                    headers.write(json.dumps({**slim_header(tipo, key, header), "retrieved_at": _now()}, ensure_ascii=False, sort_keys=True) + "\n")
+                    headers.flush()
+            if index % 100 == 0:
+                log(f"  fetch --all: {index}/{len(todo)}, {failed} failed, {client.requests_made} requests")
+    gave_up = {ref for ref, record in recorded(errors_path).items() if _permanent(record["error"])}
+    left = sum(ref not in gave_up and not (entry_dir(raw_dir, *ref) / f"{as_of}.meta.json").exists() for ref in refs)
+    return {"sitemap": len(refs), "downloaded": downloaded, "failed": failed, "no_text_at_dre": len(gave_up), "left": left}
 
 
 def fetch_act(client: DreClient, raw_dir: Path, tipo: str, key: str, *, log: Log = print) -> dict:

@@ -58,9 +58,9 @@ make reviews    # compare defect candidates with the acts as published, record v
 make help
 ```
 
-`make test` and `make check` need nothing but the repository. `make all` needs network
-access to diariodarepublica.pt; read the note on automated access in
-[docs/limitations.md](docs/limitations.md) first.
+`make test`, `make check` and `make offline` need nothing but the repository: the dataset is
+in `datasets/snapshots/`. `make all` needs network access to diariodarepublica.pt and keeps
+to one request per second.
 
 Looking around:
 
@@ -96,6 +96,8 @@ Inspired by [lean-dutch-law](https://github.com/degrootruben/lean-dutch-law).
 
 ## Licence
 
-Not chosen yet. The legislative text belongs to its publisher's terms, which DRE does not
-state (docs/research.md, section 1); the full-text dataset is therefore not in this
-repository.
+No licence has been chosen for the code yet.
+
+The text in `datasets/` is public legislation as consolidated by INCM. The project owner
+states that they have permission to redistribute it; DRE's site itself states no licence
+(docs/limitations.md).

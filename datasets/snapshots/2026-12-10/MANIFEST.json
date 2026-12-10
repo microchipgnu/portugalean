@@ -1,0 +1,26 @@
+{
+ "as_of": "2026-12-10",
+ "files": {
+  "amendment.jsonl.gz": {
+   "bytes_of_content": 3319756,
+   "rows": 4730,
+   "sha256_of_content": "f56b194bdda6200f59e1f8c75a416e5688fa2439bfe3678da463bcff58d86824"
+  },
+  "extraction_issue.jsonl.gz": {
+   "bytes_of_content": 43331,
+   "rows": 223,
+   "sha256_of_content": "6b7401de28b8d9cf58ffb5fe8abee3572573df0a05e38d3536380c7048b4881e"
+  },
+  "instrument.jsonl.gz": {
+   "bytes_of_content": 12086,
+   "rows": 9,
+   "sha256_of_content": "fd68416cd4db8d5ef2c49bdda2c2f8a7e2bd959391860746b8248ec1e019481b"
+  },
+  "provision.jsonl.gz": {
+   "bytes_of_content": 29187881,
+   "rows": 28467,
+   "sha256_of_content": "891293254d0b8983230c336171fd99807797c07ea70dc553329d0dc9f9131f9c"
+  }
+ },
+ "schema": "ptlaw-snapshot/1"
+}
