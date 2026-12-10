@@ -63,6 +63,7 @@ Catalog headers fetched: 2260 of 6120. A citation of an instrument outside the n
 - 32 defect candidates compared with the acts as published: 9 uncertain, 23 confirmed.
 - Reviewer: AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer.
 - Sample of resolved references read against source and target: 40 checked, 40 correct, 0 incorrect.
+- To contest a finding, open an issue with its `F-` id: https://github.com/microchipgnu/portugalean/issues/new?template=contest-finding.yml
 
 ## Defect candidates, ranked
 

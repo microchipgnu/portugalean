@@ -45,6 +45,10 @@ All 32 candidates are listed with their evidence in
 that a practitioner reads past. What the numbers leave out is in
 [docs/limitations.md](docs/limitations.md).
 
+**If you think a finding is wrong, [contest it](https://github.com/microchipgnu/portugalean/issues/new?template=contest-finding.yml)**
+with its `F-` id. No lawyer has read these yet; review by people who know the law is what
+the project needs most. Pode escrever em português.
+
 ## Running it
 
 Requirements: Python 3.12 or later (standard library only) and, for the proofs,
@@ -102,8 +106,10 @@ code is used.
 
 ## Licence
 
-No licence has been chosen for the code yet.
+The code, the Lean model, the documentation and the analysis in `reports/` are under the
+[MIT licence](LICENSE).
 
-The text in `datasets/` is public legislation as consolidated by INCM. The project owner
+That licence does not cover the legislative text itself, in `datasets/` and quoted in the
+reports. It is public legislation as consolidated by INCM. The project owner
 states that they have permission to redistribute it; DRE's site itself states no licence
 (docs/limitations.md).

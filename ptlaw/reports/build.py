@@ -22,6 +22,9 @@ from ptlaw.db import connect
 
 SCHEMA_ID = "ptlaw-report/1"
 
+# Printed in the report because the report is where a finding is read, often without the README.
+CONTEST_URL = "https://github.com/microchipgnu/portugalean/issues/new?template=contest-finding.yml"
+
 LIMITATIONS = [
     "The text analysed is DRE's consolidated text, an editorial product of INCM that has no legal value (Decreto-Lei n.º 83/2016, art. 2.º). An error in the consolidation shows up here as an error in the law. Each defect below was therefore compared with the acts as published.",
     "Nine instruments out of the consolidated diplomas DRE lists. A reference to anything else is reported as external or as missing source data, never as broken.",
@@ -271,6 +274,7 @@ def markdown(report: dict) -> str:
         f"- {review['findings_reviewed']} defect candidates compared with the acts as published: " + ", ".join(f"{n} {v}" for v, n in review["verdicts"].items()) + ".",
         *[f"- Reviewer: {name}." for name in review["reviewers"]],
         f"- Sample of resolved references read against source and target: {review['resolved_sample'].get('checked', 0)} checked, {review['resolved_sample'].get('correct', 0)} correct, {review['resolved_sample'].get('incorrect', 0)} incorrect.",
+        f"- To contest a finding, open an issue with its `F-` id: {CONTEST_URL}",
         "",
         "## Defect candidates, ranked",
         "",
