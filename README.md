@@ -1,4 +1,6 @@
-# lean-portuguese-law
+![portugalean: a formally verified representation of Portuguese law in Lean 4](docs/banner.jpg)
+
+# portugalean
 
 Static analysis of the cross-references in Portuguese legislation, with the structural
 facts checked by the Lean 4 kernel.
