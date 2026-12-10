@@ -1,0 +1,394 @@
+{
+ "schema": "ptlaw-manifest/1",
+ "as_of": "2026-12-10",
+ "source": "Diário da República Eletrónico (diariodarepublica.pt), Legislação Consolidada",
+ "instruments": [
+  {
+   "id": "pt/decreto-aprovacao-constituicao/1976-34520775",
+   "slug": "crp",
+   "name": "Constituição da República Portuguesa - CRP",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-aprovacao-constituicao/1976-34520775",
+   "eli_consolidated": "https://data.dre.pt/eli",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2005-08-12",
+   "consolidation_id": "337",
+   "publication_date": "1976-04-10",
+   "retrieved_at": "2026-12-10T16:21:18Z",
+   "raw_sha256": "3cab18d32b7e5f1753b6e89d8f2357ec7be6b118d7f1e2555e8ffeaebfeea10e",
+   "content_hash": "878ebe2f49f99b78b0274975a8e62a11b74c1295d2547b5dac7bf8a22dca95a8",
+   "fragments": 347,
+   "provisions": 1565,
+   "articles": 296,
+   "derived_units": 1218,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Princípios fundamentais",
+      "Parte I",
+      "Parte II",
+      "Parte III",
+      "Parte IV"
+     ],
+     "articles": 296
+    }
+   ],
+   "principal_body": 0,
+   "extraction_issues": {
+    "malformed_eli": 1
+   }
+  },
+  {
+   "id": "pt/dec-lei/47344/1966",
+   "slug": "cc",
+   "name": "Código Civil - CC",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
+   "eli_consolidated": "https://data.dre.pt/eli/dec-lei/47344/1966/p/cons/20260623/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-06-23",
+   "consolidation_id": "1138226675",
+   "publication_date": "1966-11-25",
+   "retrieved_at": "2026-12-10T16:21:20Z",
+   "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
+   "content_hash": "60294ebc92e0707ea3bef9b5bd6e70fd73f96466cccc25ada4378da8affa56d4",
+   "fragments": 2895,
+   "provisions": 6945,
+   "articles": 2405,
+   "derived_units": 4050,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 23
+    },
+    {
+     "body": 1,
+     "label": "Anexo",
+     "containers": [
+      "Anexo"
+     ],
+     "articles": 2382
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "identifier_format": 34,
+    "entry_into_force_before_version": 6
+   }
+  },
+  {
+   "id": "pt/dec-lei/48/1995",
+   "slug": "cp",
+   "name": "Código Penal - CP",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675",
+   "eli_consolidated": "https://data.dre.pt/eli/dec-lei/48/1995/p/cons/20260819/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-08-19",
+   "consolidation_id": "1160368775",
+   "publication_date": "1995-03-15",
+   "retrieved_at": "2026-12-10T16:21:22Z",
+   "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
+   "content_hash": "e0dc08b4baf2b823f4e405794fb1c11a4f160207d868b63e3773a0dbfac0269f",
+   "fragments": 548,
+   "provisions": 2281,
+   "articles": 445,
+   "derived_units": 1733,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 13
+    },
+    {
+     "body": 1,
+     "label": "CÓDIGO PENAL",
+     "containers": [
+      "CÓDIGO PENAL"
+     ],
+     "articles": 432
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "identifier_format": 11,
+    "entry_into_force_before_version": 1
+   }
+  },
+  {
+   "id": "pt/lei/7/2009",
+   "slug": "ct",
+   "name": "Código do Trabalho - CT",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475",
+   "eli_consolidated": "https://data.dre.pt/eli/lei/7/2009/p/cons/20250327/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2025-03-27",
+   "consolidation_id": "914158877",
+   "publication_date": "2009-02-12",
+   "retrieved_at": "2026-12-10T16:21:24Z",
+   "raw_sha256": "d78c9bb6b8ede5f0ad559bd8997fd6baf9ad302b4d9efc01156409bf69fe3fc2",
+   "content_hash": "c3728d7ded3845eedc6cd619eb3e2a7baacd1f72f733dade2188b052e9c6150e",
+   "fragments": 767,
+   "provisions": 4157,
+   "articles": 615,
+   "derived_units": 3390,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 14
+    },
+    {
+     "body": 1,
+     "label": "Anexo",
+     "containers": [
+      "Anexo"
+     ],
+     "articles": 601
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "identifier_format": 32
+   }
+  },
+  {
+   "id": "pt/lei/41/2013",
+   "slug": "cpc",
+   "name": "Código de Processo Civil - CPC",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575",
+   "eli_consolidated": "https://data.dre.pt/eli/lei/41/2013/p/cons/20261209/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-12-09",
+   "consolidation_id": "1203538075",
+   "publication_date": "2013-06-26",
+   "retrieved_at": "2026-12-10T16:21:26Z",
+   "raw_sha256": "a2f180d6db3c2752aa32b6a69f27997291a7970d6aa8a3d05866b8e692e77aa6",
+   "content_hash": "133a5755825ba425e36c8c1bbe5008da1d278743f14424722a8b181297515847",
+   "fragments": 1376,
+   "provisions": 5145,
+   "articles": 1155,
+   "derived_units": 3769,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 8
+    },
+    {
+     "body": 1,
+     "label": "Anexo",
+     "containers": [
+      "Anexo"
+     ],
+     "articles": 1147
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "identifier_format": 5,
+    "not_yet_in_force": 9
+   }
+  },
+  {
+   "id": "pt/dec-lei/78/1987",
+   "slug": "cpp",
+   "name": "Código de Processo Penal - CPP",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075",
+   "eli_consolidated": "https://data.dre.pt/eli/dec-lei/78/1987/p/cons/20260806/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-08-06",
+   "consolidation_id": "1154911475",
+   "publication_date": "1987-02-17",
+   "retrieved_at": "2026-12-10T16:21:28Z",
+   "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
+   "content_hash": "4559ef34956eca1570218a88acfa46a57a9c4ce2d463719deda0b14aacc374dd",
+   "fragments": 699,
+   "provisions": 3299,
+   "articles": 581,
+   "derived_units": 2600,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 7
+    },
+    {
+     "body": 1,
+     "label": "CÓDIGO DE PROCESSO PENAL",
+     "containers": [
+      "CÓDIGO DE PROCESSO PENAL"
+     ],
+     "articles": 574
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "entry_into_force_before_version": 2,
+    "identifier_format": 32,
+    "structure_anomaly": 7
+   }
+  },
+  {
+   "id": "pt/lei/82-e/2014",
+   "slug": "cirs",
+   "name": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167",
+   "eli_consolidated": "https://data.dre.pt/eli/lei/82-e/2014/p/cons/20261116/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-11-16",
+   "consolidation_id": "1195747175",
+   "publication_date": "2014-12-31",
+   "retrieved_at": "2026-12-10T16:21:30Z",
+   "raw_sha256": "a685aa6691c1ad7053ecc023550030184511fb3145263a42cd4999ae5eab203a",
+   "content_hash": "aec914969966d204bda6ca142727120c6deb5d03a41608312db9b094b23cc7bf",
+   "fragments": 248,
+   "provisions": 1749,
+   "articles": 215,
+   "derived_units": 1501,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Capítulo I",
+      "Capítulo II",
+      "Capítulo III",
+      "Capítulo IV",
+      "Capítulo V",
+      "Capítulo VI",
+      "Capítulo VII",
+      "Capítulo VIII",
+      "Capítulo IX"
+     ],
+     "articles": 19
+    },
+    {
+     "body": 1,
+     "label": "Anexo",
+     "containers": [
+      "Anexo"
+     ],
+     "articles": 196
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "structure_anomaly": 2,
+    "identifier_format": 14,
+    "status_text_conflict": 23
+   }
+  },
+  {
+   "id": "pt/lei/2/2014",
+   "slug": "circ",
+   "name": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634",
+   "eli_consolidated": "https://data.dre.pt/eli/lei/2/2014/p/cons/20251230/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2025-12-30",
+   "consolidation_id": "1000779080",
+   "publication_date": "2014-01-16",
+   "retrieved_at": "2026-12-10T16:21:32Z",
+   "raw_sha256": "3581a448c8c5dcf3d5870e8ec9324e79afb6ecf9ecd015ab4759efe7b0478609",
+   "content_hash": "6df8f7c4c443a7df890acad365352c6e6ff4363e5fe06dca3087a1add231ec52",
+   "fragments": 232,
+   "provisions": 1855,
+   "articles": 186,
+   "derived_units": 1623,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 15
+    },
+    {
+     "body": 1,
+     "label": "Anexo",
+     "containers": [
+      "Anexo"
+     ],
+     "articles": 171
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "unparsed_amendment_note": 1,
+    "entry_into_force_before_version": 5,
+    "status_text_conflict": 8,
+    "identifier_format": 6
+   }
+  },
+  {
+   "id": "pt/dec-lei/102/2008",
+   "slug": "civa",
+   "name": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+   "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675",
+   "eli_consolidated": "https://data.dre.pt/eli/dec-lei/102/2008/p/cons/20261105/pt/html",
+   "as_of": "2026-12-10",
+   "last_consolidated": "2026-11-05",
+   "consolidation_id": "1201305375",
+   "publication_date": "2008-06-20",
+   "retrieved_at": "2026-12-10T16:21:34Z",
+   "raw_sha256": "259514e197037940a0a132415089e24230285ec91a72343a7297a7861b7104df",
+   "content_hash": "cc2256c130ec59ddc233564eaf15e13fc2f3f679d5e7d99ba78caa1145b66ed4",
+   "fragments": 214,
+   "provisions": 1471,
+   "articles": 167,
+   "derived_units": 1257,
+   "bodies": [
+    {
+     "body": 0,
+     "label": "Diploma",
+     "containers": [
+      "Diploma"
+     ],
+     "articles": 7
+    },
+    {
+     "body": 1,
+     "label": "Anexo IV",
+     "containers": [
+      "Anexo IV"
+     ],
+     "articles": 127
+    },
+    {
+     "body": 2,
+     "label": "Anexo V",
+     "containers": [
+      "Anexo V"
+     ],
+     "articles": 33
+    }
+   ],
+   "principal_body": 1,
+   "extraction_issues": {
+    "structure_anomaly": 2,
+    "duplicate_unit": 1,
+    "identifier_format": 20,
+    "unreadable_article_label": 1
+   }
+  }
+ ],
+ "catalog_listed": 6120,
+ "catalog_entries": 2260
+}

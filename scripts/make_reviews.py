@@ -1,0 +1,114 @@
+"""Write datasets/reviews/<as_of>.json from the verdicts below and build/crosscheck.json.
+
+The verdicts were reached by reading, for each candidate, the citing article and the
+target article in the acts as published in the Diário da República (the evidence that
+`ptlaw crosscheck` collects). They are the judgement of the reviewer named in REVIEWER;
+the URLs of the acts read are copied from the cross-check so that anyone can redo it.
+
+Verdicts:
+  confirmed  the citation is printed in an official act, no later act printing the
+             citing número changes it, and the target is missing or repealed in the
+             official text, with no transitional rule that keeps it alive
+  uncertain  the structural fact holds, but the repealing act keeps the repealed rule
+             applicable to some cases, so the reference may still be doing its job
+  rejected   the finding is wrong
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AS_OF = "2026-12-10"
+REVIEWER = "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer"
+DATE = "2026-12-10"
+
+C, U = "confirmed", "uncertain"
+VERDICTS = {
+    # ---- targets that do not exist -------------------------------------------------
+    "1052728494": (C, "CIRS art. 10.º-A n.º 6 cites 'alínea b) do n.º 1 do artigo 60.º'. Printed so in the Código do IRS as republished by Lei n.º 82-E/2014; Decreto-Lei n.º 41/2016 prints the número as unchanged. Art. 60.º n.º 1 lost its alíneas when Lei n.º 42/2016 (art. 190.º) set a single filing period."),
+    "c9def3d678": (C, "CIRS art. 17.º-A n.º 6 cites 'alínea a) do n.º 1 do artigo 60.º'. Same cause as art. 10.º-A n.º 6: art. 60.º n.º 1 has had no alíneas since Lei n.º 42/2016."),
+    "4dac235a80": (C, "CIRS art. 73.º n.º 7 cites 'alínea f) do n.º 1 do artigo 42.º do Código do IRC'. Printed so in the republication by Lei n.º 82-E/2014; Lei n.º 42/2016 and Lei n.º 45-A/2024 print the número as unchanged. Art. 42.º of the Código do IRC as republished by Lei n.º 2/2014 ('Reconstituição de jazidas') has only alíneas a) and b) in its n.º 1, on another subject. The rule on non-deductible expenses that the sentence describes moved elsewhere in the IRC code when it was renumbered; which provision is now meant is a legal question."),
+    "77c758b3d2": (C, "Código do Trabalho art. 285.º n.º 14 cites 'alínea m) do n.º 1 do artigo 3.º'. Printed so in Lei n.º 18/2021; Lei n.º 13/2023 prints the número as unchanged. Art. 3.º n.º 1 has no alíneas; the list with an alínea m) is in n.º 3."),
+    "8bd43ffcb1": (C, "CIRS art. 72.º n.º 18 a) cites 'alínea b) do n.º 12 do artigo anterior'. The sentence was n.º 12 a) in the republication by Lei n.º 82-E/2014 and has only been renumbered since (Lei n.º 2/2020: '18 - (Anterior n.º 17.)'; Lei n.º 12/2022: 'a) [Anterior alínea a) do n.º 17.]'). In 2014, art. 71.º n.º 12 was the 35 % withholding rule with alíneas a) to c); Lei n.º 71/2018 moved it to n.º 16 and Lei n.º 24-D/2022 to n.º 17. Today's art. 71.º n.º 12 has no alíneas."),
+    "9ed284142f": (C, "Código do Trabalho art. 463.º n.º 3 cites 'alínea e) do número anterior'. Printed so in Lei n.º 7/2009 and never amended. N.º 2 has no alíneas; alínea e) is in n.º 1 (n.º 2 itself says 'alínea e) do número anterior' correctly)."),
+    "e8237bdedc": (C, "Código do IRC art. 51.º n.º 1 b) says 'a participação referida no número anterior'. Printed so in Lei n.º 7-A/2016 (art. 133.º); Lei n.º 82-A/2023 prints n.º 1 as unchanged. N.º 1 is the first número; the participation is described in alínea a) of the same número. Not encoded in Lean: the model has no notion of 'the número before the first'."),
+    "51a6997ab0": (C, "Código de Processo Civil art. 1102.º n.º 1 c) cites 'alínea e) do n.º 2 e do n.º 3 do artigo 1097.º'. Printed so in Lei n.º 117/2019 and not amended since. Art. 1097.º n.º 2 has alíneas a) to c); the compromisso de honra is alínea e) of n.º 3. Art. 1102.º n.º 2, the only other reading, has no alíneas either."),
+    # ---- targets that are repealed -------------------------------------------------
+    "179b0e8a3d": (C, "Código Civil art. 1937.º d) cites 'n.º 3 do artigo 2192.º'. Printed so in the Código Civil of 1966; Decreto-Lei n.º 227/94 prints alínea d) as unchanged. Lei n.º 49/2018 repealed art. 2192.º n.º 3 and moved its content to n.º 2; the same law changed the parallel citation in art. 2195.º b) to 'n.º 2 do artigo 2192.º' but left this one."),
+    "2ac533e518": (C, "Código de Processo Penal art. 412.º n.º 4 cites 'n.º 3 do artigo 364.º'. Printed so in Lei n.º 27/2015. Lei n.º 94/2021 repealed art. 364.º n.º 3 (repeal clause and 'art. 364.º ... 3 - (Revogado.)') without touching art. 412.º."),
+    "43b8a3639f": (C, "Código de Processo Civil art. 249.º n.º 7 says 'a parte final do número anterior'. The sentence was n.º 2 (Decreto-Lei n.º 97/2019) and pointed at n.º 1. Decreto-Lei n.º 87/2024 renumbered it ('7 - (Anterior n.º 2.)') and repealed n.º 6 in the same breath, so the número before it is now '6 - (Revogado.)'. The rule on the day of notification is in n.º 5."),
+    "9ce9dc86b4": (C, "Código do IRC art. 86.º-B n.º 5 cites 'o limite previsto no n.º 2'. Printed so in the republication by Lei n.º 2/2014; four later acts print n.º 5 as unchanged. Lei n.º 71/2018 art. 265.º: 'É revogado o n.º 2 do artigo 86.º-B do Código do IRC.'"),
+    "a0d9c3bac2": (C, "CIRS art. 7.º n.º 3 d) cites 'n.º 7 do artigo 5.º'. Lei n.º 82-E/2014 repealed art. 5.º n.º 7 and, in the same republication, prints both '7 - (Revogado.)' in art. 5.º and this citation in art. 7.º."),
+    "dd16fc25a1": (C, "Código de Processo Penal art. 479.º n.º 1 c) cites 'artigo 481.º'. Printed so in Decreto-Lei n.º 317/95. Lei n.º 115/2009 art. 8.º n.º 2 a) repealed 'os artigos 476.º, 480.º a 486.º, ...' of the code."),
+    "debfa12fc4": (C, "Código do IRC art. 137.º n.º 7 cites 'pagamento especial por conta previsto no artigo 106.º'. Lei n.º 12/2022 art. 329.º repealed art. 106.º and expressly leaves it out of the rule that keeps the other repealed provisions in force ('com exceção do artigo 106.º'). Whether n.º 7 still matters for payments made before 2022 is a legal question."),
+    "f7d695ec87": (C, "Código do IVA art. 87.º n.º 4 cites 'alíneas a) do n.º 2 do artigo 65.º'. Printed so in the republication by Decreto-Lei n.º 102/2008. Decreto-Lei n.º 49/2025 repealed art. 65.º n.º 2 (repeal clause and '2 - (Revogado.)')."),
+    "ff76cf04cd": (C, "CIRS art. 102.º-A n.º 1 cites 'deduções à coleta previstas no artigo 79.º'. The republication by Lei n.º 82-E/2014 prints this citation and, in the same text, 'Artigo 79.º ... (Revogado.)'."),
+    "234249c1d0": (C, "Código de Processo Civil art. 145.º n.º 4 b) cites 'alíneas a) a c) do n.º 7 do artigo anterior'. Printed so in Decreto-Lei n.º 97/2019. Decreto-Lei n.º 87/2024 repealed alínea c) of art. 144.º n.º 7 and did not amend art. 145.º. Alíneas a) and b) remain."),
+    "8904c51fbd": (C, "Código do IVA art. 78.º n.º 6 cites 'alíneas b) e c) do n.º 1 do artigo 67.º'. Printed so in the republication by Decreto-Lei n.º 102/2008; five later acts print n.º 6 as unchanged. Decreto-Lei n.º 49/2025 repealed alínea c). Alínea b) remains."),
+    "bf3e00b0f3": (C, "CIRS art. 92.º n.º 3 a) cites 'alíneas a), b) e c) do n.º 6 do artigo 10.º'. The republication by Lei n.º 82-E/2014 prints this citation and, in art. 10.º n.º 6, 'c) (Revogada).' Alíneas a) and b) remain."),
+    "e27f3b59f9": (C, "Código do IRC art. 90.º n.º 10 cites 'alíneas b) e c) do n.º 1'. Lei n.º 114/2017: 'É revogada a alínea c) do n.º 1 do artigo 90.º do Código do IRC'; that law and Lei n.º 12/2022 print n.º 10 as unchanged. Alínea b) remains."),
+    # ---- repealed, but kept applicable to some cases by the repealing act ------------
+    "0062c1fd4d": (U, "CIRS art. 72.º-A n.º 1 cites n.º 10 of art. 72.º, repealed by Lei n.º 82/2023. That law's transitional rule keeps 'os n.os 10 e 12 do artigo 72.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents. The other números in the same list (3, 4, 6) exist but art. 72.º has been renumbered several times since this sentence was written."),
+    "1da97549cd": (U, "CIRS art. 72.º n.º 13 cites n.º 10 of the same article (Lei n.º 21/2023), repealed by Lei n.º 82/2023, which prints '13 - [...]'. The same law keeps n.os 10 and 12 applicable to taxpayers already registered as non-habitual residents."),
+    "5694c3d251": (U, "CIRS art. 72.º n.º 13 cites n.º 12 of the same article. Same situation as n.º 10: repealed by Lei n.º 82/2023 and kept applicable by its transitional rule."),
+    "494664459c": (U, "CIRS art. 81.º n.º 10 cites n.º 8 of the same article (Lei n.º 2/2020), repealed by Lei n.º 82/2023, which prints '10 - [...]' and keeps 'os n.os 4 a 8 do artigo 81.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents."),
+    "d1009dbe49": (U, "CIRS art. 101.º-B n.º 4 cites 'n.os 4 a 6 do artigo 81.º'. Lei n.º 2/2020 repealed n.º 6 and keeps arts. 22.º, 72.º and 81.º 'na redação anterior' applicable to existing non-habitual residents."),
+    "848a2a8a6b": (U, "Código do IRC art. 90.º n.º 9 cites 'alíneas a) a d) do n.º 2'. Lei n.º 12/2022 repealed alínea d) but art. 329.º n.º 2 b) keeps the repealed provisions (other than art. 106.º) 'em vigor até à cessação da produção dos respetivos efeitos'."),
+}
+
+# The 40 resolved references with the smallest sha256("sample-1|" + uid): source sentence
+# and target text were read side by side for each. All 40 point at the provision the
+# sentence means; one is coarser than what is written.
+RESOLVED_SAMPLE = [
+    "8509232078", "035a0a5d75", "234a48fdb9", "5e27d57aa2", "639a1cb284", "56a1689d6b",
+    "8040766315", "3b0bb4a7d1", "dad6273e51", "5efd1fb22c", "17c962cae8", "a69b31c520",
+    "78f7f63338", "8fa9159af5", "5b3f10631e", "c535b27210", "d6ee23cdc0", "f4591975cd",
+    "3b62351567", "c5fd64f31b", "cc48314b6b", "4464456848", "69799281ae", "d8965e06a5",
+    "1091eee829", "f97783d7f7", "847f7c9b69", "9ce91797d6", "a3703ad475", "e2e69725fd",
+    "9df113315c", "fcf68129ec", "7100231d89", "e0fcfede23", "dee7fe0aa1", "642c2b30ef",
+    "c41a6236f8", "2823ba4dd7", "e6a9b4aa30", "39f119adc0",
+]
+RESOLVED_SAMPLE_NOTES = {
+    "8040766315": "correct but coarser than written: 'artigos 814.º, 829.º, 830.º, 831.º e 832.º, alínea g)' resolves to artigo 832.º, not to its alínea g)",
+}
+
+
+def main() -> int:
+    cross = json.loads((ROOT / "build" / "crosscheck.json").read_text(encoding="utf-8"))
+    unknown = sorted(set(VERDICTS) - set(cross))
+    pending = sorted(set(cross) - set(VERDICTS))
+    if unknown:
+        print(f"make_reviews: verdicts for findings that no longer exist: {unknown}", file=sys.stderr)
+    reviews = {}
+    for uid, (verdict, note) in VERDICTS.items():
+        if uid not in cross:
+            continue
+        record = cross[uid]
+        urls = [entry["url"] for entry in record["citing_text"] if entry["found"] or entry["citing_numero_as_printed"]]
+        urls += [entry["url"] for entry in record.get("target_text", []) if entry["blocks"] or entry["repeal_clauses"]]
+        reviews[uid] = {
+            "finding": record["finding"], "verdict": verdict, "note": note, "reviewer": REVIEWER, "date": DATE,
+            "checked_against": list(dict.fromkeys(url for url in urls if url)),
+            "citing_words_found_in_an_act": any(entry["found"] for entry in record["citing_text"]),
+        }  # fmt: skip
+    path = ROOT / "datasets" / "reviews" / f"{AS_OF}.json"
+    existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    existing.update({
+        "snapshot": AS_OF,
+        "reviews": dict(sorted(reviews.items())),
+        "resolved_sample": {
+            "selection": 'the 40 references with status "resolved" and the smallest sha256("sample-1|" + uid)',
+            "reviewer": REVIEWER, "date": DATE, "checked": len(RESOLVED_SAMPLE),
+            "correct": len(RESOLVED_SAMPLE), "incorrect": 0, "notes": RESOLVED_SAMPLE_NOTES, "uids": RESOLVED_SAMPLE,
+        },
+    })  # fmt: skip
+    path.write_text(json.dumps(existing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"make_reviews: {len(reviews)} review(s) -> {path.relative_to(ROOT)}; {len(pending)} candidate(s) without a verdict {pending or ''}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

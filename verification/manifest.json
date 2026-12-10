@@ -1,0 +1,622 @@
+{
+ "findings": {
+  "0062c1fd4d": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    72,
+    0,
+    10,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12283,
+   "theorem": "PtLaw.Data.Cirs.repealed_0062c1fd4d"
+  },
+  "0a35a8ede2": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    263,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 10008,
+   "theorem": "PtLaw.Data.Ct.suspended_0a35a8ede2"
+  },
+  "1052728494": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    60,
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "reference_id": 11774,
+   "theorem": "PtLaw.Data.Cirs.absent_1052728494"
+  },
+  "179b0e8a3d": {
+   "file": "verification/PtLaw/Data/Cc.lean",
+   "key": [
+    1,
+    2192,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 2698,
+   "theorem": "PtLaw.Data.Cc.repealed_179b0e8a3d"
+  },
+  "1da97549cd": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    72,
+    0,
+    10,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12248,
+   "theorem": "PtLaw.Data.Cirs.repealed_1da97549cd"
+  },
+  "234249c1d0": {
+   "file": "verification/PtLaw/Data/Cpc.lean",
+   "key": [
+    1,
+    144,
+    0,
+    7,
+    3,
+    0,
+    0
+   ],
+   "reference_id": 7450,
+   "theorem": "PtLaw.Data.Cpc.repealed_234249c1d0"
+  },
+  "2ac533e518": {
+   "file": "verification/PtLaw/Data/Cpp.lean",
+   "key": [
+    1,
+    364,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 5000,
+   "theorem": "PtLaw.Data.Cpp.repealed_2ac533e518"
+  },
+  "4127492d2f": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    264,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 10010,
+   "theorem": "PtLaw.Data.Ct.suspended_4127492d2f"
+  },
+  "43b8a3639f": {
+   "file": "verification/PtLaw/Data/Cpc.lean",
+   "key": [
+    1,
+    249,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 7682,
+   "theorem": "PtLaw.Data.Cpc.repealed_43b8a3639f"
+  },
+  "494664459c": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    81,
+    0,
+    8,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12485,
+   "theorem": "PtLaw.Data.Cirs.repealed_494664459c"
+  },
+  "4dac235a80": {
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "key": [
+    1,
+    42,
+    0,
+    1,
+    6,
+    0,
+    0
+   ],
+   "reference_id": 12293,
+   "theorem": "PtLaw.Data.Circ.absent_4dac235a80"
+  },
+  "51a6997ab0": {
+   "file": "verification/PtLaw/Data/Cpc.lean",
+   "key": [
+    1,
+    1097,
+    0,
+    2,
+    5,
+    0,
+    0
+   ],
+   "reference_id": 8881,
+   "theorem": "PtLaw.Data.Cpc.absent_51a6997ab0"
+  },
+  "5694c3d251": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    72,
+    0,
+    12,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12249,
+   "theorem": "PtLaw.Data.Cirs.repealed_5694c3d251"
+  },
+  "77c758b3d2": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    3,
+    0,
+    1,
+    13,
+    0,
+    0
+   ],
+   "reference_id": 10066,
+   "theorem": "PtLaw.Data.Ct.absent_77c758b3d2"
+  },
+  "848a2a8a6b": {
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "key": [
+    1,
+    90,
+    0,
+    2,
+    4,
+    0,
+    0
+   ],
+   "reference_id": 6961,
+   "theorem": "PtLaw.Data.Circ.repealed_848a2a8a6b"
+  },
+  "8904c51fbd": {
+   "file": "verification/PtLaw/Data/Civa.lean",
+   "key": [
+    1,
+    67,
+    0,
+    1,
+    3,
+    0,
+    0
+   ],
+   "reference_id": 1311,
+   "theorem": "PtLaw.Data.Civa.repealed_8904c51fbd"
+  },
+  "8bd43ffcb1": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    71,
+    0,
+    12,
+    2,
+    0,
+    0
+   ],
+   "reference_id": 12264,
+   "theorem": "PtLaw.Data.Cirs.absent_8bd43ffcb1"
+  },
+  "9ce9dc86b4": {
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "key": [
+    1,
+    86,
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 6889,
+   "theorem": "PtLaw.Data.Circ.repealed_9ce9dc86b4"
+  },
+  "9ed284142f": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    463,
+    0,
+    2,
+    5,
+    0,
+    0
+   ],
+   "reference_id": 10611,
+   "theorem": "PtLaw.Data.Ct.absent_9ed284142f"
+  },
+  "a0d9c3bac2": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    5,
+    0,
+    7,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 11651,
+   "theorem": "PtLaw.Data.Cirs.repealed_a0d9c3bac2"
+  },
+  "bf3e00b0f3": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    10,
+    0,
+    6,
+    3,
+    0,
+    0
+   ],
+   "reference_id": 12515,
+   "theorem": "PtLaw.Data.Cirs.repealed_bf3e00b0f3"
+  },
+  "c9def3d678": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    60,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "reference_id": 11861,
+   "theorem": "PtLaw.Data.Cirs.absent_c9def3d678"
+  },
+  "d1009dbe49": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    81,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12628,
+   "theorem": "PtLaw.Data.Cirs.repealed_d1009dbe49"
+  },
+  "dd16fc25a1": {
+   "file": "verification/PtLaw/Data/Cpp.lean",
+   "key": [
+    1,
+    481,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 5095,
+   "theorem": "PtLaw.Data.Cpp.repealed_dd16fc25a1"
+  },
+  "debfa12fc4": {
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "key": [
+    1,
+    106,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 7286,
+   "theorem": "PtLaw.Data.Circ.repealed_debfa12fc4"
+  },
+  "e27f3b59f9": {
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "key": [
+    1,
+    90,
+    0,
+    1,
+    3,
+    0,
+    0
+   ],
+   "reference_id": 6963,
+   "theorem": "PtLaw.Data.Circ.repealed_e27f3b59f9"
+  },
+  "e38f4094f6": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    264,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 10009,
+   "theorem": "PtLaw.Data.Ct.suspended_e38f4094f6"
+  },
+  "f7d695ec87": {
+   "file": "verification/PtLaw/Data/Civa.lean",
+   "key": [
+    1,
+    65,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 1416,
+   "theorem": "PtLaw.Data.Civa.repealed_f7d695ec87"
+  },
+  "ff76cf04cd": {
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "key": [
+    1,
+    79,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 12652,
+   "theorem": "PtLaw.Data.Cirs.repealed_ff76cf04cd"
+  }
+ },
+ "instruments": {
+  "cc": {
+   "exceptions": 1,
+   "file": "verification/PtLaw/Data/Cc.lean",
+   "id": "pt/dec-lei/47344/1966",
+   "namespace": "PtLaw.Data.Cc",
+   "provisions": 6455,
+   "references": 1052,
+   "sources": 882,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_179b0e8a3d"
+   ]
+  },
+  "circ": {
+   "exceptions": 5,
+   "file": "verification/PtLaw/Data/Circ.lean",
+   "id": "pt/lei/2/2014",
+   "namespace": "PtLaw.Data.Circ",
+   "provisions": 1809,
+   "references": 1117,
+   "sources": 773,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_9ce9dc86b4",
+    "repealed_848a2a8a6b",
+    "repealed_e27f3b59f9",
+    "repealed_debfa12fc4",
+    "absent_4dac235a80"
+   ]
+  },
+  "cirs": {
+   "exceptions": 11,
+   "file": "verification/PtLaw/Data/Cirs.lean",
+   "id": "pt/lei/82-e/2014",
+   "namespace": "PtLaw.Data.Cirs",
+   "provisions": 1716,
+   "references": 1087,
+   "sources": 779,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_a0d9c3bac2",
+    "absent_1052728494",
+    "absent_c9def3d678",
+    "repealed_1da97549cd",
+    "repealed_5694c3d251",
+    "absent_8bd43ffcb1",
+    "repealed_0062c1fd4d",
+    "repealed_494664459c",
+    "repealed_bf3e00b0f3",
+    "repealed_d1009dbe49",
+    "repealed_ff76cf04cd"
+   ]
+  },
+  "civa": {
+   "exceptions": 2,
+   "file": "verification/PtLaw/Data/Civa.lean",
+   "id": "pt/dec-lei/102/2008",
+   "namespace": "PtLaw.Data.Civa",
+   "provisions": 1423,
+   "references": 899,
+   "sources": 661,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_8904c51fbd",
+    "repealed_f7d695ec87"
+   ]
+  },
+  "cp": {
+   "exceptions": 0,
+   "file": "verification/PtLaw/Data/Cp.lean",
+   "id": "pt/dec-lei/48/1995",
+   "namespace": "PtLaw.Data.Cp",
+   "provisions": 2178,
+   "references": 905,
+   "sources": 555,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve"
+   ]
+  },
+  "cpc": {
+   "exceptions": 3,
+   "file": "verification/PtLaw/Data/Cpc.lean",
+   "id": "pt/lei/41/2013",
+   "namespace": "PtLaw.Data.Cpc",
+   "provisions": 4924,
+   "references": 1436,
+   "sources": 1102,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_234249c1d0",
+    "repealed_43b8a3639f",
+    "absent_51a6997ab0"
+   ]
+  },
+  "cpp": {
+   "exceptions": 2,
+   "file": "verification/PtLaw/Data/Cpp.lean",
+   "id": "pt/dec-lei/78/1987",
+   "namespace": "PtLaw.Data.Cpp",
+   "provisions": 3181,
+   "references": 1104,
+   "sources": 844,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "repealed_2ac533e518",
+    "repealed_dd16fc25a1"
+   ]
+  },
+  "crp": {
+   "exceptions": 0,
+   "file": "verification/PtLaw/Data/Crp.lean",
+   "id": "pt/decreto-aprovacao-constituicao/1976-34520775",
+   "namespace": "PtLaw.Data.Crp",
+   "provisions": 1514,
+   "references": 197,
+   "sources": 109,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve"
+   ]
+  },
+  "ct": {
+   "exceptions": 5,
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "id": "pt/lei/7/2009",
+   "namespace": "PtLaw.Data.Ct",
+   "provisions": 4005,
+   "references": 1671,
+   "sources": 1207,
+   "theorems": [
+    "tree_wf",
+    "keys_unique",
+    "tree_closed",
+    "parents_exist",
+    "sources_checked",
+    "sources_exist",
+    "exceptions_eq",
+    "refs_resolve",
+    "suspended_0a35a8ede2",
+    "suspended_e38f4094f6",
+    "suspended_4127492d2f",
+    "absent_77c758b3d2",
+    "absent_9ed284142f"
+   ]
+  }
+ },
+ "not_encoded": [
+  {
+   "reason": "the target has no key (relative form without an antecedent)",
+   "reference_id": 6440,
+   "status": "target_missing",
+   "uid": "e8237bdedc"
+  }
+ ],
+ "provisions_not_encoded": 1262,
+ "toolchain": "leanprover/lean4:v4.36.0"
+}

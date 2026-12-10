@@ -1,0 +1,2974 @@
+{
+ "schema": "ptlaw-report/1",
+ "snapshot": "2026-12-10",
+ "source": "Diário da República Eletrónico (diariodarepublica.pt), Legislação Consolidada",
+ "counts": {
+  "instruments": 9,
+  "provisions": 28467,
+  "articles": 6065,
+  "references": 12812,
+  "resolved": 9442,
+  "resolved_to_a_repealed_or_suspended_provision": 19,
+  "target_missing": 8,
+  "ambiguous": 800,
+  "unresolved": 2480,
+  "historical": 63,
+  "by_status": {
+   "resolved": 9442,
+   "unsupported": 2138,
+   "ambiguous": 800,
+   "external_named": 235,
+   "not_ingested": 88,
+   "historical": 63,
+   "resolved_revoked": 19,
+   "eu": 18,
+   "target_missing": 8,
+   "unverifiable_structure": 1
+  },
+  "findings_by_classification": {
+   "unsupported_pattern": 2138,
+   "ambiguous_reference": 800,
+   "external_reference": 253,
+   "missing_source_data": 89,
+   "valid_historical_reference": 63,
+   "verified_structural_defect": 20,
+   "potential_defect": 7
+  },
+  "data_anomalies": {
+   "identifier_format": 154,
+   "status_text_conflict": 31,
+   "entry_into_force_before_version": 14,
+   "structure_anomaly": 11,
+   "not_yet_in_force": 9,
+   "duplicate_unit": 1,
+   "malformed_eli": 1,
+   "unparsed_amendment_note": 1,
+   "unreadable_article_label": 1
+  },
+  "defect_candidates": 27,
+  "verified_structural_defects": 20,
+  "mechanically_verified_findings": 26,
+  "resolved_references_whose_target_article_changed_after_the_citing_article": 1563
+ },
+ "coverage": {
+  "consolidated_diplomas_listed_by_dre": 6120,
+  "catalog_headers_fetched": 2260,
+  "instruments_ingested": 9,
+  "instruments": [
+   {
+    "slug": "cc",
+    "id": "pt/dec-lei/47344/1966",
+    "name": "Código Civil - CC",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+    "last_consolidated": "2026-06-23",
+    "content_hash": "60294ebc92e0707ea3bef9b5bd6e70fd73f96466cccc25ada4378da8affa56d4",
+    "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
+    "provisions": 6945,
+    "articles": 2405,
+    "articles_in_force": 2361,
+    "references": 1181,
+    "resolved": 1005,
+    "lean": {
+     "namespace": "PtLaw.Data.Cc",
+     "provisions_encoded": 6455,
+     "references_checked": 1052,
+     "theorems": 9
+    }
+   },
+   {
+    "slug": "circ",
+    "id": "pt/lei/2/2014",
+    "name": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+    "last_consolidated": "2025-12-30",
+    "content_hash": "6df8f7c4c443a7df890acad365352c6e6ff4363e5fe06dca3087a1add231ec52",
+    "raw_sha256": "3581a448c8c5dcf3d5870e8ec9324e79afb6ecf9ecd015ab4759efe7b0478609",
+    "provisions": 1855,
+    "articles": 186,
+    "articles_in_force": 175,
+    "references": 1931,
+    "resolved": 1082,
+    "lean": {
+     "namespace": "PtLaw.Data.Circ",
+     "provisions_encoded": 1809,
+     "references_checked": 1117,
+     "theorems": 13
+    }
+   },
+   {
+    "slug": "cirs",
+    "id": "pt/lei/82-e/2014",
+    "name": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+    "last_consolidated": "2026-11-16",
+    "content_hash": "aec914969966d204bda6ca142727120c6deb5d03a41608312db9b094b23cc7bf",
+    "raw_sha256": "a685aa6691c1ad7053ecc023550030184511fb3145263a42cd4999ae5eab203a",
+    "provisions": 1749,
+    "articles": 215,
+    "articles_in_force": 191,
+    "references": 1973,
+    "resolved": 1113,
+    "lean": {
+     "namespace": "PtLaw.Data.Cirs",
+     "provisions_encoded": 1716,
+     "references_checked": 1087,
+     "theorems": 19
+    }
+   },
+   {
+    "slug": "civa",
+    "id": "pt/dec-lei/102/2008",
+    "name": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "last_consolidated": "2026-11-05",
+    "content_hash": "cc2256c130ec59ddc233564eaf15e13fc2f3f679d5e7d99ba78caa1145b66ed4",
+    "raw_sha256": "259514e197037940a0a132415089e24230285ec91a72343a7297a7861b7104df",
+    "provisions": 1471,
+    "articles": 167,
+    "articles_in_force": 167,
+    "references": 1697,
+    "resolved": 897,
+    "lean": {
+     "namespace": "PtLaw.Data.Civa",
+     "provisions_encoded": 1423,
+     "references_checked": 899,
+     "theorems": 10
+    }
+   },
+   {
+    "slug": "cp",
+    "id": "pt/dec-lei/48/1995",
+    "name": "Código Penal - CP",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34437675",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-1995-185720",
+    "last_consolidated": "2026-08-19",
+    "content_hash": "e0dc08b4baf2b823f4e405794fb1c11a4f160207d868b63e3773a0dbfac0269f",
+    "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
+    "provisions": 2281,
+    "articles": 445,
+    "articles_in_force": 436,
+    "references": 1012,
+    "resolved": 880,
+    "lean": {
+     "namespace": "PtLaw.Data.Cp",
+     "provisions_encoded": 2178,
+     "references_checked": 905,
+     "theorems": 8
+    }
+   },
+   {
+    "slug": "cpc",
+    "id": "pt/lei/41/2013",
+    "name": "Código de Processo Civil - CPC",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406",
+    "last_consolidated": "2026-12-09",
+    "content_hash": "133a5755825ba425e36c8c1bbe5008da1d278743f14424722a8b181297515847",
+    "raw_sha256": "a2f180d6db3c2752aa32b6a69f27997291a7970d6aa8a3d05866b8e692e77aa6",
+    "provisions": 5145,
+    "articles": 1155,
+    "articles_in_force": 1150,
+    "references": 1615,
+    "resolved": 1468,
+    "lean": {
+     "namespace": "PtLaw.Data.Cpc",
+     "provisions_encoded": 4924,
+     "references_checked": 1436,
+     "theorems": 11
+    }
+   },
+   {
+    "slug": "cpp",
+    "id": "pt/dec-lei/78/1987",
+    "name": "Código de Processo Penal - CPP",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562",
+    "last_consolidated": "2026-08-06",
+    "content_hash": "4559ef34956eca1570218a88acfa46a57a9c4ce2d463719deda0b14aacc374dd",
+    "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
+    "provisions": 3299,
+    "articles": 581,
+    "articles_in_force": 569,
+    "references": 1270,
+    "resolved": 1130,
+    "lean": {
+     "namespace": "PtLaw.Data.Cpp",
+     "provisions_encoded": 3181,
+     "references_checked": 1104,
+     "theorems": 10
+    }
+   },
+   {
+    "slug": "crp",
+    "id": "pt/decreto-aprovacao-constituicao/1976-34520775",
+    "name": "Constituição da República Portuguesa - CRP",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-aprovacao-constituicao/1976-34520775",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-aprovacao-constituicao/1976-502635",
+    "last_consolidated": "2005-08-12",
+    "content_hash": "878ebe2f49f99b78b0274975a8e62a11b74c1295d2547b5dac7bf8a22dca95a8",
+    "raw_sha256": "3cab18d32b7e5f1753b6e89d8f2357ec7be6b118d7f1e2555e8ffeaebfeea10e",
+    "provisions": 1565,
+    "articles": 296,
+    "articles_in_force": 296,
+    "references": 217,
+    "resolved": 196,
+    "lean": {
+     "namespace": "PtLaw.Data.Crp",
+     "provisions_encoded": 1514,
+     "references_checked": 197,
+     "theorems": 8
+    }
+   },
+   {
+    "slug": "ct",
+    "id": "pt/lei/7/2009",
+    "name": "Código do Trabalho - CT",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475",
+    "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+    "last_consolidated": "2025-03-27",
+    "content_hash": "c3728d7ded3845eedc6cd619eb3e2a7baacd1f72f733dade2188b052e9c6150e",
+    "raw_sha256": "d78c9bb6b8ede5f0ad559bd8997fd6baf9ad302b4d9efc01156409bf69fe3fc2",
+    "provisions": 4157,
+    "articles": 615,
+    "articles_in_force": 611,
+    "references": 1916,
+    "resolved": 1671,
+    "lean": {
+     "namespace": "PtLaw.Data.Ct",
+     "provisions_encoded": 4005,
+     "references_checked": 1671,
+     "theorems": 13
+    }
+   }
+  ]
+ },
+ "lean": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build_and_audit_passed": true,
+  "theorems_audited": 110,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "provisions_encoded": 27205,
+  "provisions_not_encoded": 1262,
+  "references_not_encodable": [
+   {
+    "reason": "the target has no key (relative form without an antecedent)",
+    "reference_id": 6440,
+    "status": "target_missing",
+    "uid": "e8237bdedc"
+   }
+  ],
+  "manifest_sha256": "a6374b9bd01263035b72041ca300b18b0bb8f2714703db3b0c4c9e6d06e41478"
+ },
+ "review": {
+  "file": "datasets/reviews/2026-12-10.json",
+  "findings_reviewed": 27,
+  "verdicts": {
+   "uncertain": 6,
+   "confirmed": 21
+  },
+  "reviewers": [
+   "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer"
+  ],
+  "resolved_sample": {
+   "selection": "the 40 references with status \"resolved\" and the smallest sha256(\"sample-1|\" + uid)",
+   "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+   "date": "2026-12-10",
+   "checked": 40,
+   "correct": 40,
+   "incorrect": 0,
+   "notes": {
+    "8040766315": "correct but coarser than written: 'artigos 814.º, 829.º, 830.º, 831.º e 832.º, alínea g)' resolves to artigo 832.º, not to its alínea g)"
+   }
+  }
+ },
+ "graph": {
+  "articles_with_outgoing_references": 2006,
+  "article_to_article_edges": 4016,
+  "mutual_pairs": 90,
+  "mutual_pairs_sample": [
+   [
+    "pt/dec-lei/102/2008#b1/art-12",
+    "pt/dec-lei/102/2008#b1/art-24"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-14",
+    "pt/dec-lei/102/2008#b1/art-15"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-2",
+    "pt/dec-lei/102/2008#b1/art-6"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-22",
+    "pt/dec-lei/102/2008#b1/art-41"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-22",
+    "pt/dec-lei/102/2008#b1/art-78"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-27",
+    "pt/dec-lei/102/2008#b1/art-41"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-29",
+    "pt/dec-lei/102/2008#b1/art-36"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-29",
+    "pt/dec-lei/102/2008#b1/art-41"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-78-A",
+    "pt/dec-lei/102/2008#b1/art-78-D"
+   ],
+   [
+    "pt/dec-lei/102/2008#b1/art-78-B",
+    "pt/dec-lei/102/2008#b1/art-78-C"
+   ]
+  ],
+  "strongly_connected_components": 55,
+  "largest_component_size": 92,
+  "largest_component_sample": [
+   "pt/dec-lei/102/2008#b1/art-12",
+   "pt/dec-lei/102/2008#b1/art-13",
+   "pt/dec-lei/102/2008#b1/art-14",
+   "pt/dec-lei/102/2008#b1/art-15",
+   "pt/dec-lei/102/2008#b1/art-16",
+   "pt/dec-lei/102/2008#b1/art-17",
+   "pt/dec-lei/102/2008#b1/art-19",
+   "pt/dec-lei/102/2008#b1/art-2",
+   "pt/dec-lei/102/2008#b1/art-20",
+   "pt/dec-lei/102/2008#b1/art-21",
+   "pt/dec-lei/102/2008#b1/art-22",
+   "pt/dec-lei/102/2008#b1/art-23"
+  ],
+  "articles_citing_themselves_by_number": 0
+ },
+ "defects": [
+  {
+   "rank": 1,
+   "id": "F-1052728494",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2020-03-31",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo I > Secção I > Artigo 10.º-A > n.º 6",
+    "provision": "pt/lei/82-e/2014#b1/art-10-A/n-6",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "alínea b) do n.º 1 do artigo 60.º",
+   "context": "6 - O sujeito passivo que tiver exercido a opção pela modalidade de pagamento do imposto prevista na alínea b) do n.º 3 deve enviar, anualmente, por transmissão eletrónica de dados, no prazo fixado na ⟦alínea b) do n.º 1 do artigo 60.º⟧, a declaração de modelo oficial referida no número anterior e, sendo devido, efetuar o pagamento do imposto dentro do mesmo prazo, acrescido dos juros vencidos",
+   "expected_target": {
+    "alinea": "b",
+    "artigo": "60",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "alínea b) of n.º 1 not found in artigo 60",
+    "status": "target_missing",
+    "target": "pt/lei/82-e/2014#b1/art-60",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo II > Secção X > Artigo 60.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2020-03-31",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2022-06-27"
+   },
+   "explanation": "Artigo 10.º-A, n.º 6 cites \"alínea b) do n.º 1 do artigo 60.º\", but alínea b) of n.º 1 not found in artigo 60.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.absent_1052728494"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2016-75069302",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+     "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-1052728494",
+    "note": "CIRS art. 10.º-A n.º 6 cites 'alínea b) do n.º 1 do artigo 60.º'. Printed so in the Código do IRS as republished by Lei n.º 82-E/2014; Decreto-Lei n.º 41/2016 prints the número as unchanged. Art. 60.º n.º 1 lost its alíneas when Lei n.º 42/2016 (art. 190.º) set a single filing period.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Decreto-Lei n.º 41/2016 - Diário da República n.º 146/2016, Série I de 2016-08-01",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2016-75069302",
+      "printed": [
+       "6 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 71/2018 - Diário da República n.º 251/2018, Série I de 2018-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+      "pdf": "https://files.diariodarepublica.pt/1s/2018/12/25100/0603906260.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "É revogado o n.º 7 do artigo 60.º do EBF."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 2,
+   "id": "F-4dac235a80",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2024-12-31",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo III > Artigo 73.º > n.º 7",
+    "provision": "pt/lei/82-e/2014#b1/art-73/n-7",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "alínea f) do n.º 1 do artigo 42.º do Código do IRC",
+   "context": "…clientes, escrituradas a qualquer título, exceto na parte em que haja lugar a tributação em sede de IRS na esfera do respetivo beneficiário, bem como os encargos da mesma natureza, que não sejam dedutíveis nos termos da ⟦alínea f) do n.º 1 do artigo 42.º do Código do IRC⟧, suportados por sujeitos passivos que apresentem prejuízo fiscal no exercício a que os mesmos respeitam.",
+   "expected_target": {
+    "alinea": "f",
+    "artigo": "42",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": "Código do IRC",
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "named_instrument",
+    "note": "alínea f) of n.º 1 not found in artigo 42",
+    "status": "target_missing",
+    "target": "pt/lei/2/2014#b1/art-42",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Secção II > Subsecção V > Artigo 42.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2024-12-31",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2014-01-16"
+   },
+   "explanation": "Artigo 73.º, n.º 7 cites \"alínea f) do n.º 1 do artigo 42.º do Código do IRC\", but alínea f) of n.º 1 not found in artigo 42.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Circ.absent_4dac235a80"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/45-a-2024-901667918",
+     "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-4dac235a80",
+    "note": "CIRS art. 73.º n.º 7 cites 'alínea f) do n.º 1 do artigo 42.º do Código do IRC'. Printed so in the republication by Lei n.º 82-E/2014; Lei n.º 42/2016 and Lei n.º 45-A/2024 print the número as unchanged. Art. 42.º of the Código do IRC as republished by Lei n.º 2/2014 ('Reconstituição de jazidas') has only alíneas a) and b) in its n.º 1, on another subject. The rule on non-deductible expenses that the sentence describes moved elsewhere in the IRC code when it was renumbered; which provision is now meant is a legal question.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 45-A/2024 - Diário da República n.º 253/2024, Suplemento, Série I de 2024-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/45-a-2024-901667918",
+      "printed": [
+       "7 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 42/2016 - Diário da República n.º 248/2016, Série I de 2016-12-28",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672",
+      "printed": [
+       "7 - ..."
+      ]
+     }
+    ],
+    "target": []
+   }
+  },
+  {
+   "rank": 3,
+   "id": "F-51a6997ab0",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2019-09-13",
+    "instrument": "Código de Processo Civil - CPC",
+    "path": "Diploma > Anexo > Livro V > Título XVI > Capítulo II > Secção I > Artigo 1102.º > n.º 1 > alínea c)",
+    "provision": "pt/lei/41/2013#b1/art-1102/n-1/al-c",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "quote": "alínea e) do n.º 2",
+   "context": "c) Apresentar o compromisso de honra do fiel exercício das suas funções nos termos da ⟦alínea e) do n.º 2⟧ e do n.º 3 do artigo 1097.º",
+   "expected_target": {
+    "alinea": "e",
+    "artigo": "1097",
+    "body": 1,
+    "instrument": "pt/lei/41/2013",
+    "instrument_as_written": null,
+    "numero": "2",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "shared_head",
+    "note": "alínea e) of n.º 2 not found in artigo 1097; nor in artigo 1102, the only other reading",
+    "status": "target_missing",
+    "target": "pt/lei/41/2013#b1/art-1097",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro V > Título XVI > Capítulo II > Secção I > Artigo 1097.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2019-09-13",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2019-09-13"
+   },
+   "explanation": "Artigo 1102.º, alínea c) cites \"alínea e) do n.º 2\", but alínea e) of n.º 2 not found in artigo 1097; nor in artigo 1102, the only other reading.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cpc.absent_51a6997ab0"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/117-2019-124680589"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-51a6997ab0",
+    "note": "Código de Processo Civil art. 1102.º n.º 1 c) cites 'alínea e) do n.º 2 e do n.º 3 do artigo 1097.º'. Printed so in Lei n.º 117/2019 and not amended since. Art. 1097.º n.º 2 has alíneas a) to c); the compromisso de honra is alínea e) of n.º 3. Art. 1102.º n.º 2, the only other reading, has no alíneas either.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 117/2019 - Diário da República n.º 176/2019, Série I de 2019-09-13",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/117-2019-124680589",
+     "pdf": "https://files.diariodarepublica.pt/1s/2019/09/17600/0003600065.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": []
+   }
+  },
+  {
+   "rank": 4,
+   "id": "F-77c758b3d2",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2023-04-03",
+    "instrument": "Código do Trabalho - CT",
+    "path": "Diploma > Anexo > Livro I > Título II > Capítulo V > Secção I > Artigo 285.º > n.º 14",
+    "provision": "pt/lei/7/2009#b1/art-285/n-14",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "quote": "alínea m) do n.º 1 do artigo 3.º",
+   "context": "14 - Aos trabalhadores das empresas ou estabelecimentos transmitidos ao abrigo do presente artigo aplica-se o disposto na ⟦alínea m) do n.º 1 do artigo 3.º⟧ e no artigo 498.º",
+   "expected_target": {
+    "alinea": "m",
+    "artigo": "3",
+    "body": 1,
+    "instrument": "pt/lei/7/2009",
+    "instrument_as_written": null,
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "alínea m) of n.º 1 not found in artigo 3",
+    "status": "target_missing",
+    "target": "pt/lei/7/2009#b1/art-3",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro I > Título I > Capítulo I > Artigo 3.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2023-04-03",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2023-04-03"
+   },
+   "explanation": "Artigo 285.º, n.º 14 cites \"alínea m) do n.º 1 do artigo 3.º\", but alínea m) of n.º 1 not found in artigo 3.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Ct.absent_77c758b3d2"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863",
+     "https://diariodarepublica.pt/dr/detalhe/lei/18-2021-161091058",
+     "https://diariodarepublica.pt/dr/detalhe/lei/83-2021-175397114",
+     "https://diariodarepublica.pt/dr/detalhe/lei/93-2019-124417106",
+     "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-77c758b3d2",
+    "note": "Código do Trabalho art. 285.º n.º 14 cites 'alínea m) do n.º 1 do artigo 3.º'. Printed so in Lei n.º 18/2021; Lei n.º 13/2023 prints the número as unchanged. Art. 3.º n.º 1 has no alíneas; the list with an alínea m) is in n.º 3.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 18/2021 - Diário da República n.º 68/2021, Série I de 2021-04-08",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/18-2021-161091058",
+     "pdf": "https://files.diariodarepublica.pt/1s/2021/04/06800/0000200003.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 13/2023 - Diário da República n.º 66/2023, Série I de 2023-04-03",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863",
+      "printed": [
+       "14 - [...]"
+      ]
+     }
+    ],
+    "target": []
+   }
+  },
+  {
+   "rank": 5,
+   "id": "F-8bd43ffcb1",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2025-12-30",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 18 > alínea a)",
+    "provision": "pt/lei/82-e/2014#b1/art-72/n-18/al-a",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "alínea b) do n.º 12 do artigo anterior",
+   "context": "…io ou região sujeitos a um regime fiscal claramente mais favorável, constante de lista aprovada por portaria do membro do Governo responsável pela área das finanças, quando não sujeitos a retenção na fonte nos termos da ⟦alínea b) do n.º 12 do artigo anterior⟧;",
+   "expected_target": {
+    "alinea": "b",
+    "artigo": "71",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "12",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "relative",
+    "note": "alínea b) of n.º 12 not found in artigo 71",
+    "status": "target_missing",
+    "target": "pt/lei/82-e/2014#b1/art-71",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Artigo 71.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-12-30",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2024-12-31"
+   },
+   "explanation": "Artigo 72.º, alínea a) cites \"alínea b) do n.º 12 do artigo anterior\", but alínea b) of n.º 12 not found in artigo 71.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.absent_8bd43ffcb1"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+     "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+     "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+     "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/45-a-2024-901667918",
+     "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-8bd43ffcb1",
+    "note": "CIRS art. 72.º n.º 18 a) cites 'alínea b) do n.º 12 do artigo anterior'. The sentence was n.º 12 a) in the republication by Lei n.º 82-E/2014 and has only been renumbered since (Lei n.º 2/2020: '18 - (Anterior n.º 17.)'; Lei n.º 12/2022: 'a) [Anterior alínea a) do n.º 17.]'). In 2014, art. 71.º n.º 12 was the 35 % withholding rule with alíneas a) to c); Lei n.º 71/2018 moved it to n.º 16 and Lei n.º 24-D/2022 to n.º 17. Today's art. 71.º n.º 12 has no alíneas.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "printed": [
+       "18 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "printed": [
+       "18 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 21/2023 - Diário da República n.º 101/2023, Série I de 2023-05-25",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+      "printed": [
+       "18 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 24-D/2022 - Diário da República n.º 251/2022, 2º Suplemento, Série I de 2022-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+      "printed": [
+       "18 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "printed": [
+       "18 - (Anterior proémio do n.º 17.)"
+      ]
+     },
+     {
+      "act": "Lei n.º 2/2020 - Diário da República n.º 64/2020, Série I de 2020-03-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+      "printed": [
+       "18 - (Anterior n.º 17.)"
+      ]
+     },
+     {
+      "act": "Lei n.º 119/2019 - Diário da República n.º 179/2019, Série I de 2019-09-18",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094",
+      "printed": [
+       "18 - Sempre que os contratos de arrendamento previstos nos n.os 2, 3, 4 e 5 cessem os seus efeitos antes de decorridos os prazos de duração dos mesmos ou das suas renovações, por motivo imputável ao s"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 6,
+   "id": "F-9ed284142f",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2009-02-12",
+    "instrument": "Código do Trabalho - CT",
+    "path": "Diploma > Anexo > Livro I > Título III > Subtítulo I > Capítulo I > Secção III > Subsecção IV > Artigo 463.º > n.º 3",
+    "provision": "pt/lei/7/2009#b1/art-463/n-3",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "quote": "alínea e) do número anterior",
+   "context": "3 - O resultado apurado nos termos da ⟦alínea e) do número anterior⟧ é arredondado para a unidade imediatamente superior.",
+   "expected_target": {
+    "alinea": "e",
+    "artigo": "463",
+    "body": 1,
+    "instrument": "pt/lei/7/2009",
+    "instrument_as_written": null,
+    "numero": "2",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "relative",
+    "note": "alínea e) of n.º 2 not found in artigo 463",
+    "status": "target_missing",
+    "target": "pt/lei/7/2009#b1/art-463",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro I > Título III > Subtítulo I > Capítulo I > Secção III > Subsecção IV > Artigo 463.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2009-02-12",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2009-02-12"
+   },
+   "explanation": "Artigo 463.º, n.º 3 cites \"alínea e) do número anterior\", but alínea e) of n.º 2 not found in artigo 463.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Ct.absent_9ed284142f"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-9ed284142f",
+    "note": "Código do Trabalho art. 463.º n.º 3 cites 'alínea e) do número anterior'. Printed so in Lei n.º 7/2009 and never amended. N.º 2 has no alíneas; alínea e) is in n.º 1 (n.º 2 itself says 'alínea e) do número anterior' correctly).",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Trabalho - CT as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+     "pdf": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": []
+   }
+  },
+  {
+   "rank": 7,
+   "id": "F-c9def3d678",
+   "classification": "verified_structural_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2014-12-31",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo I > Secção II > Artigo 17.º-A > n.º 6",
+    "provision": "pt/lei/82-e/2014#b1/art-17-A/n-6",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "alínea a) do n.º 1 do artigo 60.º",
+   "context": "6 - A opção referida nos números anteriores deve ser efetuada na declaração a que se refere o n.º 1 do artigo 57.º, a entregar nos prazos previstos na ⟦alínea a) do n.º 1 do artigo 60.º⟧, acompanhada dos documentos que comprovem as condições de que depende a aplicação deste regime.",
+   "expected_target": {
+    "alinea": "a",
+    "artigo": "60",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "alínea a) of n.º 1 not found in artigo 60",
+    "status": "target_missing",
+    "target": "pt/lei/82-e/2014#b1/art-60",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo II > Secção X > Artigo 60.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2014-12-31",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2022-06-27"
+   },
+   "explanation": "Artigo 17.º-A, n.º 6 cites \"alínea a) do n.º 1 do artigo 60.º\", but alínea a) of n.º 1 not found in artigo 60.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.absent_c9def3d678"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+     "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-c9def3d678",
+    "note": "CIRS art. 17.º-A n.º 6 cites 'alínea a) do n.º 1 do artigo 60.º'. Same cause as art. 10.º-A n.º 6: art. 60.º n.º 1 has had no alíneas since Lei n.º 42/2016.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 71/2018 - Diário da República n.º 251/2018, Série I de 2018-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+      "pdf": "https://files.diariodarepublica.pt/1s/2018/12/25100/0603906260.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "É revogado o n.º 7 do artigo 60.º do EBF."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 8,
+   "id": "F-179b0e8a3d",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "1994-09-08",
+    "instrument": "Código Civil - CC",
+    "path": "Diploma > Anexo > Livro IV > Título III > Capítulo II > Secção III > Subsecção II > Divisão II > Artigo 1937.º > alínea d)",
+    "provision": "pt/dec-lei/47344/1966#b1/art-1937/al-d",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "quote": "n.º 3 do artigo 2192.º",
+   "context": "…pessoa, quaisquer liberalidades, por acto entre vivos ou por morte, se tiverem sido feitas depois da sua designação e antes da aprovação das respectivas contas, sem prejuízo do disposto para as deixas testamentárias no ⟦n.º 3 do artigo 2192.º⟧",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "2192",
+    "body": 1,
+    "instrument": "pt/dec-lei/47344/1966",
+    "instrument_as_written": null,
+    "numero": "3",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/47344/1966#b1/art-2192/n-3",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro V > Título IV > Capítulo III > Artigo 2192.º > n.º 3",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "1994-09-08",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2018-08-14"
+   },
+   "explanation": "Artigo 1937.º, alínea d) cites \"n.º 3 do artigo 2192.º\"; the provision it points at (n.º 3) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cc.repealed_179b0e8a3d"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+     "https://diariodarepublica.pt/dr/detalhe/lei/49-2018-116043536",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/496-1977-300030"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-179b0e8a3d",
+    "note": "Código Civil art. 1937.º d) cites 'n.º 3 do artigo 2192.º'. Printed so in the Código Civil of 1966; Decreto-Lei n.º 227/94 prints alínea d) as unchanged. Lei n.º 49/2018 repealed art. 2192.º n.º 3 and moved its content to n.º 2; the same law changed the parallel citation in art. 2195.º b) to 'n.º 2 do artigo 2192.º' but left this one.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código Civil - CC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
+     "pdf": "https://files.diariodarepublica.pt/1s/1966/11/27400/18832086.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 49/2018 - Diário da República n.º 156/2018, Série I de 2018-08-14",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/49-2018-116043536",
+      "pdf": "https://files.diariodarepublica.pt/1s/2018/08/15600/0407204086.pdf",
+      "printed_as_repealed": [
+       "3 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "a) O n.º 3 do artigo 1769.º e o n.º 3 do artigo 2192.º, ambos do Código Civil;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 9,
+   "id": "F-2ac533e518",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2015-04-14",
+    "instrument": "Código de Processo Penal - CPP",
+    "path": "Diploma > CÓDIGO DE PROCESSO PENAL > Disposições preliminares e gerais > Parte II > Livro IX > Título I > Capítulo II > Artigo 412.º > n.º 4",
+    "provision": "pt/dec-lei/78/1987#b1/art-412/n-4",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075"
+   },
+   "quote": "n.º 3 do artigo 364.º",
+   "context": "4 - Quando as provas tenham sido gravadas, as especificações previstas nas alíneas b) e c) do número anterior fazem-se por referência ao consignado na ata, nos termos do disposto no ⟦n.º 3 do artigo 364.º⟧, devendo o recorrente indicar concretamente as passagens em que se funda a impugnação.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "364",
+    "body": 1,
+    "instrument": "pt/dec-lei/78/1987",
+    "instrument_as_written": null,
+    "numero": "3",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/78/1987#b1/art-364/n-3",
+    "nearest_existing_provision": {
+     "path": "Diploma > CÓDIGO DE PROCESSO PENAL > Disposições preliminares e gerais > Parte II > Livro VII > Título II > Capítulo IV > Artigo 364.º > n.º 3",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2015-04-14",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2021-12-21"
+   },
+   "explanation": "Artigo 412.º, n.º 4 cites \"n.º 3 do artigo 364.º\"; the provision it points at (n.º 3) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cpp.repealed_2ac533e518"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/27-2015-66970760",
+     "https://diariodarepublica.pt/dr/detalhe/lei/94-2021-176235804",
+     "https://diariodarepublica.pt/dr/detalhe/lei/20-2013-258493",
+     "https://diariodarepublica.pt/dr/detalhe/lei/48-2007-641082",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-2ac533e518",
+    "note": "Código de Processo Penal art. 412.º n.º 4 cites 'n.º 3 do artigo 364.º'. Printed so in Lei n.º 27/2015. Lei n.º 94/2021 repealed art. 364.º n.º 3 (repeal clause and 'art. 364.º ... 3 - (Revogado.)') without touching art. 412.º.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 27/2015 - Diário da República n.º 72/2015, Série I de 2015-04-14",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/27-2015-66970760",
+     "pdf": "https://files.diariodarepublica.pt/1s/2015/04/07200/0183801842.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 94/2021 - Diário da República n.º 245/2021, Série I de 2021-12-21",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/94-2021-176235804",
+      "pdf": "https://files.diariodarepublica.pt/1s/2021/12/24500/0000300049.pdf",
+      "printed_as_repealed": [
+       "3 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "c) O n.º 3 do artigo 313.º, o artigo 315.º, a alínea a) do n.º 4 do artigo 340.º, o n.º 3 do artigo 364.º e o n.º 2 do artigo 419.º do Código de Processo Penal, aprovado pelo Decreto-Lei n.º 78/87, de 17 de fevereiro."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 10,
+   "id": "F-43b8a3639f",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2024-11-07",
+    "instrument": "Código de Processo Civil - CPC",
+    "path": "Diploma > Anexo > Livro II > Título I > Capítulo II > Secção II > Subsecção IV > Divisão I > Artigo 249.º > n.º 7",
+    "provision": "pt/lei/41/2013#b1/art-249/n-7",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "quote": "número anterior",
+   "context": "…ra o efeito de a receber; nesse caso, ou no de a carta não ter sido entregue por ausência do destinatário, juntar-se-á ao processo o sobrescrito, presumindo-se a notificação feita no dia a que se refere a parte final do ⟦número anterior⟧.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "249",
+    "body": 1,
+    "instrument": "pt/lei/41/2013",
+    "instrument_as_written": null,
+    "numero": "6",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "relative",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/41/2013#b1/art-249/n-6",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro II > Título I > Capítulo II > Secção II > Subsecção IV > Divisão I > Artigo 249.º > n.º 6",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2024-11-07",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2024-11-07"
+   },
+   "explanation": "Artigo 249.º, n.º 7 cites \"número anterior\"; the provision it points at (n.º 6) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cpc.repealed_43b8a3639f"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/87-2024-895836368",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2019-123513819",
+     "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-43b8a3639f",
+    "note": "Código de Processo Civil art. 249.º n.º 7 says 'a parte final do número anterior'. The sentence was n.º 2 (Decreto-Lei n.º 97/2019) and pointed at n.º 1. Decreto-Lei n.º 87/2024 renumbered it ('7 - (Anterior n.º 2.)') and repealed n.º 6 in the same breath, so the número before it is now '6 - (Revogado.)'. The rule on the day of notification is in n.º 5.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Decreto-Lei n.º 97/2019 - Diário da República n.º 142/2019, Série I de 2019-07-26",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2019-123513819",
+     "pdf": "https://files.diariodarepublica.pt/1s/2019/07/14200/0000700025.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Decreto-Lei n.º 87/2024 - Diário da República n.º 216/2024, Série I de 2024-11-07",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/87-2024-895836368",
+      "printed": [
+       "7 - (Anterior n.º 2.)"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 87/2024 - Diário da República n.º 216/2024, Série I de 2024-11-07",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/87-2024-895836368",
+      "pdf": "https://files.diariodarepublica.pt/1s/2024/11/21600/0001500031.pdf",
+      "printed_as_repealed": [
+       "6 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "c) A alínea c) do n.º 7 do artigo 144.º, os n.os 4, 5 e 6 do artigo 219.º, os n.os 2, 3 e 4 do artigo 246.º, o n.º 7 do artigo 247.º e o n.º 6 do artigo 249.º do Código de Processo Civil, na sua redação atual;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 11,
+   "id": "F-9ce9dc86b4",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2022-12-30",
+    "instrument": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "path": "Diploma > Anexo > Capítulo III > Secção VII > Artigo 86.º-B > n.º 5",
+    "provision": "pt/lei/2/2014#b1/art-86-B/n-5",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "quote": "n.º 2",
+   "context": "5 - Os coeficientes previstos nas alíneas a) e c) do n.º 1 e o limite previsto no ⟦n.º 2⟧ são reduzidos em 50 % e 25 % no período de tributação do início da atividade e no período de tributação seguinte, respetivamente.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "86-B",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": null,
+    "numero": "2",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/2/2014#b1/art-86-B/n-2",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Secção VII > Artigo 86.º-B > n.º 2",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2022-12-30",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2022-12-30"
+   },
+   "explanation": "Artigo 86.º-B, n.º 5 cites \"n.º 2\"; the provision it points at (n.º 2) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Circ.repealed_9ce9dc86b4"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+     "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-9ce9dc86b4",
+    "note": "Código do IRC art. 86.º-B n.º 5 cites 'o limite previsto no n.º 2'. Printed so in the republication by Lei n.º 2/2014; four later acts print n.º 5 as unchanged. Lei n.º 71/2018 art. 265.º: 'É revogado o n.º 2 do artigo 86.º-B do Código do IRC.'",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/01/01100/0025300346.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 24-D/2022 - Diário da República n.º 251/2022, 2º Suplemento, Série I de 2022-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+      "printed": [
+       "5 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 2/2020 - Diário da República n.º 64/2020, Série I de 2020-03-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+      "printed": [
+       "5 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 42/2016 - Diário da República n.º 248/2016, Série I de 2016-12-28",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672",
+      "printed": [
+       "5 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 82-C/2014 - Diário da República n.º 252/2014, 2º Suplemento, Série I de 2014-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083",
+      "printed": [
+       "5 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 71/2018 - Diário da República n.º 251/2018, Série I de 2018-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+      "pdf": "https://files.diariodarepublica.pt/1s/2018/12/25100/0603906260.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "É revogado o n.º 2 do artigo 86.º-B do Código do IRC."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 12,
+   "id": "F-a0d9c3bac2",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2020-03-31",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo I > Secção I > Artigo 7.º > n.º 3 > alínea d)",
+    "provision": "pt/lei/82-e/2014#b1/art-7/n-3/al-d",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.º 7 do artigo 5.º",
+   "context": "d) Quanto ao ⟦n.º 7 do artigo 5.º⟧, ao apuramento do respetivo quantitativo.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "5",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "7",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-5/n-7",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo I > Secção I > Artigo 5.º > n.º 7",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2020-03-31",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2022-12-30"
+   },
+   "explanation": "Artigo 7.º, alínea d) cites \"n.º 7 do artigo 5.º\"; the provision it points at (n.º 7) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_a0d9c3bac2"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-a0d9c3bac2",
+    "note": "CIRS art. 7.º n.º 3 d) cites 'n.º 7 do artigo 5.º'. Lei n.º 82-E/2014 repealed art. 5.º n.º 7 and, in the same republication, prints both '7 - (Revogado.)' in art. 5.º and this citation in art. 7.º.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [
+       "7 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 13,
+   "id": "F-dd16fc25a1",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "1995-11-28",
+    "instrument": "Código de Processo Penal - CPP",
+    "path": "Diploma > CÓDIGO DE PROCESSO PENAL > Disposições preliminares e gerais > Parte II > Livro X > Título II > Capítulo I > Artigo 479.º > n.º 1 > alínea c)",
+    "provision": "pt/dec-lei/78/1987#b1/art-479/n-1/al-c",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075"
+   },
+   "quote": "artigo 481.º",
+   "context": "c) A prisão fixada em dias é contada considerando-se cada dia um período de vinte e quatro horas, sem prejuízo do que no ⟦artigo 481.º⟧ se dispõe quanto ao momento da libertação.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "481",
+    "body": 1,
+    "instrument": "pt/dec-lei/78/1987",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1987-34570075"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/78/1987#b1/art-481",
+    "nearest_existing_provision": {
+     "path": "Diploma > CÓDIGO DE PROCESSO PENAL > Disposições preliminares e gerais > Parte II > Livro X > Título II > Capítulo I > Artigo 481.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "1995-11-28",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2009-10-12"
+   },
+   "explanation": "Artigo 479.º, alínea c) cites \"artigo 481.º\"; the provision it points at (Artigo 481.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cpp.repealed_dd16fc25a1"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/317-1995-626590",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-dd16fc25a1",
+    "note": "Código de Processo Penal art. 479.º n.º 1 c) cites 'artigo 481.º'. Printed so in Decreto-Lei n.º 317/95. Lei n.º 115/2009 art. 8.º n.º 2 a) repealed 'os artigos 476.º, 480.º a 486.º, ...' of the code.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Decreto-Lei n.º 317/95 - Diário da República n.º 275/1995, Série I-A de 1995-11-28",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/317-1995-626590",
+     "pdf": "https://files.diariodarepublica.pt/1s/1995/11/275a00/73827392.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": []
+   }
+  },
+  {
+   "rank": 14,
+   "id": "F-debfa12fc4",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2014-01-16",
+    "instrument": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "path": "Diploma > Anexo > Capítulo VIII > Artigo 137.º > n.º 7",
+    "provision": "pt/lei/2/2014#b1/art-137/n-7",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "quote": "artigo 106.º",
+   "context": "…e erro imputável aos serviços, são liquidados juros indemnizatórios nos termos do artigo 43.º da Lei Geral Tributária. 7 - A faculdade referida no n.º 1 é igualmente aplicável ao pagamento especial por conta previsto no ⟦artigo 106.º⟧, nos termos e com os fundamentos estabelecidos no artigo 133.º do Código de Procedimento e de Processo Tributário.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "106",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/2/2014#b1/art-106",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo VI > Secção I > Artigo 106.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2014-01-16",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2022-06-27"
+   },
+   "explanation": "Artigo 137.º, n.º 7 cites \"artigo 106.º\"; the provision it points at (Artigo 106.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Circ.repealed_debfa12fc4"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094",
+     "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+     "https://diariodarepublica.pt/dr/detalhe/lei/42-2016-105637672"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-debfa12fc4",
+    "note": "Código do IRC art. 137.º n.º 7 cites 'pagamento especial por conta previsto no artigo 106.º'. Lei n.º 12/2022 art. 329.º repealed art. 106.º and expressly leaves it out of the rule that keeps the other repealed provisions in force ('com exceção do artigo 106.º'). Whether n.º 7 still matters for payments made before 2022 is a legal question.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/01/01100/0025300346.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "pdf": "https://files.diariodarepublica.pt/1s/2022/06/12200/0000200291.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) A subalínea 1) da alínea b) do n.º 1 e a alínea d) do n.º 2 do artigo 90.º, o artigo 93.º, o n.º 2 e as alíneas b) e c) do n.º 3 do artigo 102.º e o artigo 106.º do Código do IRC;"
+      ],
+      "transitional_clauses": [
+       "a) A revogação é aplicável a partir, inclusive, dos períodos de tributação que se iniciem em ou após 1 de janeiro de 2022;",
+       "b) As disposições revogadas, com exceção do artigo 106.º do Código do IRC, mantêm-se em vigor até à cessação da produção dos respetivos efeitos."
+      ]
+     },
+     {
+      "act": "Lei n.º 119/2019 - Diário da República n.º 179/2019, Série I de 2019-09-18",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094",
+      "pdf": "https://files.diariodarepublica.pt/1s/2019/09/17900/0000300027.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) Os n.os 4 e 5 do artigo 106.º do Código do IRC;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 15,
+   "id": "F-f7d695ec87",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2008-06-20",
+    "instrument": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+    "path": "Diploma > Anexo IV > Capítulo VI > Artigo 87.º > n.º 4",
+    "provision": "pt/dec-lei/102/2008#b1/art-87/n-4",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "quote": "alíneas a) do n.º 2 do artigo 65.º",
+   "context": "4 - Se for demonstrado, sem margem para dúvidas, que foram praticadas omissões ou inexactidões no registo e na declaração a que se referem, respectivamente, as ⟦alíneas a) do n.º 2 do artigo 65.º⟧ e c) do n.º 1 do artigo 67.º, procede-se à tributação do ano em causa com base nas operações que o sujeito passivo presumivelmente efectuou, sem ter em conta o",
+   "expected_target": {
+    "alinea": "a",
+    "artigo": "65",
+    "body": 1,
+    "instrument": "pt/dec-lei/102/2008",
+    "instrument_as_written": null,
+    "numero": "2",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "alínea a) of n.º 2 not found: n.º 2 is repealed",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/102/2008#b1/art-65/n-2",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo IV > Capítulo V > Secção IV > Subsecção III > Artigo 65.º > n.º 2",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2008-06-20",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2025-03-27"
+   },
+   "explanation": "Artigo 87.º, n.º 4 cites \"alíneas a) do n.º 2 do artigo 65.º\"; the provision it points at (n.º 2) is repealed (alínea a) of n.º 2 not found: n.º 2 is repealed).",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Civa.repealed_f7d695ec87"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-f7d695ec87",
+    "note": "Código do IVA art. 87.º n.º 4 cites 'alíneas a) do n.º 2 do artigo 65.º'. Printed so in the republication by Decreto-Lei n.º 102/2008. Decreto-Lei n.º 49/2025 repealed art. 65.º n.º 2 (repeal clause and '2 - (Revogado.)').",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 49/2025 - Diário da República n.º 61/2025, Série I de 2025-03-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926",
+      "pdf": "https://files.diariodarepublica.pt/1s/2025/03/06100/0003800062.pdf",
+      "printed_as_repealed": [
+       "2 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "b) A alínea e) do n.º 1, a alínea d) do n.º 3 e o n.º 10 do artigo 29.º, as alíneas d) e e) do n.º 1 e os n.os 3, 4 e 5 do artigo 50.º, o n.º 2 do artigo 65.º e a alínea c) do n.º 1, n.os 6 e 7 do artigo 67.º do Código do IVA;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 16,
+   "id": "F-ff76cf04cd",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2014-12-31",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo V > Artigo 102.º-A > n.º 1",
+    "provision": "pt/lei/82-e/2014#b1/art-102-A/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "artigo 79.º",
+   "context": "1 - Verificando-se, na liquidação anual de IRS, que foi retido ou pago por conta imposto superior ao devido, determinado em função do rendimento líquido total e das deduções à coleta previstas no ⟦artigo 79.º⟧, os sujeitos passivos têm direito a uma remuneração sobre a diferença, que corresponde a 72 % da taxa de referência EURIBOR a 12 meses, a 31 de dezembro do ano",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "79",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-79",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo IV > Artigo 79.º",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2014-12-31",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2023-12-29"
+   },
+   "explanation": "Artigo 102.º-A, n.º 1 cites \"artigo 79.º\"; the provision it points at (Artigo 79.º) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_ff76cf04cd"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-ff76cf04cd",
+    "note": "CIRS art. 102.º-A n.º 1 cites 'deduções à coleta previstas no artigo 79.º'. The republication by Lei n.º 82-E/2014 prints this citation and, in the same text, 'Artigo 79.º ... (Revogado.)'.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [
+       "(Revogado.)"
+      ],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 17,
+   "id": "F-234249c1d0",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2019-07-26",
+    "instrument": "Código de Processo Civil - CPC",
+    "path": "Diploma > Anexo > Livro II > Título I > Capítulo I > Secção II > Artigo 145.º > n.º 4 > alínea b)",
+    "provision": "pt/lei/41/2013#b1/art-145/n-4/al-b",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "quote": "alíneas a) a c) do n.º 7 do artigo anterior",
+   "context": "b) Quando o ato processual seja praticado por uma das formas previstas nas ⟦alíneas a) a c) do n.º 7 do artigo anterior⟧, através da junção do documento comprovativo do prévio pagamento ou da concessão do benefício do apoio judiciário.",
+   "expected_target": {
+    "alinea": "c",
+    "artigo": "144",
+    "body": 1,
+    "instrument": "pt/lei/41/2013",
+    "instrument_as_written": null,
+    "numero": "7",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "relative",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/41/2013#b1/art-144/n-7/al-c",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro II > Título I > Capítulo I > Secção II > Artigo 144.º > n.º 7 > alínea c)",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2019-07-26",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2024-11-07"
+   },
+   "explanation": "Artigo 145.º, alínea b) cites \"alíneas a) a c) do n.º 7 do artigo anterior\"; the provision it points at (alínea c)) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cpc.repealed_234249c1d0"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2019-123513819",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/87-2024-895836368",
+     "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-234249c1d0",
+    "note": "Código de Processo Civil art. 145.º n.º 4 b) cites 'alíneas a) a c) do n.º 7 do artigo anterior'. Printed so in Decreto-Lei n.º 97/2019. Decreto-Lei n.º 87/2024 repealed alínea c) of art. 144.º n.º 7 and did not amend art. 145.º. Alíneas a) and b) remain.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Decreto-Lei n.º 97/2019 - Diário da República n.º 142/2019, Série I de 2019-07-26",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2019-123513819",
+     "pdf": "https://files.diariodarepublica.pt/1s/2019/07/14200/0000700025.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 87/2024 - Diário da República n.º 216/2024, Série I de 2024-11-07",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/87-2024-895836368",
+      "pdf": "https://files.diariodarepublica.pt/1s/2024/11/21600/0001500031.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) A alínea c) do n.º 7 do artigo 144.º, os n.os 4, 5 e 6 do artigo 219.º, os n.os 2, 3 e 4 do artigo 246.º, o n.º 7 do artigo 247.º e o n.º 6 do artigo 249.º do Código de Processo Civil, na sua redação atual;"
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Decreto-Lei n.º 97/2019 - Diário da República n.º 142/2019, Série I de 2019-07-26",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2019-123513819",
+      "pdf": "https://files.diariodarepublica.pt/1s/2019/07/14200/0000700025.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados o n.º 5 do artigo 131.º, o n.º 3 do artigo 144.º, o n.º 6 do artigo 145.º, os n.os 5 a 7 do artigo 148.º, o n.º 2 do artigo 153.º, os n.os 2 e 3 do artigo 159.º, o artigo 161.º, os n.os 3 e 5 do artigo 163.º, o n.º 2 do artigo 169.º, o n.º 5 do artigo 256.º, e o n.º 3 do artigo 646.º do Código de Processo Civil, aprovado pela Lei n.º 41/2013, de 26 de junho, na sua redação atual."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 18,
+   "id": "F-8904c51fbd",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2014-12-31",
+    "instrument": "Código do IVA - Código do Imposto sobre o Valor Acrescentado",
+    "path": "Diploma > Anexo IV > Capítulo V > Secção V > Artigo 78.º > n.º 6",
+    "provision": "pt/dec-lei/102/2008#b1/art-78/n-6",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "quote": "alíneas b) e c) do n.º 1 do artigo 67.º",
+   "context": "6 - A correcção de erros materiais ou de cálculo no registo a que se referem os artigos 44.º a 51.º e 65.º, nas declarações mencionadas no artigo 41.º e nas guias ou declarações mencionadas nas ⟦alíneas b) e c) do n.º 1 do artigo 67.º⟧ é facultativa quando resultar imposto a favor do sujeito passivo, mas só pode ser efectuada no prazo de dois anos, que, no caso do exercício do direito à deduç",
+   "expected_target": {
+    "alinea": "c",
+    "artigo": "67",
+    "body": 1,
+    "instrument": "pt/dec-lei/102/2008",
+    "instrument_as_written": null,
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/dec-lei/102/2008#b1/art-67/n-1/al-c",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo IV > Capítulo V > Secção IV > Subsecção III > Artigo 67.º > n.º 1 > alínea c)",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2014-12-31",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2025-03-27"
+   },
+   "explanation": "Artigo 78.º, n.º 6 cites \"alíneas b) e c) do n.º 1 do artigo 67.º\"; the provision it points at (alínea c)) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Civa.repealed_8904c51fbd"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-b-2014-66016527",
+     "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+     "https://diariodarepublica.pt/dr/detalhe/lei/3-b-2010-609990",
+     "https://diariodarepublica.pt/dr/detalhe/lei/64-a-2008-243747",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-8904c51fbd",
+    "note": "Código do IVA art. 78.º n.º 6 cites 'alíneas b) e c) do n.º 1 do artigo 67.º'. Printed so in the republication by Decreto-Lei n.º 102/2008; five later acts print n.º 6 as unchanged. Decreto-Lei n.º 49/2025 repealed alínea c). Alínea b) remains.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+     "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82-B/2014 - Diário da República n.º 252/2014, 1º Suplemento, Série I de 2014-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-b-2014-66016527",
+      "printed": [
+       "6 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+      "printed": [
+       "6 - ..."
+      ]
+     },
+     {
+      "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+      "printed": [
+       "6 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 3-B/2010 - Diário da República n.º 82/2010, 1º Suplemento, Série I de 2010-04-28",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/3-b-2010-609990",
+      "printed": [
+       "6 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 64-A/2008 - Diário da República n.º 252/2008, 1º Suplemento, Série I de 2008-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/64-a-2008-243747",
+      "printed": [
+       "6 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 49/2025 - Diário da República n.º 61/2025, Série I de 2025-03-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926",
+      "pdf": "https://files.diariodarepublica.pt/1s/2025/03/06100/0003800062.pdf",
+      "printed_as_repealed": [
+       "c) (Revogada.)"
+      ],
+      "repeal_clauses": [
+       "b) A alínea e) do n.º 1, a alínea d) do n.º 3 e o n.º 10 do artigo 29.º, as alíneas d) e e) do n.º 1 e os n.os 3, 4 e 5 do artigo 50.º, o n.º 2 do artigo 65.º e a alínea c) do n.º 1, n.os 6 e 7 do artigo 67.º do Código do IVA;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 19,
+   "id": "F-bf3e00b0f3",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2023-12-29",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo IV > Artigo 92.º > n.º 3 > alínea a)",
+    "provision": "pt/lei/82-e/2014#b1/art-92/n-3/al-a",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "alíneas a), b) e c) do n.º 6 do artigo 10.º",
+   "context": "a) A não afetação do imóvel à habitação do sujeito passivo ou do seu agregado familiar no prazo referido nas ⟦alíneas a), b) e c) do n.º 6 do artigo 10.º⟧;",
+   "expected_target": {
+    "alinea": "c",
+    "artigo": "10",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "6",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-10/n-6/al-c",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo I > Secção I > Artigo 10.º > n.º 6 > alínea c)",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2023-12-29",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2026-05-20"
+   },
+   "explanation": "Artigo 92.º, alínea a) cites \"alíneas a), b) e c) do n.º 6 do artigo 10.º\"; the provision it points at (alínea c)) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_bf3e00b0f3"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2026-1124493227",
+     "https://diariodarepublica.pt/dr/detalhe/lei/45-a-2024-901667918",
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2024-887319191",
+     "https://diariodarepublica.pt/dr/detalhe/lei/31-2024-870265813"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-bf3e00b0f3",
+    "note": "CIRS art. 92.º n.º 3 a) cites 'alíneas a), b) e c) do n.º 6 do artigo 10.º'. The republication by Lei n.º 82-E/2014 prints this citation and, in art. 10.º n.º 6, 'c) (Revogada).' Alíneas a) and b) remain.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Decreto-Lei n.º 97/2026 - Diário da República n.º 97/2026, Série I de 2026-05-20",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2026-1124493227",
+      "pdf": "https://files.diariodarepublica.pt/1s/2026/05/09700/0001400040.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [],
+      "transitional_clauses": [
+       "4 - As alterações ao Código do IVA, introduzidas pelo artigo 4.º, a verba 2.42.1 da lista I anexa ao Código do IVA, aditada pelo artigo 8.º, o regime previsto nos artigos 10.º e 11.º, bem como o regime aprovado como anexo ii ao presente decreto-lei produzem efeitos a partir do trimestre seguinte à entrada em vigor do presente decreto-lei, sem prejuízo do disposto nos números seguintes."
+      ]
+     },
+     {
+      "act": "Decreto-Lei n.º 57/2024 - Diário da República n.º 175/2024, Série I de 2024-09-10",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2024-887319191",
+      "pdf": "https://files.diariodarepublica.pt/1s/2024/09/17500/0000400006.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) A alínea f) do n.º 5 do artigo 10.º do Código do IRS."
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [
+       "c) (Revogada).",
+       "c) (Revogada.)"
+      ],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 20,
+   "id": "F-e27f3b59f9",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2022-06-27",
+    "instrument": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "path": "Diploma > Anexo > Capítulo V > Artigo 90.º > n.º 10",
+    "provision": "pt/lei/2/2014#b1/art-90/n-10",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "quote": "alíneas b) e c) do n.º 1",
+   "context": "10 - Ao montante apurado nos termos das ⟦alíneas b) e c) do n.º 1⟧ apenas são feitas as deduções de que a administração fiscal tenha conhecimento e que possam ser efetuadas nos termos dos n.os 2 a 4.",
+   "expected_target": {
+    "alinea": "c",
+    "artigo": "90",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": null,
+    "numero": "1",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/2/2014#b1/art-90/n-1/al-c",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo V > Artigo 90.º > n.º 1 > alínea c)",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2022-06-27",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2022-06-27"
+   },
+   "explanation": "Artigo 90.º, n.º 10 cites \"alíneas b) e c) do n.º 1\"; the provision it points at (alínea c)) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Circ.repealed_e27f3b59f9"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-e27f3b59f9",
+    "note": "Código do IRC art. 90.º n.º 10 cites 'alíneas b) e c) do n.º 1'. Lei n.º 114/2017: 'É revogada a alínea c) do n.º 1 do artigo 90.º do Código do IRC'; that law and Lei n.º 12/2022 print n.º 10 as unchanged. Alínea b) remains.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/01/01100/0025300346.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "printed": [
+       "10 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 114/2017 - Diário da República n.º 249/2017, Série I de 2017-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+      "printed": [
+       "10 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "pdf": "https://files.diariodarepublica.pt/1s/2022/06/12200/0000200291.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) A subalínea 1) da alínea b) do n.º 1 e a alínea d) do n.º 2 do artigo 90.º, o artigo 93.º, o n.º 2 e as alíneas b) e c) do n.º 3 do artigo 102.º e o artigo 106.º do Código do IRC;"
+      ],
+      "transitional_clauses": [
+       "a) A revogação é aplicável a partir, inclusive, dos períodos de tributação que se iniciem em ou após 1 de janeiro de 2022;",
+       "b) As disposições revogadas, com exceção do artigo 106.º do Código do IRC, mantêm-se em vigor até à cessação da produção dos respetivos efeitos."
+      ]
+     },
+     {
+      "act": "Lei n.º 114/2017 - Diário da República n.º 249/2017, Série I de 2017-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+      "pdf": "https://files.diariodarepublica.pt/1s/2017/12/24900/0676807010.pdf",
+      "printed_as_repealed": [
+       "c) (Revogada.)"
+      ],
+      "repeal_clauses": [
+       "É revogada a alínea c) do n.º 1 do artigo 90.º do Código do IRC.",
+       "São revogados a alínea c) do n.º 10 e o n.º 11 do artigo 90.º do Regime Jurídico dos Jogos e Apostas Online, aprovado em anexo ao Decreto-Lei n.º 66/2015, de 29 de abril, na sua redação atual."
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Lei n.º 82-C/2014 - Diário da República n.º 252/2014, 2º Suplemento, Série I de 2014-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0031400320.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados o n.º 4 do artigo 28.º-C, a alínea d) do n.º 3 do artigo 75.º e o n.º 7 do artigo 90.º do Código do IRC."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 21,
+   "id": "F-e8237bdedc",
+   "classification": "potential_defect",
+   "rule": "nonexistent_target",
+   "source": {
+    "article_version": "2023-12-29",
+    "instrument": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "path": "Diploma > Anexo > Capítulo III > Secção II > Subsecção IX > Artigo 51.º > n.º 1 > alínea b)",
+    "provision": "pt/lei/2/2014#b1/art-51/n-1/al-b",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "quote": "número anterior",
+   "context": "b) A participação referida no ⟦número anterior⟧ tenha sido detida, de modo ininterrupto, durante o ano anterior à distribuição ou, se detida há menos tempo, seja mantida durante o tempo necessário para compl",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "51",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": null,
+    "numero": null,
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "relative",
+    "note": "número 1 has no número anterior",
+    "status": "target_missing",
+    "target": "pt/lei/2/2014#b1/art-51",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Secção II > Subsecção IX > Artigo 51.º",
+     "status": "in_force"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2023-12-29",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2023-12-29"
+   },
+   "explanation": "Artigo 51.º, alínea b) cites \"número anterior\", but número 1 has no número anterior.",
+   "formal": {
+    "kernel_checked": false,
+    "theorem": null
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-a-2023-835959021",
+     "https://diariodarepublica.pt/dr/detalhe/lei/7-a-2016-73958532",
+     "https://diariodarepublica.pt/dr/detalhe/lei/5-2016-73740378",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-e8237bdedc",
+    "note": "Código do IRC art. 51.º n.º 1 b) says 'a participação referida no número anterior'. Printed so in Lei n.º 7-A/2016 (art. 133.º); Lei n.º 82-A/2023 prints n.º 1 as unchanged. N.º 1 is the first número; the participation is described in alínea a) of the same número. Not encoded in Lean: the model has no notion of 'the número before the first'.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 7-A/2016 - Diário da República n.º 62/2016, 1º Suplemento, Série I de 2016-03-30",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/7-a-2016-73958532",
+     "pdf": "https://files.diariodarepublica.pt/1s/2016/03/06201/0000200244.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82-A/2023 - Diário da República n.º 250/2023, 2º Suplemento, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-a-2023-835959021",
+      "printed": [
+       "1 - [...]"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/01/01100/0025300346.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados os n.os 10 e 11 do artigo 14.º, o n.º 5 do artigo 23.º, a alínea e) do n.º 1 do artigo 26.º, n.os 4 a 7 do artigo 30.º, os artigos 35.º, 36.º, 37.º e 38.º, o n.º 2 do artigo 41.º, o artigo 45.º, os n.os 4 e 7 do artigo 48.º, os n.os 11 e 12 do artigo 51.º, o artigo 65.º, a alínea f) do n.º 4 e as alíneas d) e e) do n.º 8 e alínea b) do n.º 9 do artigo 69.º, o n.º 8 do artigo 74.º, o "
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 22,
+   "id": "F-0062c1fd4d",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2024-08-07",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo III > Artigo 72.º-A > n.º 1",
+    "provision": "pt/lei/82-e/2014#b1/art-72-A/n-1",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.os 3, 4, 6 e 10 do artigo 72.º",
+   "context": "1 - Sobre a parte do rendimento coletável de IRS que resulte do englobamento nos termos do artigo 22.º, acrescido dos rendimentos sujeitos às taxas especiais constantes dos ⟦n.os 3, 4, 6 e 10 do artigo 72.º⟧, auferido por sujeitos passivos residentes em território português, que exceda, por sujeito passivo, o valor anual da retribuição mínima mensal garantida, inci",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "72",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "10",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-72/n-10",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 10",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2024-08-07",
+    "order": "target changed after the citing article was last amended",
+    "target_article_version": "2025-12-30"
+   },
+   "explanation": "Artigo 72.º-A, n.º 1 cites \"n.os 3, 4, 6 e 10 do artigo 72.º\"; the provision it points at (n.º 10) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_0062c1fd4d"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+     "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-0062c1fd4d",
+    "note": "CIRS art. 72.º-A n.º 1 cites n.º 10 of art. 72.º, repealed by Lei n.º 82/2023. That law's transitional rule keeps 'os n.os 10 e 12 do artigo 72.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents. The other números in the same list (3, 4, 6) exist but art. 72.º has been renumbered several times since this sentence was written.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 73-A/2025 - Diário da República n.º 250/2025, Suplemento, Série I de 2025-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+      "pdf": "https://files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) O n.º 19 do artigo 72.º do Código do IRS;"
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "printed_as_repealed": [
+       "10 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "b) Os n.os 8 a 12 do artigo 16.º, os n.os 10 e 12 do artigo 72.º, a alínea f) do n.º 1 do artigo 78.º-F, e os n.os 7 e 8 do artigo 81.º do Código do IRS;"
+      ],
+      "transitional_clauses": [
+       "3 - O disposto nos n.os 8 a 12 do artigo 16.º, no artigo 22.º, nos n.os 10 e 12 do artigo 72.º, dos n.os 4 a 8 do artigo 81.º, no n.º 8 do artigo 99.º e na alínea d) do n.º 1 do artigo 101.º do Código do IRS, na redação anterior à introduzida pela presente lei, continua a ser aplicável, até ao termo do prazo previsto no n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela presente lei, contado da data em que o sujeito passivo se tornou residente em território português, ",
+       "11 - Para efeitos dos n.os 1 e 2 do artigo 3.º da Lei n.º 19/2022, de 21 de outubro, são igualmente considerados os rendimentos prediais de contratos de arrendamento enquadráveis na categoria F, aos quais fossem aplicáveis, à data de entrada em vigor da presente lei, as taxas previstas na alínea e) do n.º 1 e no n.º 2 do artigo 72.º do Código do IRS, na redação anterior à dada pela presente lei."
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/10/19400/0000200050.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [],
+      "transitional_clauses": [
+       "7 - O disposto nos n.os 2 a 5 do artigo 72.º do Código do IRS, na redação introduzida pela presente lei, aplica-se a novos contratos de arrendamento e respetivas renovações contratuais, bem como às renovações dos contratos de arrendamento em vigor verificadas a partir da data de entrada em vigor da presente lei."
+      ]
+     },
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 23,
+   "id": "F-1da97549cd",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2025-12-30",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 13",
+    "provision": "pt/lei/82-e/2014#b1/art-72/n-13",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.os 9, 10 e 12",
+   "context": "13 - Os rendimentos previstos nas alíneas c) a f) do n.º 1, com exceção do disposto no número seguinte, nos n.os 2 a 5 e nos ⟦n.os 9, 10 e 12⟧ podem ser englobados por opção dos respetivos titulares residentes em território português.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "72",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "10",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-72/n-10",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 10",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-12-30",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2025-12-30"
+   },
+   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 10) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_1da97549cd"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+     "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+     "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-1da97549cd",
+    "note": "CIRS art. 72.º n.º 13 cites n.º 10 of the same article (Lei n.º 21/2023), repealed by Lei n.º 82/2023, which prints '13 - [...]'. The same law keeps n.os 10 and 12 applicable to taxpayers already registered as non-habitual residents.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 21/2023 - Diário da República n.º 101/2023, Série I de 2023-05-25",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+     "pdf": "https://files.diariodarepublica.pt/1s/2023/05/10100/0000200009.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "printed": [
+       "13 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "printed": [
+       "13 - [...]"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 73-A/2025 - Diário da República n.º 250/2025, Suplemento, Série I de 2025-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+      "pdf": "https://files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) O n.º 19 do artigo 72.º do Código do IRS;"
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "printed_as_repealed": [
+       "10 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "b) Os n.os 8 a 12 do artigo 16.º, os n.os 10 e 12 do artigo 72.º, a alínea f) do n.º 1 do artigo 78.º-F, e os n.os 7 e 8 do artigo 81.º do Código do IRS;"
+      ],
+      "transitional_clauses": [
+       "3 - O disposto nos n.os 8 a 12 do artigo 16.º, no artigo 22.º, nos n.os 10 e 12 do artigo 72.º, dos n.os 4 a 8 do artigo 81.º, no n.º 8 do artigo 99.º e na alínea d) do n.º 1 do artigo 101.º do Código do IRS, na redação anterior à introduzida pela presente lei, continua a ser aplicável, até ao termo do prazo previsto no n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela presente lei, contado da data em que o sujeito passivo se tornou residente em território português, ",
+       "11 - Para efeitos dos n.os 1 e 2 do artigo 3.º da Lei n.º 19/2022, de 21 de outubro, são igualmente considerados os rendimentos prediais de contratos de arrendamento enquadráveis na categoria F, aos quais fossem aplicáveis, à data de entrada em vigor da presente lei, as taxas previstas na alínea e) do n.º 1 e no n.º 2 do artigo 72.º do Código do IRS, na redação anterior à dada pela presente lei."
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/10/19400/0000200050.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [],
+      "transitional_clauses": [
+       "7 - O disposto nos n.os 2 a 5 do artigo 72.º do Código do IRS, na redação introduzida pela presente lei, aplica-se a novos contratos de arrendamento e respetivas renovações contratuais, bem como às renovações dos contratos de arrendamento em vigor verificadas a partir da data de entrada em vigor da presente lei."
+      ]
+     },
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 24,
+   "id": "F-494664459c",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2023-12-29",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo IV > Artigo 81.º > n.º 10",
+    "provision": "pt/lei/82-e/2014#b1/art-81/n-10",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.os 1 e 8",
+   "context": "…eliminar a dupla tributação celebrada por Portugal, seja aplicado o método do crédito de imposto no Estado da fonte não beneficiam do direito a crédito de imposto por dupla tributação jurídica internacional previsto nos ⟦n.os 1 e 8⟧.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "81",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "8",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-81/n-8",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo IV > Artigo 81.º > n.º 8",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2023-12-29",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2023-12-29"
+   },
+   "explanation": "Artigo 81.º, n.º 10 cites \"n.os 1 e 8\"; the provision it points at (n.º 8) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_494664459c"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+     "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-494664459c",
+    "note": "CIRS art. 81.º n.º 10 cites n.º 8 of the same article (Lei n.º 2/2020), repealed by Lei n.º 82/2023, which prints '10 - [...]' and keeps 'os n.os 4 a 8 do artigo 81.º ... na redação anterior' applicable to taxpayers already registered as non-habitual residents.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 2/2020 - Diário da República n.º 64/2020, Série I de 2020-03-31",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+     "pdf": "https://files.diariodarepublica.pt/1s/2020/03/06400/0000200336.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "printed": [
+       "10 - [...]"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "printed_as_repealed": [
+       "8 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "b) Os n.os 8 a 12 do artigo 16.º, os n.os 10 e 12 do artigo 72.º, a alínea f) do n.º 1 do artigo 78.º-F, e os n.os 7 e 8 do artigo 81.º do Código do IRS;"
+      ],
+      "transitional_clauses": [
+       "3 - O disposto nos n.os 8 a 12 do artigo 16.º, no artigo 22.º, nos n.os 10 e 12 do artigo 72.º, dos n.os 4 a 8 do artigo 81.º, no n.º 8 do artigo 99.º e na alínea d) do n.º 1 do artigo 101.º do Código do IRS, na redação anterior à introduzida pela presente lei, continua a ser aplicável, até ao termo do prazo previsto no n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela presente lei, contado da data em que o sujeito passivo se tornou residente em território português, "
+      ]
+     },
+     {
+      "act": "Lei n.º 2/2020 - Diário da República n.º 64/2020, Série I de 2020-03-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+      "pdf": "https://files.diariodarepublica.pt/1s/2020/03/06400/0000200336.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "É revogado o n.º 6 do artigo 81.º do Código do IRS, na sua redação atual."
+      ],
+      "transitional_clauses": [
+       "2 - O disposto nos artigos 22.º, 72.º e 81.º do Código do IRS na redação anterior à introduzida pela presente lei continua a ser aplicável enquanto não estiver esgotado o período a que se referem os n.os 9 a 12 do artigo 16.º do Código do IRS, relativamente aos sujeitos passivos que, à data de entrada em vigor da presente lei, já se encontrem inscritos como residentes não habituais no registo de contribuintes da Autoridade Tributária e Aduaneira ou cujo pedido de inscrição já tenha sido submetid"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "rank": 25,
+   "id": "F-5694c3d251",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2025-12-30",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 13",
+    "provision": "pt/lei/82-e/2014#b1/art-72/n-13",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.os 9, 10 e 12",
+   "context": "13 - Os rendimentos previstos nas alíneas c) a f) do n.º 1, com exceção do disposto no número seguinte, nos n.os 2 a 5 e nos ⟦n.os 9, 10 e 12⟧ podem ser englobados por opção dos respetivos titulares residentes em território português.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "72",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "12",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-72/n-12",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo III > Artigo 72.º > n.º 12",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-12-30",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2025-12-30"
+   },
+   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 12) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_5694c3d251"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+     "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+     "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-5694c3d251",
+    "note": "CIRS art. 72.º n.º 13 cites n.º 12 of the same article. Same situation as n.º 10: repealed by Lei n.º 82/2023 and kept applicable by its transitional rule.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Lei n.º 21/2023 - Diário da República n.º 101/2023, Série I de 2023-05-25",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/21-2023-213498830",
+     "pdf": "https://files.diariodarepublica.pt/1s/2023/05/10100/0000200009.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "printed": [
+       "13 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "printed": [
+       "13 - [...]"
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 73-A/2025 - Diário da República n.º 250/2025, Suplemento, Série I de 2025-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
+      "pdf": "https://files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "c) O n.º 19 do artigo 72.º do Código do IRS;"
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "printed_as_repealed": [
+       "12 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "b) Os n.os 8 a 12 do artigo 16.º, os n.os 10 e 12 do artigo 72.º, a alínea f) do n.º 1 do artigo 78.º-F, e os n.os 7 e 8 do artigo 81.º do Código do IRS;"
+      ],
+      "transitional_clauses": [
+       "3 - O disposto nos n.os 8 a 12 do artigo 16.º, no artigo 22.º, nos n.os 10 e 12 do artigo 72.º, dos n.os 4 a 8 do artigo 81.º, no n.º 8 do artigo 99.º e na alínea d) do n.º 1 do artigo 101.º do Código do IRS, na redação anterior à introduzida pela presente lei, continua a ser aplicável, até ao termo do prazo previsto no n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela presente lei, contado da data em que o sujeito passivo se tornou residente em território português, ",
+       "11 - Para efeitos dos n.os 1 e 2 do artigo 3.º da Lei n.º 19/2022, de 21 de outubro, são igualmente considerados os rendimentos prediais de contratos de arrendamento enquadráveis na categoria F, aos quais fossem aplicáveis, à data de entrada em vigor da presente lei, as taxas previstas na alínea e) do n.º 1 e no n.º 2 do artigo 72.º do Código do IRS, na redação anterior à dada pela presente lei."
+      ]
+     },
+     {
+      "act": "Lei n.º 56/2023 - Diário da República n.º 194/2023, Série I de 2023-10-06",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/10/19400/0000200050.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [],
+      "transitional_clauses": [
+       "7 - O disposto nos n.os 2 a 5 do artigo 72.º do Código do IRS, na redação introduzida pela presente lei, aplica-se a novos contratos de arrendamento e respetivas renovações contratuais, bem como às renovações dos contratos de arrendamento em vigor verificadas a partir da data de entrada em vigor da presente lei."
+      ]
+     },
+     {
+      "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) Os n.os 8 e 12 do artigo 2.º, os n.os 7 e 9 do artigo 5.º, a alínea c) do n.º 6 do artigo 10.º, o n.º 1 do artigo 14.º, os n.os 9, 11, 12 e 13 do artigo 28.º, o n.º 7 do artigo 31.º, os n.os 7 e 8 do artigo 33.º, o n.º 5 do artigo 53.º, os n.os 2, 3, 5 e 6 do artigo 55.º, as alíneas c) e d) do n.º 1 e os n.os 2, 13 e 14 do artigo 71.º, os n.os 4 e 7 do artigo 72.º, o n.º 4 do artigo 78.º, os ar"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 26,
+   "id": "F-848a2a8a6b",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2022-06-27",
+    "instrument": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC",
+    "path": "Diploma > Anexo > Capítulo V > Artigo 90.º > n.º 9",
+    "provision": "pt/lei/2/2014#b1/art-90/n-9",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "quote": "alíneas a) a d) do n.º 2",
+   "context": "9 - Das deduções efetuadas nos termos das ⟦alíneas a) a d) do n.º 2⟧ não pode resultar valor negativo.",
+   "expected_target": {
+    "alinea": "d",
+    "artigo": "90",
+    "body": 1,
+    "instrument": "pt/lei/2/2014",
+    "instrument_as_written": null,
+    "numero": "2",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-64205634"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/2/2014#b1/art-90/n-2/al-d",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo V > Artigo 90.º > n.º 2 > alínea d)",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2022-06-27",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2022-06-27"
+   },
+   "explanation": "Artigo 90.º, n.º 9 cites \"alíneas a) a d) do n.º 2\"; the provision it points at (alínea d)) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Circ.repealed_848a2a8a6b"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+     "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-848a2a8a6b",
+    "note": "Código do IRC art. 90.º n.º 9 cites 'alíneas a) a d) do n.º 2'. Lei n.º 12/2022 repealed alínea d) but art. 329.º n.º 2 b) keeps the repealed provisions (other than art. 106.º) 'em vigor até à cessação da produção dos respetivos efeitos'.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Imposto sobre o Rendimento das Pessoas Coletivas - CIRC as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/01/01100/0025300346.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "printed": [
+       "9 - ..."
+      ]
+     },
+     {
+      "act": "Lei n.º 114/2017 - Diário da República n.º 249/2017, Série I de 2017-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+      "printed": [
+       "9 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 12/2022 - Diário da República n.º 122/2022, Série I de 2022-06-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662",
+      "pdf": "https://files.diariodarepublica.pt/1s/2022/06/12200/0000200291.pdf",
+      "printed_as_repealed": [
+       "d) (Revogada.)"
+      ],
+      "repeal_clauses": [
+       "c) A subalínea 1) da alínea b) do n.º 1 e a alínea d) do n.º 2 do artigo 90.º, o artigo 93.º, o n.º 2 e as alíneas b) e c) do n.º 3 do artigo 102.º e o artigo 106.º do Código do IRC;"
+      ],
+      "transitional_clauses": [
+       "a) A revogação é aplicável a partir, inclusive, dos períodos de tributação que se iniciem em ou após 1 de janeiro de 2022;",
+       "b) As disposições revogadas, com exceção do artigo 106.º do Código do IRC, mantêm-se em vigor até à cessação da produção dos respetivos efeitos."
+      ]
+     },
+     {
+      "act": "Lei n.º 114/2017 - Diário da República n.º 249/2017, Série I de 2017-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+      "pdf": "https://files.diariodarepublica.pt/1s/2017/12/24900/0676807010.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "É revogada a alínea c) do n.º 1 do artigo 90.º do Código do IRC.",
+       "São revogados a alínea c) do n.º 10 e o n.º 11 do artigo 90.º do Regime Jurídico dos Jogos e Apostas Online, aprovado em anexo ao Decreto-Lei n.º 66/2015, de 29 de abril, na sua redação atual."
+      ],
+      "transitional_clauses": []
+     },
+     {
+      "act": "Lei n.º 82-C/2014 - Diário da República n.º 252/2014, 2º Suplemento, Série I de 2014-12-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-c-2014-66022083",
+      "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0031400320.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "São revogados o n.º 4 do artigo 28.º-C, a alínea d) do n.º 3 do artigo 75.º e o n.º 7 do artigo 90.º do Código do IRC."
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 27,
+   "id": "F-d1009dbe49",
+   "classification": "potential_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2025-03-27",
+    "instrument": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS",
+    "path": "Diploma > Anexo > Capítulo V > Artigo 101.º-B > n.º 4",
+    "provision": "pt/lei/82-e/2014#b1/art-101-B/n-4",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "quote": "n.os 4 a 6 do artigo 81.º",
+   "context": "4 - Não obstante o disposto na alínea b) do n.º 1 do artigo 71.º, nas situações previstas nos ⟦n.os 4 a 6 do artigo 81.º⟧, os rendimentos a que se aplicar o método de isenção estão dispensados de retenção na fonte.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "81",
+    "body": 1,
+    "instrument": "pt/lei/82-e/2014",
+    "instrument_as_written": null,
+    "numero": "6",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "implicit_same_instrument",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/82-e/2014#b1/art-81/n-6",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Capítulo IV > Artigo 81.º > n.º 6",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2025-03-27",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2023-12-29"
+   },
+   "explanation": "Artigo 101.º-B, n.º 4 cites \"n.os 4 a 6 do artigo 81.º\"; the provision it points at (n.º 6) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Cirs.repealed_d1009dbe49"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926",
+     "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+     "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+     "https://diariodarepublica.pt/dr/detalhe/lei/119-2019-124793094"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-10",
+    "finding": "F-d1009dbe49",
+    "note": "CIRS art. 101.º-B n.º 4 cites 'n.os 4 a 6 do artigo 81.º'. Lei n.º 2/2020 repealed n.º 6 and keeps arts. 22.º, 72.º and 81.º 'na redação anterior' applicable to existing non-habitual residents.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "uncertain"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do IRS - Imposto sobre o Rendimento das Pessoas Singulares - CIRS as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-e-2014-66022085",
+     "pdf": "https://files.diariodarepublica.pt/1s/2014/12/25202/0033900418.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [
+     {
+      "act": "Decreto-Lei n.º 49/2025 - Diário da República n.º 61/2025, Série I de 2025-03-27",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2025-912653926",
+      "printed": [
+       "4 - [...]"
+      ]
+     },
+     {
+      "act": "Lei n.º 24-D/2022 - Diário da República n.º 251/2022, 2º Suplemento, Série I de 2022-12-30",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+      "printed": [
+       "4 - ..."
+      ]
+     }
+    ],
+    "target": [
+     {
+      "act": "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "b) Os n.os 8 a 12 do artigo 16.º, os n.os 10 e 12 do artigo 72.º, a alínea f) do n.º 1 do artigo 78.º-F, e os n.os 7 e 8 do artigo 81.º do Código do IRS;"
+      ],
+      "transitional_clauses": [
+       "3 - O disposto nos n.os 8 a 12 do artigo 16.º, no artigo 22.º, nos n.os 10 e 12 do artigo 72.º, dos n.os 4 a 8 do artigo 81.º, no n.º 8 do artigo 99.º e na alínea d) do n.º 1 do artigo 101.º do Código do IRS, na redação anterior à introduzida pela presente lei, continua a ser aplicável, até ao termo do prazo previsto no n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela presente lei, contado da data em que o sujeito passivo se tornou residente em território português, "
+      ]
+     },
+     {
+      "act": "Lei n.º 2/2020 - Diário da República n.º 64/2020, Série I de 2020-03-31",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+      "pdf": "https://files.diariodarepublica.pt/1s/2020/03/06400/0000200336.pdf",
+      "printed_as_repealed": [
+       "6 - (Revogado.)"
+      ],
+      "repeal_clauses": [
+       "É revogado o n.º 6 do artigo 81.º do Código do IRS, na sua redação atual."
+      ],
+      "transitional_clauses": [
+       "2 - O disposto nos artigos 22.º, 72.º e 81.º do Código do IRS na redação anterior à introduzida pela presente lei continua a ser aplicável enquanto não estiver esgotado o período a que se referem os n.os 9 a 12 do artigo 16.º do Código do IRS, relativamente aos sujeitos passivos que, à data de entrada em vigor da presente lei, já se encontrem inscritos como residentes não habituais no registo de contribuintes da Autoridade Tributária e Aduaneira ou cujo pedido de inscrição já tenha sido submetid"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "limitations": [
+  "The text analysed is DRE's consolidated text, an editorial product of INCM that has no legal value (Decreto-Lei n.º 83/2016, art. 2.º). An error in the consolidation shows up here as an error in the law. Each defect below was therefore compared with the acts as published.",
+  "Nine instruments out of the consolidated diplomas DRE lists. A reference to anything else is reported as external or as missing source data, never as broken.",
+  "Números, alíneas and subalíneas are cut out of each article's text by a parser, because DRE stores articles whole. Articles where the cut looked unreliable are excluded from missing-target findings.",
+  "References are found by a hand-written grammar. Citations inside quoted amending text, open sets ('e seguintes', 'artigos anteriores') and forms the grammar does not know are reported as unsupported, not resolved. A citation the grammar does not see at all is not counted anywhere.",
+  "A reference that resolves is not thereby correct: a citation that points at an existing but wrong provision is invisible to structural analysis.",
+  "'Repealed target' is a statement about text. Repealing acts often keep a repealed rule applicable to earlier facts; where the cross-check found such a clause, the finding stays a potential defect.",
+  "The snapshot contains wordings already published but not yet in force on the snapshot date; they are listed under data anomalies.",
+  "The cross-check and its verdicts were made by an AI agent reading official texts. No lawyer has reviewed them.",
+  "Lean proves properties of the encoded dataset (existence, absence, status, uniqueness of identifiers). It does not prove that the dataset matches the Diário da República, nor that the reference parser read the sentence correctly."
+ ]
+}

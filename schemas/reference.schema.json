@@ -1,0 +1,179 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Reference",
+ "description": "One citation found in the text and what the resolver made of it. Row of the `reference` table.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "uid",
+  "source_id",
+  "source_article_id",
+  "source_scope",
+  "quote",
+  "start",
+  "end",
+  "ref_type",
+  "is_range_end",
+  "target_instrument",
+  "target_instrument_text",
+  "target_body",
+  "target_article",
+  "target_numero",
+  "target_alinea",
+  "target_sub",
+  "target_sub_kind",
+  "target_id",
+  "method",
+  "status",
+  "confidence",
+  "note"
+ ],
+ "properties": {
+  "id": {
+   "type": "integer"
+  },
+  "uid": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{10}$"
+  },
+  "source_id": {
+   "type": "string"
+  },
+  "source_article_id": {
+   "type": "string"
+  },
+  "source_scope": {
+   "enum": [
+    "principal",
+    "other_body"
+   ]
+  },
+  "quote": {
+   "type": "string",
+   "description": "Exact source text of the citation"
+  },
+  "start": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "end": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "ref_type": {
+   "enum": [
+    "internal",
+    "external",
+    "eu",
+    "relative",
+    "annex",
+    "unknown"
+   ]
+  },
+  "is_range_end": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "target_instrument": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_instrument_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_body": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "target_article": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_numero": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_alinea": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_sub": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "target_sub_kind": {
+   "enum": [
+    null,
+    "subalinea",
+    "item"
+   ]
+  },
+  "target_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "method": {
+   "enum": [
+    "explicit",
+    "none",
+    "named_instrument",
+    "relative",
+    "same_article",
+    "implicit_same_instrument",
+    "unique_alinea_in_article",
+    "shared_head",
+    "anaphora",
+    "self_reference"
+   ]
+  },
+  "status": {
+   "enum": [
+    "resolved",
+    "resolved_revoked",
+    "resolved_suspended",
+    "target_missing",
+    "unverifiable_structure",
+    "historical",
+    "not_ingested",
+    "external_named",
+    "eu",
+    "ambiguous",
+    "unsupported",
+    "parser_error"
+   ]
+  },
+  "confidence": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "note": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

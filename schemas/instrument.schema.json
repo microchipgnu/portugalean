@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Instrument",
+ "description": "One legislative act as DRE consolidates it, at one snapshot date. Row of the `instrument` table.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "slug",
+  "name",
+  "tipo_diploma",
+  "acronimo",
+  "numero",
+  "ano",
+  "sumario",
+  "emissor",
+  "publication_date",
+  "eli_consolidated",
+  "dre_tipo",
+  "dre_key",
+  "diploma_legis_id",
+  "source_url",
+  "original_url",
+  "as_of",
+  "last_consolidated",
+  "consolidation_id",
+  "retrieved_at",
+  "raw_sha256",
+  "content_hash",
+  "principal_body",
+  "bodies"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^pt/[a-z-]+/[^#]+$",
+   "description": "Canonical id, from the ELI when there is one: pt/dec-lei/47344/1966"
+  },
+  "slug": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "tipo_diploma": {
+   "type": "string"
+  },
+  "acronimo": {
+   "type": "string"
+  },
+  "numero": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ano": {
+   "type": "integer"
+  },
+  "sumario": {
+   "type": "string"
+  },
+  "emissor": {
+   "type": "string"
+  },
+  "publication_date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "eli_consolidated": {
+   "type": "string",
+   "description": "As DRE reports it, kept verbatim even when malformed"
+  },
+  "dre_tipo": {
+   "type": "string"
+  },
+  "dre_key": {
+   "type": "string"
+  },
+  "diploma_legis_id": {
+   "type": "string"
+  },
+  "source_url": {
+   "type": "string",
+   "pattern": "^https://diariodarepublica\\.pt/"
+  },
+  "original_url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "as_of": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "last_consolidated": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "consolidation_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "retrieved_at": {
+   "type": "string"
+  },
+  "raw_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "content_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "principal_body": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "bodies": {
+   "type": "string",
+   "description": "JSON list of numbering bodies"
+  }
+ }
+}

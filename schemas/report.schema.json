@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Report",
+ "description": "reports/<as-of>/report.json",
+ "type": "object",
+ "required": [
+  "schema",
+  "snapshot",
+  "counts",
+  "coverage",
+  "lean",
+  "review",
+  "graph",
+  "defects",
+  "limitations"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "ptlaw-report/1"
+   ]
+  },
+  "snapshot": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "source": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "instruments",
+    "provisions",
+    "references",
+    "resolved",
+    "ambiguous",
+    "unresolved",
+    "verified_structural_defects",
+    "mechanically_verified_findings"
+   ]
+  },
+  "coverage": {
+   "type": "object",
+   "required": [
+    "instruments_ingested",
+    "instruments"
+   ]
+  },
+  "lean": {
+   "type": "object",
+   "required": [
+    "toolchain",
+    "build_and_audit_passed",
+    "axioms"
+   ]
+  },
+  "review": {
+   "type": "object"
+  },
+  "graph": {
+   "type": "object"
+  },
+  "defects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "rank",
+     "id",
+     "classification",
+     "rule",
+     "source",
+     "quote",
+     "context",
+     "expected_target",
+     "resolution",
+     "explanation",
+     "formal",
+     "review"
+    ]
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

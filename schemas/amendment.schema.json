@@ -1,0 +1,64 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Amendment",
+ "description": "One amendment note that DRE attaches to a provision. Row of the `amendment` table.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "provision_id",
+  "seq",
+  "action",
+  "amending_title",
+  "amending_url",
+  "amending_article",
+  "effective_date",
+  "raw"
+ ],
+ "properties": {
+  "provision_id": {
+   "type": "string"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "action": {
+   "enum": [
+    "alterado",
+    "aditado",
+    "revogado",
+    "retificado",
+    "suspenso",
+    "other"
+   ]
+  },
+  "amending_title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "amending_url": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "amending_article": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "effective_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "raw": {
+   "type": "string"
+  }
+ }
+}

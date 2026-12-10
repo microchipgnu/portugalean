@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Finding",
+ "description": "A reference that did not resolve to a provision in force, or an anomaly in the source data, with its evidence. Line of reports/<as-of>/findings.jsonl.gz.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "kind",
+  "classification",
+  "rule",
+  "rank",
+  "provision",
+  "explanation",
+  "evidence",
+  "lean_theorem",
+  "review"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[FD]-[0-9a-f]{10}$"
+  },
+  "kind": {
+   "enum": [
+    "reference",
+    "data"
+   ]
+  },
+  "classification": {
+   "enum": [
+    "verified_structural_defect",
+    "potential_defect",
+    "valid_historical_reference",
+    "ambiguous_reference",
+    "external_reference",
+    "missing_source_data",
+    "unsupported_pattern",
+    "parser_error",
+    "rejected_after_review"
+   ]
+  },
+  "rule": {
+   "type": "string"
+  },
+  "rank": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 1
+  },
+  "provision": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "explanation": {
+   "type": "string"
+  },
+  "evidence": {
+   "type": "object"
+  },
+  "lean_theorem": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "review": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

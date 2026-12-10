@@ -1,0 +1,30 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Extraction issue",
+ "description": "Something in the source that the normalizer could not take at face value.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "instrument_id",
+  "provision_id",
+  "code",
+  "detail"
+ ],
+ "properties": {
+  "instrument_id": {
+   "type": "string"
+  },
+  "provision_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "code": {
+   "type": "string"
+  },
+  "detail": {
+   "type": "string"
+  }
+ }
+}

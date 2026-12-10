@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean (elan; the toolchain is pinned in lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # No network to DRE and no dataset needed: the tests run on datasets/fixtures,
+      # and the Lean check builds the generated data committed under verification/.
+      - name: Tests (parsers, pipeline on the fixture, Lean kernel on the fixture)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Lean build, source guard and axiom audit of the committed data
+        run: python scripts/check_lean.py
+      - name: Committed review file and report are valid against the schemas
+        run: |
+          python - <<'PY'
+          import gzip, json, pathlib
+          from ptlaw import schema
+          for path in pathlib.Path("datasets/reviews").glob("*.json"):
+              content = json.loads(path.read_text(encoding="utf-8"))
+              schema.check(content, "review", where=path.name)
+              for uid, entry in content["reviews"].items():
+                  schema.check(entry, "review_entry", where=f"{path.name} {uid}")
+          for path in pathlib.Path("reports").glob("*/report.json"):
+              schema.check(json.loads(path.read_text(encoding="utf-8")), "report", where=str(path))
+              with gzip.open(path.with_name("findings.jsonl.gz"), "rt", encoding="utf-8") as handle:
+                  for line in handle:
+                      row = json.loads(line)
+                      schema.check(row, "finding", where=row["id"])
+          PY

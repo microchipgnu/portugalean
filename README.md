@@ -1,0 +1,101 @@
+# lean-portuguese-law
+
+Static analysis of the cross-references in Portuguese legislation, with the structural
+facts checked by the Lean 4 kernel.
+
+The pipeline takes the consolidated text of nine Portuguese codes from the Diário da
+República Eletrónico, gives every article, número and alínea a stable identifier, finds the
+references between them, and reports the ones that point at a provision that does not exist
+or is repealed. Each such finding is proved against the dataset in Lean and compared with
+the acts as published.
+
+> **This is not an official version of Portuguese law, and its findings are not legal
+> advice.** The consolidated text it reads has no legal value; the authoritative text is the
+> [Diário da República](https://diariodarepublica.pt). The cross-check was made by an AI
+> agent; no lawyer has reviewed it.
+
+## Results, snapshot 2026-12-10
+
+| | |
+|---|---:|
+| Instruments | 9 (Constituição, Código Civil, Código Penal, Código do Trabalho, CPC, CPP, CIRS, CIRC, CIVA) |
+| Provisions | 28,467 |
+| References extracted | 12,812 |
+| Resolved to a provision in force | 9,442 |
+| Ambiguous | 800 |
+| Outside the corpus or not analysed | 2,480 |
+| Historical | 63 |
+| Defect candidates | 27 |
+| Verified structural defects | 20 |
+| Potential defects left for legal review | 7 |
+
+All 27 candidates are listed with their evidence in
+[`reports/2026-12-10/report.md`](reports/2026-12-10/report.md). Three examples:
+
+- Código do Trabalho, art. 463.º n.º 3 cites "alínea e) do número anterior"; n.º 2 has no
+  alíneas. The alínea is in n.º 1. Unchanged since the code was published in 2009.
+- Código Civil, art. 1937.º d) cites "n.º 3 do artigo 2192.º", repealed by Lei n.º 49/2018.
+  That law updated the same citation in art. 2195.º b) and left this one.
+- Código de Processo Civil, art. 249.º n.º 7 says "a parte final do número anterior".
+  Decreto-Lei n.º 87/2024 renumbered the sentence from n.º 2 to n.º 7 and repealed n.º 6.
+
+"Structural defect" is a statement about the text. Most of these are stale cross-references
+that a practitioner reads past. What the numbers leave out is in
+[docs/limitations.md](docs/limitations.md).
+
+## Running it
+
+Requirements: Python 3.12 or later (standard library only) and, for the proofs,
+[elan](https://github.com/leanprover/elan); the Lean version is pinned in `lean-toolchain`.
+No API keys, no cloud services.
+
+```
+make test       # parsers, the pipeline on a 17-article fixture, the Lean kernel on that fixture
+make check      # build and audit the Lean proofs for the nine codes (about 15 s)
+make all        # fetch from DRE (one request per second, cached), then the whole pipeline
+make offline    # the same from datasets/snapshots/<date>, without network
+make reviews    # compare defect candidates with the acts as published, record verdicts
+make help
+```
+
+`make test` and `make check` need nothing but the repository. `make all` needs network
+access to diariodarepublica.pt; read the note on automated access in
+[docs/limitations.md](docs/limitations.md) first.
+
+Looking around:
+
+```
+python -m ptlaw refs "pt/dec-lei/47344/1966#b1/art-2192" --incoming   # what cites artigo 2192.º
+python -m ptlaw refs "pt/lei/7/2009#b1/art-285/n-14"                  # what this número cites
+sqlite3 build/ptlaw.sqlite "select status, count(*) from reference group by 1"
+```
+
+## How it is put together
+
+- **Data layer** (`ptlaw/`, Python): fetch, normalize, parse references, resolve, classify,
+  report. Deterministic; no language model anywhere.
+- **Verification layer** (`verification/`, Lean 4): one search tree per instrument and the
+  list of references into it. Lean recomputes the list of references that do not land on a
+  provision in force and proves it equal to the one the pipeline claims. A wrong claim fails
+  the build.
+
+A finding is called a verified structural defect only when the resolver is confident, a
+Lean theorem states the fact, the build containing that theorem passed the audit, and a
+review against the acts as published confirmed it.
+
+| Document | Contents |
+|---|---|
+| [docs/research.md](docs/research.md) | sources, endpoints tested, licences, other projects |
+| [docs/architecture.md](docs/architecture.md) | data model, identifiers, pipeline, monitoring design |
+| [docs/methodology.md](docs/methodology.md) | grammar, resolution rules, classification, cross-check, what Lean proves |
+| [docs/limitations.md](docs/limitations.md) | what the results do not show |
+| [PROGRESS.md](PROGRESS.md) | state of the work and what is next |
+| [AGENTS.md](AGENTS.md) | notes for people and coding agents changing the code |
+
+Inspired by [lean-dutch-law](https://github.com/degrootruben/lean-dutch-law).
+
+## Licence
+
+Not chosen yet. The legislative text belongs to its publisher's terms, which DRE does not
+state (docs/research.md, section 1); the full-text dataset is therefore not in this
+repository.

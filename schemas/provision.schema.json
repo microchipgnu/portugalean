@@ -1,0 +1,212 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Provision",
+ "description": "A structural unit of an instrument. Articles and containers come from DRE fragments; números, alíneas, subalíneas and items are slices of their article's text. Row of the `provision` table; in a dataset snapshot, `text` is left out for derived units.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "instrument_id",
+  "parent_id",
+  "article_id",
+  "kind",
+  "body",
+  "label",
+  "designation",
+  "epigrafe",
+  "path",
+  "ord",
+  "level",
+  "text_start",
+  "text_end",
+  "status",
+  "version_date",
+  "valid_from",
+  "effects_date",
+  "suspended_date",
+  "repealed_on",
+  "dre_fragment_id",
+  "dre_version_id",
+  "dre_identificacao",
+  "dre_tipo_fragmento",
+  "dre_estado",
+  "provenance",
+  "structure_ok",
+  "content_hash"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^pt/[^#]+#(b\\d+/art-[0-9A-Za-z-]+(~\\d+)?(/(n|al|sub|item)-[0-9A-Za-z]+(~\\d+)?)*|frag-\\d+)$",
+   "description": "<instrument>#b<body>/art-<n>[/n-<n>][/al-<x>][/sub-<x>|/item-<n>] for articles and their units; <instrument>#frag-<DRE fragment id> for containers. ~<offset> marks a unit that repeats a designation."
+  },
+  "instrument_id": {
+   "type": "string"
+  },
+  "parent_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "article_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "kind": {
+   "enum": [
+    "diploma",
+    "anexo",
+    "parte",
+    "livro",
+    "titulo",
+    "subtitulo",
+    "capitulo",
+    "seccao",
+    "subseccao",
+    "divisao",
+    "subdivisao",
+    "assinatura",
+    "artigo",
+    "numero",
+    "alinea",
+    "subalinea",
+    "item"
+   ]
+  },
+  "body": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "label": {
+   "type": "string"
+  },
+  "designation": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "epigrafe": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "text": {
+   "type": "string",
+   "description": "Original Portuguese text, unmodified"
+  },
+  "path": {
+   "type": "string"
+  },
+  "ord": {
+   "type": "integer"
+  },
+  "level": {
+   "type": "integer"
+  },
+  "text_start": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "text_end": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "status": {
+   "enum": [
+    "in_force",
+    "revoked",
+    "suspended"
+   ]
+  },
+  "version_date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "valid_from": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "effects_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "suspended_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "repealed_on": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "dre_fragment_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dre_version_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dre_identificacao": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "dre_tipo_fragmento": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "dre_estado": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "provenance": {
+   "enum": [
+    "dre:fragment",
+    "derived:text"
+   ]
+  },
+  "structure_ok": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "content_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}

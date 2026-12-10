@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Review file",
+ "description": "Verdicts of the manual cross-check, by reference uid. datasets/reviews/<as-of>.json.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "snapshot",
+  "reviews"
+ ],
+ "properties": {
+  "snapshot": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "reviews": {
+   "type": "object",
+   "description": "uid -> verdict record"
+  },
+  "resolved_sample": {
+   "type": "object"
+  }
+ }
+}

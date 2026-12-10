@@ -1,0 +1,342 @@
+"""Generate the Lean data and theorems from the database.
+
+For each instrument: its provisions as a search tree, the references that point
+into it, and theorems whose proofs are evaluated by Lean's kernel. This module is
+the trust boundary between the dataset and the proofs: Lean proves statements
+about the *encoded* data, so the encoding below must be faithful. It is small on
+purpose, deterministic, and tested (tests/test_leangen.py): every provision id
+maps to a distinct key, and the key maps back to the id.
+
+What Lean is told, and what it works out for itself:
+
+* told: the provisions (key, status, date) and, per reference, the key it targets;
+* told, then checked: the list of references that do not land on a provision in
+  force (``expected``). Lean recomputes that list from the tree, so a resolver
+  that wrongly reported "missing" or "resolved" makes the build fail;
+* never told: codes, tree invariants, search results.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from collections import defaultdict
+
+from ptlaw import paths
+from ptlaw.analysis import model as M
+from ptlaw.db import connect
+
+BOUND = 100000  # must equal PtLaw.M in Basic.lean
+ITEM_OFFSET = 1000  # numbered items "1)" share the `sub` slot with subalíneas "i)"
+_ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50}
+_STATUS = {"in_force": ".live", "revoked": ".revoked", "suspended": ".suspended"}
+_SEGMENT = re.compile(r"(art|n|al|sub|item)-([^/~]+)(?:~(\d+))?")
+
+
+def _letters(value: str, base: int) -> int:
+    number = 0
+    for char in value.lower():
+        if not "a" <= char <= "z":
+            raise ValueError(value)
+        number = number * base + (ord(char) - ord("a") + 1)
+    return number
+
+
+def _roman(value: str) -> int:
+    total, previous = 0, 0
+    for char in reversed(value.lower()):
+        digit = _ROMAN[char]
+        total += -digit if digit < previous else digit
+        previous = max(previous, digit)
+    return total
+
+
+def encode(body: int, article: str, numero: str | None = None, alinea: str | None = None,
+           sub: str | None = None, sub_kind: str | None = None, dup: int = 0) -> tuple[int, ...]:  # fmt: skip
+    """(body, art, sfx, num, al, sub, dup): the fields of ``PtLaw.Key``."""
+    match = re.fullmatch(r"(\d+)(?:-([A-Z]+))?", article)
+    if not match:
+        raise ValueError(f"article designation not encodable: {article!r}")
+    key = (
+        body,
+        int(match.group(1)),
+        _letters(match.group(2), 26) if match.group(2) else 0,
+        int(numero) if numero else 0,
+        _letters(alinea, 27) if alinea else 0,
+        0 if not sub else ITEM_OFFSET + int(sub) if sub_kind == "item" else _roman(sub),
+        dup,
+    )
+    if any(not 0 <= part < BOUND for part in key):
+        raise ValueError(f"key out of bounds: {key}")
+    return key
+
+
+def decode(key: tuple[int, ...]) -> str:
+    """The local part of the provision id for a key with ``dup == 0``."""
+
+    def letters(number: int, base: int) -> str:
+        out = ""
+        while number:
+            number, digit = divmod(number, base)
+            out = chr(ord("a") + digit - 1) + out
+        return out
+
+    def roman(number: int) -> str:
+        out = ""
+        for value, symbol in ((50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
+            while number >= value:
+                out, number = out + symbol, number - value
+        return out
+
+    body, art, sfx, num, al, sub, _dup = key
+    local = f"b{body}/art-{art}" + (f"-{letters(sfx, 26).upper()}" if sfx else "")
+    if num:
+        local += f"/n-{num}"
+    if al:
+        local += f"/al-{letters(al, 27)}"
+    if sub:
+        local += f"/item-{sub - ITEM_OFFSET}" if sub >= ITEM_OFFSET else f"/sub-{roman(sub)}"
+    return local
+
+
+def provision_key(provision_id: str, dup_index: dict[str, int] | None = None) -> tuple[int, ...] | None:
+    """Key of a provision id; ``None`` for structural containers (``#frag-``)."""
+    local = provision_id.split("#", 1)[1]
+    if not local.startswith("b"):
+        return None
+    body, _, rest = local.partition("/")
+    fields: dict[str, str] = {}
+    dup = 0
+    for kind, value, offset in _SEGMENT.findall(rest):
+        fields[kind] = value
+        if offset:
+            dup = (dup_index or {}).get(provision_id, 1)
+    sub_kind = "item" if "item" in fields else "subalinea" if "sub" in fields else None
+    return encode(int(body[1:]), fields["art"], fields.get("n"), fields.get("al"), fields.get("sub") or fields.get("item"), sub_kind, dup)
+
+
+def written_key(ref: sqlite3.Row) -> tuple[int, ...] | None:
+    """The provision a reference names, whether or not it exists."""
+    if ref["target_body"] is None or not ref["target_article"]:
+        return None
+    try:
+        return encode(ref["target_body"], ref["target_article"], ref["target_numero"], ref["target_alinea"], ref["target_sub"], ref["target_sub_kind"])
+    except (ValueError, KeyError):
+        return None
+
+
+def _key_lit(key: tuple[int, ...]) -> str:
+    return "⟨" + ", ".join(str(part) for part in key) + "⟩"
+
+
+def _tree(nodes: list[tuple[tuple[int, ...], str, int]]) -> str:
+    """Balanced search tree over nodes sorted by key, one node per line."""
+    lines: list[str] = []
+
+    def build(lo: int, hi: int) -> None:
+        if lo >= hi:
+            lines.append(".leaf")
+            return
+        mid = (lo + hi) // 2
+        key, status, since = nodes[mid]
+        lines.append("(.node")
+        build(lo, mid)
+        lines.append(f"⟨{_key_lit(key)}, {status}, {since}⟩")
+        build(mid + 1, hi)
+        lines.append(")")
+
+    build(0, len(nodes))
+    return "\n".join(lines)
+
+
+def _wrap(items: list[str], per_line: int = 6) -> str:
+    rows = [", ".join(items[i : i + per_line]) for i in range(0, len(items), per_line)]
+    return "[\n  " + ",\n  ".join(rows) + "\n]" if rows else "[]"
+
+
+def _namespace(slug: str) -> str:
+    return slug.capitalize()
+
+
+def generate(*, log=print) -> dict:
+    conn = connect(paths.DB_PATH)
+    instruments = [dict(row) for row in conn.execute("SELECT * FROM instrument ORDER BY slug")]
+    by_id = {inst["id"]: inst for inst in instruments}
+
+    # Provisions -> keys. Repeated designations get an occurrence index, by document order.
+    dup_index: dict[str, int] = {}
+    seen: dict[str, int] = defaultdict(int)
+    for (pid,) in conn.execute("SELECT id FROM provision WHERE id LIKE '%~%' ORDER BY instrument_id, ord"):
+        base = pid.rsplit("~", 1)[0]
+        seen[base] += 1
+        dup_index[pid] = seen[base]
+
+    article_date = {row["id"]: row["version_date"] for row in conn.execute("SELECT id, version_date FROM provision WHERE kind = 'artigo'")}
+    nodes: dict[str, dict[tuple, tuple]] = defaultdict(dict)  # instrument -> key -> (status, since, provision id)
+    key_of: dict[str, tuple] = {}
+    skipped = 0
+    for row in conn.execute("SELECT id, instrument_id, article_id, status, version_date FROM provision ORDER BY instrument_id, ord"):
+        try:
+            key = provision_key(row["id"], dup_index)
+        except (ValueError, KeyError):
+            key = None
+        if key is None:
+            skipped += 1
+            continue
+        if key in nodes[row["instrument_id"]]:
+            raise RuntimeError(f"two provisions encode to the same key {key}: {row['id']} and {nodes[row['instrument_id']][key][2]}")
+        date = row["version_date"] or article_date.get(row["article_id"]) or ""
+        nodes[row["instrument_id"]][key] = (_STATUS[row["status"]], int(date.replace("-", "") or 0), row["id"])
+        key_of[row["id"]] = key
+
+    # References that can be checked: the target instrument is in the corpus and the
+    # resolver named a provision (found or not).
+    refs: dict[str, list[dict]] = defaultdict(list)
+    sources: dict[str, set[tuple]] = defaultdict(set)
+    not_encoded: list[dict] = []
+    for ref in conn.execute("SELECT r.*, p.instrument_id AS source_instrument FROM reference r JOIN provision p ON p.id = r.source_id ORDER BY r.id"):
+        uid = ref["uid"]
+        if ref["source_id"] in key_of:
+            sources[ref["source_instrument"]].add(key_of[ref["source_id"]])
+        if ref["status"] not in M.CHECKED:
+            continue
+        if ref["status"] == M.TARGET_MISSING:
+            key = written_key(ref)
+        else:
+            key = key_of.get(ref["target_id"])
+        found = nodes[ref["target_instrument"]].get(key) if key is not None and ref["target_instrument"] in by_id else None
+        if key is None or ref["target_instrument"] not in by_id or (ref["status"] == M.TARGET_MISSING and found is not None):
+            # "número anterior" said in a n.º 1: what is missing has no identifier, so
+            # there is no key whose absence could be proved.
+            not_encoded.append({"uid": uid, "reference_id": ref["id"], "status": ref["status"], "reason": "the target has no key (relative form without an antecedent)"})
+            continue
+        refs[ref["target_instrument"]].append({
+            "uid": uid, "id": int(uid, 16), "reference_id": ref["id"], "key": key, "status": ref["status"],
+            "found": found[0] if found else None, "quote": ref["quote"], "source_id": ref["source_id"],
+        })  # fmt: skip
+
+    data_dir = paths.LEAN_DIR / "Data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for stale in data_dir.glob("*.lean"):
+        stale.unlink()
+
+    manifest = {"toolchain": (paths.ROOT / "lean-toolchain").read_text().strip(), "instruments": {}, "findings": {}, "not_encoded": not_encoded, "provisions_not_encoded": skipped}
+    audit: list[str] = []
+    for inst in instruments:
+        ns = _namespace(inst["slug"])
+        ordered = sorted(nodes[inst["id"]].items(), key=lambda item: item[0])
+        tree_nodes = [(key, status, since) for key, (status, since, _pid) in ordered]
+        inst_refs = refs[inst["id"]]
+        expected = [(r["id"], {None: "none", ".revoked": "some .revoked", ".suspended": "some .suspended"}[r["found"]]) for r in inst_refs if r["found"] != ".live"]
+        source_keys = sorted(sources[inst["id"]])
+
+        out = [
+            "import PtLaw.Basic",
+            "",
+            "/-!",
+            f"{inst['name']} ({inst['id']}), consolidated text as in force on {inst['as_of']}.",
+            f"Generated by `python -m ptlaw lean` from content hash {inst['content_hash'][:16]}. Do not edit.",
+            "",
+            f"{len(tree_nodes)} provisions; {len(inst_refs)} references into this instrument, of which",
+            f"{len(expected)} do not land on a provision in force; {len(source_keys)} citing provisions.",
+            "-/",
+            "",
+            "set_option maxRecDepth 100000",
+            "",
+            f"namespace PtLaw.Data.{ns}",
+            "open PtLaw",
+            "",
+            "/-- Every provision of the instrument, down to alíneas and items. -/",
+            "def tree : T :=",
+            _tree(tree_nodes),
+            "",
+            "/-- The data is a well-formed search tree. Evaluated by the kernel. -/",
+            "theorem tree_wf : tree.wf 0 bound = true := by decide +kernel",
+            "",
+            "/-- No two provisions share an identifier. -/",
+            "theorem keys_unique : tree.toList.Pairwise (fun a b => a.key ≠ b.key) :=",
+            "  T.keys_unique tree_wf",
+            "",
+            "theorem tree_closed : tree.closed = true := by decide +kernel",
+            "",
+            "/-- Every número, alínea and item belongs to a provision that exists. -/",
+            "theorem parents_exist :",
+            "    ∀ n ∈ tree.toList, n.key.isArticle = true ∨ ∃ p ∈ tree.toList, p.key = n.key.parent :=",
+            "  T.parent_exists tree_wf tree_closed",
+            "",
+            "/-- The provisions that cite something (in any instrument). -/",
+            "def sources : List Key := " + _wrap([_key_lit(key) for key in source_keys]),
+            "",
+            "theorem sources_checked : allPresent tree sources = true := by decide +kernel",
+            "",
+            "/-- Every citing provision exists in this instrument. -/",
+            "theorem sources_exist : ∀ k ∈ sources, ∃ n ∈ tree.toList, n.key = k :=",
+            "  present_of_allPresent tree_wf sources_checked",
+            "",
+            "/-- References into this instrument: (reference id, key of the provision named). -/",
+            "def refs : List Ref := " + _wrap([f"⟨0x{r['uid']}, {_key_lit(r['key'])}⟩" for r in inst_refs], 4),
+            "",
+            "/-- The references that do not land on a provision in force, as the pipeline reports them. -/",
+            "def expected : List (Nat × Option Status) := " + _wrap([f"(0x{uid:010x}, {found})" for uid, found in expected], 4),
+            "",
+            "/-- Lean recomputes that list from the data and gets the same one. -/",
+            "theorem exceptions_eq : exceptions tree refs = expected := by decide +kernel",
+            "",
+            "/-- Every other reference points at a provision that exists and is in force. -/",
+            "theorem refs_resolve : ∀ r ∈ refs, r.id ∉ expected.map Prod.fst →",
+            "    ∃ n ∈ tree.toList, n.key = r.target ∧ n.status = .live :=",
+            "  fun _ hr hid => live_of_not_exception tree_wf exceptions_eq hr hid",
+        ]
+        theorems = ["tree_wf", "keys_unique", "tree_closed", "parents_exist", "sources_checked", "sources_exist", "exceptions_eq", "refs_resolve"]
+        for r in inst_refs:
+            if r["found"] == ".live":
+                continue
+            quote = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", r["quote"])).replace("-/", "- /")
+            if r["found"] is None:
+                name = f"absent_{r['uid']}"
+                out += [
+                    "",
+                    f"/-- `{r['source_id']}` cites \"{quote}\". No provision `{decode(r['key'])}` exists in this instrument. -/",
+                    f"theorem {name} : ∀ n ∈ tree.toList, n.key ≠ {_key_lit(r['key'])} :=",
+                    f"  T.absent_of_statusOf? tree_wf (k := {_key_lit(r['key'])}) (by decide) (by decide +kernel)",
+                ]
+            else:
+                kind = "repealed" if r["found"] == ".revoked" else "suspended"
+                name = f"{kind}_{r['uid']}"
+                out += [
+                    "",
+                    f"/-- `{r['source_id']}` cites \"{quote}\". The provision `{decode(r['key'])}` exists and is {kind}. -/",
+                    f"theorem {name} : ∃ n ∈ tree.toList, n.key = {_key_lit(r['key'])} ∧ n.status = {r['found']} :=",
+                    f"  T.exists_of_statusOf? tree_wf (k := {_key_lit(r['key'])}) (by decide +kernel)",
+                ]
+            theorems.append(name)
+            manifest["findings"][r["uid"]] = {"theorem": f"PtLaw.Data.{ns}.{name}", "file": f"verification/PtLaw/Data/{ns}.lean", "reference_id": r["reference_id"], "key": list(r["key"])}
+        out += ["", f"end PtLaw.Data.{ns}", ""]
+        (data_dir / f"{ns}.lean").write_text("\n".join(out), encoding="utf-8")
+        audit += [f"#print axioms PtLaw.Data.{ns}.{name}" for name in theorems]
+        manifest["instruments"][inst["slug"]] = {
+            "id": inst["id"], "namespace": f"PtLaw.Data.{ns}", "file": f"verification/PtLaw/Data/{ns}.lean",
+            "provisions": len(tree_nodes), "references": len(inst_refs), "exceptions": len(expected),
+            "sources": len(source_keys), "theorems": theorems,
+        }  # fmt: skip
+        log(f"lean: {ns:5} {len(tree_nodes):6} provisions {len(inst_refs):6} references {len(expected):4} exceptions")
+
+    namespaces = [_namespace(inst["slug"]) for inst in instruments]
+    (paths.LEAN_DIR.parent / "PtLaw.lean").write_text(
+        "-- Generated by `python -m ptlaw lean`. Building this file checks every theorem.\n"
+        "import PtLaw.Basic\n" + "".join(f"import PtLaw.Data.{ns}\n" for ns in namespaces),
+        encoding="utf-8",
+    )
+    core = ["Key.code_inj", "T.find?_some", "T.find?_none", "T.keys_unique", "T.exists_of_statusOf?", "T.absent_of_statusOf?",
+            "T.parent_exists", "live_of_not_exception", "present_of_allPresent"]  # fmt: skip
+    (paths.LEAN_DIR / "Audit.lean").write_text(
+        "-- Generated. Run by scripts/check_lean.py: lists the axioms every theorem depends on.\n"
+        "import PtLaw\n" + "".join(f"#print axioms PtLaw.{name}\n" for name in core) + "\n".join(audit) + "\n",
+        encoding="utf-8",
+    )
+    manifest_path = paths.LEAN_DIR.parent / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    conn.close()
+    log(f"lean: wrote {len(namespaces)} data files, {len(manifest['findings'])} finding theorems, {len(not_encoded)} reference(s) not encodable")
+    return manifest

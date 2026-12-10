@@ -1,0 +1,141 @@
+"""Command line: ``python -m ptlaw <command>``. Run with ``--help`` for the list."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from ptlaw import paths
+from ptlaw.corpus import BY_SLUG, CORPUS
+
+DEFAULT_AS_OF = "2026-12-10"
+
+
+def _entries(slugs: list[str] | None):
+    if not slugs:
+        return list(CORPUS)
+    unknown = [slug for slug in slugs if slug not in BY_SLUG]
+    if unknown:
+        sys.exit(f"Unknown corpus slug(s): {', '.join(unknown)}. Known: {', '.join(BY_SLUG)}")
+    return [BY_SLUG[slug] for slug in slugs]
+
+
+def cmd_fetch(args) -> None:
+    from ptlaw.ingestion.dre import DreClient
+    from ptlaw.ingestion.fetch import fetch_snapshot
+
+    client = DreClient(min_interval=args.interval)
+    print(f"fetch: consolidated texts as in force on {args.as_of}")
+    for entry in _entries(args.only):
+        fetch_snapshot(client, paths.RAW_DIR, entry, args.as_of, force=args.force)
+    print(f"fetch: {client.requests_made} request(s) to DRE")
+
+
+def cmd_catalog(args) -> None:
+    from ptlaw.ingestion.dre import DreClient
+    from ptlaw.ingestion.fetch import fetch_catalog
+
+    client = DreClient(min_interval=args.interval)
+    print(fetch_catalog(client, paths.RAW_DIR, limit=args.limit))
+
+
+def cmd_normalize(args) -> None:
+    from ptlaw.ingestion.normalize import normalize_corpus
+
+    normalize_corpus(_entries(args.only), args.as_of)
+
+
+def cmd_references(args) -> None:
+    from ptlaw.analysis.pipeline import extract_and_resolve
+
+    extract_and_resolve()
+
+
+def cmd_analyze(args) -> None:
+    from ptlaw.analysis.findings import analyze
+
+    analyze()
+
+
+def cmd_lean(args) -> None:
+    from ptlaw.verification.leangen import generate
+
+    generate()
+
+
+def cmd_refs(args) -> None:
+    from ptlaw.analysis import graph
+    from ptlaw.db import connect
+
+    conn = connect(paths.DB_PATH)
+    if conn.execute("SELECT 1 FROM provision WHERE id = ?", (args.provision,)).fetchone() is None:
+        sys.exit(f"No provision {args.provision!r}. Ids look like pt/lei/7/2009#b1/art-285/n-14")
+    rows = graph.incoming(conn, args.provision) if args.incoming else graph.outgoing(conn, args.provision)
+    for row in rows:
+        other = row["source_id"] if args.incoming else (row["target_id"] or row["target_instrument_text"] or "?")
+        quote = " ".join(row["quote"].split())
+        print(f"{row['status']:22} {other}\n{'':22} \"{quote}\"" + (f"  [{row['note']}]" if row["note"] else ""))
+    print(f"{len(rows)} reference(s) {'into' if args.incoming else 'from'} {args.provision}")
+
+
+def cmd_crosscheck(args) -> None:
+    from ptlaw.analysis.crosscheck import crosscheck
+
+    crosscheck(interval=args.interval)
+
+
+def cmd_report(args) -> None:
+    from ptlaw.reports.build import build_reports
+
+    build_reports()
+
+
+def cmd_export(args) -> None:
+    from ptlaw.ingestion.export import export_snapshot
+
+    export_snapshot(args.as_of)
+
+
+def cmd_import(args) -> None:
+    from ptlaw.ingestion.export import import_snapshot
+
+    import_snapshot(args.as_of)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="ptlaw", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add(name, func, help_text, *, as_of=False, only=False, net=False):
+        p = sub.add_parser(name, help=help_text)
+        p.set_defaults(func=func)
+        if as_of:
+            p.add_argument("--as-of", default=DEFAULT_AS_OF, help="snapshot date, ISO (default %(default)s)")
+        if only:
+            p.add_argument("--only", nargs="+", metavar="SLUG", help="restrict to these corpus slugs")
+        if net:
+            p.add_argument("--interval", type=float, default=1.0, help="seconds between requests (default 1.0)")
+        return p
+
+    p = add("fetch", cmd_fetch, "download consolidated texts from DRE into data/raw", as_of=True, only=True, net=True)
+    p.add_argument("--force", action="store_true", help="re-download even if cached or unchanged")
+    p = add("catalog", cmd_catalog, "fetch the header of every consolidated diploma DRE lists", net=True)
+    p.add_argument("--limit", type=int, help="stop after this many new headers")
+    add("normalize", cmd_normalize, "raw snapshots -> provisions in build/ptlaw.sqlite", as_of=True, only=True)
+    add("export", cmd_export, "write the normalized dataset to datasets/snapshots/<as-of>", as_of=True)
+    add("import", cmd_import, "load datasets/snapshots/<as-of> into build/ptlaw.sqlite (no network)", as_of=True)
+    add("references", cmd_references, "extract and resolve references")
+    add("analyze", cmd_analyze, "classify references into findings")
+    add("lean", cmd_lean, "generate the Lean data and theorems")
+    add("crosscheck", cmd_crosscheck, "fetch the acts as published and compare them with each defect candidate", net=True)
+    add("report", cmd_report, "write reports/ (JSON and Markdown)")
+    p = add("refs", cmd_refs, "list the references made by a provision, or (--incoming) pointing at it")
+    p.add_argument("provision", help="provision id, e.g. pt/lei/7/2009#b1/art-3")
+    p.add_argument("--incoming", action="store_true", help="references that point at the provision")
+
+    args = parser.parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

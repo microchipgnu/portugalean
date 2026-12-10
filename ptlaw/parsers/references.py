@@ -1,0 +1,521 @@
+"""Find legislative references in Portuguese legal text. Deterministic, no AI.
+
+Portuguese law cites from the small to the large,
+
+    alínea b) do n.º 3 do artigo 15.º do Código do Trabalho
+
+or, in newer drafting, from the large to the small,
+
+    artigo 15.º, n.º 3, alínea b)
+
+and leaves out whatever the context supplies ("n.º 2" means n.º 2 of this
+article; "artigo anterior" the article before this one).
+
+The work is split in two:
+
+1. ``tokenize`` finds the atoms: article lists, número lists, alínea lists,
+   relative forms ("número anterior") and mentions of instruments (codes, numbered
+   acts, EU acts, "presente Código", "mesmo diploma").
+2. ``build_citations`` joins atoms into chains using the words between them
+   ("do", "da", ","), and records what was *not* said, so that the resolver can
+   decide whether context may fill it in.
+
+Nothing is resolved here. This module never looks at the corpus; it only reports
+what the text says, with character offsets into the text it was given.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
+
+# --------------------------------------------------------------------- atoms
+
+_ORD = r"(?:\.\s?[ºo°]|[º°])"
+_SUFFIX = r"(?:-[A-Z]{1,2}(?![A-Za-zÀ-ÿ]))"
+_ARTNUM = rf"\d{{1,4}}{_ORD}{_SUFFIX}?"
+# In a list every further element must carry the ordinal mark, or a bare number
+# after "e" would be swallowed ("artigo 5.º e 30 dias").
+_LIST_SEP = r"(?:\s*,\s*(?:e\s+|ou\s+)?|\s+e\s+|\s+ou\s+|\s+a\s+|\s+até\s+(?:ao\s+)?)"
+
+_ART = re.compile(
+    rf"\b(?P<head>artigos?|arts?\.)\s+(?P<list>(?:{_ARTNUM}|\d{{1,4}}{_SUFFIX}?)(?:{_LIST_SEP}{_ARTNUM})*)"
+    rf"(?P<open>\s+e\s+seguintes)?",
+    re.IGNORECASE,
+)
+_ART_UNICO = re.compile(r"\bartigo\s+único\b", re.IGNORECASE)
+
+_NUMVAL = r"\d{1,3}(?:\.[ºo°])?\)?(?![\d/]|\s?\d{3}\b)"
+_NUM = re.compile(
+    rf"(?<![A-Za-zÀ-ÿ])(?P<head>n\.\s?[ºo°]s|n\.\s?os|números|n\.\s?[ºo°]|número)\s+"
+    rf"(?P<list>{_NUMVAL}(?:{_LIST_SEP}{_NUMVAL})*)(?P<open>\s+e\s+seguintes)?",
+    re.IGNORECASE,
+)
+
+_ALVAL = r"[a-z]{1,2}\)"
+_AL = re.compile(
+    rf"\b(?P<head>alíneas?)\s+(?P<list>{_ALVAL}(?:{_LIST_SEP}{_ALVAL})*)(?P<open>\s+e\s+seguintes)?", re.IGNORECASE
+)
+_SUBVAL = r"(?:[ivxl]{1,6}|\d{1,2})\)"
+_SUB = re.compile(rf"\b(?P<head>subalíneas?)\s+(?P<list>{_SUBVAL}(?:{_LIST_SEP}{_SUBVAL})*)", re.IGNORECASE)
+
+# "artigo anterior", "números anteriores", "alínea seguinte"
+_REL_POS = re.compile(
+    r"\b(?P<level>artigos?|números?|n\.\s?[ºo°]s?|alíneas?)\s+(?P<which>anterior(?:es)?|seguintes?|precedentes?|antecedentes?|subsequentes?)\b",
+    re.IGNORECASE,
+)
+# "presente artigo", "mesmo número", "referida alínea", "deste artigo"
+_REL_DEM = re.compile(
+    r"\b(?:(?P<dem>presente|mesm[oa]|referid[oa]|citad[oa]|aludid[oa]|dit[oa])\s+(?P<level>artigo|número|alínea)"
+    r"|(?P<prep>d?este|neste|d?esse|nesse|daquele|naquele|d?esta|nesta|d?essa|nessa|daquela|naquela)\s+(?P<level2>artigo|número|alínea))\b",
+    re.IGNORECASE,
+)
+
+# ---------------------------------------------------------------- instruments
+
+_MONTHS = "janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+_DATE = rf"(?:,?\s+de\s+(?P<day>\d{{1,2}})(?:\.º)?\s+de\s+(?P<month>{_MONTHS})(?:\s+de\s+(?P<dyear>\d{{4}}))?)?"
+
+# National numbered acts. Longest type names first.
+ACT_TYPES = (
+    ("Lei Constitucional", "leiconst"),
+    ("Lei Orgânica", "leiorg"),
+    ("Decreto Legislativo Regional", "declegreg"),
+    ("Decreto Regulamentar Regional", "decregulreg"),
+    ("Decreto Regulamentar", "decregul"),
+    ("Decreto-Lei", "dec-lei"),
+    ("Decreto Lei", "dec-lei"),
+    ("Decreto do Presidente da República", "decpresrep"),
+    ("Resolução do Conselho de Ministros", "resolconsmin"),
+    ("Resolução da Assembleia da República", "resolassrep"),
+    ("Despacho Normativo", "despnorm"),
+    ("Portaria", "port"),
+    ("Decreto", "dec"),
+    ("Lei", "lei"),
+)
+_ACT_TYPE_ALT = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name, _ in ACT_TYPES)
+_ACT = re.compile(
+    rf"\b(?P<type>{_ACT_TYPE_ALT})\s+n\.\s?[ºo°]\s*"
+    rf"(?P<number>(?:\d{{1,3}}[ .]\d{{3}}|\d{{1,6}})(?:-[A-Z]{{1,2}})?)(?:/(?P<year>\d{{2,4}}))?(?:/[AM])?(?![\d/])"
+    + _DATE,
+    re.IGNORECASE,
+)
+
+_EU = re.compile(
+    r"\b(?P<type>Regulamento(?:\s+Delegado|\s+de\s+Execução)?|Diretiva|Directiva|Decisão-Quadro|Decisão(?:\s+de\s+Execução)?)"
+    r"(?:\s+do\s+(?:Conselho|Parlamento\s+Europeu(?:\s+e\s+do\s+Conselho)?))?"
+    r"\s*(?:\((?P<domain>CE|UE|CEE|Euratom|UE,\s*Euratom|CE,\s*Euratom|CECA)\))?\s*(?:n\.\s?[ºo°]\s*)?"
+    r"(?:<a\b[^>]*>\s*)?(?P<number>(?:(?:CE|UE|CEE)/)?\d{1,4}/\d{1,4}(?:/(?:CE|UE|CEE|JAI|Euratom))?)(?:\s*</a>)?",
+    re.IGNORECASE,
+)
+
+# Named instruments. The name runs over capitalised words and the small words that
+# join them; it stops at the first lower-case word that is not such a joiner.
+_NAME_JOIN = r"(?:d[aeo]s?|e|em|sobre|n[ao]s?|para|com|[ao]s?|à|ao|às|aos)"
+_NAME_HEADS = r"(?:Código|Estatuto|Lei|Regime|Regulamento|Tratado|Convenção|Constituição|Decreto|Decreto-Lei|Portaria|Diretiva|Directiva)"
+_NAME_WORD = rf"(?!{_NAME_HEADS}\b)(?:[A-ZÀ-Ý][\wÀ-ÿ\-]*)"
+_NAMED = re.compile(
+    rf"\b(?P<name>(?:Código|Estatuto|Lei\s+Geral|Lei\s+de|Lei\s+d[ao]s?|Lei\s+Orgânica\s+d[aeo]s?|Regime\s+Geral|Regime\s+Jurídico|Regime\s+d[aeo]s?|"
+    rf"Regulamento\s+d[aeo]s?|Regulamento\s+Geral|Tratado|Convenção|Carta|Protocolo|Acordo|Constituição|Orçamento\s+d[eo]\s+Estado|"
+    rf"Tabela\s+Geral|Pauta|Sistema\s+de\s+Normalização|Plano\s+Oficial|Organização\s+Tutelar|Reforma\s+Agrária)"
+    rf"(?:\s+(?:{_NAME_JOIN}\s+)*{_NAME_WORD})*)"
+)
+
+# "presente Código", "este diploma", "desta lei"
+_SELF = re.compile(
+    r"\b(?:(?:presente|deste|neste|este|desta|nesta|esta)\s+(?P<kind>código|diploma|lei|decreto-lei|decreto|estatuto|regulamento|regime)|novo\s+(?P<kind2>código))\b",
+    re.IGNORECASE,
+)
+# "mesmo Código", "referido diploma", "citada lei", "daquele Código"
+_ANAPHOR = re.compile(
+    r"\b(?:(?:mesm[oa]|referid[oa]|citad[oa]|aludid[oa]|dit[oa]|respetiv[oa]|respectiv[oa])\s+|(?:daquel[ea]|naquel[ea]|d?ess[ea]|ness[ea])\s+)"
+    r"(?P<kind>código|diploma|lei|decreto-lei|decreto|estatuto|regulamento|regime|diretiva|directiva|convenção|tratado|portaria)\b",
+    re.IGNORECASE,
+)
+
+LEVELS = {"sub": 0, "alinea": 1, "numero": 2, "artigo": 3}
+
+_LIST_THEN_OF = re.compile(r"\s*,?\s*d[oa]s?\s+(?:(?:presente|mesmo|referido)\s+)?(?:artigos?|arts?\.|números?|n\.)", re.IGNORECASE)
+# A further article of a plural head, after the números of the one before:
+# "artigos 135.º, n.os 2 e 3, e 136.º, n.º 2"
+_BARE_ARTICLE = re.compile(rf"(?<![\wÀ-ÿ.])(?P<list>{_ARTNUM}(?:{_LIST_SEP}{_ARTNUM})*)")
+_BETWEEN_ARTICLES = re.compile(r"\s*,?\s*(?:e|ou)?\s*", re.IGNORECASE)
+
+
+def fold(text: str) -> str:
+    """Lower-case and strip accents: how instrument names are compared."""
+    decomposed = unicodedata.normalize("NFD", text.lower())
+    return re.sub(r"\s+", " ", "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")).strip()
+
+
+@dataclass
+class Item:
+    value: str  # "15", "10-A", "3", "b", "ii"
+    start: int
+    end: int
+    range_role: str = ""  # "start" | "end" of an "a" range, else ""
+    paren: bool = False  # written "7)": an item of an alínea, or a paren-style número
+
+
+@dataclass
+class Token:
+    kind: str  # artigo | numero | alinea | sub | rel | inst
+    start: int
+    end: int
+    items: list[Item] = field(default_factory=list)
+    level: str = ""  # rel: artigo | numero | alinea
+    which: str = ""  # rel: anterior | seguinte | presente | anafora ; plural flag in `plural`
+    plural: bool = False
+    open_ended: bool = False  # "e seguintes"
+    inst: dict | None = None  # inst: {"class": ..., ...}
+
+
+def _article_value(raw: str) -> str:
+    match = re.match(r"(\d+)\D*?(?:-([A-Z]{1,2}))?$", raw.strip())
+    return match.group(1) + (f"-{match.group(2)}" if match and match.group(2) else "")
+
+
+def _items(text: str, offset: int, value_pattern: str, convert) -> list[Item]:
+    """Split a matched list ("15.º a 20.º, 22.º e 25.º") into items with range roles."""
+    items: list[Item] = []
+    position = 0
+    for match in re.finditer(value_pattern, text):
+        separator = text[position : match.start()]
+        raw = match.group(0)
+        item = Item(convert(raw), offset + match.start(), offset + match.end(), paren=raw.endswith(")"))
+        if items and re.fullmatch(r"\s+(?:a|até(?:\s+ao)?)\s+", separator, re.IGNORECASE):
+            items[-1].range_role, item.range_role = "start", "end"
+        items.append(item)
+        position = match.end()
+    return items
+
+
+def known_names_pattern(names: dict[str, str]) -> re.Pattern | None:
+    """Compile the names the caller knows (name -> its key), longest first.
+
+    Accents are matched loosely so that "Código do Processo Penal" in older
+    spelling still finds "Código de Processo Penal" only if listed as such.
+    """
+    if not names:
+        return None
+    ordered = sorted(names, key=len, reverse=True)
+    alternatives = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name in ordered)
+    return re.compile(rf"(?<![\wÀ-ÿ])(?:{alternatives})(?![\wÀ-ÿ])")
+
+
+def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
+    """All atoms in ``text``, in order, without overlaps (earlier and longer wins).
+
+    ``known`` (from ``known_names_pattern``) marks names the caller can resolve;
+    they take precedence over the generic name pattern.
+    """
+    found: list[Token] = []
+
+    if known is not None:
+        for match in known.finditer(text):
+            found.append(Token("inst", match.start(), match.end(), inst={"class": "known", "text": match.group(0)}))
+
+    for match in _ACT.finditer(text):
+        found.append(Token("inst", match.start(), match.end(), inst=_act_info(match)))
+    for match in _EU.finditer(text):
+        found.append(Token("inst", match.start(), match.end(), inst={
+            "class": "eu", "type": fold(match.group("type")), "number": match.group("number"),
+            "text": re.sub(r"<[^>]+>", "", match.group(0)),
+        }))  # fmt: skip
+    for match in _NAMED.finditer(text):
+        name = match.group("name")
+        # A bare "Lei de" / "Regime do" with nothing capitalised after it is prose.
+        if not re.search(r"\s[A-ZÀ-Ý]|^(?:Constituição|Código|Tratado|Convenção|Carta|Estatuto)\b", name):
+            continue
+        # "o Código", with no name, points back at a code mentioned before.
+        info = {"class": "anaphor", "kind": "codigo", "text": name} if name == "Código" else {"class": "named", "text": name}
+        found.append(Token("inst", match.start(), match.start() + len(name), inst=info))
+    for match in _SELF.finditer(text):
+        found.append(Token("inst", match.start(), match.end(), inst={"class": "self", "kind": fold(match.group("kind") or match.group("kind2")), "text": match.group(0)}))
+    for match in _ANAPHOR.finditer(text):
+        found.append(Token("inst", match.start(), match.end(), inst={"class": "anaphor", "kind": fold(match.group("kind")), "text": match.group(0)}))
+
+    for match in _ART.finditer(text):
+        offset = match.start("list")
+        items = _items(match.group("list"), offset, rf"{_ARTNUM}|\d{{1,4}}{_SUFFIX}?", _article_value)
+        plural = fold(match.group("head")) in ("artigos", "arts.")
+        found.append(Token("artigo", match.start(), match.end(), items, plural=plural, open_ended=bool(match.group("open"))))
+    for match in _ART_UNICO.finditer(text):
+        found.append(Token("artigo", match.start(), match.end(), [Item("unico", match.start(), match.end())]))
+    for match in _NUM.finditer(text):
+        plural = match.group("head").lower().endswith("s")
+        listing = match.group("list")
+        if not plural and not _LIST_THEN_OF.match(text, match.end("list")):
+            # A singular head introduces one number ("n.º 1 e 2 anos" must not read
+            # 2), unless the list visibly belongs to an article: "n.º 1 ou 2 do artigo".
+            listing = re.match(_NUMVAL, listing).group(0)
+        items = _items(listing, match.start("list"), _NUMVAL, lambda raw: re.match(r"\d+", raw).group(0))
+        # "n.os 2 e 3, e 136.º": an ordinal after plain numbers is the next article.
+        ordinal = "º" in text[items[0].start : items[0].end] or "°" in text[items[0].start : items[0].end]
+        for position, item in enumerate(items):
+            raw = text[item.start : item.end]
+            if ("º" in raw or "°" in raw or raw.endswith(".o")) != ordinal:
+                items = items[:position]
+                break
+        if items and items[-1].range_role == "start":
+            items[-1].range_role = ""
+        end = items[-1].end
+        whole = end == match.start("list") + len(listing)
+        found.append(Token("numero", match.start(), match.end() if whole else end, items, open_ended=whole and bool(match.group("open"))))
+    for match in _AL.finditer(text):
+        items = _items(match.group("list"), match.start("list"), _ALVAL, lambda raw: raw[:-1].lower())
+        found.append(Token("alinea", match.start(), match.end(), items, open_ended=bool(match.group("open"))))
+    for match in _SUB.finditer(text):
+        items = _items(match.group("list"), match.start("list"), _SUBVAL, lambda raw: raw[:-1].lower())
+        found.append(Token("sub", match.start(), match.end(), items))
+
+    for match in _REL_POS.finditer(text):
+        level = _level_of(match.group("level"))
+        which = "anterior" if fold(match.group("which")).startswith(("anterior", "precedente", "antecedente")) else "seguinte"
+        plural = fold(match.group("which")).endswith("s") and fold(match.group("level")).rstrip(".").endswith(("s", "os"))
+        found.append(Token("rel", match.start(), match.end(), level=level, which=which, plural=plural))
+    for match in _REL_DEM.finditer(text):
+        level = _level_of(match.group("level") or match.group("level2"))
+        word = fold(match.group("dem") or match.group("prep"))
+        here = word in ("presente", "deste", "neste", "este", "desta", "nesta", "esta")
+        found.append(Token("rel", match.start(), match.end(), level=level, which="presente" if here else "anafora"))
+
+    # Resolve overlaps: instruments first (their "n.º 35/2014" is not a número), then
+    # by position; a token wholly inside an accepted one is dropped.
+    priority = {"inst": 1, "rel": 2, "artigo": 3, "numero": 3, "alinea": 3, "sub": 3}
+    found.sort(
+        key=lambda t: (
+            0 if t.kind == "inst" and t.inst["class"] in ("known", "act", "eu") else priority[t.kind],
+            t.start,
+            -(t.end - t.start),
+        )
+    )
+    accepted: list[Token] = []
+    for token in found:
+        if not any(token.start < other.end and other.start < token.end for other in accepted):
+            accepted.append(token)
+    accepted.sort(key=lambda t: t.start)
+
+    # Articles of a plural head that come after the números of an earlier one.
+    extra: list[Token] = []
+    for match in _BARE_ARTICLE.finditer(text):
+        if any(t.start < match.end() and match.start() < t.end for t in accepted):
+            continue
+        before = [t for t in accepted if t.end <= match.start()]
+        # Walk back over the números/alíneas that qualify the previous article.
+        position, cursor = len(before) - 1, match.start()
+        while position >= 0 and before[position].kind in ("numero", "alinea", "sub"):
+            if not _COMMA.fullmatch(text[before[position].end : cursor]) and not _BETWEEN_ARTICLES.fullmatch(text[before[position].end : cursor]):
+                break
+            cursor, position = before[position].start, position - 1
+        head = before[position] if position >= 0 else None
+        if (
+            head is not None
+            and head.kind == "artigo"
+            and head.plural
+            and position < len(before) - 1
+            and _COMMA.fullmatch(text[head.end : cursor])
+        ):
+            items = _items(match.group("list"), match.start("list"), _ARTNUM, _article_value)
+            token = Token("artigo", match.start(), match.end(), items, plural=True)
+            extra.append(token)
+            accepted.append(token)
+            accepted.sort(key=lambda t: t.start)
+    for token, following in zip(accepted, accepted[1:]):
+        if (
+            token.kind == "numero"
+            and (following.kind == "alinea" or (following.kind == "rel" and following.level == "alinea"))
+            and _ITEM_OF.fullmatch(text[token.end : following.start])
+        ):
+            # "n.º 7) da alínea b)", "n.º 7 da mesma alínea": a numbered item of an
+            # alínea, not a número (alíneas do not contain números).
+            token.kind = "sub"
+    return accepted
+
+
+def _level_of(word: str) -> str:
+    word = fold(word)
+    return "artigo" if word.startswith("art") else "alinea" if word.startswith("al") else "numero"
+
+
+def _act_info(match: re.Match) -> dict:
+    type_text = re.sub(r"\s+", " ", match.group("type"))
+    acronym = next(acr for name, acr in ACT_TYPES if fold(name) == fold(type_text))
+    number = re.sub(r"[ .]", "", match.group("number")).lower()
+    year = match.group("year") or match.group("dyear")
+    if year and len(year) == 2:
+        # Two-digit years were used until 1999; the numbering restarted yearly.
+        year = "19" + year
+    return {
+        "class": "act", "type": acronym, "number": number, "year": int(year) if year else None,
+        "text": match.group(0),
+    }  # fmt: skip
+
+
+# -------------------------------------------------------------------- chains
+
+_OF = re.compile(
+    r"\s*,?\s*(?:(?:amb[oa]s|tod[oa]s)\s+)?(?:d[oa]s?|n[oa]s?|de|deste|desta|daquele|daquela|desse|dessa)\s+"
+    r"(?:(?:presente|mesm[oa]|referid[oa]|citad[oa]|nov[oa])\s+)?",
+    re.IGNORECASE,
+)
+_COMMA = re.compile(r"\s*,\s*")
+# Strictly "da": "n.º 1, na alínea a) do n.º 2" is a número followed by a new chain.
+_ITEM_OF = re.compile(r"\s+d[ao]\s+(?:(?:presente|mesm[oa]|referid[oa]|citad[oa])\s+)?|\s+(?:desta|dessa|daquela)\s+", re.IGNORECASE)
+_PART = re.compile(r"\b(?:primeira|segunda|terceira|última)\s+parte\s+d[oa]s?\b", re.IGNORECASE)
+# What can own an article: an instrument word, or an acronym ("do RERE", "da LGT").
+_TAIL = re.compile(
+    r"\s+(?i:d[oa]s?)\s+(?P<what>(?:(?i:(?:referid|citad|mencionad|mesm|aludid|respetiv|respectiv)[oa]s?\s+)?"
+    r"(?i:regimes?|lei|decreto|diploma|código|estatutos?|regulamento|tratado|convenção|acordo|anexo|protocolo|diretiva|directiva|"
+    r"portaria|despacho|carta|pacto|contrato|convenções)\b|[A-Z]{2,}\b)[^,;.:()«»\n<]{0,70})"
+)
+_SPACE = re.compile(r"\s*,?\s*")
+# Words that coordinate two citations: "no n.º 1 e no n.º 3 do artigo 10.º"
+_COORD = re.compile(
+    r"\s*(?:,|;)?\s*(?:e|ou|bem\s+como|e\s+ainda|assim\s+como)?\s*(?:(?:n|d|pel)?[oa]s?|a[os]?|às?|com|em|para|por)?\s*",
+    re.IGNORECASE,
+)
+
+
+@dataclass
+class Citation:
+    """One chain as written, before any resolution."""
+
+    start: int
+    end: int
+    artigo: Token | None = None
+    numero: Token | None = None
+    alinea: Token | None = None
+    sub: Token | None = None
+    inst: Token | None = None
+    order: str = "ascending"  # or "descending": artigo 2.º, n.º 1, alínea a)
+    shares_head_with_next: bool = False  # coordinated with a following chain that names more
+    coordinated_with_next: bool = False  # joined to the next chain by "e", "ou", ","
+    tail: str = ""  # "do regime jurídico ...": what the article belongs to, when not recognised
+    tokens: list[Token] = field(default_factory=list)
+
+    def lowest(self) -> str:
+        for level in ("sub", "alinea", "numero", "artigo"):
+            if getattr(self, level) is not None:
+                return level
+        return "inst"
+
+    def highest(self) -> str:
+        for level in ("artigo", "numero", "alinea", "sub"):
+            if getattr(self, level) is not None:
+                return level
+        return "inst"
+
+
+def _token_level(token: Token) -> str:
+    return token.level if token.kind == "rel" else token.kind
+
+
+def build_citations(text: str, tokens: list[Token]) -> list[Citation]:
+    citations: list[Citation] = []
+    used = [False] * len(tokens)
+
+    def glue(a: Token, b: Token) -> str:
+        return text[a.end : b.start]
+
+    def attaches_upward(index: int) -> bool:
+        """Is token ``index`` followed by "do/da" + a higher-level token?"""
+        if index + 1 >= len(tokens):
+            return False
+        here, nxt = tokens[index], tokens[index + 1]
+        if nxt.kind == "inst":
+            return False
+        return LEVELS[_token_level(nxt)] > LEVELS[_token_level(here)] and bool(_glue_is_of(glue(here, nxt), nxt))
+
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if used[index] or token.kind == "inst":
+            index += 1
+            continue
+        citation = Citation(token.start, token.end, tokens=[token])
+        setattr(citation, _token_level(token), token)
+        used[index] = True
+        last = index
+
+        # Ascending: alínea -> número -> artigo, joined by "do/da".
+        while last + 1 < len(tokens):
+            nxt = tokens[last + 1]
+            if nxt.kind == "inst" or used[last + 1]:
+                break
+            level, current = _token_level(nxt), _token_level(tokens[last])
+            if LEVELS[level] > LEVELS[current] and getattr(citation, level) is None and _glue_is_of(glue(tokens[last], nxt), nxt):
+                setattr(citation, level, nxt)
+                citation.tokens.append(nxt)
+                used[last + 1] = True
+                last += 1
+                continue
+            break
+
+        # Descending: artigo 2.º, n.º 1, alínea a). Only when the chain so far is a
+        # single level, and the next atom does not start a chain of its own.
+        if len(citation.tokens) == 1:
+            while last + 1 < len(tokens):
+                nxt = tokens[last + 1]
+                if nxt.kind in ("inst", "rel") or used[last + 1]:
+                    break
+                level, current = _token_level(nxt), _token_level(tokens[last])
+                if (
+                    LEVELS[level] < LEVELS[current]
+                    and _COMMA.fullmatch(glue(tokens[last], nxt))
+                    and not attaches_upward(last + 1)
+                    and len(tokens[last].items) == 1
+                ):
+                    setattr(citation, level, nxt)
+                    citation.tokens.append(nxt)
+                    citation.order = "descending"
+                    used[last + 1] = True
+                    last += 1
+                    continue
+                break
+
+        # The instrument, if named right after: "... do Código Civil".
+        top = max(citation.tokens, key=lambda t: t.end)
+        if last + 1 < len(tokens) and tokens[last + 1].kind == "inst" and not used[last + 1]:
+            candidate = tokens[last + 1]
+            between = text[top.end : candidate.start]
+            if _OF.fullmatch(between) or (candidate.inst["class"] in ("self", "anaphor") and _SPACE.fullmatch(between)):
+                citation.inst = candidate
+                citation.tokens.append(candidate)
+                used[last + 1] = True
+                last += 1
+
+        if citation.inst is None and citation.artigo is not None and citation.artigo.kind == "artigo":
+            # "artigo 22.º-A do regime jurídico das obras ...": the article belongs to
+            # something this parser cannot name. It is then not an article of this law.
+            tail = _TAIL.match(text, citation.artigo.end)
+            if tail and citation.artigo is top:
+                citation.tail = tail.group("what").strip()
+
+        citation.start = min(t.start for t in citation.tokens)
+        citation.end = max(t.end for t in citation.tokens)
+        citations.append(citation)
+        index = last + 1
+
+    # Coordination: a chain that stops below article level (or names no instrument),
+    # directly joined to a following chain that goes further up, may share its head.
+    for current, following in zip(citations, citations[1:]):
+        # "... e na segunda parte da alínea d) ...": the qualifier does not break the list.
+        between = _PART.sub(" ", text[current.end : following.start])
+        if len(between) <= 24 and _COORD.fullmatch(between):
+            current.coordinated_with_next = True
+            goes_higher = LEVELS.get(following.highest(), 3) > LEVELS.get(current.highest(), 3)
+            anchored = any(t.kind == "rel" for t in current.tokens)
+            names_more = following.inst is not None and current.inst is None and not anchored
+            starts_low = LEVELS.get(following.lowest(), 3) <= LEVELS.get(current.highest(), 3)
+            if (goes_higher and starts_low) or (names_more and LEVELS.get(following.lowest(), 3) <= LEVELS.get(current.highest(), 3)):
+                current.shares_head_with_next = True
+    return citations
+
+
+def _glue_is_of(between: str, nxt: Token) -> bool:
+    if _OF.fullmatch(between):
+        return True
+    # "n.º 2 deste artigo": the demonstrative is part of the next token.
+    return nxt.kind == "rel" and nxt.which in ("presente", "anafora") and bool(_SPACE.fullmatch(between))

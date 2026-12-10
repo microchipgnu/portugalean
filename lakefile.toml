@@ -1,0 +1,8 @@
+name = "PtLaw"
+version = "0.1.0"
+defaultTargets = ["PtLaw"]
+
+# Core Lean only: no dependencies, so the build needs nothing but the pinned toolchain.
+[[lean_lib]]
+name = "PtLaw"
+srcDir = "verification"
