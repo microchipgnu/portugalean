@@ -51,7 +51,7 @@
    "publication_date": "1966-11-25",
    "retrieved_at": "2026-12-10T16:21:20Z",
    "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
-   "content_hash": "d82ccfd705a87081311404d8fbd502d9f1951313252471ada0f022aa92eb291c",
+   "content_hash": "032b2b0e1a90431aa66c6558eeedb6dc376925d8b63124fc9d384f08e510dd74",
    "fragments": 2895,
    "provisions": 6945,
    "articles": 2405,
@@ -93,7 +93,7 @@
    "publication_date": "1995-03-15",
    "retrieved_at": "2026-12-10T16:21:22Z",
    "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
-   "content_hash": "b44b70fe8b626c61c91623065d6187810bfd186f0f89bb3e6701042eddbe861d",
+   "content_hash": "1b39cf77d8f64ac4502ca7f07f7b35744ed239f1f0fb3f38d0229f624c9807af",
    "fragments": 548,
    "provisions": 2281,
    "articles": 445,
@@ -135,7 +135,7 @@
    "publication_date": "2009-02-12",
    "retrieved_at": "2026-12-10T16:21:24Z",
    "raw_sha256": "d78c9bb6b8ede5f0ad559bd8997fd6baf9ad302b4d9efc01156409bf69fe3fc2",
-   "content_hash": "c3728d7ded3845eedc6cd619eb3e2a7baacd1f72f733dade2188b052e9c6150e",
+   "content_hash": "9587fcb8cc5e4209f52b0352f317b03e6c50b4d4dbaf71b85779803fa69fc7fa",
    "fragments": 767,
    "provisions": 4157,
    "articles": 615,
@@ -175,7 +175,7 @@
    "publication_date": "2013-06-26",
    "retrieved_at": "2026-12-10T16:21:26Z",
    "raw_sha256": "a2f180d6db3c2752aa32b6a69f27997291a7970d6aa8a3d05866b8e692e77aa6",
-   "content_hash": "133a5755825ba425e36c8c1bbe5008da1d278743f14424722a8b181297515847",
+   "content_hash": "eedc28cfd80614ab7d8146e461305872e732ebce0bdb8fdad05c51fac6a49724",
    "fragments": 1376,
    "provisions": 5145,
    "articles": 1155,
@@ -216,7 +216,7 @@
    "publication_date": "1987-02-17",
    "retrieved_at": "2026-12-10T16:21:28Z",
    "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
-   "content_hash": "0130159a17f28ac5201b27fc982e9747225d63dfad557cf46c4bb25039a1dfd9",
+   "content_hash": "66fa5389ca632178a2874d695631ceffbf076512ef4951a3ef36ce8888d9ad9a",
    "fragments": 699,
    "provisions": 3299,
    "articles": 581,
@@ -334,7 +334,6 @@
    ],
    "principal_body": 1,
    "extraction_issues": {
-    "unparsed_amendment_note": 1,
     "entry_into_force_before_version": 5,
     "status_text_conflict": 8,
     "identifier_format": 6
@@ -395,5 +394,5 @@
  ],
  "not_normalized": [],
  "catalog_listed": 6120,
- "catalog_entries": 2260
+ "catalog_entries": 6065
 }

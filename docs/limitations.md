@@ -6,8 +6,9 @@ What the results do not show, and what a reader should check before relying on t
 
 - **The consolidated text has no legal value.** Decreto-Lei n.º 83/2016, art. 2.º, describes
   it as "texto consolidado, sem valor legal". It is an editorial product of INCM. An error
-  in the consolidation appears here as an error in the law. The cross-check against the acts
-  as published covers the 32 defect candidates and nothing else.
+  in the consolidation appears here as an error in the law. The acts as published were read
+  for the 33 candidates of the nine codes and for a sample of 50 of the whole corpus; for the
+  other candidates the evidence was gathered and nobody has read it.
 - **DRE has no documented API.** The pipeline uses the internal endpoints of the website
   (docs/research.md, Part 2). They can change without notice; the client then stops with an
   error instead of ingesting something else.
@@ -40,11 +41,11 @@ What the results do not show, and what a reader should check before relying on t
 - **Nine instruments** out of the 6,120 consolidated diplomas DRE lists. 341 references name
   something outside them (235 named instruments, 88 numbered acts, 18 EU acts); they are
   reported as external or missing source data. Whether those targets exist is unknown.
-- **The catalog is partial** in this snapshot: headers for 2,260 of 6,120 diplomas.
-  `python -m ptlaw fetch --all` completes it while it downloads every diploma. Until it is complete,
-  a numbered act cannot always be matched to a consolidated diploma.
-- **One snapshot.** Earlier wordings of provisions are not ingested. A reference in a
-  transitional rule to "the wording before Lei X" cannot be checked.
+- **The catalog has 6,065 headers** for the 6,120 diplomas DRE lists; the others have no
+  consolidated text there. A numbered act outside the nine codes is matched to a consolidated
+  diploma through it, and reported as `not_ingested`.
+- **Two snapshots, one day apart.** Earlier wordings of provisions are not ingested. A
+  reference in a transitional rule to "the wording before Lei X" cannot be checked.
 - **Only the consolidated diplomas.** Acts as published are fetched one by one for the
   cross-check, not ingested as a corpus.
 
@@ -66,7 +67,7 @@ What the results do not show, and what a reader should check before relying on t
   chapters, sections and annexes are not resolved.
 - **2,138 references are `unsupported`**: 1,566 sit inside quoted amending text and 572 are
   open sets or plural relative forms. They are not analysed.
-- **800 are `ambiguous`.** The policy prefers this to a wrong answer; some of them hide real
+- **807 are `ambiguous`.** The policy prefers this to a wrong answer; some of them hide real
   defects.
 - **A reference that resolves is not thereby correct.** A citation of artigo 12.º where
   artigo 13.º was meant passes. Structural analysis cannot see that.
@@ -80,9 +81,9 @@ What the results do not show, and what a reader should check before relying on t
 
 - **"Repealed target" is a statement about text.** Repealing acts often keep the repealed
   rule applicable to earlier facts. Where the cross-check found such a clause the verdict is
-  `uncertain` (6 findings). Where it found none, there may still be one in an act that was
+  `uncertain` (7 findings). Where it found none, there may still be one in an act that was
   not fetched.
-- **"Structural defect" is not "legal defect".** Most of the 20 are stale cross-references
+- **"Structural defect" is not "legal defect".** Most of the 23 are stale cross-references
   that any practitioner reads past. A few change what the sentence says on its face.
 - **The reviewer was an AI agent.** It read the official texts and wrote down its reasons,
   one paragraph per finding (`scripts/make_reviews.py`). No lawyer has reviewed the verdicts.
@@ -90,6 +91,55 @@ What the results do not show, and what a reader should check before relying on t
 - **One confirmed finding has no Lean theorem** (Código do IRC art. 51.º n.º 1 b), "número
   anterior" in a first número): the model has no way to say "the número before the first".
   It stays a potential defect.
+
+## The whole corpus
+
+`make full` runs the same pipeline on the 6,068 consolidated diplomas. What applies to the
+nine codes applies there, and more:
+
+- **Almost nothing was read.** Of 2,933 candidates, 33 have the project's review and 41 a
+  contributed reading by an AI agent. The sample (PROGRESS.md) confirmed 26 of 41; by kind,
+  16 of 20 missing targets, 7 of 14 repealed targets, 3 of 7 targets in an act with no article
+  in force. With so few read, those proportions say little more than that the kinds differ.
+- **Classes of false alarm that are known and have no rule.** They are still on the board:
+  - errors of DRE's consolidation, which only the act as published shows: an act repealed as
+    a whole with articles left in force (Decreto-Lei n.º 306/2007, Decreto-Lei n.º 381/98,
+    Decreto-Lei n.º 100/99), a número repealed in the act and not marked, an article whose
+    text stops halfway (Decreto-Lei n.º 165/2006, art. 36.º-A);
+  - a republication annexed to an amending act where the act has several annexes or several
+    republication clauses, or the clause names no act, or a later republication replaced
+    this one (Decreto-Lei n.º 270/2009);
+  - a repealing act that says how references are read by naming what it repeals instead of
+    calling it repealed, and repealed articles for which DRE names no repealing act;
+  - a provision that did its work once (`cessam com a entrada em vigor do presente diploma`)
+    and a sentence that keeps something alive on purpose (`Mantêm-se em vigor ...`).
+  - an act that applies another to an autonomous region and cites that act's articles
+    without naming it in the sentence (Decreto Legislativo Regional n.º 37/2006/M, art. 1.º-B,
+    whose `artigo 4.º` is that of Decreto-Lei n.º 555/99).
+- **The cross-check found the citing words in an act as published for 2,512 candidates.**
+  For the other 421 the acts named in DRE's amendment notes do not print the sentence as the
+  consolidated text has it; nobody looked further.
+- **The reference sample is 60.** 59 resolved references of 60 point at the provision the
+  sentence means. The one that does not is a citation of an EU regulation's article read as
+  the portaria's own, because the regulation is named after another citation.
+- **Articles under a fragment id are not searched for citations.** Where a body has an
+  article number twice, or DRE's label for an article could not be read (2,350 provisions,
+  most of them the numbered points of older portarias: `7.º`), the provision is kept, its
+  text is not parsed for references, and nothing resolves to it. A citation of an article
+  number that a body has more than once is `ambiguous`.
+- **Data anomalies are counted (23,828) and were examined by class, not one by one.** Most
+  are differences of form between DRE's fields (`identifier_format`, `malformed_eli`,
+  `entry_into_force_before_version`). Three classes produced false candidates and now have a
+  rule (docs/methodology.md). 79 candidates rest on a repeal that DRE records in an
+  amendment note while its state field says in force (`status_note_conflict`).
+- **One state of DRE's is not understood.** 408 fragments, 250 of them articles in 60
+  diplomas, carry `VersaoEstadoId` 5, which nothing DRE serves explains; many were added
+  recently. They are treated as in force and flagged (`unknown_status`). 17 candidates cite
+  such an article and 15 are cited from one.
+- **A day changes little, and not nothing.** Between 2026-12-10 and 2026-12-11 DRE added 14
+  consolidated diplomas, 76 articles changed state (Decreto-Lei n.º 165/2006 and Decreto-Lei
+  n.º 360/99 were repealed) and 15 changed text; 3 candidates appeared and 5 went away. `ptlaw diff` shows it; the
+  second day's dataset is not in the repository.
 
 ## The proofs
 
@@ -101,7 +151,9 @@ What the results do not show, and what a reader should check before relying on t
 - A clean Lean build of the nine codes takes about 15 seconds of wall time (67 seconds of
   CPU time) on the laptop it was developed on. Kernel evaluation costs roughly
   0.3 ms per tree node per theorem, so the design of a few large theorems per instrument
-  matters at scale; the whole consolidated corpus has not been tried.
+  matters at scale. The whole consolidated corpus builds too (`make full`: 1,035,294
+  provisions, 51,361 theorems, a few minutes); there 67 provisions have a designation the
+  key cannot hold and 135 candidate references have no theorem.
 
 ## The tooling
 

@@ -1,0 +1,16 @@
+{
+ "finding": "F-54b7b1966d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 8/2010, artigo 7.º, n.º 1: the units work with the local mental health services 'previstos no artigo 10.º do Decreto-Lei n.º 35/99'. Decreto-Lei n.º 113/2021, artigo 34.º, repealed Decreto-Lei n.º 35/99 as a whole, with no clause on references to it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/8-2010-616776",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/113-2021-175865938"
+ ]
+}

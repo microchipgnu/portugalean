@@ -12,7 +12,7 @@ or is repealed. Each such finding is proved against the dataset in Lean and comp
 the acts as published.
 
 **[The site](https://microchipgnu.github.io/portugalean/)** shows the findings; the **[board](https://microchipgnu.github.io/portugalean/quadro.html)** lists the
-candidates from every consolidated act, which nobody has read yet. Reading one and saying
+candidates from every consolidated act, nearly all of them unread. Reading one and saying
 whether it is right is the most useful thing you can do here: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > **This is not an official version of Portuguese law, and its findings are not legal
@@ -27,15 +27,15 @@ whether it is right is the most useful thing you can do here: [CONTRIBUTING.md](
 | Instruments | 9 (Constituição, Código Civil, Código Penal, Código do Trabalho, CPC, CPP, CIRS, CIRC, CIVA) |
 | Provisions | 28,467 |
 | References extracted | 12,812 |
-| Resolved to a provision in force | 9,415 |
-| Ambiguous | 800 |
+| Resolved to a provision in force | 9,406 |
+| Ambiguous | 807 |
 | Outside the corpus or not analysed | 2,480 |
-| Historical | 85 |
-| Defect candidates | 32 |
-| Verified structural defects | 22 |
+| Historical | 86 |
+| Defect candidates | 33 |
+| Verified structural defects | 23 |
 | Potential defects left for legal review | 10 |
 
-All 32 candidates are listed with their evidence in
+All 33 candidates are listed with their evidence in
 [`reports/2026-12-10/report.md`](reports/2026-12-10/report.md). Three examples:
 
 - Código do Trabalho, art. 463.º n.º 3 cites "alínea e) do número anterior"; n.º 2 has no
@@ -55,25 +55,37 @@ the project needs most. Pode escrever em português.
 
 ## Every consolidated act, not reviewed
 
-The same pipeline was then run on every consolidated diploma DRE lists. Nobody has read
-this output. It is published so that it can be checked, not as a result.
+The same pipeline was then run on every consolidated diploma DRE lists. Almost nobody has
+read this output. It is published so that it can be checked, not as a result.
 
 | | |
 |---|---:|
 | Instruments | 6,068 |
 | Provisions | 1,094,953 |
-| References extracted | 406,473 |
-| Resolved to a provision in force | 226,115 |
-| Theorems checked by the Lean kernel | 52,923 |
-| Defect candidates | 4,502 |
-| of which read by anyone | 32, the ones above |
+| References extracted | 404,724 |
+| Resolved to a provision in force | 224,913 |
+| Theorems checked by the Lean kernel | 51,361 |
+| Defect candidates | 2,933 |
+| of which the citing words were found in an act as published | 2,512 |
+| of which read by anyone | the 33 above, and a sample of 41 |
 
-Expect many false alarms among them: 1,817 of these instruments have no article left in
-force, and a transitional rule that names what it replaces looks, to the program, like a
-citation of a repealed provision. The candidates are on the [board](https://microchipgnu.github.io/portugalean/quadro.html) and,
-with their evidence, in `reports/2026-12-10-all/report.json.gz`. A reading by a person or by
-an AI agent is recorded next to the candidate, labelled with who made it; the two kinds are
-never counted together.
+**Expect false alarms among them.** An AI agent read a sample drawn by hash, against the
+acts as published: of 41 candidates it confirmed 26, found 6 uncertain and rejected 9.
+
+| Kind of candidate | On the board | Read | Confirmed | Uncertain | Rejected |
+|---|---:|---:|---:|---:|---:|
+| Cites a provision that does not exist | 827 | 20 | 16 | 0 | 4 |
+| Cites a repealed provision | 1,288 | 14 | 7 | 4 | 3 |
+| Cites an act with no article left in force | 818 | 7 | 3 | 2 | 2 |
+
+Six of the nine rejections are errors of DRE's consolidated text (an act repealed as a whole
+with articles left in force, an article cut short), not of the law. The sample is small and
+its reader was not a lawyer. Nine more candidates of the same sample were false alarms of
+kinds the program now recognises, and are no longer on the board.
+
+The candidates are on the [board](https://microchipgnu.github.io/portugalean/quadro.html) and, with their evidence, in
+`reports/2026-12-10-all/report.json.gz`. A reading by a person or by an AI agent is recorded
+next to the candidate, labelled with who made it; the two kinds are never counted together.
 
 ## Running it
 
@@ -101,6 +113,7 @@ Looking around:
 ```
 python -m ptlaw refs "pt/dec-lei/47344/1966#b1/art-2192" --incoming   # what cites artigo 2192.º
 python -m ptlaw refs "pt/lei/7/2009#b1/art-285/n-14"                  # what this número cites
+python -m ptlaw diff OLD.sqlite NEW.sqlite                            # what changed between two snapshots
 sqlite3 build/ptlaw.sqlite "select status, count(*) from reference group by 1"
 ```
 

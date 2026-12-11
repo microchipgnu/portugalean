@@ -1,0 +1,17 @@
+{
+ "finding": "F-097eab442a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 262/2011, artigo 7.º, n.º 7: 'No caso previsto na alínea c) do n.º 2'. Portaria n.º 426/2023, artigo 3.º, inserted a new n.º 2 and renumbered the rest ('7 - (Anterior n.º 6.)'). It updated the cross-references in n.os 5 and 9 to 'n.º 3' but not this one; the new n.º 2 has no alínea c).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/426-2023-229857702",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/190-a-2023-215270116",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/262-2011-671660"
+ ]
+}

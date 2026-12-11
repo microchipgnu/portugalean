@@ -1,0 +1,16 @@
+{
+ "finding": "F-b3a0a9fd8b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence cites the repealed provision on purpose. Decreto Legislativo Regional n.º 1-A/2020/M (the region's budget for 2020), artigo 48.º, n.º 1: 'Mantêm-se em vigor todos os suplementos remuneratórios ...: c) O suplemento de residência atribuído nos termos previstos na alínea a) do artigo 18.º do Decreto-Lei n.º 48.405', which Decreto-Lei n.º 132/2019, artigo 50.º, alínea a), had repealed a month before.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/1-a-2020-128771582",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/132-2019-124324704"
+ ]
+}

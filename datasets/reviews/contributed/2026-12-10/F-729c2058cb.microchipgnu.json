@@ -1,0 +1,17 @@
+{
+ "finding": "F-729c2058cb",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 90/92, artigo 18.º, n.º 1: the comissões de serviço of the bodies 'referidas no artigo 16.º da Lei n.º 108/91' end 'com a entrada em vigor do presente diploma'. The rule did its work in 1992; Lei n.º 81/2017, artigo 5.º, repealed artigo 16.º twenty-five years later.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/90-1992-522994",
+  "https://diariodarepublica.pt/dr/detalhe/lei/81-2017-108021176",
+  "https://diariodarepublica.pt/dr/detalhe/lei/108-1991-674430"
+ ]
+}

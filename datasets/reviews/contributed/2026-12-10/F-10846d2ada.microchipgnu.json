@@ -1,0 +1,16 @@
+{
+ "finding": "F-10846d2ada",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "RGICSF, artigo 146.º, n.º 1, as printed in the republication annexed to Lei n.º 35/2018: 'alínea a) do n.º 1 do artigo 103.º do Código do Procedimento Administrativo'. In the code of 2015 (Decreto-Lei n.º 4/2015) artigo 103.º, n.º 1, has no alíneas, and that decree has no clause that redirects references made to the code of 1991. The same sentence is in the RGICSF itself (Decreto-Lei n.º 298/92), so this candidate repeats F-b1cb86eec5.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/4-2015-66041468"
+ ]
+}

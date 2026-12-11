@@ -1,0 +1,16 @@
+{
+ "finding": "F-74fad4ac89",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Portaria n.º 176-B/2024, artigo 16.º, n.º 1, alínea p), as printed by Portaria n.º 83-A/2026/1: 'para o disposto no n.º 6 do artigo 10.º'. Artigo 10.º (despesas não elegíveis) has alíneas only, and Portaria n.º 83-A/2026/1 does not change it. No other act is named in the sentence.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/83-a-2026-1054966771",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/176-b-2024-874082622"
+ ]
+}

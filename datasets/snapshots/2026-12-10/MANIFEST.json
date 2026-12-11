@@ -2,29 +2,29 @@
  "as_of": "2026-12-10",
  "files": {
   "amendment.jsonl.gz": {
-   "bytes_of_content": 3319756,
+   "bytes_of_content": 3319928,
    "rows": 4730,
-   "sha256_of_content": "f56b194bdda6200f59e1f8c75a416e5688fa2439bfe3678da463bcff58d86824"
+   "sha256_of_content": "d7e243c1b117f8ed591d05557856dbd79b4def01d631febdc5d8cde39b22e61f"
   },
   "catalog.jsonl.gz": {
-   "bytes_of_content": 1068311,
-   "rows": 2260,
-   "sha256_of_content": "3e09135c5953ed0f872d35074d44c6d10cc1c424cf986bb611a0be1ca7e1c79c"
+   "bytes_of_content": 2875831,
+   "rows": 6065,
+   "sha256_of_content": "a6301b020fcbf520d1afc052cfd89a162528cb9f590196b22a6580df1e7c191e"
   },
   "extraction_issue.jsonl.gz": {
-   "bytes_of_content": 78266,
-   "rows": 321,
-   "sha256_of_content": "d10b482bfd59066d08db347019151c00a6804b5f60e22c76771a8c3855d7bb14"
+   "bytes_of_content": 77927,
+   "rows": 320,
+   "sha256_of_content": "e7a497d54702e0066e9a5685028e9eec47ebe62bbc23a7c249371e2843aadc2c"
   },
   "instrument.jsonl.gz": {
    "bytes_of_content": 12086,
    "rows": 9,
-   "sha256_of_content": "7c997f316dafe2fb4be05d650376d4218eca5a3410c81718b08519d4f803835f"
+   "sha256_of_content": "572b1caaeea9491dbb630ca66d2e7112f6ee784e03dba56b7f9c2b0e673493dd"
   },
   "provision.jsonl.gz": {
-   "bytes_of_content": 29188703,
+   "bytes_of_content": 29188681,
    "rows": 28467,
-   "sha256_of_content": "dfb56d7986e8e433d5b6efac2df8277019eb079237e90ccb7881846da6cfe549"
+   "sha256_of_content": "7db2eb59a69e1b3dd441c2c9dcdcb208acb525c8e5509d24f093c3aa701ef08e"
   }
  },
  "schema": "ptlaw-snapshot/1"

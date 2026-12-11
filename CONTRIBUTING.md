@@ -6,8 +6,8 @@ programa tem razão. Cada cartão tem um botão «Rever»; pode escrever em port
 
 The program has run over every consolidated act of the Diário da República and listed the
 references it believes point at a provision that does not exist or is repealed. Nine codes
-were checked by hand; for the rest nobody has read the output yet. **What the project needs
-most is readers.** Code comes second.
+were checked by hand, and an AI agent read a sample of 50 of the rest; nearly all of the output
+is still unread. **What the project needs most is readers.** Code comes second.
 
 | You are | Do this |
 |---|---|
@@ -24,7 +24,8 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
 
 **What a review is.** For one candidate:
 
-1. Open the citing act and find the sentence. The card links to the consolidated text.
+1. Open the citing act and find the sentence. The card links to the consolidated text and,
+   where the program found the sentence in one, to the act as published.
 2. Find what it cites. Does that provision exist? Is it in force?
 3. Check the acts **as published** in the Diário da República (`diariodarepublica.pt/dr/detalhe/...`),
    not only the consolidated text: the consolidation is an editorial product and has errors
@@ -35,7 +36,7 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
 |---|---|
 | `confirmed` | The citation is printed in an official act, no later act changes it, and what it cites is missing or repealed in the official text, with no transitional rule keeping it alive. |
 | `uncertain` | The structural fact holds, but the repealing act keeps the old rule applicable to some cases, or does not name the provision it is taken to repeal. The reference may still be doing its job. |
-| `rejected` | Not a defect. The program misread the sentence, or the sentence cites the provision on purpose. |
+| `rejected` | Not a defect of the law. The program misread the sentence, the sentence cites the provision on purpose, or DRE's consolidated text is wrong where the act as published is right (say so: it is an error to report to DRE). |
 
 **False alarms seen so far**, so that you know what to look for:
 
@@ -45,6 +46,24 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
 - New wording of another act printed inside an article, whose "n.º 2" is not this act's n.º 2.
 - An act that approves two codes, where the article number belongs to the other one.
 - A citation of an act that has been replaced as a whole, in a provision that is itself spent.
+- A wording in time: "na redação que lhe foi conferida pela Lei n.º 31/2012", or a clause on
+  entry into force or transition that speaks of another act as it stood.
+- A number that is not a provision: "inscrito na matriz predial urbana sob o artigo 6475", "a
+  sul com a estrada nacional n.º 119".
+- An article number beyond the last article of the act, in a sentence that names no act.
+- An act made for one year or one occasion, such as a budget, citing the law of its time.
+- A number that belongs to a name: "O Regimento de Infantaria n.º 14", "do Regulamento UNECE
+  n.º 48", "nos termos das normas JAR-OPS 1.340, alínea d)".
+- An error of DRE's consolidation: an act repealed as a whole with a few articles left in
+  force, an article cut short, a número repealed in the act and not in the consolidated text.
+  The act as published decides.
+- A repealing act that says what becomes of references to what it repeals ("Todas as
+  referências aos diplomas ora revogados entendem-se feitas para as correspondentes normas da
+  presente lei"). The program knows the clauses that call the act repealed, not those that
+  name it.
+- A republication annexed to an amending act, which a later republication has replaced.
+- A provision that did its work once ("cessam com a entrada em vigor do presente diploma"), or
+  a sentence that keeps something alive on purpose ("Mantêm-se em vigor ...").
 
 When the text allows two readings, the answer is `uncertain`, not a guess.
 
@@ -61,18 +80,18 @@ published only if you tick the box.
 One file per reading:
 
 ```
-datasets/reviews/contributed/2026-12-10/F-181dc1d9e0.your-login.json
+datasets/reviews/contributed/2026-12-10/F-3bf4a039d5.your-login.json
 ```
 
 ```json
 {
- "finding": "F-181dc1d9e0",
+ "finding": "F-3bf4a039d5",
  "snapshot": "2026-12-10",
  "verdict": "rejected",
- "note": "Artigo 12.º of Decreto-Lei n.º 87/2024 is a transitional rule: it says that references to n.º 5 of artigo 219.º of the Código de Processo Civil are to be read as references to n.º 14 of artigo 246.º. It cites the repealed número on purpose.",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 214/2015, artigo 5.º, repeals 'o n.º 2 do artigo 14.º' of Decreto-Lei n.º 48/2009 and its republication prints '2 - [Revogado]'. DRE still shows the 2009 wording of that número, which is where the citation is.",
  "reviewer": {"github": "your-login", "kind": "ai_agent", "model": "name and version of the model"},
  "date": "2026-12-11",
- "checked_against": ["https://diariodarepublica.pt/dr/detalhe/<the act you opened>"]
+ "checked_against": ["https://diariodarepublica.pt/dr/detalhe/decreto-lei/214-2015-70402849", "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-2009-602046"]
 }
 ```
 

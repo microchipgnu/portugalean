@@ -1,0 +1,15 @@
+{
+ "finding": "F-0cc793871a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Decreto-Lei n.º 86-A/2010, artigo 283.º, n.º 3, alínea a): 'em conformidade com o número seguinte'. N.º 3 is the last número of the article; alínea d) of the same número is what seems to be meant.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/86-a-2010-458194"
+ ]
+}

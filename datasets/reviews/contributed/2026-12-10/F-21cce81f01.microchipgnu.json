@@ -1,0 +1,16 @@
+{
+ "finding": "F-21cce81f01",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Decreto Regulamentar Regional n.º 21/87/M, artigo 14.º, n.º 3: 'Sem prejuízo do disposto no n.º 2 do artigo 10.º deste Regulamento' (republished so by Decreto Regulamentar Regional n.º 23/2016/M). Decreto Regulamentar Regional n.º 7/2024/M: 'É revogado o n.º 2 do artigo 10.º do Regulamento'. Artigo 14.º was not changed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/23-2016-75784269",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/7-2024-840060201"
+ ]
+}

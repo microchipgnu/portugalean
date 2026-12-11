@@ -27,7 +27,7 @@ from ptlaw import paths
 from ptlaw.analysis import model as M
 from ptlaw.corpus import BY_SLUG, CORPUS, NUMBERING_SINCE
 from ptlaw.db import connect
-from ptlaw.parsers.references import LEVELS, Citation, Token, build_citations, fold, known_names_pattern, name_at, tokenize
+from ptlaw.parsers.references import _ACT, LEVELS, Citation, Token, _act_info, build_citations, fold, known_names_pattern, name_at, tokenize
 
 _SENTENCE_END = re.compile(r"(?<=[\wÀ-ÿ\)»º])[.;]\s+(?=[A-ZÀ-Ý«])")
 _UNIT_KEY = {"numero": "n", "alinea": "al", "subalinea": "sub", "item": "item"}
@@ -42,6 +42,10 @@ _AMENDING = re.compile(
     re.IGNORECASE,
 )
 _TABLE = re.compile(r"\b(?:tabelas?|anexos?|quadros?|listas?|mapas?|colunas?)\b", re.IGNORECASE)
+# "nos termos fixados no despacho a que se refere o n.º 2 da presente portaria" (Portaria
+# n.º 4/2019, art. 5.º-A); "na alínea d) do n.º 2.º desta portaria": older portarias number their
+# provisions 1.º, 2.º with no "artigo", and the wording survives in acts that have articles.
+_OF_THE_ACT = re.compile(r"\s*,?\s*(?:d[ao]\s+presente|dest[ae])\s+(?:portaria|despacho|diploma|decreto|lei|regulamento)\b", re.IGNORECASE)
 _AMENDING_HEADING = re.compile(r"^\W*(?:revoga|altera|adita|republica)|\brevogat[óo]ri[ao]s?\b|\brevogad[ao]s?\b", re.IGNORECASE)
 # The clause itself changes what it cites. Narrower than _AMENDING: "na sua redação atual"
 # and "alterada e republicada pela Lei ..." sit in ordinary references too.
@@ -50,6 +54,64 @@ _OPERATIVE = re.compile(
     r"|revogam?(?:-se)?\b|a\s+seguinte\s+reda[cç]{1,2}ão|as\s+seguintes\s+altera[cç][õo]es)",
     re.IGNORECASE,
 )
+
+
+# The citation names a wording in time, not today's text: "artigo 35.º da Lei n.º 6/2006, de 27 de
+# fevereiro, na redação que lhe foi conferida pela Lei n.º 31/2012" (Decreto-Lei n.º 158/2006,
+# art. 19.º-A); "n.º 9 do artigo 16.º do Código do IRS, na redação anterior à introduzida pela
+# presente lei" (Lei n.º 82/2023, art. 236.º). "Na sua redação atual" is today's text and is not here.
+_PINNED_WORDING = re.compile(
+    r"\s*,?\s*(?:n?a|com\s+a|pela)\s+(?:sua\s+)?reda[cç]{1,2}ão\s+(?:que\s+lhes?\s+foi\s+)?"
+    r"(?:dada|conferida|introduzida|anterior|origin[áa]ri?a|original|inicial|primitiva|(?:vigente|em\s+vigor)\s+(?:antes|até|à\s+data|em\s))",
+    re.IGNORECASE,
+)
+# "o revogado artigo 5.º": the text itself says what it cites is repealed.
+_CALLED_REPEALED = re.compile(r"\b(?:já\s+)?revogad[oa]s?\s+$", re.IGNORECASE)
+# An article that says from when, or to which facts, the act applies speaks of the law as it
+# stood or as the act changed it: "Os alvarás e licenças que se encontrem nas situações previstas
+# nos n.os 7 e 8 do artigo 38.º do Decreto-Lei n.º 35/2004" (Lei n.º 34/2013, art. 64.º, "Norma
+# transitória"); "Os artigos 26.º, 28.º-A e 28.º-B vigoram até ao dia 31 de dezembro de 2020"
+# (Decreto-Lei n.º 10-A/2020, art. 37.º-A, "Vigência"). The heading has to be about the act:
+# "Informação na vigência do contrato" and "Produção de efeitos das penas" are about other things,
+# and "Sobretaxa extraordinária [cessou vigência]" (Código do IRS, art. 72.º-A) is DRE's remark.
+_TEMPORAL_HEADING = re.compile(
+    r"^\W*(?:(?:entrada\s+em\s+vigor|produção\s+de\s+efeitos|(?:cessação\s+de\s+)?vigência|aplicação\s+no\s+tempo|eficácia)(?:\s*(?:,|e)\s*)?)+\W*$", re.IGNORECASE
+)
+_TRANSITIONAL_HEADING = re.compile(r"transit[óo]ri", re.IGNORECASE)
+# The budget of one year, and the acts that carry it out: "Orçamento do Estado para 2011", "Normas
+# de execução do Orçamento do Estado para 2016", "Orçamento da Região Autónoma dos Açores para o
+# ano de 2021". Such an act is written for its year: "suspendendo-se, durante o período referido
+# no n.º 1, o disposto no n.º 9 do artigo 55.º da Lei n.º 12-A/2008, de 27 de Fevereiro" (Lei
+# n.º 55-A/2010, art. 26.º) cites a provision that stayed in force until 2014.
+_BUDGET_YEAR = re.compile(r"\bOrçamento\b.*?\bpara\s+(?:o\s+ano\s+de\s+)?((?:19|20)\d\d)\b", re.IGNORECASE)
+# "Todas as referências e remissões feitas em diplomas legais ou regulamentares para o n.º 5 do
+# artigo 219.º do Código de Processo Civil consideram-se feitas para o n.º 14 do artigo 246.º do
+# mesmo diploma" (Decreto-Lei n.º 87/2024, art. 12.º): the clause names the old provision on purpose.
+_REFERENCES_TO = re.compile(r"\b(?:refer[êe]ncias|remiss[õo]es)\b[^;:]{0,200}?\b(?:para|a|ao|aos|à|às)\s+(?:[oa]s?\s+)?$", re.IGNORECASE)
+# The act that repeals may say what becomes of the references to what it repeals: "Todas as
+# referências aos diplomas ora revogados entendem-se feitas para as correspondentes normas da
+# presente lei" (Lei n.º 35/2014, art. 42.º, n.º 3); "As remissões legais e regulamentares para os
+# diplomas identificados no artigo seguinte consideram-se feitas para o presente decreto-lei"
+# (Decreto-Lei n.º 102-D/2020, art. 16.º); "As referências feitas para os decretos-leis que agora
+# se revogam consideram-se efectuadas para o presente decreto-lei" (Decreto-Lei n.º 194/2006,
+# art. 46.º). Not the references an act makes itself ("As remissões do presente diploma para
+# disposições legais e para actos legislativos supervenientemente revogados", Decreto Legislativo
+# Regional n.º 29/2010/A, art. 207.º), and not those to European law ("para as Diretivas revogadas
+# pela Diretiva 2009/138/CE", Lei n.º 147/2015, art. 33.º).
+_REDIRECTS = re.compile(
+    r"\b(?:refer[êe]ncias|remiss[õo]es)\b(?!\s+d[oa]\s+presente\s+\w+\s+para\b)[^.;:]{0,220}?"
+    r"(?:\b(?:diplomas?|normas?|preceitos?|disposições|legislação|ac?tos\s+legislativos|decretos-leis|leis|portarias|regimes?)\b[^.;:]{0,60}?"
+    r"\b(?:revogad[oa]s?|que\s+(?:agora|ora)\s+se\s+revogam)\b|\bidentificad[oa]s\s+no\s+artigo\s+(?:seguinte|anterior)\b)"
+    r"[^.;:]{0,160}?(?:\b(?:consideram|entendem|têm)-se\b|\bdevem\s+(?:considerar|entender|ter)-se\b)",
+    re.IGNORECASE,
+)
+# An act that amends another may print the whole of it again: "É republicado, em anexo ao presente
+# decreto-lei, do qual faz parte integrante, o Decreto-Lei n.º 555/99, de 16 de dezembro, com a
+# redação atual" (Decreto-Lei n.º 136/2014, art. 10.º). The act named first is the one reprinted:
+# "a Lei Tutelar Educativa, aprovada em anexo à Lei n.º 166/99, de 14 de setembro" (Lei n.º 4/2015,
+# art. 5.º). "São republicados" prints several, and which annex is which was not read.
+_REPUBLISHES = re.compile(r"\bÉ\s+republicad[oa]\b[^\n]{0,500}")
+_READ_AS = re.compile(r"\b(?:consideram|entendem|têm|reportam)-se\b|\bdevem\s+(?:considerar|entender|ter)-se\b|\bpassam\s+a\s+(?:considerar|entender)-se\b", re.IGNORECASE)
 
 
 def _act_number(numero: str | None) -> tuple[str, str]:
@@ -132,12 +194,20 @@ class Corpus:
         # Articles in which a número or alínea designation occurs twice: they carry the
         # wording of other provisions, and their own numbering cannot be told from it.
         self.repeating: set[str] = set()
+        # Articles the normalizer keeps under DRE's fragment id, where no citation reaches them:
+        # how many more a body has with a number, and the labels it did not read as an article.
+        self.twins: Counter[tuple[str, int, str]] = Counter()
+        self.unread: dict[tuple[str, str], str] = {}
         for row in conn.execute("SELECT * FROM provision ORDER BY instrument_id, ord"):
             self.prov[row["id"]] = row
             if "~" in row["id"] and row["article_id"]:
                 self.repeating.add(row["article_id"])
             if row["kind"] == "artigo" and "#b" in row["id"]:
                 self.articles[(row["instrument_id"], row["body"])].append(row["id"])
+            elif row["kind"] == "artigo" and row["designation"]:
+                self.twins[(row["instrument_id"], row["body"], row["designation"])] += 1
+            elif row["kind"] == "artigo" and (bare := _BARE_ARTICLE_LABEL.match(row["label"] or "")):
+                self.unread[(row["instrument_id"], bare.group(1) + (f"-{bare.group(2)}" if bare.group(2) else ""))] = row["label"].strip()
             elif row["provenance"] == "derived:text":
                 self.children[row["parent_id"]].append(row["id"])
         # Instruments with at least one article in force.
@@ -145,6 +215,13 @@ class Corpus:
         self.article_pos = {
             art: (key, index) for key, ids in self.articles.items() for index, art in enumerate(ids)
         }
+        # The article numbers of each body, without their suffixes ("13-A" counts as 13).
+        self.numbers: dict[tuple[str, int], set[int]] = defaultdict(set)
+        for key, ids in self.articles.items():
+            for art in ids:
+                number = re.match(r"\d+", self.prov[art]["designation"] or "")
+                if number:
+                    self.numbers[key].add(int(number.group(0)))
         # Names by which the corpus instruments are cited, e.g. "Código Civil" -> cc.
         self.names: dict[str, str] = {}
         for entry in CORPUS:
@@ -180,6 +257,45 @@ class Corpus:
         self.catalog: dict[tuple[str, str], list[sqlite3.Row]] = defaultdict(list)
         for row in conn.execute("SELECT * FROM catalog WHERE error IS NULL AND numero IS NOT NULL"):
             self.catalog[(row["acronimo"], _act_number(row["numero"])[0])].append(row)
+        # Annexes that reprint another act of the corpus: (instrument, body) -> that act. Only
+        # where one clause republishes one act into the only annex that has articles.
+        self.reprints: dict[tuple[str, int], str] = {}
+        for inst_id, bodies in list(self.bodies.items()):
+            if inst_id in self.checked or bodies != [0, 1]:
+                continue
+            clauses = [(art, match) for art in self.articles[(inst_id, 0)] for match in _REPUBLISHES.finditer(self.prov[art]["text"] or "")]
+            if len(clauses) != 1:
+                continue
+            # The sentence only: "... o RGICSF, com a redação introduzida pela presente lei. 2 - Para
+            # efeitos de republicação, onde se lê ..." (Lei n.º 23-A/2022) goes on to other acts.
+            sentence = re.split(r"\.\s+(?=\d+\s*-\s)", _SENTENCE_END.split(clauses[0][1].group(0))[0])[0]
+            act = _ACT.search(sentence)
+            homes = _acts_numbered(self, _act_info(act)) if act else []
+            if len(homes) == 1 and homes[0]["id"] != inst_id:
+                self.reprints[(inst_id, 1)] = homes[0]["id"]
+        self._designations: dict[str, set[str]] = {}
+        # Acts that say how references to what they repeal are to be read, by the address under
+        # which DRE's notes name them, and the articles each of them repealed last.
+        redirecting: dict[str, str] = {}
+        for (inst_id, body), ids in self.articles.items():
+            inst = self.instruments[inst_id]
+            if (inst_id, body) in self.reprints or not inst["original_url"]:
+                continue
+            for art in ids:
+                if _REDIRECTS.search(self.prov[art]["text"] or ""):
+                    redirecting.setdefault(inst["original_url"], f"{self.prov[art]['label']} of {inst['name']}")
+        self.redirected: dict[str, str] = {}
+        for row in conn.execute("SELECT provision_id, amending_url FROM amendment WHERE action = 'revogado' ORDER BY provision_id, seq DESC"):
+            self.redirected[row["provision_id"]] = redirecting.get(row["amending_url"], "")  # the newest note is the first
+
+    def reprint_of(self, article: sqlite3.Row) -> str | None:
+        """The act whose text this article reprints, if that act has an article so numbered."""
+        home = self.reprints.get((article["instrument_id"], article["body"]))
+        if home is None:
+            return None
+        if home not in self._designations:
+            self._designations[home] = {self.prov[art]["designation"] for body in self.bodies[home] for art in self.articles[(home, body)]}
+        return home if article["designation"] in self._designations[home] else None
 
     def numbering_since(self, inst: dict) -> str:
         """Citing texts older than this may use a numbering the instrument no longer has."""
@@ -352,6 +468,18 @@ class ArticleContext:
                 return token
         return None
 
+    def article_of_a_later_member(self, index: int) -> Citation | None:
+        """The next member of the same enumeration that names an article, when it cites a
+        provision of that article: "na alínea a), na subalínea i) da alínea b) e na alínea c) do
+        n.º 4 do artigo anterior" (Portaria n.º 64/2009, art. 5.º). Not "nos n.os 1 e 2 e no
+        artigo 5.º", where the article is a member of its own."""
+        while self.citations[index].coordinated_with_next and index + 1 < len(self.citations):
+            index += 1
+            following = self.citations[index]
+            if self._names_other_article(following):
+                return following if following.lowest() != "artigo" else None
+        return None
+
     def coordinated_instrument(self, index: int) -> str | None:
         """Instrument (or unnamed owner) of a later chain in the same enumeration:
         "do artigo 3.º, da alínea b) do artigo 4.º e do artigo 5.º do Código Penal"."""
@@ -360,7 +488,9 @@ class ArticleContext:
             following = self.citations[index]
             if following.inst is not None:
                 return None if following.inst.inst["class"] == "self" else following.inst.inst["text"]
-            if following.tail:
+            if following.tail and following.artigo is not None:
+                # Not "... no artigo 18.º, no artigo 50.º e na alínea d) do n.º 1 do anexo vi"
+                # (Decreto-Lei n.º 10/2010, art. 38.º): the annex owns that alínea, not the articles.
                 return following.tail
         return None
 
@@ -425,11 +555,30 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             # n.º 185/93, art. 2.º). The clause did its work on the text as it then stood.
             target.note = f"a clause that amends or repeals what it cites; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.HISTORICAL
+        if target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
+            past = _speaks_of_the_past(ctx, citation, unit, target)
+            if past:
+                target.note = f"{past}; was: {target.status} ({target.note})".replace(" ()", "")
+                target.status = M.HISTORICAL
         if ctx.article["status"] == "revoked" and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
             # DRE keeps the last wording of a repealed article. What it cites was
             # right, or wrong, when it was in force; it is not a defect of today's law.
             target.note = f"citing article is itself repealed; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.HISTORICAL
+        home = ctx.corpus.reprint_of(ctx.article)
+        if home and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
+            # The annex is the other act as it stood when this one was published. What that act
+            # says today is read where DRE keeps it: Decreto-Lei n.º 76/2019 reprints Decreto-Lei
+            # n.º 172/2006, which Decreto-Lei n.º 15/2022 repealed, and the reprint was left as it was.
+            target.note = f"a reprint of {ctx.corpus.instruments[home]['name']} ({home}), where today's text is; was: {target.status} ({target.note})".replace(" ()", "")
+            target.status = M.HISTORICAL
+        if target.status == M.RESOLVED_REVOKED:
+            cited = ctx.corpus.prov[target.target_id]
+            clause = ctx.corpus.redirected.get(cited["article_id"] or cited["id"])
+            if clause and ctx.corpus.prov[cited["article_id"] or cited["id"]]["status"] == "revoked":
+                # Which provision takes its place, and whether one does, the clause leaves to the reader.
+                target.note = f"repealed by an act that says how references to what it repeals are to be read ({clause}); was: {target.status} ({target.note})".replace(" ()", "")
+                target.status = M.AMBIGUOUS
         out.append((target, any(item is not None and item.range_role == "end" for item in combo.values())))
     return out
 
@@ -440,6 +589,36 @@ def _amending_clause(ctx: ArticleContext, citation: Citation, unit: Unit | None)
         return True  # "Norma revogatória", "Alteração ao Decreto-Lei n.º 12/2004, de 9 de Janeiro"
     spans = [ctx.sentence_of(citation.start, unit), *ctx.context_spans(citation.start, unit)]
     return any(_OPERATIVE.search(ctx.text, lo, hi) for lo, hi in spans)
+
+
+def _speaks_of_the_past(ctx: ArticleContext, citation: Citation, unit: Unit | None, target: Target) -> str:
+    """Why a citation of something missing or repealed is not a citation of today's text ("" if it is)."""
+    if _PINNED_WORDING.match(ctx.text, citation.end):
+        return "the citation names a wording in time, not today's text"
+    if _CALLED_REPEALED.search(ctx.text, max(0, citation.start - 30), citation.start):
+        return "the text itself calls what it cites repealed"
+    lo, hi = ctx.sentence_of(citation.start, unit)
+    if _REFERENCES_TO.search(ctx.text, lo, citation.start) and _READ_AS.search(ctx.text, citation.end, hi):
+        return "a clause that says how references to what it cites are to be read"
+    heading = ctx.article["epigrafe"] or ""
+    if target.instrument != ctx.inst["id"]:
+        if _TEMPORAL_HEADING.search(heading) or _TRANSITIONAL_HEADING.search(heading):
+            return "a transitional or temporal rule: it speaks of another act as it stood"
+    elif target.status != M.TARGET_MISSING and _TEMPORAL_HEADING.search(heading):
+        # A transitional rule that cites a repealed provision of its own act stays a candidate
+        # ("com a entrada em vigor do despacho a que se refere o n.º 7 do artigo 14.º", Portaria
+        # n.º 195-C/2015, art. 22.º, whose n.º 7 was repealed later), and so does a citation of
+        # something that is not there ("a lista referida no número anterior").
+        return "a clause on when this act's provisions take effect, written before the one it cites was repealed"
+    budget = _BUDGET_YEAR.search(ctx.inst["name"] or "")
+    if budget and target.status == M.RESOLVED_REVOKED and target.instrument != ctx.inst["id"]:
+        # Only what outlived the year. "O disposto nos n.os 8 a 10 do artigo 32.º da Lei
+        # n.º 53/2006" (Lei n.º 83-C/2013, art. 38.º, the budget for 2014) cites what was
+        # repealed on 1 December 2013, and stays a candidate.
+        repealed_on = ctx.corpus.prov[target.target_id]["repealed_on"]
+        if repealed_on and repealed_on > f"{budget.group(1)}-12-31":
+            return f"the budget of {budget.group(1)}, citing what stayed in force until {repealed_on}"
+    return ""
 
 
 def _combinations(citation: Citation):
@@ -471,6 +650,10 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
         target.method, target.confidence = "shared_head", "medium"
 
     approved_name = False
+    if inst_token is None and citation.artigo is None and citation.tail and not rel:
+        # "regra n.º 10 do Regulamento Internacional para Evitar Abalroamentos no Mar"
+        # (Decreto-Lei n.º 198/2006, art. 4.º): a número of something else.
+        raise _Stop(M.EXTERNAL_NAMED, f"belongs to '{citation.tail}', which is not a recognised instrument", ref_type="external", confidence="medium")
     if inst_token is not None:
         info = inst_token.inst
         target.instrument_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", info["text"]))
@@ -528,6 +711,10 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
         owner = citation if citation.artigo is not None else inherited
         if owner.tail:
             raise _Stop(M.EXTERNAL_NAMED, f"the article belongs to '{owner.tail}', which is not a recognised instrument", ref_type="external", confidence="medium")
+        if owner.artigo.kind == "artigo" and _POSSESSIVE.search(ctx.text, max(0, owner.artigo.start - 40), owner.artigo.start):
+            # "do Regulamento, nos termos do segundo parágrafo do n.º 2 do seu artigo 58.º"
+            # (Decreto-Lei n.º 50/2019, art. 14.º): the article of whatever "seu" stands for.
+            raise _Stop(M.AMBIGUOUS, "possessive form ('seu artigo'): the article of something named earlier", ref_type="unknown")
         shared = ctx.coordinated_instrument(index if citation.artigo is not None else index + 1)
         if shared is not None:
             raise _Stop(M.AMBIGUOUS, f"enumeration ends in '{shared}', which may govern this citation too", ref_type="unknown")
@@ -565,6 +752,9 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
         if not anchored:
             if ctx.article_cited_before(citation, unit) is not None:
                 raise _Stop(M.AMBIGUOUS, "no article named; another article is cited earlier in the sentence", ref_type="relative")
+            later = None if citation.shares_head_with_next else ctx.article_of_a_later_member(index)
+            if later is not None:
+                raise _Stop(M.AMBIGUOUS, f"no article named; '{ctx.text[later.start : later.end]}', later in the same enumeration, names one", ref_type="relative")
             if ctx.article_cited_before(citation, unit, wide=True) is not None:
                 target.confidence = "medium"
                 target.note = "an article is cited in the opening words of the enclosing provision; read as this article"
@@ -615,8 +805,17 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
         doubt = _doubt(ctx, index, citation, unit, art_token, from_decree)
         if doubt:
             raise _Stop(M.AMBIGUOUS, f"no artigo {target.article} in {target_inst['name']}, but {doubt}", article=target.article)
+        apart = _kept_apart(corpus, target_inst, body, target.article, found=False)
+        if apart:
+            raise _Stop(apart[0], f"no artigo {target.article} in {target_inst['name']}, but {apart[1]}", article=target.article)
+        outside = _outside_numbering(corpus, target_inst, body, target.article, named=inst_token is not None and inst_token.inst["class"] in ("act", "named"))
+        if outside:
+            raise _Stop(outside[0], f"no artigo {target.article} in {target_inst['name']}: {outside[1]}", article=target.article)
         raise _Stop(M.TARGET_MISSING, f"no artigo {target.article} in body {body} of {target_inst['name']}", article=target.article)
     target.article = row["designation"]
+    apart = None if article_id == article["id"] else _kept_apart(corpus, target_inst, body, row["designation"], found=True)
+    if apart:
+        raise _Stop(apart[0], f"artigo {row['designation']} of {target_inst['name']}: {apart[1]}", article=target.article)
     target.target_id = article_id
 
     # ---- números, alíneas, items ------------------------------------------------
@@ -756,6 +955,8 @@ def _doubt(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | Non
     if art_token is None:
         if anchored:
             return ""  # "número anterior": anchored in this article, no other reading
+        if _OF_THE_ACT.match(ctx.text, citation.end):
+            return "said to be a provision of the act itself, not of this article"
         lo, hi = ctx.sentence_of(citation.start, unit)
         if _TABLE.search(ctx.text, lo, hi):
             # "Às substâncias identificadas com os n.os 5), 15) a 17), 21) ... da mesma tabela"
@@ -785,6 +986,78 @@ def _doubt(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | Non
                 # Regulamento Consular" (Código do Notariado, art. 206.º)
                 return f"'{other.tail}', which a later citation in the sentence belongs to, may govern it"
     return ""
+
+
+# An article label without the word: " 18.º-A" (Lei n.º 45/2011, capítulo IV).
+_BARE_ARTICLE_LABEL = re.compile(r"\s*(\d{1,4})\s?\.?\s?[ºo°](?:\s?-\s?([A-Z]{1,3}))?\s*$")
+
+
+def _kept_apart(corpus: Corpus, inst: dict, body: int, designation: str | None, *, found: bool) -> tuple[str, str] | None:
+    """Why the article the data gives for a number may not be the one cited: (status, reason), or None.
+
+    The normalizer keeps two kinds of article under DRE's fragment id, and a citation is
+    never resolved to them.
+
+    One whose label it could not read. Lei n.º 45/2011 has in its capítulo IV a provision
+    that DRE labels " 18.º-A", without the word "Artigo": "nos termos do artigo 18.º-A da Lei
+    n.º 45/2011, de 24 de junho" (Lei n.º 2/2020, art. 213.º) cites it, and it is in force.
+
+    One whose number the body already has. Portaria n.º 996/98 annexes seven tables of fees,
+    each numbered from artigo 1.º: "alínea b) do n.º 2 do artigo 20.º", in artigo 24.º of the
+    table of the notariado, is not artigo 20.º of the table of the registo comercial, the
+    first with that number. Lei n.º 101/2015 has an "Artigo 2.º" in the decree it republishes,
+    repealed, and another in the statute annexed to that decree, in force. Which of them a
+    citation means the data does not say. A citation of the citing article's own números is
+    not in doubt.
+    """
+    if not found:
+        label = corpus.unread.get((inst["id"], designation or ""))
+        return (M.UNVERIFIABLE, f"DRE's data has a provision labelled '{label}' there, which was not read as an article") if label else None
+    others = corpus.twins.get((inst["id"], body, designation or ""))
+    if others:
+        return M.AMBIGUOUS, f"this numbering body has {others + 1} articles with that number in DRE's data, and which of them is cited was not determined"
+    return None
+
+
+def _outside_numbering(corpus: Corpus, inst: dict, body: int, designation: str | None, *, named: bool) -> tuple[str, str] | None:
+    """Why an article that is not there is no missing target: (status, reason), or None.
+
+    A body numbers its articles 1.º to N.º, so a number that is absent is in a gap or past
+    the end.
+
+    A gap is DRE's: "previstas no artigo 12.º do Decreto-Lei n.º 101/2006, de 6 de junho"
+    (Portaria n.º 174/2014, art. 1.º), where the data has artigo 11.º and artigo 13.º; "n.º 2
+    do artigo 10.º" of the Regime jurídico do referendo local (its art. 13.º), where it has
+    9.º and 11.º. Or the body carries articles of another text: Lei n.º 6/2006 prints
+    artigos 1022.º to 1113.º of the Código Civil after its own 65, and its "artigos 424.º e
+    seguintes" are the Código Civil's. Either way the text is not there to be checked.
+
+    Past the end, a citation that names no act is an article of another text: "nos casos
+    previstos no n.º 2 do artigo 385.º e no artigo 386.º, ambos do CCP" in an act of 59
+    articles (Lei n.º 41/2015, art. 37.º); "previstas nos n.os 1 e 2 do artigo 75.º" of the
+    law being amended (Decreto-Lei n.º 12/2024, art. 6.º); "em função do disposto no artigo
+    82.º deste diploma", the decree-law named before (Portaria n.º 138-C/2021, art. 9.º).
+    A citation that names its act stays a missing target, because there it is the finding:
+    "n.º 2 do artigo 65.º do Decreto-Lei n.º 53/2007, de 31 de agosto" (Portaria n.º
+    298/2016, art. 1.º) is an article of Lei n.º 53/2007 of that date; "n.º 1 do artigo
+    402.º do Código Penal" (Lei n.º 7/92, art. 18.º) is the numbering of the code of 1982.
+
+    An article with a suffix whose number exists ("artigo 13.º-A" where there is an
+    artigo 13.º) is another matter and stays a missing target too.
+    """
+    number = re.match(r"\d+", designation or "")
+    numbers = corpus.numbers.get((inst["id"], body))
+    if number is None or not numbers:
+        return None
+    n = int(number.group(0))
+    if n in numbers:
+        return None
+    if min(numbers) < n < max(numbers):
+        below, above = max(k for k in numbers if k < n), min(k for k in numbers if k > n)
+        return M.UNVERIFIABLE, f"DRE's data for this act goes from artigo {below}.º to artigo {above}.º: a gap in the data, or articles of another text printed in this one"
+    if n > max(numbers) and not named:
+        return M.AMBIGUOUS, f"its last article is artigo {max(numbers)}.º and the citation names no act, so the article may belong to another text"
+    return None
 
 
 def _acts_numbered(corpus: Corpus, info: dict) -> list[dict]:
@@ -838,6 +1111,11 @@ def _relative_unit(ctx: ArticleContext, corpus: Corpus, token: Token, here: Unit
     if not own_article:
         raise _Stop(M.AMBIGUOUS, f"relative {label} of another article", ref_type="relative")
     if here is None:
+        if not ctx.article["structure_ok"]:
+            # "- 1 - A dotação e a duração média de cada fardamento são as que constam do quadro I,
+            # sem prejuízo do disposto no número seguinte." (Decreto-Lei n.º 373/84, art. 12.º): the
+            # número is there, and the splitter, which reported the article as irregular, missed it.
+            raise _Stop(M.UNVERIFIABLE, f"'{label} {token.which}' is outside any {label} found, but the article could not be split reliably", ref_type="relative", target_id=ctx.article["id"])
         # Either a drafting slip or an article whose numbering the splitter did not
         # recognise: not certain enough for "high".
         raise _Stop(M.TARGET_MISSING, f"'{label} {token.which}' used outside any {label}", ref_type="relative", target_id=ctx.article["id"], confidence="medium")
@@ -919,7 +1197,13 @@ def reference_uid(source_id: str, start: int, end: int, ordinal: int, target: tu
 # there on the article gives the wording of other provisions without «». ("... a prestação
 # de caução.\nArtigo 1489.º\nOposição ao contrato de subordinação\nO disposto no artigo
 # anterior ...", Decreto-Lei n.º 329-A/95, art. 1.º.)
-_EMBEDDED_HEADING = re.compile(r"^[ \t]*Artigo\s+\d{1,4}\s?\.?\s?[ºo°](?:\s*-\s*[A-Z]{1,3})?[ \t]*\.?[ \t]*$", re.MULTILINE)
+# Some diplomas come with <br/> for line breaks: "... de 2.º grau.<br/>Artigo 21.º-C<br/>Remuneração
+# do cargo de diretor adjunto de estabelecimento prisional" (Decreto-Lei n.º 215/2012, art. 21.º-B).
+# Older acts print the heading in capitals: "ARTIGO 10.º\n(Casos especiais de retroacção e contagem)"
+# (Decreto-Lei n.º 191-B/79, art. 1.º).
+_EMBEDDED_HEADING = re.compile(
+    r"(?:^|(?<=<br/>)|(?<=<br>))[ \t]*(?:Artigo|ARTIGO)\s+\d{1,4}\s?\.?\s?[ºo°](?:\s*-\s*[A-Z]{1,3})?[ \t]*\.?[ \t]*(?:$|(?=<br\s*/?>))", re.MULTILINE
+)
 
 
 def _quoted_spans(text: str) -> list[tuple[int, int]]:

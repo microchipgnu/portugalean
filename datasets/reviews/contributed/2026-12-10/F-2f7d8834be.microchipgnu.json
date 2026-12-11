@@ -1,0 +1,16 @@
+{
+ "finding": "F-2f7d8834be",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Regulamentar n.º 3/2009, artigo 10.º, gives the right of access 'nos termos do artigo 11.º da Lei n.º 67/98'. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98. Artigo 62.º keeps data-protection rules of special legislation in force, which is why the citing article stands; nothing in the law says how references to Lei n.º 67/98 are to be read.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/3-2009-601699",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982"
+ ]
+}

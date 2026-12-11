@@ -196,6 +196,20 @@
    "reference_id": 12485,
    "theorem": "PtLaw.Data.Cirs.repealed_494664459c"
   },
+  "4b178a6e73": {
+   "file": "verification/PtLaw/Data/Ct.lean",
+   "key": [
+    1,
+    5,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   "reference_id": 9073,
+   "theorem": "PtLaw.Data.Ct.repealed_4b178a6e73"
+  },
   "4dac235a80": {
    "file": "verification/PtLaw/Data/Circ.lean",
    "key": [
@@ -603,7 +617,7 @@
    "id": "pt/lei/41/2013",
    "namespace": "PtLaw.Data.Cpc",
    "provisions": 4924,
-   "references": 1436,
+   "references": 1434,
    "sources": 1102,
    "theorems": [
     "tree_wf",
@@ -625,7 +639,7 @@
    "id": "pt/dec-lei/78/1987",
    "namespace": "PtLaw.Data.Cpp",
    "provisions": 3181,
-   "references": 1099,
+   "references": 1098,
    "sources": 844,
    "theorems": [
     "tree_wf",
@@ -646,7 +660,7 @@
    "id": "pt/decreto-aprovacao-constituicao/1976-34520775",
    "namespace": "PtLaw.Data.Crp",
    "provisions": 1514,
-   "references": 197,
+   "references": 192,
    "sources": 109,
    "theorems": [
     "tree_wf",
@@ -660,7 +674,7 @@
    ]
   },
   "ct": {
-   "exceptions": 5,
+   "exceptions": 6,
    "file": "verification/PtLaw/Data/Ct.lean",
    "id": "pt/lei/7/2009",
    "namespace": "PtLaw.Data.Ct",
@@ -676,6 +690,7 @@
     "sources_exist",
     "exceptions_eq",
     "refs_resolve",
+    "repealed_4b178a6e73",
     "suspended_0a35a8ede2",
     "suspended_e38f4094f6",
     "suspended_4127492d2f",
@@ -692,6 +707,7 @@
    "uid": "e8237bdedc"
   }
  ],
+ "provisions_not_encodable": 0,
  "provisions_not_encoded": 1262,
  "toolchain": "leanprover/lean4:v4.36.0"
 }

@@ -1,0 +1,16 @@
+{
+ "finding": "F-0069128f65",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 1/2012/M, artigo 4.º (norma interpretativa), n.º 1, speaks of 'o abono do subsídio a que se referem os artigos 2.º e 3.º do presente diploma'. Decreto Legislativo Regional n.º 17/2015/M, artigo 56.º: 'São revogados os artigos 2.º e 3.º do Decreto Legislativo Regional n.º 1/2012/M'. Artigo 4.º was left as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/1-2012-553469",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/17-2015-72991305"
+ ]
+}

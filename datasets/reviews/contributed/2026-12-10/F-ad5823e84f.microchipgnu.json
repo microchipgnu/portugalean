@@ -1,0 +1,17 @@
+{
+ "finding": "F-ad5823e84f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código das Sociedades Comerciais, artigo 451.º, n.º 4 (wording of Decreto-Lei n.º 98/2015), cites 'n.º 1 do artigo 245.º-A do Código dos Valores Mobiliários'. Lei n.º 99-A/2021, artigo 21.º, alínea g), repealed 'os artigos 243.º a 248.º-B' of that code and moved the annual report on corporate governance to a new artigo 29.º-H. The same law does not amend artigo 451.º and has no clause on references to what it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/98-2015-67356342",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2009-493506"
+ ]
+}

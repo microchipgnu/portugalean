@@ -55,7 +55,8 @@ def _roman(value: str) -> int:
 def encode(body: int, article: str, numero: str | None = None, alinea: str | None = None,
            sub: str | None = None, sub_kind: str | None = None, dup: int = 0) -> tuple[int, ...]:  # fmt: skip
     """(body, art, sfx, num, al, sub, dup): the fields of ``PtLaw.Key``."""
-    match = re.fullmatch(r"(\d+)(?:-([A-Z]+))?", article)
+    # "Artigo único" is article 0: no act numbers an article so.
+    match = re.fullmatch(r"(\d+)(?:-([A-Z]+))?", "0" if article == "unico" else article)
     if not match:
         raise ValueError(f"article designation not encodable: {article!r}")
     key = (
@@ -90,7 +91,7 @@ def decode(key: tuple[int, ...]) -> str:
         return out
 
     body, art, sfx, num, al, sub, _dup = key
-    local = f"b{body}/art-{art}" + (f"-{letters(sfx, 26).upper()}" if sfx else "")
+    local = f"b{body}/art-{art or 'unico'}" + (f"-{letters(sfx, 26).upper()}" if sfx else "")
     if num:
         local += f"/n-{num}"
     if al:
@@ -175,12 +176,15 @@ def generate(*, log=print) -> dict:
     article_date = {row["id"]: row["version_date"] for row in conn.execute("SELECT id, version_date FROM provision WHERE kind = 'artigo'")}
     nodes: dict[str, dict[tuple, tuple]] = defaultdict(dict)  # instrument -> key -> (status, since, provision id)
     key_of: dict[str, tuple] = {}
-    skipped = 0
+    # Not encoded: the containers (a chapter or an annex is not what a citation of an article,
+    # número or alínea points at), and the few provisions whose designation no key can hold
+    # ("alínea llll)" of Decreto Legislativo Regional n.º 29/2011/A, art. 4.º).
+    skipped = unencodable = 0
     for row in conn.execute("SELECT id, instrument_id, article_id, status, version_date FROM provision ORDER BY instrument_id, ord"):
         try:
             key = provision_key(row["id"])
         except (ValueError, KeyError):
-            key = None
+            key, unencodable = None, unencodable + 1
         if key is None:
             skipped += 1
             continue
@@ -224,7 +228,7 @@ def generate(*, log=print) -> dict:
     for stale in data_dir.glob("*.lean"):
         stale.unlink()
 
-    manifest = {"toolchain": (paths.ROOT / "lean-toolchain").read_text().strip(), "instruments": {}, "findings": {}, "not_encoded": not_encoded, "provisions_not_encoded": skipped}
+    manifest = {"toolchain": (paths.ROOT / "lean-toolchain").read_text().strip(), "instruments": {}, "findings": {}, "not_encoded": not_encoded, "provisions_not_encoded": skipped, "provisions_not_encodable": unencodable}
     audit: list[str] = []
     modules: dict[str, str] = {}  # compared without case: the file system may not tell `Ab` from `AB`
     for inst in instruments:

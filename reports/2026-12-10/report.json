@@ -7,31 +7,31 @@
   "provisions": 28467,
   "articles": 6065,
   "references": 12812,
-  "resolved": 9415,
-  "resolved_to_a_repealed_or_suspended_provision": 24,
+  "resolved": 9406,
+  "resolved_to_a_repealed_or_suspended_provision": 25,
   "target_missing": 8,
-  "ambiguous": 800,
+  "ambiguous": 807,
   "unresolved": 2480,
-  "historical": 85,
+  "historical": 86,
   "by_status": {
-   "resolved": 9415,
+   "resolved": 9406,
    "unsupported": 2138,
-   "ambiguous": 800,
+   "ambiguous": 807,
    "external_named": 235,
    "not_ingested": 88,
-   "historical": 85,
-   "resolved_revoked": 24,
+   "historical": 86,
+   "resolved_revoked": 25,
    "eu": 18,
    "target_missing": 8,
    "unverifiable_structure": 1
   },
   "findings_by_classification": {
    "unsupported_pattern": 2138,
-   "ambiguous_reference": 800,
+   "ambiguous_reference": 807,
    "external_reference": 253,
    "missing_source_data": 89,
-   "valid_historical_reference": 85,
-   "verified_structural_defect": 22,
+   "valid_historical_reference": 86,
+   "verified_structural_defect": 23,
    "potential_defect": 10
   },
   "data_anomalies": {
@@ -43,18 +43,21 @@
    "not_yet_in_force": 9,
    "duplicate_unit": 1,
    "malformed_eli": 1,
-   "unparsed_amendment_note": 1,
    "unreadable_article_label": 1
   },
-  "defect_candidates": 32,
-  "verified_structural_defects": 22,
-  "mechanically_verified_findings": 31,
-  "resolved_references_whose_target_article_changed_after_the_citing_article": 1560,
+  "defect_candidates": 33,
+  "defect_candidates_by_rule": {
+   "repealed_target": 25,
+   "nonexistent_target": 8
+  },
+  "verified_structural_defects": 23,
+  "mechanically_verified_findings": 32,
+  "resolved_references_whose_target_article_changed_after_the_citing_article": 1559,
   "resolved_references_to_a_provision_whose_repeal_is_published": 0
  },
  "coverage": {
   "consolidated_diplomas_listed_by_dre": 6120,
-  "catalog_headers_fetched": 2260,
+  "catalog_headers_fetched": 6065,
   "instruments_ingested": 9,
   "instruments": [
    {
@@ -65,7 +68,7 @@
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358",
     "act": "Decreto-Lei n.º 47344",
     "last_consolidated": "2026-06-23",
-    "content_hash": "d82ccfd705a87081311404d8fbd502d9f1951313252471ada0f022aa92eb291c",
+    "content_hash": "032b2b0e1a90431aa66c6558eeedb6dc376925d8b63124fc9d384f08e510dd74",
     "raw_sha256": "f24ca445e3293330b595b96bdf8815e8e6b4e4f0ed249eae8bf815cc64a02923",
     "provisions": 6945,
     "articles": 2405,
@@ -153,7 +156,7 @@
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-1995-185720",
     "act": "Decreto-Lei n.º 48/95",
     "last_consolidated": "2026-08-19",
-    "content_hash": "b44b70fe8b626c61c91623065d6187810bfd186f0f89bb3e6701042eddbe861d",
+    "content_hash": "1b39cf77d8f64ac4502ca7f07f7b35744ed239f1f0fb3f38d0229f624c9807af",
     "raw_sha256": "27a8aaeb4e02076f70c3fb9ed11a75cbc3debb742430b1e36166a15531ead9d9",
     "provisions": 2281,
     "articles": 445,
@@ -175,17 +178,17 @@
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406",
     "act": "Lei n.º 41/2013",
     "last_consolidated": "2026-12-09",
-    "content_hash": "133a5755825ba425e36c8c1bbe5008da1d278743f14424722a8b181297515847",
+    "content_hash": "eedc28cfd80614ab7d8146e461305872e732ebce0bdb8fdad05c51fac6a49724",
     "raw_sha256": "a2f180d6db3c2752aa32b6a69f27997291a7970d6aa8a3d05866b8e692e77aa6",
     "provisions": 5145,
     "articles": 1155,
     "articles_in_force": 1150,
     "references": 1615,
-    "resolved": 1467,
+    "resolved": 1465,
     "lean": {
      "namespace": "PtLaw.Data.Cpc",
      "provisions_encoded": 4924,
-     "references_checked": 1436,
+     "references_checked": 1434,
      "theorems": 11
     }
    },
@@ -197,17 +200,17 @@
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562",
     "act": "Decreto-Lei n.º 78/87",
     "last_consolidated": "2026-08-06",
-    "content_hash": "0130159a17f28ac5201b27fc982e9747225d63dfad557cf46c4bb25039a1dfd9",
+    "content_hash": "66fa5389ca632178a2874d695631ceffbf076512ef4951a3ef36ce8888d9ad9a",
     "raw_sha256": "3e22b44895b942e9bcc1bbbb31240c1234d4e35743f170962c9f25d2fed50152",
     "provisions": 3299,
     "articles": 581,
     "articles_in_force": 564,
     "references": 1270,
-    "resolved": 1125,
+    "resolved": 1124,
     "lean": {
      "namespace": "PtLaw.Data.Cpp",
      "provisions_encoded": 3181,
-     "references_checked": 1099,
+     "references_checked": 1098,
      "theorems": 10
     }
    },
@@ -225,11 +228,11 @@
     "articles": 296,
     "articles_in_force": 296,
     "references": 217,
-    "resolved": 196,
+    "resolved": 191,
     "lean": {
      "namespace": "PtLaw.Data.Crp",
      "provisions_encoded": 1514,
-     "references_checked": 197,
+     "references_checked": 192,
      "theorems": 8
     }
    },
@@ -241,18 +244,18 @@
     "as_published_url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
     "act": "Lei n.º 7/2009",
     "last_consolidated": "2025-03-27",
-    "content_hash": "c3728d7ded3845eedc6cd619eb3e2a7baacd1f72f733dade2188b052e9c6150e",
+    "content_hash": "9587fcb8cc5e4209f52b0352f317b03e6c50b4d4dbaf71b85779803fa69fc7fa",
     "raw_sha256": "d78c9bb6b8ede5f0ad559bd8997fd6baf9ad302b4d9efc01156409bf69fe3fc2",
     "provisions": 4157,
     "articles": 615,
     "articles_in_force": 611,
     "references": 1916,
-    "resolved": 1671,
+    "resolved": 1670,
     "lean": {
      "namespace": "PtLaw.Data.Ct",
      "provisions_encoded": 4005,
      "references_checked": 1671,
-     "theorems": 13
+     "theorems": 14
     }
    }
   ]
@@ -261,7 +264,7 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "build_and_audit_passed": true,
-  "theorems_audited": 115,
+  "theorems_audited": 116,
   "axioms": [
    "Classical.choice",
    "Quot.sound",
@@ -269,6 +272,7 @@
   ],
   "provisions_encoded": 27205,
   "provisions_not_encoded": 1262,
+  "provisions_not_encodable": 0,
   "references_not_encodable": [
    {
     "reason": "the target has no key (relative form without an antecedent)",
@@ -277,14 +281,14 @@
     "uid": "e8237bdedc"
    }
   ],
-  "manifest_sha256": "aeff48778b231cca553c235313d3c085bd3c458a9527a04a80f942f0f9c1307e"
+  "manifest_sha256": "6361b71615a44446d52bb456b21dfc87bf74afa31b468705a91f7ec234712a1d"
  },
  "review": {
   "file": "datasets/reviews/2026-12-10.json",
-  "findings_reviewed": 32,
+  "findings_reviewed": 33,
   "verdicts": {
    "uncertain": 9,
-   "confirmed": 23
+   "confirmed": 24
   },
   "reviewers": [
    "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer"
@@ -298,6 +302,17 @@
    "incorrect": 0,
    "notes": {
     "8040766315": "correct but coarser than written: 'artigos 814.º, 829.º, 830.º, 831.º e 832.º, alínea g)' resolves to artigo 832.º, not to its alínea g)"
+   }
+  },
+  "resolved_sample_whole_corpus": {
+   "selection": "of every consolidated diploma, the 60 references with status \"resolved\" and the smallest sha256(\"sample-2|\" + uid)",
+   "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+   "date": "2026-12-11",
+   "checked": 60,
+   "correct": 59,
+   "incorrect": 1,
+   "notes": {
+    "e2d2048814": "Portaria n.º 142/2025 art. 21.º-A: 'os objetivos específicos estabelecidos no n.º 2 do artigo 6.º e para os objetivos definidos para as Redes Nacionais da PAC no n.º 4 do artigo 126.º do Regulamento (UE) 2021/2115'. Read as n.º 2 of artigo 6.º of the portaria, which is about eligible activities; the specific objectives are those of artigo 6.º of the regulation named at the end of the sentence. The words between the two citations hide the coordination from the resolver."
    }
   }
  },
@@ -366,6 +381,8 @@
   "articles_citing_themselves_by_number": 0
  },
  "pending_repeals": [],
+ "repealed_acts_still_cited": [],
+ "declared_unconstitutional": [],
  "defects": [
   {
    "rank": 1,
@@ -1988,6 +2005,85 @@
   },
   {
    "rank": 20,
+   "id": "F-4b178a6e73",
+   "classification": "verified_structural_defect",
+   "rule": "repealed_target",
+   "source": {
+    "article_version": "2023-04-03",
+    "instrument": "Código do Trabalho - CT",
+    "path": "Diploma > Anexo > Livro I > Título I > Capítulo II > Artigo 5.º > n.º 7",
+    "provision": "pt/lei/7/2009#b1/art-5/n-7",
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "quote": "n.os 1, 3, 4 ou 5",
+   "context": "7 - Constitui contra-ordenação grave a violação do disposto nos ⟦n.os 1, 3, 4 ou 5⟧.",
+   "expected_target": {
+    "alinea": null,
+    "artigo": "5",
+    "body": 1,
+    "instrument": "pt/lei/7/2009",
+    "instrument_as_written": null,
+    "numero": "5",
+    "sub": null,
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475"
+   },
+   "resolution": {
+    "confidence": "high",
+    "method": "same_article",
+    "note": "",
+    "status": "resolved_revoked",
+    "target": "pt/lei/7/2009#b1/art-5/n-5",
+    "nearest_existing_provision": {
+     "path": "Diploma > Anexo > Livro I > Título I > Capítulo II > Artigo 5.º > n.º 5",
+     "status": "revoked"
+    }
+   },
+   "temporal": {
+    "citing_article_version": "2023-04-03",
+    "order": "citing article amended on or after the date of the target's current version",
+    "target_article_version": "2023-04-03"
+   },
+   "explanation": "Artigo 5.º, n.º 7 cites \"n.os 1, 3, 4 ou 5\"; the provision it points at (n.º 5) is repealed.",
+   "formal": {
+    "kernel_checked": true,
+    "theorem": "PtLaw.Data.Ct.repealed_4b178a6e73"
+   },
+   "review": {
+    "checked_against": [
+     "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+     "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863"
+    ],
+    "citing_words_found_in_an_act": true,
+    "date": "2026-12-11",
+    "finding": "F-4b178a6e73",
+    "note": "Código do Trabalho art. 5.º n.º 7 says 'a violação do disposto nos n.os 1, 3, 4 ou 5'. Printed so in Lei n.º 7/2009 and not amended since. Lei n.º 13/2023 art. 33.º: 'São revogados: a) O n.º 5 do artigo 5.º, os n.os 5 e 6 do artigo 127.º e o n.º 5 do artigo 433.º do Código do Trabalho'; its art. 2.º does not list art. 5.º among the articles it rewrites. Its art. 35.º n.º 1 ('Aplicação no tempo') keeps the earlier wording only for 'efeitos de factos ou situações anteriores'. N.os 1, 3 and 4 remain.",
+    "reviewer": "AI agent (Claude), reading the acts as published in the Diário da República; not reviewed by a lawyer",
+    "verdict": "confirmed"
+   },
+   "as_published": {
+    "citing_words_found_in": {
+     "act": "Código do Trabalho - CT as published",
+     "url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+     "pdf": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf"
+    },
+    "later_acts_print_the_citing_numero_as": [],
+    "target": [
+     {
+      "act": "Lei n.º 13/2023 - Diário da República n.º 66/2023, Série I de 2023-04-03",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863",
+      "pdf": "https://files.diariodarepublica.pt/1s/2023/04/06600/0000200085.pdf",
+      "printed_as_repealed": [],
+      "repeal_clauses": [
+       "a) O n.º 5 do artigo 5.º, os n.os 5 e 6 do artigo 127.º e o n.º 5 do artigo 433.º do Código do Trabalho;",
+       "c) O n.º 3 do artigo 5.º, os n.os 3 e 4 do artigo 9.º, o n.º 1 do artigo 10.º e os n.os 2 e 3 do artigo 35.º da Lei n.º 107/2009, de 14 de setembro;"
+      ],
+      "transitional_clauses": []
+     }
+    ]
+   }
+  },
+  {
+   "rank": 21,
    "id": "F-8904c51fbd",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -2108,7 +2204,7 @@
    }
   },
   {
-   "rank": 21,
+   "rank": 22,
    "id": "F-bf3e00b0f3",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -2212,7 +2308,7 @@
    }
   },
   {
-   "rank": 22,
+   "rank": 23,
    "id": "F-e27f3b59f9",
    "classification": "verified_structural_defect",
    "rule": "repealed_target",
@@ -2333,7 +2429,7 @@
    }
   },
   {
-   "rank": 23,
+   "rank": 24,
    "id": "F-e8237bdedc",
    "classification": "potential_defect",
    "rule": "nonexistent_target",
@@ -2422,7 +2518,7 @@
    }
   },
   {
-   "rank": 24,
+   "rank": 25,
    "id": "F-0062c1fd4d",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2538,7 +2634,7 @@
    }
   },
   {
-   "rank": 25,
+   "rank": 26,
    "id": "F-1da97549cd",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2669,7 +2765,7 @@
    }
   },
   {
-   "rank": 26,
+   "rank": 27,
    "id": "F-30559bec94",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2749,7 +2845,7 @@
    }
   },
   {
-   "rank": 27,
+   "rank": 28,
    "id": "F-3a286b1821",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2815,7 +2911,7 @@
    }
   },
   {
-   "rank": 28,
+   "rank": 29,
    "id": "F-494664459c",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -2919,7 +3015,7 @@
    }
   },
   {
-   "rank": 29,
+   "rank": 30,
    "id": "F-5694c3d251",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -3050,7 +3146,7 @@
    }
   },
   {
-   "rank": 30,
+   "rank": 31,
    "id": "F-848a2a8a6b",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -3171,7 +3267,7 @@
    }
   },
   {
-   "rank": 31,
+   "rank": 32,
    "id": "F-d1009dbe49",
    "classification": "potential_defect",
    "rule": "repealed_target",
@@ -3284,7 +3380,7 @@
    }
   },
   {
-   "rank": 32,
+   "rank": 33,
    "id": "F-ecf88700db",
    "classification": "potential_defect",
    "rule": "repealed_target",

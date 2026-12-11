@@ -1,0 +1,17 @@
+{
+ "finding": "F-dc58fe4326",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 185/2005, artigo 17.º, n.º 1, alínea c): 'tratados nos termos do artigo 6.º'. Decreto-Lei n.º 148/2008, artigo 131.º, alínea h), repealed artigos 6.º and 11.º of that decree. Decreto-Lei n.º 146/2009 then added an artigo 6.º-A (condições específicas de administração) and made artigos 3.º and 4.º cite it, and left artigo 17.º as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2005-583786",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/148-2008-454810",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/146-2009-491973"
+ ]
+}

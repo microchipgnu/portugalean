@@ -1,0 +1,16 @@
+{
+ "finding": "F-156544df85",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The source is the annex of Decreto-Lei n.º 270/2009, the 2009 republication of the Estatuto da Carreira Docente. It was superseded by the republication of 2012 (Decreto-Lei n.º 41/2012), where artigo 31.º, n.º 13, reads 'devendo desenvolver um plano de formação que integre a observação de aulas' and cites no artigo 48.º. DRE lists both republications as texts in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/270-2009-491219",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2012-542994"
+ ]
+}

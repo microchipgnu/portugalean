@@ -8,6 +8,7 @@ Layout (under ``data/raw/dre``, never committed):
     catalog/headers.jsonl                       one header per consolidated diploma
     catalog/fetch-errors-<as-of>.jsonl          diplomas `fetch --all` could not download
     catalog/sitemap.xml                         DRE's list of consolidated diplomas
+    catalog/sitemap-<as-of>.xml                 the same list, as downloaded for that snapshot
 
 Downloads are resumable (a finished snapshot is never fetched twice) and
 incremental (a snapshot is re-downloaded only when the header says the
@@ -141,13 +142,25 @@ def load_snapshot(raw_dir: Path, entry: CorpusEntry, as_of: str) -> tuple[dict, 
 _SITEMAP_LOC = re.compile(r"<loc>\s*https://diariodarepublica\.pt/dr/legislacao-consolidada/([^/<\s]+)/([^/<\s]+)\s*</loc>")
 
 
-def consolidated_sitemap(client: DreClient, raw_dir: Path, *, refresh: bool = False) -> list[tuple[str, str]]:
-    """(tipo, key) of every diploma DRE lists as consolidated."""
+def consolidated_sitemap(client: DreClient, raw_dir: Path, *, refresh: bool = False, as_of: str | None = None) -> list[tuple[str, str]]:
+    """(tipo, key) of every diploma DRE lists as consolidated.
+
+    A download for snapshot ``as_of`` is also kept under that date: the list grows, and
+    a snapshot's manifest says how many diplomas were listed on its own day."""
     path = raw_dir / "catalog" / "sitemap.xml"
     if refresh or not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(client.get_text(CONSOLIDATED_SITEMAP), "utf-8")
+        if as_of:
+            path.with_name(f"sitemap-{as_of}.xml").write_text(path.read_text("utf-8"), "utf-8")
     return _SITEMAP_LOC.findall(path.read_text("utf-8"))
+
+
+def sitemap_listed(raw_dir: Path, as_of: str) -> int | None:
+    """How many consolidated diplomas DRE listed on ``as_of``, if the list is cached."""
+    dated = raw_dir / "catalog" / f"sitemap-{as_of}.xml"
+    path = dated if dated.exists() else raw_dir / "catalog" / "sitemap.xml"
+    return len(_SITEMAP_LOC.findall(path.read_text("utf-8"))) if path.exists() else None
 
 
 def slim_header(tipo: str, key: str, header: dict) -> dict:
@@ -232,7 +245,7 @@ def fetch_all(
     failures in a row that are not deterministic stop it, because that is what a
     block or a changed contract looks like, and repeating the requests would not help.
     """
-    refs = consolidated_sitemap(client, raw_dir)
+    refs = consolidated_sitemap(client, raw_dir, as_of=as_of)
     known = {(entry.tipo, entry.key): entry for entry in CORPUS}
     headers_path = raw_dir / "catalog" / "headers.jsonl"
     errors_path = raw_dir / "catalog" / f"fetch-errors-{as_of}.jsonl"

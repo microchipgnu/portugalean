@@ -1,0 +1,16 @@
+{
+ "finding": "F-054fbd6003",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation: its text of artigo 36.º-A of Decreto-Lei n.º 165/2006 stops after alínea b) of n.º 1. The republication annexed to Decreto-Lei n.º 234/2012 prints n.os 1 to 5 of that article, and its n.º 4 ('sendo a taxa contributiva aplicável, exclusivamente a seu cargo, a que se encontra definida na Portaria n.º 989/2000') is what artigo 90.º of Decreto Regulamentar n.º 1-A/2011 cites.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/1-a-2011-406905",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-2012-191541"
+ ]
+}

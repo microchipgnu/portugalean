@@ -22,10 +22,13 @@ def _entries(slugs: list[str] | None):
 
 def cmd_fetch(args) -> None:
     from ptlaw.ingestion.dre import DreClient
-    from ptlaw.ingestion.fetch import fetch_all, fetch_snapshot
+    from ptlaw.ingestion.fetch import consolidated_sitemap, fetch_all, fetch_snapshot
 
     client = DreClient(min_interval=args.interval)
     if args.all:
+        if args.refresh_sitemap:
+            # A later snapshot: DRE may have consolidated diplomas that the cached list does not have.
+            consolidated_sitemap(client, paths.RAW_DIR, refresh=True, as_of=args.as_of)
         print(fetch_all(client, paths.RAW_DIR, args.as_of, limit=args.limit, log=lambda line: print(line, flush=True)))
         return
     print(f"fetch: consolidated texts as in force on {args.as_of}")
@@ -86,6 +89,18 @@ def cmd_refs(args) -> None:
     print(f"{len(rows)} reference(s) {'into' if args.incoming else 'from'} {args.provision}")
 
 
+def cmd_diff(args) -> None:
+    import json
+    from pathlib import Path
+
+    from ptlaw.analysis.diff import diff, text
+
+    result = diff(Path(args.old), Path(args.new))
+    if args.json:
+        Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(text(result))
+
+
 def cmd_crosscheck(args) -> None:
     from ptlaw.analysis.crosscheck import crosscheck
 
@@ -129,6 +144,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--force", action="store_true", help="re-download even if cached or unchanged")
     p.add_argument("--all", action="store_true", help="every consolidated diploma DRE lists, not only the corpus (hours; resumable)")
     p.add_argument("--limit", type=int, help="with --all: stop after this many diplomas")
+    p.add_argument("--refresh-sitemap", action="store_true", help="with --all: download DRE's list of consolidated diplomas again first")
     p = add("catalog", cmd_catalog, "fetch the header of every consolidated diploma DRE lists", net=True)
     p.add_argument("--limit", type=int, help="stop after this many new headers")
     p = add("normalize", cmd_normalize, "raw snapshots -> provisions in build/ptlaw.sqlite", as_of=True, only=True)
@@ -140,6 +156,10 @@ def main(argv: list[str] | None = None) -> None:
     add("lean", cmd_lean, "generate the Lean data and theorems")
     add("crosscheck", cmd_crosscheck, "fetch the acts as published and compare them with each defect candidate", net=True)
     add("report", cmd_report, "write reports/ (JSON and Markdown)")
+    p = add("diff", cmd_diff, "what changed between two databases built from the snapshots of two days")
+    p.add_argument("old", help="the earlier ptlaw.sqlite")
+    p.add_argument("new", help="the later ptlaw.sqlite")
+    p.add_argument("--json", metavar="FILE", help="also write the complete list here")
     p = add("refs", cmd_refs, "list the references made by a provision, or (--incoming) pointing at it")
     p.add_argument("provision", help="provision id, e.g. pt/lei/7/2009#b1/art-3")
     p.add_argument("--incoming", action="store_true", help="references that point at the provision")

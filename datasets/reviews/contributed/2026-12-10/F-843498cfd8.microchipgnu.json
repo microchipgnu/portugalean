@@ -1,0 +1,17 @@
+{
+ "finding": "F-843498cfd8",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 24/2014, artigo 5.º, n.º 2, cites 'alíneas d), e), f), g), h), i), q) e u) do n.º 1 do artigo anterior', as printed by Decreto-Lei n.º 78/2018. Decreto-Lei n.º 109-G/2021 (artigo 12.º) then added artigos 4.º-A and 4.º-B and reprinted the número as '2 - [...]'. The article before is now 4.º-B, whose n.º 1 has alíneas a) to d) only, also after Lei n.º 10/2023.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2018-116673878",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207",
+  "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-9098023bb7",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Portaria n.º 196/98, artigo 54.º: a single paragraph that says 'objectivos referidos no número anterior'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/196-1998-199637"
+ ]
+}

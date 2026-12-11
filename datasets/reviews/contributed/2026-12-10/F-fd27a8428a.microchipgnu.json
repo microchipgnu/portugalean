@@ -1,0 +1,15 @@
+{
+ "finding": "F-fd27a8428a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Despacho Normativo n.º 264/93, artigo 19.º, n.º 2, cites 'alínea b) do n.º 4 do artigo 18.º'. Artigo 18.º has n.os 1 to 3.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/despacho-normativo/264-1993-661934"
+ ]
+}

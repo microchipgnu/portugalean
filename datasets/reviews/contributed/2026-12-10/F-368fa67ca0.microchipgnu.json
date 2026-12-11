@@ -1,0 +1,16 @@
+{
+ "finding": "F-368fa67ca0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 102/85, artigo 7.º, says 'nos termos do n.º 1 do artigo 3.º'. Decreto-Lei n.º 203/92, artigo 2.º, replaced artigo 3.º by a single sentence with no números, and left artigo 7.º as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-1985-325511",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/203-1992-233309"
+ ]
+}

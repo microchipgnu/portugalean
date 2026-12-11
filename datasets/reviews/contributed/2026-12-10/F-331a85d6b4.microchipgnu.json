@@ -1,0 +1,16 @@
+{
+ "finding": "F-331a85d6b4",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto approved by Decreto Legislativo Regional n.º 28/2006/M, artigo 48.º, n.º 1 (wording of Decreto Legislativo Regional n.º 29/2009/M), speaks of 'suplemento previsto no artigo 37.º do presente diploma'. Decreto Legislativo Regional n.º 28/2022/M, artigo 3.º, repealed artigos 37.º to 47.º and n.os 2 to 5 of artigo 48.º, and kept n.º 1.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/29-2009-482640",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/28-2022-205493449"
+ ]
+}

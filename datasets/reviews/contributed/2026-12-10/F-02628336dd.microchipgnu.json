@@ -1,0 +1,16 @@
+{
+ "finding": "F-02628336dd",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 57-A/2024, artigo 11.º, n.º 1, sends the procedure to artigos 7.º a 9.º, 11.º a 16.º and others of Decreto-Lei n.º 32-A/2023. Decreto-Lei n.º 209/2026, artigo 28.º, repealed that decree, and artigo 27.º, n.º 2, keeps it 'aplicável aos procedimentos concursais destinados ao ano escolar de 2026/2027'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-a-2024-887747449",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/209-2026-1190370816"
+ ]
+}

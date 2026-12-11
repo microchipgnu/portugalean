@@ -18,6 +18,9 @@ PARSER_ERROR = "parser_error"
 
 CHECKED = (RESOLVED, RESOLVED_REVOKED, RESOLVED_SUSPENDED, TARGET_MISSING)
 
+# provision.dre_estado of an article declared unconstitutional (see ptlaw/ingestion/normalize.py).
+DRE_STATE_UNCONSTITUTIONAL = 3
+
 # --- finding.classification: the categories the project reports --------------------
 VERIFIED_DEFECT = "verified_structural_defect"  # proved in Lean AND confirmed by manual review
 POTENTIAL_DEFECT = "potential_defect"  # proved against the dataset, law not yet reviewed
@@ -47,3 +50,8 @@ DEFECT_RULES = {
     RESOLVED_REVOKED: "repealed_target",
     RESOLVED_SUSPENDED: "suspended_target",
 }
+# A repealed target in another act that has no article left in force. The act was replaced
+# as a whole, and whether its successor takes over the references made to it is one question
+# for the act, not one for each reference: "nos termos do artigo 7.º do Decreto-Lei n.º
+# 172/2006" has the same answer wherever it is written.
+REPEALED_ACT = "repealed_act"

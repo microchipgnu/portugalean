@@ -1432,9 +1432,140 @@
   "target_consolidated": "(Revogado.)\r\n",
   "target_notes": []
  },
+ "0532df0083": {
+  "finding": "F-0532df0083",
+  "rank": 17,
+  "rule": "repealed_target",
+  "explanation": "Artigo 45.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+  "quote": "artigos 41.º ou 43.º",
+  "window": "ssão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
+  "source_article": "pt/dec-lei/102/2008#b1/art-45",
+  "citing_text": [
+   {
+    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
+    "found": false,
+    "citation_alone_found": false,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [
+     "1 - ..."
+    ],
+    "contexts": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 2,
+    "citing_numero_as_printed": [
+     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os ",
+     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os "
+    ],
+    "contexts": [
+     "Artigo 45.º Registo das operações em caso de emissão de facturas 1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as facturas, documentos equivalentes e guias ou nota"
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+    "amending_article": "Artigo 199.º",
+    "blocks": [
+     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
+     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "amending_article": null,
+    "blocks": [
+     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/102/2008#b1/art-43",
+  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
+  ]
+ },
+ "0a62535224": {
+  "finding": "F-0a62535224",
+  "rank": 18,
+  "rule": "repealed_target",
+  "explanation": "Artigo 48.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
+  "quote": "artigos 41.º ou 43.º",
+  "window": "ras e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
+  "source_article": "pt/dec-lei/102/2008#b1/art-48",
+  "citing_text": [
+   {
+    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 1,
+    "citing_numero_as_printed": [
+     "1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das d"
+    ],
+    "contexts": [
+     "Artigo 48.º [...] 1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as faturas, guias ou notas de devolução e outros doc"
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
+    "amending_article": "Artigo 199.º",
+    "blocks": [
+     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
+     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
+    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
+    "amending_article": null,
+    "blocks": [
+     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/dec-lei/102/2008#b1/art-43",
+  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
+  "target_notes": [
+   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
+  ]
+ },
  "234249c1d0": {
   "finding": "F-234249c1d0",
-  "rank": 17,
+  "rank": 19,
   "rule": "repealed_target",
   "explanation": "Artigo 145.º, alínea b) cites \"alíneas a) a c) do n.º 7 do artigo anterior\"; the provision it points at (alínea c)) is repealed.",
   "quote": "alíneas a) a c) do n.º 7 do artigo anterior",
@@ -1503,9 +1634,81 @@
    "Alterado pelo/a Artigo 2.º do/a [L]Decreto-Lei n.º 97/2019  - Diário da República n.º 142/2019, Série I de 2019-07-26[/L], em vigor a partir de 2019-09-16"
   ]
  },
+ "4b178a6e73": {
+  "finding": "F-4b178a6e73",
+  "rank": 20,
+  "rule": "repealed_target",
+  "explanation": "Artigo 5.º, n.º 7 cites \"n.os 1, 3, 4 ou 5\"; the provision it points at (n.º 5) is repealed.",
+  "quote": "n.os 1, 3, 4 ou 5",
+  "window": "7 - Constitui contra-ordenação grave a violação do disposto nos n.os 1, 3, 4 ou 5.",
+  "source_article": "pt/lei/7/2009#b1/art-5",
+  "citing_text": [
+   {
+    "act": "Lei n.º 13/2023 - Diário da República n.º 66/2023, Série I de 2023-04-03",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863",
+    "pdf": "https://files.diariodarepublica.pt/1s/2023/04/06600/0000200085.pdf",
+    "found": false,
+    "citation_alone_found": false,
+    "printings_of_article": 5,
+    "citing_numero_as_printed": [],
+    "contexts": []
+   },
+   {
+    "act": "Código do Trabalho - CT as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+    "pdf": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf",
+    "found": true,
+    "citation_alone_found": true,
+    "printings_of_article": 2,
+    "citing_numero_as_printed": [
+     "7 - Constitui contra-ordenação grave a violação do disposto nos n.os 1, 3, 4 ou 5."
+    ],
+    "contexts": [
+     "isposto neste artigo não é aplicável a contrato de trabalho de cidadão nacional de país membro do Espaço Económico Europeu ou de outro Estado que consagre a igualdade de tratamento com cidadão nacional em matéria de livre exercício de actividade profissional. 7 - Constitui contra-ordenação grave a violação do disposto nos n.os 1, 3, 4 ou 5."
+    ]
+   }
+  ],
+  "target_text": [
+   {
+    "act": "Lei n.º 13/2023 - Diário da República n.º 66/2023, Série I de 2023-04-03",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/13-2023-211340863",
+    "pdf": "https://files.diariodarepublica.pt/1s/2023/04/06600/0000200085.pdf",
+    "amending_article": "Artigo 33.º",
+    "blocks": [
+     "Artigo 5.º\n\n[...]\n\n1 - Os atos processuais podem ser praticados em suporte informático com aposição de assinatura eletrónica simples.\n\n2 - À decisão final de aplicação de coima, de sanção acessória ou de admoestação, proferida através de meios eletrónicos, deve ser aposta assinatura eletrónica ou outro meio idóneo de autenticação do titular do órgão competente, nos termos de legislação própria, o qual deve ser devidamente identificado.\n\n3 - (Revogado.)\n\n4 - A tramitação processual no âmbito do procedimento administrativo pode ser efetuada informaticamente, devendo respeitar critérios de disponibilidade, acessibilidade, integridade, autenticidade, confidencialidade, conservação e segurança da informação.",
+     "Artigo 5.º\n\nAlteração ao Código dos Regimes Contributivos\n\nOs artigos 29.º e 243.º do Código dos Regimes Contributivos, aprovado em anexo à Lei n.º 110/2009, de 16 de setembro, passam a ter a seguinte redação:",
+     "«Artigo 5.º\n\n[...]\n\n1 - [...]\n\na) [...]\n\nb) [...]\n\nc) [...]\n\nd) [...]\n\ne) Cumprimento da obrigação de declaração do beneficiário efetivo, nos termos do Regime Jurídico do Registo Central do Beneficiário Efetivo, aprovado pela Lei n.º 89/2017, de 21 de agosto;\n\nf) [Anterior alínea e).]\n\n2 - Considera-se verificado o requisito de idoneidade referido na alínea a) do número anterior quando a empresa ou o respetivo sócio, gerente, diretor ou administrador, consoante aplicável:\n\na) [...]\n\nb) [...]\n\nc) [...]\n\nd) [...]\n\ne) Não tenha sido condenado, não faça ou não tenha feito parte da pessoa coletiva que tenha sido condenada, enquanto sócio, gerente, diretor ou administrador, ou, no caso de pessoa singular, o empresário em nome individual que não tenha sido condenado:\n\ni) Por sentença transitada em julgado pela prática dos crimes previstos nos artigos 184.º a 185.º-A da Lei n.º 23/2007, de 4 de julho, e nos artigos 159.º e 160.º do Código Penal, aprovado pelo Decreto-Lei n.º 400/82, de 23 de setembro;\n\nii) Por sentença transitada em julgado pela prática de crimes laborais, contributivos e fiscais nos últimos cinco anos;\n\niii) Na prática de contraordenações laborais muito graves nos últimos dois anos.\n\n3 - [...]\n\n4 - [...]\n\na) Existência de trabalhadores contratados pela empresa em número suficiente e com as competências adequadas para o desenvolvimento da sua atividade, que prestem as suas funções diariamente na empresa, com os seguintes requisitos mínimos:\n\ni) Para exercício de atividade, uma percentagem mínima de trabalhadores com contrato individual de trabalho por tempo indeterminado para cedência temporária, determinado em função do número de trabalhadores temporários nos últimos 12 meses, que se deve manter durante o exercício da atividade da empresa, e que inclui os trabalhadores referidos nas subalíneas seguintes, nos termos e critérios a fixar em decreto regulamentar;\n\nii) Um diretor técnico, a tempo completo, com habilitação de nível superior e experiência profissional adequada na área dos recursos humanos;\n\niii) Atendimento diário presencial ao público com, pelo menos, um trabalhador a tempo completo;\n\niv) Um trabalhador qualificado para assegurar a área financeira e administrativa, incluindo contabilidade organizada segundo a legislação aplicável, salvo se a empresa recorrer a prestação de serviço;\n\nb) Existência de instalações específicas, adequadas ao exercício da atividade e devidamente equipadas para o exercício da atividade, com as seguintes características mínimas:\n\ni) Espaços de trabalho e de atendimento presencial ao público, aferidos por visita prévia às instalações;\n\nii) Identificação da empresa de trabalho temporário, horário de funcionamento e de atendimento presencial ao público, visíveis do exterior.\n\n5 - Para efeitos da subalínea ii) da alínea a) do número anterior, considera-se experiência profissional adequada para o exercício de funções de diretor técnico dois anos de experiência na área de gestão de recursos humanos.\n\n6 - [...]"
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [
+     "a) O n.º 5 do artigo 5.º, os n.os 5 e 6 do artigo 127.º e o n.º 5 do artigo 433.º do Código do Trabalho;",
+     "c) O n.º 3 do artigo 5.º, os n.os 3 e 4 do artigo 9.º, o n.º 1 do artigo 10.º e os n.os 2 e 3 do artigo 35.º da Lei n.º 107/2009, de 14 de setembro;"
+    ],
+    "savings_clauses": []
+   },
+   {
+    "act": "Código do Trabalho - CT as published",
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+    "pdf": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf",
+    "amending_article": null,
+    "blocks": [
+     "Artigo 5.º\n\nRegime do tempo de trabalho\n\nO disposto na alínea a) do n.º 2 do artigo 197.º do Código do Trabalho não é aplicável até à entrada em vigor de convenção colectiva que disponha sobre a matéria, mantendo-se em vigor, durante esse período, o previsto no artigo 1.º da Lei n.º 21/96, de 23 de Julho, e na alínea a) do n.º 1 do artigo 2.º da Lei n.º 73/98, de 10 de Novembro.",
+     "Artigo 5.º\n\nForma e conteúdo de contrato com trabalhador estrangeiro ou apátrida\n\n1 - O contrato de trabalho celebrado com trabalhador estrangeiro ou apátrida está sujeito a forma escrita e deve conter, sem prejuízo de outras exigíveis no caso de ser a termo, as seguintes indicações:\n\na) Identificação, assinaturas e domicílio ou sede das partes;\n\nb) Referência ao visto de trabalho ou ao título de autorização de residência ou permanência do trabalhador em território português;\n\nc) Actividade do empregador;\n\nd) Actividade contratada e retribuição do trabalhador;\n\ne) Local e período normal de trabalho;\n\nf) Valor, periodicidade e forma de pagamento da retribuição;\n\ng) Datas da celebração do contrato e do início da prestação de actividade.\n\n2 - O trabalhador deve ainda anexar ao contrato a identificação e domicílio da pessoa ou pessoas beneficiárias de pensão em caso de morte resultante de acidente de trabalho ou doença profissional.\n\n3 - O contrato de trabalho deve ser elaborado em duplicado, entregando o empregador um exemplar ao trabalhador.\n\n4 - O exemplar do contrato que ficar com o empregador deve ter apensos documentos comprovativos do cumprimento das obrigações legais relativas à entrada e à permanência ou residência do cidadão estrangeiro ou apátrida em Portugal, sendo apensas cópias dos mesmos documentos aos restantes exemplares.\n\n5 - O empregador deve comunicar ao serviço com competência inspectiva do ministério responsável pela área laboral, mediante formulário electrónico:\n\na) A celebração de contrato de trabalho com trabalhador estrangeiro ou apátrida, antes do início da sua execução;\n\nb) A cessação de contrato, nos 15 dias posteriores.\n\n6 - O disposto neste artigo não é aplicável a contrato de trabalho de cidadão nacional de país membro do Espaço Económico Europeu ou de outro Estado que consagre a igualdade de tratamento com cidadão nacional em matéria de livre exercício de actividade profissional.\n\n7 - Constitui contra-ordenação grave a violação do disposto nos n.os 1, 3, 4 ou 5."
+    ],
+    "printed_as_repealed": [],
+    "repeal_clauses": [],
+    "savings_clauses": []
+   }
+  ],
+  "target_article": "pt/lei/7/2009#b1/art-5",
+  "target_consolidated": "1 - O contrato de trabalho celebrado com trabalhador estrangeiro ou apátrida está sujeito a forma escrita e deve conter, sem prejuízo de outras exigíveis no caso de ser a termo, as seguintes indicações: \na) Identificação, assinaturas e domicílio ou sede das partes; \nb) Referência ao visto de trabalho ou ao título de autorização de residência ou permanência do trabalhador em território português; \nc) Actividade do empregador; \nd) Actividade contratada e retribuição do trabalhador; \ne) Local e período normal de trabalho; \nf) Valor, periodicidade e forma de pagamento da retribuição; \ng) Datas da celebração do contrato e do início da prestação de actividade. \n2 - O trabalhador deve ainda anexar ao contrato a identificação e domicílio da pessoa ou pessoas beneficiárias de pensão em caso de morte resultante de acidente de trabalho ou doença profissional. \n3 - O contrato de trabalho deve ser elaborado em duplicado, entregando o empregador um exemplar ao trabalhador. \n4 - O exemplar do contrato que ficar com o empregador deve ter apensos documentos comprovativos do cumprimento das obrigações legais relativas à entrada e à permanência ou residência do cidadão estrangeiro ou apátrida em Portugal, sendo apensas cópias dos mesmos documentos aos restantes exemplares.\n5 - [Revogado.]\n6 - O disposto neste artigo não é aplicável a contrato de trabalho de cidadão nacional de país membro do Espaço Económico Europeu ou de outro Estado que consagre a igualdade de tratamento com cidadão nacional em matéria de livre exercício de actividade profissional. \n7 - Constitui contra-ordenação grave a violação do disposto nos n.os 1, 3, 4 ou 5.",
+  "target_notes": [
+   "Alterado pelo/a Artigo 33.º do/a [L]Lei n.º 13/2023  - Diário da República n.º 66/2023, Série I de 2023-04-03[/L], em vigor a partir de 2023-05-01"
+  ]
+ },
  "8904c51fbd": {
   "finding": "F-8904c51fbd",
-  "rank": 18,
+  "rank": 21,
   "rule": "repealed_target",
   "explanation": "Artigo 78.º, n.º 6 cites \"alíneas b) e c) do n.º 1 do artigo 67.º\"; the provision it points at (alínea c)) is repealed.",
   "quote": "alíneas b) e c) do n.º 1 do artigo 67.º",
@@ -1626,7 +1829,7 @@
  },
  "bf3e00b0f3": {
   "finding": "F-bf3e00b0f3",
-  "rank": 19,
+  "rank": 22,
   "rule": "repealed_target",
   "explanation": "Artigo 92.º, alínea a) cites \"alíneas a), b) e c) do n.º 6 do artigo 10.º\"; the provision it points at (alínea c)) is repealed.",
   "quote": "alíneas a), b) e c) do n.º 6 do artigo 10.º",
@@ -1734,7 +1937,7 @@
  },
  "e27f3b59f9": {
   "finding": "F-e27f3b59f9",
-  "rank": 20,
+  "rank": 23,
   "rule": "repealed_target",
   "explanation": "Artigo 90.º, n.º 10 cites \"alíneas b) e c) do n.º 1\"; the provision it points at (alínea c)) is repealed.",
   "quote": "alíneas b) e c) do n.º 1",
@@ -1862,7 +2065,7 @@
  },
  "e8237bdedc": {
   "finding": "F-e8237bdedc",
-  "rank": 21,
+  "rank": 24,
   "rule": "nonexistent_target",
   "explanation": "Artigo 51.º, alínea b) cites \"número anterior\", but número 1 has no número anterior.",
   "quote": "número anterior",
@@ -1974,7 +2177,7 @@
  },
  "0062c1fd4d": {
   "finding": "F-0062c1fd4d",
-  "rank": 22,
+  "rank": 25,
   "rule": "repealed_target",
   "explanation": "Artigo 72.º-A, n.º 1 cites \"n.os 3, 4, 6 e 10 do artigo 72.º\"; the provision it points at (n.º 10) is repealed.",
   "quote": "n.os 3, 4, 6 e 10 do artigo 72.º",
@@ -2083,140 +2286,9 @@
    "Alterado pelo/a Artigo 278.º do/a [L]Lei n.º 12/2022  - Diário da República n.º 122/2022, Série I de 2022-06-27[/L], em vigor a partir de 2022-06-28"
   ]
  },
- "0532df0083": {
-  "finding": "F-0532df0083",
-  "rank": 23,
-  "rule": "repealed_target",
-  "explanation": "Artigo 45.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
-  "quote": "artigos 41.º ou 43.º",
-  "window": "ssão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
-  "source_article": "pt/dec-lei/102/2008#b1/art-45",
-  "citing_text": [
-   {
-    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
-    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
-    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
-    "found": false,
-    "citation_alone_found": false,
-    "printings_of_article": 1,
-    "citing_numero_as_printed": [
-     "1 - ..."
-    ],
-    "contexts": []
-   },
-   {
-    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
-    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
-    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
-    "found": true,
-    "citation_alone_found": true,
-    "printings_of_article": 2,
-    "citing_numero_as_printed": [
-     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os ",
-     "1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os "
-    ],
-    "contexts": [
-     "Artigo 45.º Registo das operações em caso de emissão de facturas 1 - O registo das operações mencionadas na alínea a) do n.º 2 do artigo anterior deve ser efectuado após a emissão das correspondentes facturas, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as facturas, documentos equivalentes e guias ou nota"
-    ]
-   }
-  ],
-  "target_text": [
-   {
-    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
-    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
-    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
-    "amending_article": "Artigo 199.º",
-    "blocks": [
-     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
-     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
-    ],
-    "printed_as_repealed": [],
-    "repeal_clauses": [
-     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
-    ],
-    "savings_clauses": []
-   },
-   {
-    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
-    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
-    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
-    "amending_article": null,
-    "blocks": [
-     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
-    ],
-    "printed_as_repealed": [],
-    "repeal_clauses": [],
-    "savings_clauses": []
-   }
-  ],
-  "target_article": "pt/dec-lei/102/2008#b1/art-43",
-  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
-  "target_notes": [
-   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
-  ]
- },
- "0a62535224": {
-  "finding": "F-0a62535224",
-  "rank": 24,
-  "rule": "repealed_target",
-  "explanation": "Artigo 48.º, n.º 1 cites \"artigos 41.º ou 43.º\"; the provision it points at (Artigo 43.º) is repealed.",
-  "quote": "artigos 41.º ou 43.º",
-  "window": "ras e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse pra",
-  "source_article": "pt/dec-lei/102/2008#b1/art-48",
-  "citing_text": [
-   {
-    "act": "Decreto-Lei n.º 197/2012 - Diário da República n.º 164/2012, Série I de 2012-08-24",
-    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-2012-174548",
-    "pdf": "https://files.diariodarepublica.pt/1s/2012/08/16400/0465604666.pdf",
-    "found": true,
-    "citation_alone_found": true,
-    "printings_of_article": 1,
-    "citing_numero_as_printed": [
-     "1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das d"
-    ],
-    "contexts": [
-     "Artigo 48.º [...] 1 - O registo das operações mencionadas nas alíneas b) e c) do n.º 2 do artigo 44.º deve ser efetuado após a receção das correspondentes faturas e guias ou notas de devolução, até à apresentação das declarações a que se referem os artigos 41.º ou 43.º, se enviadas dentro do prazo legal, ou até ao fim desse prazo, se essa obrigação não tiver sido cumprida. 2 - Para tal efeito, as faturas, guias ou notas de devolução e outros doc"
-    ]
-   }
-  ],
-  "target_text": [
-   {
-    "act": "Lei n.º 66-B/2012 - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31",
-    "url": "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
-    "pdf": "https://files.diariodarepublica.pt/1s/2012/12/25201/0004200240.pdf",
-    "amending_article": "Artigo 199.º",
-    "blocks": [
-     "Artigo 43.º\n\nAlteração ao Decreto-Lei n.º 72/80, de 15 de abril\n\nOs artigos 1.º e 2.º do Decreto-Lei n.º 72/80, de 15 de abril, passam a ter a seguinte redação:",
-     "Artigo 43.º\n\n[...]\n\n1 - O regime da aposentação voluntária que não dependa de verificação de incapacidade fixa-se com base na lei em vigor e na situação existente na data em que se profira despacho a reconhecer o direito à aposentação.\n\n2 - ...\n\n3 - ...\n\n4 - ..."
-    ],
-    "printed_as_repealed": [],
-    "repeal_clauses": [
-     "São revogados o n.º 33 do artigo 9.º e o artigo 43.º do Código do IVA."
-    ],
-    "savings_clauses": []
-   },
-   {
-    "act": "Código do IVA - Código do Imposto sobre o Valor Acrescentado as published",
-    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2008-449902",
-    "pdf": "https://files.diariodarepublica.pt/1s/2008/06/11800/0354203611.pdf",
-    "amending_article": null,
-    "blocks": [
-     "Artigo 43.º\n\nEntrega da declaração por sujeitos passivos que pratiquem uma só operação tributável\n\nOs sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação."
-    ],
-    "printed_as_repealed": [],
-    "repeal_clauses": [],
-    "savings_clauses": []
-   }
-  ],
-  "target_article": "pt/dec-lei/102/2008#b1/art-43",
-  "target_consolidated": "Os sujeitos passivos que pratiquem uma só operação tributável nas condições referidas na alínea a) do n.º 1 do artigo 2.º devem apresentar a declaração respectiva em qualquer serviço de finanças até ao último dia do mês seguinte ao da conclusão da operação.\n",
-  "target_notes": [
-   "Revogado pelo/a Artigo 199.º do/a [L]Lei n.º 66-B/2012  - Diário da República n.º 252/2012, 1º Suplemento, Série I de 2012-12-31[/L], em vigor a partir de 2013-04-01"
-  ]
- },
  "1da97549cd": {
   "finding": "F-1da97549cd",
-  "rank": 25,
+  "rank": 26,
   "rule": "repealed_target",
   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 10) is repealed.",
   "quote": "n.os 9, 10 e 12",
@@ -2361,7 +2433,7 @@
  },
  "30559bec94": {
   "finding": "F-30559bec94",
-  "rank": 26,
+  "rank": 27,
   "rule": "repealed_target",
   "explanation": "Artigo 999.º cites \"artigos 1776.º e 1777.º do Código Civil\"; the provision it points at (Artigo 1777.º) is repealed.",
   "quote": "artigos 1776.º e 1777.º do Código Civil",
@@ -2428,7 +2500,7 @@
  },
  "3a286b1821": {
   "finding": "F-3a286b1821",
-  "rank": 27,
+  "rank": 28,
   "rule": "repealed_target",
   "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1505.º) is repealed.",
   "quote": "artigos 1505.º e 1506.º",
@@ -2491,7 +2563,7 @@
  },
  "494664459c": {
   "finding": "F-494664459c",
-  "rank": 28,
+  "rank": 29,
   "rule": "repealed_target",
   "explanation": "Artigo 81.º, n.º 10 cites \"n.os 1 e 8\"; the provision it points at (n.º 8) is repealed.",
   "quote": "n.os 1 e 8",
@@ -2596,7 +2668,7 @@
  },
  "5694c3d251": {
   "finding": "F-5694c3d251",
-  "rank": 29,
+  "rank": 30,
   "rule": "repealed_target",
   "explanation": "Artigo 72.º, n.º 13 cites \"n.os 9, 10 e 12\"; the provision it points at (n.º 12) is repealed.",
   "quote": "n.os 9, 10 e 12",
@@ -2741,7 +2813,7 @@
  },
  "848a2a8a6b": {
   "finding": "F-848a2a8a6b",
-  "rank": 30,
+  "rank": 31,
   "rule": "repealed_target",
   "explanation": "Artigo 90.º, n.º 9 cites \"alíneas a) a d) do n.º 2\"; the provision it points at (alínea d)) is repealed.",
   "quote": "alíneas a) a d) do n.º 2",
@@ -2870,7 +2942,7 @@
  },
  "d1009dbe49": {
   "finding": "F-d1009dbe49",
-  "rank": 31,
+  "rank": 32,
   "rule": "repealed_target",
   "explanation": "Artigo 101.º-B, n.º 4 cites \"n.os 4 a 6 do artigo 81.º\"; the provision it points at (n.º 6) is repealed.",
   "quote": "n.os 4 a 6 do artigo 81.º",
@@ -2987,7 +3059,7 @@
  },
  "ecf88700db": {
   "finding": "F-ecf88700db",
-  "rank": 32,
+  "rank": 33,
   "rule": "repealed_target",
   "explanation": "Artigo 1531.º, n.º 1 cites \"artigos 1505.º e 1506.º\"; the provision it points at (Artigo 1506.º) is repealed.",
   "quote": "artigos 1505.º e 1506.º",

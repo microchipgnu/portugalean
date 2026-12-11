@@ -71,10 +71,12 @@ def load_lean() -> tuple[dict, bool]:
     return json.loads(raw).get("findings", {}), built
 
 
-def _rank(ref: sqlite3.Row, classification: str) -> int:
+def _rank(ref: sqlite3.Row, classification: str, rule: str) -> int:
     """Smaller is more serious. Only for defect candidates."""
     score = {M.VERIFIED_DEFECT: 0, M.POTENTIAL_DEFECT: 100, M.REJECTED: 900}[classification]
     score += {M.TARGET_MISSING: 0, M.RESOLVED_REVOKED: 30, M.RESOLVED_SUSPENDED: 60}[ref["status"]]
+    if rule == M.REPEALED_ACT:  # last: read once for the act, not once for each reference
+        score += 60
     score += {"high": 0, "medium": 10, "low": 20}[ref["confidence"]]
     if ref["siblings"] > 1:  # one item of a list or range: the weakest signal
         score += 5
@@ -99,6 +101,7 @@ def analyze(*, log=print) -> dict:
     reviews = load_reviews(as_of)
     theorems, lean_built = load_lean()
     instruments = {row["id"]: dict(row) for row in conn.execute("SELECT * FROM instrument")}
+    alive = {row[0] for row in conn.execute("SELECT DISTINCT instrument_id FROM provision WHERE kind = 'artigo' AND status = 'in_force'")}
 
     refs = conn.execute(
         """
@@ -146,6 +149,8 @@ def analyze(*, log=print) -> dict:
 
         if status in M.DEFECT_RULES:
             rule = M.DEFECT_RULES[status]
+            if status == M.RESOLVED_REVOKED and ref["target_instrument"] != ref["source_instrument"] and ref["target_instrument"] not in alive:
+                rule = M.REPEALED_ACT
             evidence["temporal"] = _temporal(ref)
             evidence["formal"] = {"theorem": theorem, "kernel_checked": bool(theorem) and lean_built}
             confirmed = bool(review) and review.get("verdict") == "confirmed"
@@ -155,8 +160,8 @@ def analyze(*, log=print) -> dict:
                 classification = M.VERIFIED_DEFECT
             else:
                 classification = M.POTENTIAL_DEFECT
-            rank = _rank(ref, classification)
-            explanation = _explain(ref, rule)
+            rank = _rank(ref, classification, rule)
+            explanation = _explain(ref, rule, instruments)
         else:
             classification, rule, rank = M.STATUS_TO_CLASS[status], status, None
             explanation = ref["note"] or status
@@ -208,12 +213,14 @@ def _named(ref: sqlite3.Row) -> bool:
     return deepest is not None and re.search(rf"(?<!\w){re.escape(str(deepest))}(?!\w)", ref["quote"]) is not None
 
 
-def _explain(ref: sqlite3.Row, rule: str) -> str:
+def _explain(ref: sqlite3.Row, rule: str, instruments: dict) -> str:
     where = f"{ref['source_article_label']}" + (f", {ref['source_label']}" if ref["source_label"] != ref["source_article_label"] else "")
     quote = " ".join(ref["quote"].split())
     if rule == "nonexistent_target":
         return f'{where} cites "{quote}", but {ref["note"]}.'
-    state = "repealed" if rule == "repealed_target" else "suspended"
+    state = "suspended" if rule == "suspended_target" else "repealed"
     target = ref["target_path"].split(" > ")[-1] if ref["target_path"] else ref["target_id"]
     extra = f" ({ref['note']})" if ref["note"] else ""
+    if rule == M.REPEALED_ACT:
+        return f'{where} cites "{quote}"; the act it points at ({instruments[ref["target_instrument"]]["name"]}) has no article left in force{extra}.'
     return f'{where} cites "{quote}"; the provision it points at ({target}) is {state}{extra}.'

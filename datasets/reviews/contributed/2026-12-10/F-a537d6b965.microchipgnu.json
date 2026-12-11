@@ -1,0 +1,16 @@
+{
+ "finding": "F-a537d6b965",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Regulamento Geral das Capitanias, artigo 244.º, n.º 1, cites 'alínea m) do artigo 11.º'. Decreto-Lei n.º 44/2002, artigo 23.º, repealed artigos 10.º and 11.º, and its n.º 2 says that until the decree's regulation enters into force 'mantêm-se em vigor todas as disposições legais correspondentes, desde que não contrariem o disposto no presente diploma'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/265-1972-408513",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2002-251979"
+ ]
+}

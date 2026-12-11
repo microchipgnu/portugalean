@@ -1,0 +1,17 @@
+{
+ "finding": "F-58cd9deea3",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Estatuto da Aposentação, artigo 124.º (wording of 1972), cites 'alínea d) do n.º 1 do artigo 118.º'. Lei n.º 11/2014, artigo 7.º, n.º 2, repealed artigo 118.º. Decreto-Lei n.º 503/99, which had rewritten it, says that the provisions of the Estatuto it changed or repealed 'mantêm-se em vigor em relação às pensões extraordinárias de aposentação ou reforma ... atribuídas ou referentes a factos ocorridos antes da entrada em vigor do presente diploma', so the old text still applies to some cases.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/498-1972-685188",
+  "https://diariodarepublica.pt/dr/detalhe/lei/11-2014-572144",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/503-1999-643282"
+ ]
+}

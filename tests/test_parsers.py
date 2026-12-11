@@ -59,6 +59,12 @@ class Structure(unittest.TestCase):
         structure = parse_article(CC_2192)
         self.assertEqual([(unit.designation, unit.revoked) for unit in structure.units], [("1", False), ("2", False), ("3", True)])
 
+    def test_repealed_unit_in_square_brackets(self):
+        # Código dos Valores Mobiliários, artigo 109.º, n.º 3, as DRE consolidates it.
+        structure = parse_article("3 - A obrigação cessa:\na) Com a publicação;\nb) Com o registo;\nc) [Revogada.]\n4 - [Revogado.]\n")
+        self.assertEqual([(unit.designation, unit.revoked) for unit in structure.units], [("3", False), ("4", True)])
+        self.assertEqual([(unit.designation, unit.revoked) for unit in structure.units[0].children], [("a", False), ("b", False), ("c", True)])
+
     def test_article_without_numeros(self):
         structure = parse_article("É vedado ao tutor:\na) Dispor a título gratuito dos bens do menor;\nb) Tomar de arrendamento bens do menor;\n")
         self.assertEqual([(unit.kind, unit.designation) for unit in structure.units], [("alinea", "a"), ("alinea", "b")])
@@ -94,6 +100,42 @@ class Citations(unittest.TestCase):
         self.assertEqual([shape(c) for c in citations], [{"numero": ["2"], "alinea": ["e"]}, {"artigo": ["1097"], "numero": ["3"]}])
         self.assertTrue(citations[0].shares_head_with_next)
 
+    def test_owner_named_after_the_citation(self):
+        def tails(text):
+            return [citation.tail for citation in build_citations(text, tokenize(text))]
+
+        # Decreto Regulamentar n.º 84/2007, artigo 51.º; Decreto-Lei n.º 198/2006, artigo 4.º
+        self.assertEqual(tails("no quadro do protocolo previsto no n.º 5 do artigo 3.º da Orgânica da AIMA, I. P., os advogados"), ["Orgânica da AIMA"])
+        self.assertEqual(tails("devem cumprir o preceituado na regra n.º 10 do Regulamento Internacional para Evitar Abalroamentos no Mar (RIEAM)."), ["Regulamento Internacional para Evitar Abalroamentos no Mar"])
+        # Portaria n.º 216/2024/1, artigo 3.º; Lei n.º 41/2015, artigo 37.º
+        self.assertEqual(tails("ao abrigo do disposto no artigo 53.º, n.º 1, da Lei Postal."), ["Lei Postal"])
+        self.assertEqual(tails("nos casos previstos no n.º 2 do artigo 385.º e no artigo 386.º, ambos do CCP;"), ["", "CCP"])
+        # After a comma another clause may begin. Portaria n.º 231/2011, artigo 14.º; Estatuto dos Benefícios Fiscais, artigo 58.º-A
+        self.assertEqual(tails("é considerado o parecer referido no n.º 3 do artigo 12.º, da Direcção Regional de Educação do Algarve, a quem podem ser solicitados"), [""])
+        self.assertEqual(tails("da AT, quanto à alínea c), do IAPMEI, I. P., ou da AICEP, E. P. E., quanto à alínea d), da Agência Nacional de Inovação, S. A."), ["", ""])
+
+    def test_possessive_inside_a_chain(self):
+        # Decreto-Lei n.º 50/2019, artigo 14.º
+        self.assertEqual(cite("nos termos do segundo parágrafo do n.º 2 do seu artigo 58.º"), [{"artigo": ["58"], "numero": ["2"]}])
+
+    def test_entries_of_a_register_are_not_citations(self):
+        # Decreto-Lei n.º 62/93, artigo 1.º; Decreto-Lei n.º 151/94, artigo 1.º
+        self.assertEqual(cite("inscrito na matriz predial urbana sob o artigo 6475 da freguesia da Sé, confrontando a norte com asilo de Santa Isabel"), [])
+        self.assertEqual(cite("inscrito no livro modelo n.º 26 da 1.ª Repartição de Finanças de Castelo Branco sob o n.º 85, confrontando a sul com a estrada nacional n.º 119"), [])
+        # Portaria n.º 1445-A/95, artigo 56.º: the number of a pattern, with a real citation after it.
+        self.assertEqual(cite("O boné de pala do padrão n.º 2 é idêntico ao descrito no artigo 55.º, excepto na forra"), [{"artigo": ["55"]}])
+        # Decreto Regulamentar n.º 11/2015, artigo 59.º; Portaria n.º 1445-A/95, artigo 187.º
+        self.assertEqual(cite("d) O Regimento de Infantaria n.º 14; e) O Regimento de Infantaria n.º 15;"), [])
+        self.assertEqual(cite("Os componentes dos distintivos dos postos das praças, conforme figura n.º 178, são os seguintes:"), [])
+        self.assertEqual(cite("10 - O n.º 1 não é aplicável aos casos do n.º 3."), [{"numero": ["1"]}, {"numero": ["3"]}])
+        self.assertEqual(cite("dos padrões n.º 1: fita com 0,040 m de largura e quatro cordões; n.º 2: fita com 0,016 m de largura e dois cordões; n.º 3: fita com 0,020 m"), [])
+        self.assertEqual(cite("Os prazos referidos nos artigos 90.º, n.º 1, 90.º-A, n.º 1, e 90.º-B, n.º 2, contam-se")[-1]["numero"], ["2"])
+        self.assertEqual(cite("«ANEXO 7 Bancos (N.º 7 do artigo 4.º, n.º 3 do artigo 55.º)")[0], {"artigo": ["4"], "numero": ["7"]})
+        # Decreto-Lei n.º 289/2003, artigo 21.º: alíneas of a numbered norm.
+        self.assertEqual(cite("nos termos das normas JAR-OPS 1.340, alínea d), e 3.340, alíneas b) e d)."), [])
+        # Decreto-Lei n.º 265/72, artigo 244.º: "sob" before a citation.
+        self.assertEqual(cite("As licenças indicadas sob os n.os 1) e 2) da alínea ss) do n.º 1 do artigo 10.º apenas são concedidas")[0]["artigo"], ["10"])
+
     def test_offsets_give_back_the_exact_words(self):
         text = "É correspondentemente aplicável o disposto no n.º 4 do artigo 256.º"
         citation = build_citations(text, tokenize(text))[0]
@@ -113,6 +155,14 @@ class Normalizer(unittest.TestCase):
         self.assertEqual((parsed["action"], parsed["amending_article"], parsed["effective_date"]), ("alterado", "Artigo 2.º", "2019-02-10"))
         self.assertTrue(parsed["amending_title"].startswith("Lei n.º 49/2018"))
         self.assertEqual(parsed["raw"], note)
+
+    def test_notes_that_do_not_amend(self):
+        # Lei n.º 2/2014 (Código do IRC), artigo 9.º; Decreto Legislativo Regional n.º 14/2020/M, artigo 11.º
+        back = parse_amendment('Reposto em Vigor pelo/a Artigo 133.º do/a [L]<a rel ="nofollow" href="/dr/detalhe/lei/7-a-2016-73958532" target="_blank" title=Lei n.º 7-A/2016">Lei n.º 7-A/2016  - Diário da República n.º 62/2016, 1º Suplemento, Série I de 2016-03-30</a>[/L], em vigor a partir de 2016-03-31.')
+        self.assertEqual((back["action"], back["amending_article"], back["effective_date"]), ("reposto", "Artigo 133.º", "2016-03-31"))
+        struck = parse_amendment('Declarada Inconstitucionalidade pelo/a  III - Decisão do/a [L]<a rel ="nofollow" href="/dr/detalhe/acordao-tribunal-constitucional/68-2024-853529309" target="_blank">Acórdão do Tribunal Constitucional n.º 68/2024  - Diário da República n.º 39/2024, Série I de 2024-02-23</a>[/L]')
+        self.assertEqual(struck["action"], "inconstitucional")
+        self.assertTrue(struck["amending_title"].startswith("Acórdão do Tribunal Constitucional n.º 68/2024"))
 
     def test_unknown_note_is_kept_not_guessed(self):
         self.assertEqual(parse_amendment("Ver nota do editor"), {"action": "other", "raw": "Ver nota do editor"})

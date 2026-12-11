@@ -1,0 +1,17 @@
+{
+ "finding": "F-a9e86bbf9c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 107/2009, artigo 10.º, n.º 2: the administrações de região hidrográfica draw up the plans 'nos termos da alínea f) do n.º 6 do artigo 9.º da Lei da Água'. Decreto-Lei n.º 130/2012, artigo 3.º, repealed artigo 9.º of Lei n.º 58/2005, and has no clause on references to what it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/107-2009-608704",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/130-2012-178512",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2005-469068"
+ ]
+}

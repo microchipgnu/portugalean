@@ -30,7 +30,8 @@ _OPAQUE = re.compile(r"<table\b.*?</table>", re.IGNORECASE | re.DOTALL)
 _NUMERO = re.compile(r"\s*(\d{1,3})\s*(?:\.|-|–|—)\s*(?=\S)")
 _ITEM = re.compile(r"\s*(\d{1,3})\)\s*(?=\S)")
 _LETTER = re.compile(r"\s*([a-z]{1,4})\)\s*(?=\S|$)")
-_REVOKED = re.compile(r"\(?\s*revogad[oa]s?\s*\.?\s*\)?\s*\.?\s*", re.IGNORECASE)
+# "2 - (Revogado.)"; "2 - [Revogado.]" (Código dos Valores Mobiliários, art. 109.º)
+_REVOKED = re.compile(r"[(\[]?\s*revogad[oa]s?\s*\.?\s*[)\]]?\s*\.?\s*", re.IGNORECASE)
 
 # The Portuguese alphabet as used for alíneas. k, w and y are skipped in most
 # diplomas and used in some; both orders are accepted when checking sequences.

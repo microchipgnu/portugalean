@@ -19,6 +19,9 @@
   },
   "resolved_sample": {
    "type": "object"
+  },
+  "resolved_sample_whole_corpus": {
+   "type": "object"
   }
  }
 }

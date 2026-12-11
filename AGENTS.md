@@ -48,6 +48,7 @@ result and the review file, so it runs after them.
 | the Lean generator | `ptlaw/verification/leangen.py` |
 | record formats | `schemas/*.schema.json`, checked by `ptlaw/schema.py` |
 | review verdicts | `scripts/make_reviews.py` → `datasets/reviews/<as-of>.json` |
+| what changed between two days | `ptlaw/analysis/diff.py` (`python3 -m ptlaw diff OLD.sqlite NEW.sqlite`) |
 | readings from outside | `datasets/reviews/contributed/<as-of>/`, format in `schemas/contributed_review.schema.json` |
 | the site | `scripts/make_site.py` → `build/site`; deployed by `.github/workflows/pages.yml` |
 

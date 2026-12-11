@@ -1,0 +1,16 @@
+{
+ "finding": "F-4f5f2abe36",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 31/2009, artigo 9.º, n.º 2: 'contados da comunicação prevista na alínea anterior'. Printed so in 2009 and again in the republication by Lei n.º 40/2015. N.º 2 has no alíneas. The meaning can be recovered (alínea j) of n.º 1; artigo 12.º, alínea g), has the same words inside an alínea), so this is a slip of form.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/31-2009-491903",
+  "https://diariodarepublica.pt/dr/detalhe/lei/40-2015-67356985"
+ ]
+}

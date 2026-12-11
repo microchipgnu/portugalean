@@ -1,0 +1,16 @@
+{
+ "finding": "F-9cdd572106",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 109/94, artigo 46.º, n.º 1, alínea d): 'No caso previsto no número anterior', inside the first número of the article. Declaração de Rectificação n.º 64/94 corrects alínea a) only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-1994-265543",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/64-1994-468804"
+ ]
+}

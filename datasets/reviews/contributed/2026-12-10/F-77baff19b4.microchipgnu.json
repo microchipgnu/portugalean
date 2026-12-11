@@ -1,0 +1,16 @@
+{
+ "finding": "F-77baff19b4",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatutos da Agência para o Clima (annex of Decreto-Lei n.º 122/2024), artigo 4.º, n.º 5: 'não prejudica as subalíneas i) e ii) da alínea k) do n.º 1 do artigo 8.º do Decreto-Lei n.º 16/2016'. Decreto-Lei n.º 123/2021, artigo 5.º, alínea a), had repealed subalíneas ii) and iv) of that alínea, and Decreto-Lei n.º 122/2024, artigo 29.º, prints alínea k) as '[...]', unchanged.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/122-2024-901661921",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/123-2021-176800372"
+ ]
+}

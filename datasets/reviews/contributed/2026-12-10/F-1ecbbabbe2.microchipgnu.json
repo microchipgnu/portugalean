@@ -1,0 +1,15 @@
+{
+ "finding": "F-1ecbbabbe2",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto da Aposentação, artigo 63.º-A, as added by artigo 73.º of Decreto-Lei n.º 29-A/2011: a single paragraph that says 'referidos no número anterior'. The article has no números.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-a-2011-144217"
+ ]
+}

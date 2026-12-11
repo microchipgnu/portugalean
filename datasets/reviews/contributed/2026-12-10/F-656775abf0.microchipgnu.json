@@ -1,0 +1,17 @@
+{
+ "finding": "F-656775abf0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Same sentence as F-843498cfd8 (alínea f)): Decreto-Lei n.º 24/2014, artigo 5.º, n.º 2, cites alíneas of 'n.º 1 do artigo anterior' that artigo 4.º-B, the article before since Decreto-Lei n.º 109-G/2021, does not have.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2018-116673878",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207",
+  "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552"
+ ]
+}

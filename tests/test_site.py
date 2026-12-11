@@ -85,9 +85,11 @@ class Site(unittest.TestCase):
         self.assertEqual(set(ids), candidates(data["snapshot"]))
         nine = json.loads((paths.REPORTS_DIR / data["snapshot"] / "report.json").read_text(encoding="utf-8"))
         self.assertEqual(index.count('<article class="finding"'), len(nine["defects"]))
-        # Every finding of the nine codes is on the board too, with its reading by the project's AI reviewer.
+        # Every finding of the nine codes is on the board too, with its reading by the project's AI
+        # reviewer; the other candidates that show a reading are those somebody contributed one for.
         read = {candidate["i"] for candidate in data["candidates"] if candidate["r"]}
-        self.assertEqual(read, {defect["id"] for defect in nine["defects"] if defect["review"]})
+        contributed = {path.name.split(".")[0] for path in (CONTRIBUTED / data["snapshot"]).glob("F-*.json")}
+        self.assertEqual(read, {defect["id"] for defect in nine["defects"] if defect["review"]} | contributed)
         # "${...}" is the board's own JavaScript; a bare "{name[" would be Python that was never formatted.
         self.assertIsNone(re.search(r"(?<!\$)\{[a-z_]+\[", index + board), "an unformatted placeholder was written to a page")
         self.assertIn("candidates.js", board)

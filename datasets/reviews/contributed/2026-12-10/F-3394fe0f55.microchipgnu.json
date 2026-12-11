@@ -1,0 +1,17 @@
+{
+ "finding": "F-3394fe0f55",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 418-B/98, artigo 7.º-A (added by Decreto-Lei n.º 38/2001), cites 'n.º 3 do artigo 3.º do presente diploma'. Decreto-Lei n.º 147/2002, artigo 1.º, rewrote artigo 3.º with n.os 1 and 2 only, and did not touch artigo 7.º-A.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/38-2001-319899",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/147-2002-158620",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/418-b-1998-570507"
+ ]
+}

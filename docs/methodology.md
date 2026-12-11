@@ -35,13 +35,13 @@ in one status:
 | `resolved` | the named provision exists and is in force |
 | `resolved_revoked`, `resolved_suspended` | it exists and is marked repealed or suspended |
 | `target_missing` | the instrument is in the corpus, the provision is not in it |
-| `ambiguous` | the text does not determine the target |
+| `ambiguous` | the text does not determine the target, or the act that repealed the target says how references to it are to be read |
 | `not_ingested` | a numbered national act that is not in the corpus |
 | `external_named` | an instrument cited by a name that is not in the corpus |
 | `eu` | a European Union act |
-| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, or the clause amends or repeals what it cites |
+| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, the clause amends or repeals what it cites, it cites a wording in time, the budget of one year cites what was in force that year, or the citing text is a republication annexed to an amending act |
 | `unsupported` | a pattern recognised and deliberately not resolved |
-| `unverifiable_structure` | the target article could not be split reliably |
+| `unverifiable_structure` | the target article could not be split reliably, or its number falls in a gap of DRE's data for that act |
 | `parser_error` | the resolver failed on the article (none in the current run) |
 
 Rules that keep false positives out, each found by reading real cases:
@@ -50,10 +50,15 @@ Rules that keep false positives out, each found by reading real cases:
   be `target_missing` or `resolved_revoked`. A test enforces this.
 - **Any other plausible reading means `ambiguous`**: an article number that may belong to
   an instrument named later in the sentence, an alínea that may belong to a provision cited
-  just before, an enumeration that ends in an instrument, a possessive (`na sua alínea b)`).
+  just before, an enumeration that ends in an instrument, a possessive (`na sua alínea b)`),
+  a member of an enumeration that names no article while a later member does (`requisitos
+  estabelecidos na alínea a), na subalínea i) da alínea b) e na alínea c) do n.º 4 do artigo
+  anterior`, Portaria n.º 64/2009, art. 5.º: the first alínea is of that n.º 4 too).
 - **A shared head lowers confidence**, unless the target is missing under both readings.
 - **Quoted text is not the law speaking.** Citations inside «…» (amending text quoted by an
-  approving law) are `unsupported`.
+  approving law) are `unsupported`. So is what follows an article heading printed inside an
+  article, which is the new wording of another act given without quotation marks (`Artigo
+  10.º`; `ARTIGO 10.º` in older acts).
 - **Open sets are not enumerated.** `artigos 481.º e seguintes` counts as a reference to the
   first article only; plural relative forms (`números anteriores`) are `unsupported`.
 - **Approving decrees speak of the past.** Their unqualified article numbers are
@@ -71,10 +76,66 @@ Rules that keep false positives out, each found by reading real cases:
   annexes, not the decree's own articles. Names are compared without the letters the 1990
   spelling agreement dropped (`Infracções`, `Infrações`). A name carried by two instruments
   means the one that still has articles in force; if both or neither do, it is `ambiguous`.
+- **A wording in time is not today's text.** `artigo 35.º da Lei n.º 6/2006, de 27 de
+  fevereiro, na redação que lhe foi conferida pela Lei n.º 31/2012`, a provision the sentence
+  itself calls repealed (`o revogado artigo 5.º`), a clause on how references are to be read
+  (`Todas as referências e remissões ... para o n.º 5 do artigo 219.º do Código de Processo
+  Civil consideram-se feitas para o n.º 14 do artigo 246.º`), and a citation of another act
+  under a heading such as `Entrada em vigor`, `Produção de efeitos` or `Norma transitória`:
+  a repealed or missing target there is `historical`. Within the same act only the clauses on entry into
+  force count; a transitional article that cites a repealed provision of its own act stays
+  a candidate.
+- **The budget of one year speaks of that year.** In `Orçamento do Estado para 2011`, in the
+  budgets of the autonomous regions and in the acts that carry them out, a citation of
+  another act's provision that stayed in force past the end of that year is `historical`:
+  `suspendendo-se, durante o período referido no n.º 1, o disposto no n.º 9 do artigo 55.º da
+  Lei n.º 12-A/2008, de 27 de Fevereiro` (Lei n.º 55-A/2010, art. 26.º; the provision was
+  repealed in 2014). A provision already repealed during the year, or missing, stays a
+  candidate.
+- **The repealing act may say what becomes of references.** `Todas as referências aos
+  diplomas ora revogados entendem-se feitas para as correspondentes normas da presente lei`
+  (Lei n.º 35/2014, art. 42.º, n.º 3); `As remissões legais e regulamentares para os diplomas
+  identificados no artigo seguinte consideram-se feitas para o presente decreto-lei`
+  (Decreto-Lei n.º 102-D/2020, art. 16.º). A citation of an article that DRE records as
+  repealed by an act with such a clause is `ambiguous`: which provision takes its place, and
+  whether one does, the clause leaves to the reader. The note names the clause. Clauses that
+  name the repealed act instead of calling it repealed, and repealed articles for which DRE
+  gives no repealing act, are not covered.
+- **A republication is the other act at that date.** `É republicado, em anexo ao presente
+  decreto-lei, ..., o Decreto-Lei n.º 555/99, de 16 de dezembro, com a redação atual`
+  (Decreto-Lei n.º 136/2014, art. 10.º). Where an act has one such clause and one annex, the
+  clause names an act that is in the corpus, and the annex has that act's articles, a
+  repealed or missing target cited from the annex is `historical`: today's text is in the act
+  itself, where the same citation is judged. Acts with several republications or annexes are
+  not covered.
+- **The owner may come after the citation.** `n.º 5 do artigo 3.º da Orgânica da AIMA, I. P.`,
+  `artigo 53.º, n.º 1, da Lei Postal`, `e no artigo 386.º, ambos do CCP`: the provision
+  belongs to what is named after it. If that is not a recognised instrument the reference is `external_named`.
+- **Numbers that are not provisions are not citations.** Entries of a register (`descrito
+  sob o n.º 43 do livro modelo n.º 26`, `inscrito na matriz predial urbana sob o artigo 6475
+  da freguesia da Sé`), roads (`a sul com a estrada nacional n.º 119`), patterns and figures
+  (`O boné de pala do padrão n.º 2`, `conforme figura n.º 178`), things with a name (`O
+  Regimento de Infantaria n.º 14`, `na Base Aérea n.º 4`, `do Regulamento UNECE n.º 48`),
+  addresses (`sito na Rua da Junqueira, n.os 20 a 40`), issues of a journal (`publicado no
+  Boletim do Trabalho e Emprego, n.º 22`), and the alíneas of a numbered technical norm (`nos
+  termos das normas JAR-OPS 1.340, alínea d), e 3.340, alíneas b) e d)`). A número that the
+  sentence gives to the act, not to the article, is `ambiguous`: `o despacho a que se refere
+  o n.º 2 da presente portaria`.
+- **An article number outside the act's numbering is not a missing article.** Past the last
+  article of an act that the sentence does not name, the number belongs to something else:
+  `ambiguous`. Inside a gap of DRE's data for the act: `unverifiable_structure`. A sentence
+  that names the act and an article past its end stays `target_missing`.
 - **A repealed parent explains a missing child.** `alínea a) do n.º 2` where n.º 2 is
   repealed is a reference to a repealed provision, not to a missing one.
 - **Unreliable structure is not evidence.** If the structure parser saw an irregularity in
-  the target article, a missing unit there is `unverifiable_structure`.
+  the target article, a missing unit there is `unverifiable_structure`. So is a relative form
+  that falls outside every número found in such an article (`- 1 - A dotação ... sem prejuízo
+  do disposto no número seguinte`, Decreto-Lei n.º 373/84, art. 12.º), and a citation of an
+  article that DRE's data holds under a label without the word (` 18.º-A`, in Lei n.º 45/2011).
+- **An article number that a body has twice is not one article.** Portaria n.º 996/98 annexes
+  seven tables of fees, each numbered from artigo 1.º; Lei n.º 101/2015 has an `Artigo 2.º` in
+  the decree it republishes and another in the statute annexed to that decree. A citation of
+  such a number from another article is `ambiguous`.
 
 ## 3. Classification
 
@@ -117,7 +178,7 @@ Other analyses in the report:
 - **Circular references**: strongly connected components of the article graph. Reported as
   measurements; mutual citation is ordinary drafting.
 - **References affected by amendments**: resolved references whose target article has a
-  newer wording than the citing article (1,563 in the current run). A review queue, not a
+  newer wording than the citing article (1,559 in the current run). A review queue, not a
   list of defects.
 
 ## 4. Cross-check against the acts as published
@@ -141,12 +202,18 @@ A reviewer then reads that evidence and records a verdict in `datasets/reviews/<
 |---|---|
 | `confirmed` | the citation is printed in an official act, no later printing changes it, the target is missing or repealed in the official text, and no transitional rule keeps it alive |
 | `uncertain` | the structural fact holds, but the repealing act keeps the repealed rule applicable to some cases, or does not name the provision it is taken to repeal, so the reference may still be doing its job |
-| `rejected` | the finding is wrong |
+| `rejected` | the finding is wrong: the sentence was misread, it cites the provision on purpose, or the consolidated text is wrong where the act as published is right |
 
-For snapshot 2026-12-10 all 32 candidates were reviewed: 23 confirmed, 9 uncertain, none
-rejected. The citing words were found in an act as published for all 32. **The reviewer was
+For snapshot 2026-12-10 all 33 candidates were reviewed: 24 confirmed, 9 uncertain, none
+rejected. The citing words were found in an act as published for all 33. **The reviewer was
 an AI agent, not a lawyer**, and each record says so. The verdict table is in
 `scripts/make_reviews.py`, with one paragraph of reasons per finding.
+
+For the whole corpus the same evidence was gathered for every candidate (2,529 requests to
+DRE at one per second). The report names, for each candidate, the act in which its words
+were found: 2,512 of the 2,933 on the board. Nobody has read that evidence, except for a
+sample of 50 candidates whose readings are in `datasets/reviews/contributed/` (PROGRESS.md
+has the result). Those readings are shown on the board and are not an input to `analyze`.
 
 Two patterns were removed during the review because reading them showed they were not
 defects: an approving law listing the articles it repeals (now `historical`), and a
@@ -166,7 +233,9 @@ status, date of the wording) in a binary search tree ordered by a number compute
 key; the provisions that contain a citation; and every reference whose target lies in that
 instrument, as a pair (reference id, target key). 27,205 provisions; 1,262 structural
 containers are left out, because the resolver does not resolve references to chapters or
-sections.
+sections. `Artigo único` is article 0. In the whole corpus a few provisions have a
+designation the key cannot hold (an alínea `llll)`); the manifest counts them apart
+(`provisions_not_encodable`).
 
 ### What is proved, per instrument
 
@@ -206,7 +275,7 @@ Not checked by Lean, and therefore trusted:
 1. a source guard: no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`,
    `implemented_by`, `extern`, `partial` or `csimp` anywhere under `verification/`;
 2. `lake build` with the pinned toolchain (`leanprover/lean4:v4.36.0`, no dependencies);
-3. `#print axioms` for all 115 theorems: only `propext`, `Classical.choice` and `Quot.sound`
+3. `#print axioms` for all 116 theorems: only `propext`, `Classical.choice` and `Quot.sound`
    may appear, which are the axioms `decide` and `omega` rely on.
 
 Data theorems are closed by `decide +kernel`, which evaluates in the kernel itself and

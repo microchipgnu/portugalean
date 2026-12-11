@@ -1,0 +1,15 @@
+{
+ "finding": "F-3b557b9e28",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Diretiva ERSE n.º 6/2025, artigo 12.º, n.º 5, cites 'alínea a) do n.º 2 do Artigo 13.º'. The alíneas of artigo 13.º are in its n.º 1; n.º 3 of artigo 13.º makes the same slip.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/diretiva/6-2025-912463988"
+ ]
+}

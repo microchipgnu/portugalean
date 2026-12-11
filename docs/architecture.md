@@ -84,8 +84,8 @@ stays the same while the citing text and its reading do not change.
 **finding**: a reference that did not resolve to a provision in force, or a data anomaly,
 with classification, rule, rank, explanation, evidence (JSON), Lean theorem and review.
 
-**catalog**: headers of the consolidated diplomas DRE lists: the known universe, as far as
-it has been fetched (2,260 of 6,120).
+**catalog**: headers of the consolidated diplomas DRE lists: the known universe (6,065 headers
+for the 6,120 diplomas listed).
 
 ### Identifiers
 

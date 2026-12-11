@@ -1,0 +1,16 @@
+{
+ "finding": "F-ae0b2e9c3f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation, not of the law. The 2003 republication of the EMFAR (Decreto-Lei n.º 197-A/2003) prints artigo 250.º, n.º 4, as 'de harmonia com disposto no n.º 3 do artigo 177.º', and artigo 177.º (inscrição na lista de antiguidade) has a n.º 3. 'n.º 3 do artigo 178.º' is the 1999 numbering (Decreto-Lei n.º 236/99) and appears nowhere in the republication.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-a-2003-426744",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-1999-393000"
+ ]
+}

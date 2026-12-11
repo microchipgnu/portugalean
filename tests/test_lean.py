@@ -25,6 +25,9 @@ class Keys(unittest.TestCase):
         self.assertEqual(encode(1, "10-A", "6"), (1, 10, 1, 6, 0, 0, 0))
         self.assertEqual(encode(1, "68-A", "1", "b", "iii", "subalinea"), (1, 68, 1, 1, 2, 3, 0))
         self.assertEqual(encode(1, "9", None, "a", "27", "item")[5], 1027)
+        # Decreto-Lei n.º 377/80, "Artigo único", n.º 2
+        self.assertEqual(encode(0, "unico", "2"), (0, 0, 0, 2, 0, 0, 0))
+        self.assertEqual(decode(encode(0, "unico", "2")), "b0/art-unico/n-2")
         with self.assertRaises(ValueError):
             encode(1, "único")
 

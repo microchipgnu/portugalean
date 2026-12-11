@@ -1,0 +1,16 @@
+{
+ "finding": "F-4d8ae2d688",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Portaria n.º 248/2013, artigo 4.º, n.º 1: the security measures 'referidas artigos 14.º e 15.º da Lei n.º 67/98'. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed that law, with no clause on references to it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/248-2013-499034",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-7f220d0451",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 352/2012, artigo 2.º, n.º 3, cites 'alínea b) do número anterior', also as republished by Portaria n.º 375/2025/1. N.º 2 has no alíneas; they are in n.º 1.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/375-2025-944098802",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/352-2012-191539"
+ ]
+}

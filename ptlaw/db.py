@@ -76,7 +76,7 @@ CREATE INDEX IF NOT EXISTS provision_lookup ON provision(instrument_id, body, ki
 CREATE TABLE IF NOT EXISTS amendment (
     provision_id    TEXT NOT NULL REFERENCES provision(id),
     seq             INTEGER NOT NULL,
-    action          TEXT NOT NULL,       -- alterado | revogado | aditado | retificado | suspenso | other
+    action          TEXT NOT NULL,       -- alterado | revogado | aditado | retificado | suspenso | reposto | republicado | inconstitucional | other
     amending_title  TEXT,
     amending_url    TEXT,
     amending_article TEXT,

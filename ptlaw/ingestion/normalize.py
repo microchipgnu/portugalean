@@ -22,9 +22,10 @@ import sqlite3
 from collections import Counter
 
 from ptlaw import paths
+from ptlaw.analysis import model as M
 from ptlaw.corpus import CORPUS, CorpusEntry
 from ptlaw.db import connect
-from ptlaw.ingestion.fetch import _SITEMAP_LOC, canonical_json, load_snapshot, sha256_hex
+from ptlaw.ingestion.fetch import canonical_json, load_snapshot, sha256_hex, sitemap_listed
 from ptlaw.parsers.structure import parse_article
 
 # DRE's TipoFragmentoId, as observed across the corpus (docs/research.md).
@@ -34,17 +35,25 @@ FRAGMENT_KINDS = {
     13: "titulo", 14: "anexo", 15: "diploma",
 }  # fmt: skip
 # DRE's VersaoEstadoId. 2 was seen only on provisions "Suspenso pelo/a ...".
-STATUS = {6: "in_force", 4: "revoked", 2: "suspended"}
-_ONLY_REVOKED = re.compile(r"\(?\s*Revogad[oa]s?\s*\.?\s*\)?\.?", re.IGNORECASE)
-_REVOKED_UNIT = re.compile(r"\(\s*Revogad[oa]s?\b", re.IGNORECASE)
+# 3 is the state of a provision that the Tribunal Constitucional declared unconstitutional:
+# every article that carries it on 2026-12-10 (34 of them) has "Declarada Inconstitucionalidade
+# pelo/a III - Decisão do/a Acórdão do Tribunal Constitucional n.º ..." as its latest note. DRE
+# keeps the text, and such a declaration often strikes down one reading or one part only, so
+# the provision stays citable; the report lists the references that point at it.
+STATUS = {6: "in_force", 4: "revoked", 2: "suspended", M.DRE_STATE_UNCONSTITUTIONAL: "in_force"}
+_ONLY_REVOKED = re.compile(r"[(\[]?\s*Revogad[oa]s?\s*\.?\s*[)\]]?\.?", re.IGNORECASE)
+_REVOKED_UNIT = re.compile(r"[(\[]\s*Revogad[oa]s?\b", re.IGNORECASE)
 
 _NO_DATE = "1900-01-01"
 _ELI_CONS = re.compile(r"/eli/([^/]+)/([^/]+)/(\d{4})/([a-z]+)/cons/")
 _ARTICLE_NAME = re.compile(
     r"Artigo\s+(\d+)\s*\.?\s*[ºo°]?\s*(?:-\s*([A-Z]{1,3}))?\s*\.?", re.IGNORECASE
 )
+# "Alterado pelo/a Artigo 2.º do/a [L]Lei n.º 49/2018 ...[/L], em vigor a partir de 2019-02-10";
+# "Reposto em Vigor pelo/a Artigo 133.º do/a [L]Lei n.º 7-A/2016 ..."; "Declarada
+# Inconstitucionalidade pelo/a  III - Decisão do/a [L]Acórdão do Tribunal Constitucional n.º 68/2024 ..."
 _AMENDMENT = re.compile(
-    r"^\s*(?P<action>\w+)\s+pel[oa]/a\s+(?:(?P<article>[^\[]*?)\s*d[oa]/a\s*)?\[L\]\s*"
+    r"^\s*(?P<action>\w+(?:\s+em\s+Vigor|\s+Inconstitucionalidade)?)\s+pel[oa]/a\s+(?:(?P<article>[^\[]*?)\s*d[oa]/a\s*)?\[L\]\s*"
     r"(?:<a\b[^>]*?href=\"(?P<url>[^\"]+)\"[^>]*>)?(?P<title>.*?)(?:</a>)?\s*\[/L\]"
     r"(?:.*?em vigor a partir de\s+(?P<date>\d{4}-\d{2}-\d{2}))?",
     re.DOTALL,
@@ -52,6 +61,7 @@ _AMENDMENT = re.compile(
 _ACTIONS = {
     "alterado": "alterado", "revogado": "revogado", "aditado": "aditado",
     "rectificado": "retificado", "retificado": "retificado", "suspenso": "suspenso",
+    "reposto em vigor": "reposto", "republicado": "republicado", "declarada inconstitucionalidade": "inconstitucional",
 }  # fmt: skip
 
 
@@ -484,7 +494,6 @@ def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, keep_going: bool
             f"bodies {[(b['label'], b['articles']) for b in summary['bodies']]}, issues {summary['extraction_issues']}"
         )
     catalog = load_catalog(conn)
-    sitemap = paths.RAW_DIR / "catalog" / "sitemap.xml"
     manifest = {
         "schema": "ptlaw-manifest/1",
         "as_of": as_of,
@@ -493,7 +502,7 @@ def normalize_corpus(entries: list[CorpusEntry], as_of: str, *, keep_going: bool
         "not_normalized": failed,
         # The known universe: what DRE lists as consolidated, and how much of that list
         # has had its header fetched. The instruments above are the ingested subset.
-        "catalog_listed": len(_SITEMAP_LOC.findall(sitemap.read_text("utf-8"))) if sitemap.exists() else None,
+        "catalog_listed": sitemap_listed(paths.RAW_DIR, as_of),
         "catalog_entries": catalog,
     }
     paths.MANIFESTS_DIR.mkdir(parents=True, exist_ok=True)

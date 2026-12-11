@@ -110,6 +110,7 @@ import PtLaw
 #print axioms PtLaw.Data.Ct.sources_exist
 #print axioms PtLaw.Data.Ct.exceptions_eq
 #print axioms PtLaw.Data.Ct.refs_resolve
+#print axioms PtLaw.Data.Ct.repealed_4b178a6e73
 #print axioms PtLaw.Data.Ct.suspended_0a35a8ede2
 #print axioms PtLaw.Data.Ct.suspended_e38f4094f6
 #print axioms PtLaw.Data.Ct.suspended_4127492d2f

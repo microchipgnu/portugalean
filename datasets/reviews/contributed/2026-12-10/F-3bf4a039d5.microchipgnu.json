@@ -1,0 +1,16 @@
+{
+ "finding": "F-3bf4a039d5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 214/2015, artigo 5.º, repeals 'o n.º 2 do artigo 14.º' of Decreto-Lei n.º 48/2009 and its republication prints '2 - [Revogado]'. DRE still shows the 2009 wording of that número, which is where the citation is.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/214-2015-70402849",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-2009-602046"
+ ]
+}

@@ -28,7 +28,7 @@ SITE = "https://microchipgnu.github.io/portugalean/"
 REVIEW = REPO + "/issues/new?template=contest-finding.yml"
 GUIDE = REPO + "/blob/main/CONTRIBUTING.md"
 AGENT_PROMPT = f"Read {GUIDE} and follow it."
-RULES = ["nonexistent_target", "repealed_target", "suspended_target"]
+RULES = ["nonexistent_target", "repealed_target", "suspended_target", "repealed_act"]
 
 
 def e(text: object) -> str:
@@ -82,6 +82,7 @@ WHAT = {
     "nonexistent_target": ("Remete para «{q}», que não existe no texto.", "Cites “{q}”, which does not exist in the text."),
     "repealed_target": ("Remete para «{q}», que está revogado.", "Cites “{q}”, which is repealed."),
     "suspended_target": ("Remete para «{q}», que está suspenso.", "Cites “{q}”, which is suspended."),
+    "repealed_act": ("Remete para «{q}», de um diploma sem nenhum artigo em vigor.", "Cites “{q}”, of an act with no article left in force."),
 }
 VERDICT = {
     "confirmed": ("confirmado nos diplomas publicados", "confirmed in the acts as published"),
@@ -157,6 +158,8 @@ def board_data(full: dict, read: dict) -> dict:
             "l": 1 if (defect["formal"] or {}).get("kernel_checked") else 0,
             "v": 1 if defect["classification"] == "verified_structural_defect" else 0,
             "r": [review[:3] for review in read.get(defect["id"], [])],
+            # The act as published in which the cross-check found the citing words, if it found them.
+            "p": (((defect["as_published"] or {}).get("citing_words_found_in")) or {}).get("url") or "",
         })  # fmt: skip
     return {"snapshot": full["snapshot"], "instruments": instruments, "candidates": candidates}
 
@@ -253,8 +256,8 @@ def index(nine: dict, full: dict | None, read: dict) -> str:
         corpus = f"""
 <section id="corpus">
   <h2>{both('Todo o Diário da República', 'The whole Diário da República')}</h2>
-  <p>{both('O mesmo programa correu sobre todos os diplomas consolidados. Aqui ninguém leu ainda os resultados: são candidatos, e muitos vão revelar-se falsos alarmes. Cada um precisa de alguém que abra o diploma e diga se é verdade.',
-            'The same program ran over every consolidated act. Nobody has read these results yet: they are candidates, and many will turn out to be false alarms. Each one needs someone to open the act and say whether it is true.')}</p>
+  <p>{both('O mesmo programa correu sobre todos os diplomas consolidados. Aqui quase nada foi lido: são candidatos, e parte deles vai revelar-se falso alarme. Cada um precisa de alguém que abra o diploma e diga se é verdade.',
+            'The same program ran over every consolidated act. Almost none of these results has been read: they are candidates, and some will turn out to be false alarms. Each one needs someone to open the act and say whether it is true.')}</p>
   <div class="tiles">{''.join(f'<div class="tile"><b>{number(value)}</b><span>{both(pt, en)}</span></div>' for value, pt, en in corpus_tiles)}</div>
   <p class="actions"><a class="button" href="quadro.html">{both('Abrir o quadro de candidatos', 'Open the candidate board')}</a></p>
 </section>"""
@@ -329,8 +332,8 @@ def board(full: dict, data: dict) -> str:
 <section class="hero small">
   <p class="kicker">{both(f'Instantâneo de {e(full["snapshot"])}', f'Snapshot of {e(full["snapshot"])}')}</p>
   <h1>{both('Quadro de candidatos', 'Candidate board')}</h1>
-  <p class="lede">{both('Remissões que, segundo o programa, apontam para uma norma que não existe ou que está revogada, em todos os diplomas consolidados do Diário da República. São resultado de máquina e quase nenhum foi confirmado: muitos são falsos alarmes, por exemplo normas transitórias que citam de propósito o que revogam.',
-                         'References that, according to the program, point at a provision that does not exist or is repealed, across every consolidated act of the Diário da República. They are machine output and almost none has been confirmed: many are false alarms, for example transitional rules that cite on purpose what they repeal.')}</p>
+  <p class="lede">{both('Remissões que, segundo o programa, apontam para uma norma que não existe ou que está revogada, em todos os diplomas consolidados do Diário da República. São resultado de máquina e quase nenhum foi lido: parte deles são falsos alarmes, por exemplo erros do texto consolidado ou normas que citam de propósito o que foi revogado.',
+                         'References that, according to the program, point at a provision that does not exist or is repealed, across every consolidated act of the Diário da República. They are machine output and almost none has been read: some are false alarms, for example errors of the consolidated text or provisions that cite on purpose what was repealed.')}</p>
   <div class="progress">
     <div><b>{number(len(candidates))}</b> {both('candidatos', 'candidates')}</div>
     <div><b>{number(unread)}</b> {both('por ler', 'unread')}</div>
@@ -343,7 +346,7 @@ def board(full: dict, data: dict) -> str:
 <section>
   <div class="controls">
     <input id="search" type="search" placeholder="Decreto-Lei n.º 165/2006, F-…">
-    <select id="kind"><option value="">Tipo / Kind</option><option value="0">Norma que não existe / Missing</option><option value="1">Norma revogada / Repealed</option></select>
+    <select id="kind"><option value="">Tipo / Kind</option><option value="0">Norma que não existe / Missing</option><option value="1">Norma revogada / Repealed</option><option value="3">Diploma revogado / Repealed act</option></select>
     <select id="scope"><option value="">Onde / Where</option><option value="same">No mesmo diploma / Same act</option><option value="other">Noutro diploma / Another act</option></select>
     <select id="state"><option value="open">Por ler / Unread</option><option value="">Todos / All</option><option value="ai">Lidos por IA / Read by AI</option><option value="people">Lidos por pessoas / Read by people</option></select>
     <label><input id="dead" type="checkbox"> {both('Esconder remissões para diplomas sem nenhum artigo em vigor', 'Hide references into acts with no article in force')}</label>
@@ -436,6 +439,7 @@ const WHAT = [
   q => both(`Remete para «${q}», que não existe no texto.`, `Cites “${q}”, which does not exist in the text.`),
   q => both(`Remete para «${q}», que está revogado.`, `Cites “${q}”, which is repealed.`),
   q => both(`Remete para «${q}», que está suspenso.`, `Cites “${q}”, which is suspended.`),
+  q => both(`Remete para «${q}», de um diploma sem nenhum artigo em vigor.`, `Cites “${q}”, of an act with no article left in force.`),
 ];
 const TIER = {ai: ['IA', 'AI'], lawyer: ['Jurista', 'Lawyer'], person: ['Pessoa', 'Person']};
 const VERDICT = {confirmed: ['confirmado', 'confirmed'], uncertain: ['incerto', 'uncertain'], rejected: ['rejeitado', 'rejected']};
@@ -462,7 +466,7 @@ function card(c) {
     <div><dt>Lean</dt><dd>${c.l ? both('provado sobre os dados', 'proved on the data') : both('sem teorema', 'no theorem')}</dd></div>
     ${readings}
   </dl>
-  <footer><span class="links"><a href="${esc(source[2])}">${both('Texto consolidado', 'Consolidated text')}</a></span>
+  <footer><span class="links"><a href="${esc(source[2])}">${both('Texto consolidado', 'Consolidated text')}</a>${c.p ? ` · <a href="${esc(c.p)}">${both('Diploma publicado', 'Act as published')}</a>` : ''}</span>
     <a class="button small" href="${link}">${both('Rever', 'Review')}</a><code>${esc(c.i)}</code></footer>
 </article>`;
 }

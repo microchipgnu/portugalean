@@ -1,0 +1,15 @@
+{
+ "finding": "F-71f0e394b0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 16/2019, artigo 9.º-D, n.º 5, added by Decreto-Lei n.º 20/2024, cites 'n.º 6 do artigo 9.º-C'. Artigo 9.º-C, added by the same act, has n.os 1 to 5.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-2024-840060196"
+ ]
+}

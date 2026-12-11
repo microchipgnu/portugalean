@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import shutil
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,30 @@ from ptlaw import paths, schema
 from ptlaw.analysis import graph
 from ptlaw.analysis import model as M
 from ptlaw.analysis.findings import analyze
-from ptlaw.analysis.pipeline import _AMENDING_HEADING, _OPERATIVE, _approved_names, _name_key, extract_and_resolve, reference_uid
+from ptlaw.analysis.pipeline import (
+    _AMENDING_HEADING,
+    _BARE_ARTICLE_LABEL,
+    _BUDGET_YEAR,
+    _CALLED_REPEALED,
+    _EMBEDDED_HEADING,
+    _OF_THE_ACT,
+    _OPERATIVE,
+    _PINNED_WORDING,
+    _READ_AS,
+    _REDIRECTS,
+    _REFERENCES_TO,
+    _REPUBLISHES,
+    _TEMPORAL_HEADING,
+    ArticleContext,
+    _Stop,
+    _approved_names,
+    _kept_apart,
+    _name_key,
+    _outside_numbering,
+    _relative_unit,
+    extract_and_resolve,
+    reference_uid,
+)
 from ptlaw.ingestion.dre import DreError
 from ptlaw.ingestion.export import export_snapshot, import_snapshot
 from ptlaw.ingestion.fetch import fetch_all
@@ -243,6 +267,166 @@ class Names(unittest.TestCase):
         self.assertFalse(_OPERATIVE.search("é aplicável o disposto no n.º 5 do artigo 106.º da Lei das Comunicações Eletrónicas, aprovada pela Lei n.º 5/2004, de 10 de fevereiro."))
         self.assertFalse(_OPERATIVE.search("a que se refere o n.º 3 do artigo 99.º da Lei n.º 5/2004, de 10 de fevereiro, alterada e republicada pela Lei n.º 51/2011, de 13 de setembro"))
         self.assertFalse(_AMENDING_HEADING.search("Custos líquidos do serviço universal"))
+
+
+class NotTodaysText(unittest.TestCase):
+    """Sentences that cite on purpose what is repealed or renumbered."""
+
+    def test_citation_of_a_wording_in_time(self):
+        # Decreto-Lei n.º 158/2006, artigo 19.º-A; Lei n.º 82/2023, artigo 236.º; Lei n.º 31/2012, artigo 11.º
+        for after in (
+            ", na redação que lhe foi conferida pela Lei n.º 31/2012, de 14 de agosto",
+            ", na redação anterior à introduzida pela presente lei",
+            ", na sua redação originária, e da respetiva legislação complementar",
+            " na redacção vigente até àquela data.",
+        ):
+            self.assertTrue(_PINNED_WORDING.match(after), after)
+        # Decreto-Lei n.º 84/2019, artigo 207.º: today's text.
+        self.assertFalse(_PINNED_WORDING.match(", na sua redação atual;"))
+        self.assertTrue(_CALLED_REPEALED.search("nos termos do já revogado "))
+
+    def test_clause_on_how_references_are_read(self):
+        # Decreto-Lei n.º 87/2024, artigo 12.º
+        before, after = "Todas as referências e remissões feitas em diplomas legais ou regulamentares para o ", " consideram-se feitas para o n.º 14 do artigo 246.º do mesmo diploma."
+        self.assertTrue(_REFERENCES_TO.search(before) and _READ_AS.search(after))
+        # Lei n.º 52/2008, artigo 184.º: the provisions cited are those that contain the references.
+        self.assertFalse(_REFERENCES_TO.search("As referências à lei de processo constantes no "))
+
+    def test_act_that_redirects_references_to_what_it_repeals(self):
+        for clause in (
+            "3 - Todas as referências aos diplomas ora revogados entendem-se feitas para as correspondentes normas da presente lei.",  # Lei n.º 35/2014, artigo 42.º
+            "As remissões legais e regulamentares para os diplomas identificados no artigo seguinte consideram-se feitas para o presente decreto-lei",  # Decreto-Lei n.º 102-D/2020, artigo 16.º
+            "As referências feitas para os decretos-leis que agora se revogam consideram-se efectuadas para o presente decreto-lei.",  # Decreto-Lei n.º 194/2006, artigo 46.º
+            "As remissões para as portarias revogadas devem entender-se como sendo feitas para a presente portaria.",  # Portaria n.º 79/2022, artigo 27.º
+        ):
+            self.assertTrue(_REDIRECTS.search(clause), clause)
+        for clause in (
+            # Decreto Legislativo Regional n.º 29/2010/A, artigo 207.º: the references this act makes.
+            "As remissões do presente diploma para disposições legais e para actos legislativos supervenientemente revogados consideram-se feitas para as correspondentes disposições em vigor.",
+            # Lei n.º 147/2015, artigo 33.º: European law.
+            "As remissões constantes de disposições legais, regulamentares ou administrativas para as Diretivas revogadas pela Diretiva 2009/138/CE consideram-se feitas para as correspondentes normas desta Diretiva.",
+            # Decreto-Lei n.º 1/2015, artigo 2.º: a body that changed its name.
+            "As referências ao ISP em diplomas legais ou regulamentares, atos administrativos, documentos contratuais ou de outra natureza, consideram-se correspondentemente feitas para a ASF.",
+        ):
+            self.assertFalse(_REDIRECTS.search(clause), clause)
+
+    def test_clause_that_reprints_another_act(self):
+        # Decreto-Lei n.º 136/2014, artigo 10.º
+        self.assertTrue(_REPUBLISHES.search("1 - É republicado, em anexo ao presente decreto-lei, do qual faz parte integrante, o Decreto-Lei n.º 555/99, de 16 de dezembro, com a redação atual."))
+        # Lei n.º 31/2003, artigo 6.º: several texts, and which annex is which was not read.
+        self.assertFalse(_REPUBLISHES.search("São republicados em anexo o título IV do livro IV do Código Civil, os capítulos III, IV e V do Decreto-Lei n.º 185/93, de 22 de Maio"))
+        # Decreto-Lei n.º 191-B/79, artigo 1.º: the wording it gives to another act, heading in capitals.
+        self.assertTrue(_EMBEDDED_HEADING.search("4 - ...\nARTIGO 10.º\n(Casos especiais de retroacção e contagem)\nOs contribuintes abrangidos pelo n.º 1 do artigo 4.º"))
+
+    def test_member_of_an_enumeration_whose_last_member_names_the_article(self):
+        from types import SimpleNamespace
+
+        from ptlaw.parsers.references import build_citations, tokenize
+
+        def later(text: str):
+            ctx = SimpleNamespace(citations=build_citations(text, tokenize(text)), _names_other_article=ArticleContext._names_other_article)
+            found = ArticleContext.article_of_a_later_member(ctx, 0)
+            return text[found.start : found.end] if found else None
+
+        # Portaria n.º 64/2009, artigo 5.º: "alínea a)" is of n.º 4 of the article before, not of this one.
+        self.assertEqual(later("os requisitos estabelecidos na alínea a), na subalínea i) da alínea b) e na alínea c) do n.º 4 do artigo anterior;"), "alínea c) do n.º 4 do artigo anterior")
+        # The article is a member of its own, and a sentence is not an enumeration.
+        self.assertIsNone(later("nos termos dos n.os 1 e 2 e do artigo 5.º"))
+        self.assertIsNone(later("O disposto no n.º 2 aplica-se aos casos previstos no n.º 3 do artigo 5.º"))
+
+    def test_heading_of_a_clause_on_when_the_act_applies(self):
+        for heading in ("Entrada em vigor", "Produção de efeitos", "Entrada em vigor e produção de efeitos", "Vigência", "(Entrada em vigor)", "Aplicação no tempo"):
+            self.assertTrue(_TEMPORAL_HEADING.search(heading), heading)
+        # Código do IRS, artigo 72.º-A (the bracket is DRE's); Decreto-Lei n.º 72/2008, artigo 20.º; Código Penal Militar
+        for heading in ("Sobretaxa extraordinária [cessou vigência]", "Informação na vigência do contrato", "Produção de efeitos das penas", "Custos líquidos do serviço universal"):
+            self.assertFalse(_TEMPORAL_HEADING.search(heading), heading)
+
+    def test_article_number_outside_the_numbering_of_the_act(self):
+        class Acts:
+            numbers = {("act", 0): set(range(1, 60)) - {10}}
+
+        act = {"id": "act", "name": "Lei"}
+        # Lei n.º 41/2015 has 59 articles: "artigo 386.º, ambos do CCP" names no act the parser knows.
+        self.assertEqual(_outside_numbering(Acts, act, 0, "386", named=False)[0], M.AMBIGUOUS)
+        # Portaria n.º 298/2016, artigo 1.º: "n.º 2 do artigo 65.º do Decreto-Lei n.º 53/2007, de 31 de agosto" stays a missing target.
+        self.assertIsNone(_outside_numbering(Acts, act, 0, "65", named=True))
+        # Regime jurídico do referendo local: DRE's data has artigo 9.º and artigo 11.º.
+        self.assertEqual(_outside_numbering(Acts, act, 0, "10", named=True)[0], M.UNVERIFIABLE)
+        # "artigo 13.º-A" where there is an artigo 13.º: nothing explains its absence.
+        self.assertIsNone(_outside_numbering(Acts, act, 0, "13-A", named=False))
+
+    def test_article_that_the_data_keeps_under_a_fragment_id(self):
+        class Acts:
+            unread = {("lei", "18-A"): "18.º-A"}
+            twins = {("portaria", 0, "20"): 1}
+
+        # Lei n.º 2/2020, artigo 213.º: "artigo 18.º-A da Lei n.º 45/2011, de 24 de junho", which DRE labels " 18.º-A".
+        self.assertEqual(_BARE_ARTICLE_LABEL.match(" 18.º-A").groups(), ("18", "A"))
+        self.assertEqual(_kept_apart(Acts, {"id": "lei"}, 0, "18-A", found=False)[0], M.UNVERIFIABLE)
+        self.assertIsNone(_kept_apart(Acts, {"id": "lei"}, 0, "19", found=False))
+        # "Cláusula 3.º" of a licence annexed to Portaria n.º 1213/2010 is not its artigo 3.º.
+        self.assertIsNone(_BARE_ARTICLE_LABEL.match("Cláusula 3.º"))
+        # Portaria n.º 996/98: the tables of the registo comercial and of the notariado both have an artigo 20.º.
+        self.assertEqual(_kept_apart(Acts, {"id": "portaria"}, 0, "20", found=True)[0], M.AMBIGUOUS)
+        self.assertIsNone(_kept_apart(Acts, {"id": "portaria"}, 0, "21", found=True))
+
+    def test_relative_form_in_an_article_that_could_not_be_split(self):
+        # Decreto-Lei n.º 373/84, artigo 12.º, begins "- 1 - A dotação ... sem prejuízo do disposto no número seguinte."
+        from types import SimpleNamespace
+
+        token = SimpleNamespace(plural=False, which="seguinte")
+        for structure_ok, status in ((0, M.UNVERIFIABLE), (1, M.TARGET_MISSING)):
+            with self.assertRaises(_Stop) as stop:
+                _relative_unit(SimpleNamespace(article={"id": "a", "structure_ok": structure_ok}), None, token, None, "numero", True)
+            self.assertEqual(stop.exception.status, status)
+
+    def test_budget_of_one_year(self):
+        for name, year in (
+            ("Orçamento do Estado para 2011", "2011"),
+            ("Estabelece as normas de execução do Orçamento do Estado para 2017", "2017"),
+            ("Orçamento da Região Autónoma dos Açores para o ano de 2021", "2021"),
+        ):
+            self.assertEqual(_BUDGET_YEAR.search(name).group(1), year)
+        self.assertIsNone(_BUDGET_YEAR.search("Lei de Enquadramento Orçamental"))
+
+    def test_numero_of_the_act_itself(self):
+        # Portaria n.º 4/2019, artigo 5.º-A: "... no despacho a que se refere o n.º 2 da presente portaria."
+        self.assertTrue(_OF_THE_ACT.match(" da presente portaria."))
+        self.assertTrue(_OF_THE_ACT.match(" desta portaria e não ter nos seus registos"))
+        self.assertFalse(_OF_THE_ACT.match(" do artigo 3.º da presente portaria"))
+
+    def test_article_heading_inside_another_article(self):
+        # Decreto-Lei n.º 215/2012, artigo 21.º-B, as DRE stores it.
+        text = "fixadas para o cargo de direção intermédia de 2.º grau.<br/>Artigo 21.º-C<br/>Remuneração do cargo de diretor adjunto de estabelecimento prisional<br/>O diretor adjunto"
+        self.assertEqual(text[_EMBEDDED_HEADING.search(text).start() :][:13], "Artigo 21.º-C")
+        self.assertIsNone(_EMBEDDED_HEADING.search("nos termos do<br/>Artigo 21.º-C do presente diploma"))
+
+
+class Snapshots(unittest.TestCase):
+    def test_diff_between_two_days(self):
+        from ptlaw.analysis.diff import diff, text
+
+        with Workspace() as ws:
+            extract_and_resolve(log=quiet)
+            later = ws.root / "later.sqlite"
+            shutil.copy(paths.DB_PATH, later)
+            conn = sqlite3.connect(later)
+            # What a repeal looks like one day later: the unit is there, marked revoked,
+            # and the citation of it becomes a candidate.
+            target, uid = conn.execute("SELECT target_id, uid FROM reference WHERE status = 'resolved' AND target_id LIKE '%/n-%' LIMIT 1").fetchone()
+            conn.execute("UPDATE provision SET status = 'revoked', repealed_on = '2026-12-11' WHERE id = ?", (target,))
+            conn.execute("UPDATE reference SET status = 'resolved_revoked' WHERE uid = ?", (uid,))
+            conn.execute("UPDATE instrument SET as_of = '2026-12-11'")
+            conn.commit()
+            conn.close()
+            result = diff(paths.DB_PATH, later)
+            self.assertEqual((result["from"], result["to"]), ("2026-12-10", "2026-12-11"))
+            self.assertEqual([(p["id"], p["was"], p["is"]) for p in result["provisions"]["status_changed"]], [(target, "in_force", "revoked")])
+            self.assertEqual([r["uid"] for r in result["references"]["candidates_new"]], [uid])
+            self.assertEqual(result["references"]["candidates_gone"], [])
+            self.assertEqual(result["references"]["status_changed"], [{"was": "resolved", "is": "resolved_revoked", "count": 1}])
+            self.assertIn(f"F-{uid}", text(result))
+            self.assertEqual(diff(paths.DB_PATH, paths.DB_PATH)["provisions"]["status_changed"], [])
 
 
 class Schema(unittest.TestCase):

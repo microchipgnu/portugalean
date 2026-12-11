@@ -145,6 +145,25 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
         " WHERE r.status = 'resolved' AND ta.status = 'in_force' AND ta.repealed_on IS NOT NULL"
         " GROUP BY ti.id, ta.repealed_on ORDER BY ta.repealed_on, ti.id"
     )]  # fmt: skip
+    # One line per act that was repealed as a whole and is still cited: the unit of review.
+    repealed_acts = [dict(row) for row in conn.execute(
+        "SELECT r.target_instrument AS instrument, ti.name AS name, ti.source_url AS url, count(*) AS \"references\","
+        " count(DISTINCT r.source_article_id) AS citing_articles, count(DISTINCT a.instrument_id) AS citing_instruments"
+        " FROM finding f JOIN reference r ON r.id = f.reference_id JOIN provision a ON a.id = r.source_article_id"
+        " JOIN instrument ti ON ti.id = r.target_instrument WHERE f.rule = ? GROUP BY r.target_instrument ORDER BY count(*) DESC, r.target_instrument",
+        (M.REPEALED_ACT,),
+    )]  # fmt: skip
+    # DRE's state 3 (see ptlaw/ingestion/normalize.py). The text is there and is cited; what
+    # the court struck down is in the judgment, so these are listed, not judged.
+    unconstitutional = [dict(row) for row in conn.execute(
+        "SELECT ta.id AS provision, ta.label AS label, ti.name AS instrument, ti.source_url AS url,"
+        " (SELECT m.amending_title FROM amendment m WHERE m.provision_id = ta.id AND m.action = 'inconstitucional' ORDER BY m.seq LIMIT 1) AS judgment,"
+        " (SELECT m.amending_url FROM amendment m WHERE m.provision_id = ta.id AND m.action = 'inconstitucional' ORDER BY m.seq LIMIT 1) AS judgment_url,"
+        " (SELECT count(*) FROM reference r JOIN provision t ON t.id = r.target_id WHERE coalesce(t.article_id, t.id) = ta.id AND r.status = 'resolved' AND r.source_article_id != ta.id) AS \"references\","
+        " (SELECT count(DISTINCT r.source_article_id) FROM reference r JOIN provision t ON t.id = r.target_id WHERE coalesce(t.article_id, t.id) = ta.id AND r.status = 'resolved' AND r.source_article_id != ta.id) AS citing_articles"
+        " FROM provision ta JOIN instrument ti ON ti.id = ta.instrument_id WHERE ta.kind = 'artigo' AND ta.dre_estado = ? ORDER BY ta.instrument_id, ta.ord",
+        (M.DRE_STATE_UNCONSTITUTIONAL,),
+    )]  # fmt: skip
     theorems_on_candidates = sum(1 for d in defects if d["formal"] and d["formal"]["kernel_checked"])
     provisions = conn.execute("SELECT count(*) FROM provision").fetchone()[0]
     encoded = sum((entry.get("provisions") or 0) for entry in (lean_manifest.get("instruments") or {}).values())
@@ -169,6 +188,7 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
             "findings_by_classification": dict(sorted(classes.items(), key=lambda item: -item[1])),
             "data_anomalies": dict(sorted(data.items(), key=lambda item: -item[1])),
             "defect_candidates": len(defects),
+            "defect_candidates_by_rule": dict(Counter(d["rule"] for d in defects).most_common()),
             "verified_structural_defects": classes[M.VERIFIED_DEFECT],
             "mechanically_verified_findings": theorems_on_candidates,
             "resolved_references_whose_target_article_changed_after_the_citing_article": amended_after,
@@ -184,6 +204,7 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
             "toolchain": lean_manifest.get("toolchain"), "version": check.get("lean"), "build_and_audit_passed": lean_built,
             "theorems_audited": check.get("theorems_audited"), "axioms": check.get("axioms"),
             "provisions_encoded": encoded, "provisions_not_encoded": lean_manifest.get("provisions_not_encoded"),
+            "provisions_not_encodable": lean_manifest.get("provisions_not_encodable"),
             "references_not_encodable": lean_manifest.get("not_encoded", []),
             "manifest_sha256": check.get("manifest_sha256"),
         },
@@ -193,9 +214,12 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
             "verdicts": dict(Counter(entry["verdict"] for entry in review_file.get("reviews", {}).values())),
             "reviewers": sorted({entry["reviewer"] for entry in review_file.get("reviews", {}).values()}),
             "resolved_sample": {k: v for k, v in (review_file.get("resolved_sample") or {}).items() if k != "uids"},
+            "resolved_sample_whole_corpus": {k: v for k, v in (review_file.get("resolved_sample_whole_corpus") or {}).items() if k != "uids"},
         },
         "graph": graph.cycle_summary(conn),
         "pending_repeals": pending,
+        "repealed_acts_still_cited": repealed_acts,
+        "declared_unconstitutional": unconstitutional,
         "defects": defects,
         "limitations": LIMITATIONS,
     }
@@ -217,6 +241,38 @@ def _link(text: str, url: str | None) -> str:
 
 def _short(act: str) -> str:
     return act.split(" - ")[0]
+
+
+def _repealed_acts(acts: list[dict]) -> list[str]:
+    if not acts:
+        return []
+    return [
+        f"Acts repealed as a whole and still cited: {sum(a['references'] for a in acts):,} candidates point into {len(acts)} acts that have no article left in force. "
+        "Whether the act that replaced each of them takes over the references is one question for the act. The most cited:",
+        "",
+        "| Act | References | Citing articles | Citing acts |",
+        "|---|---:|---:|---:|",
+        *[f"| {_link(a['name'], a['url'])} (`{a['instrument']}`) | {a['references']} | {a['citing_articles']} | {a['citing_instruments']} |" for a in acts[:25]],
+        "",
+    ]
+
+
+def _unconstitutional(articles: list[dict]) -> list[str]:
+    if not articles:
+        return []
+    cited = [a for a in articles if a["references"]]
+    if not cited:
+        return [f"Declared unconstitutional: DRE marks {len(articles)} articles as declared unconstitutional by the Tribunal Constitucional and keeps their text. No resolved reference from another article points at them.", ""]
+    return [
+        f"Declared unconstitutional: DRE marks {len(articles)} articles as declared unconstitutional by the Tribunal Constitucional and keeps their text. "
+        f"{sum(a['references'] for a in cited):,} resolved references from other articles point at {len(cited)} of them. "
+        "Such a declaration often strikes down one part or one reading of the article, so these are listed and not counted as defects:",
+        "",
+        "| Article | Judgment | References | Citing articles |",
+        "|---|---|---:|---:|",
+        *[f"| {a['label']}, {_link(a['instrument'], a['url'])} | {_link(_short(a['judgment'] or '?'), a['judgment_url'])} | {a['references']} | {a['citing_articles']} |" for a in cited],
+        "",
+    ]
 
 
 def markdown(report: dict) -> str:
@@ -242,8 +298,9 @@ def markdown(report: dict) -> str:
         f"| Target does not exist | {c['target_missing']} |",
         f"| Ambiguous | {c['ambiguous']:,} |",
         f"| Unresolved (other instruments, EU law, unsupported patterns) | {c['unresolved']:,} |",
-        f"| Historical (the citing article is itself repealed, or the clause amends or repeals what it cites) | {c['historical']:,} |",
+        f"| Historical (the citing article is itself repealed, the clause amends or repeals what it cites, or it cites a wording in time) | {c['historical']:,} |",
         f"| Defect candidates | {c['defect_candidates']} |",
+        *[f"| of which: {rule.replace('_', ' ')} | {count} |" for rule, count in c["defect_candidates_by_rule"].items()],
         f"| Verified structural defects | {c['verified_structural_defects']} |",
         f"| Candidates with a kernel-checked Lean theorem | {c['mechanically_verified_findings']} |",
         "",
@@ -268,7 +325,7 @@ def markdown(report: dict) -> str:
         "",
         f"- Lean toolchain `{lean['toolchain']}`; build and axiom audit {'passed' if lean['build_and_audit_passed'] else '**NOT passed**'}.",
         f"- {lean['theorems_audited']} theorems audited; axioms used: {', '.join(f'`{a}`' for a in lean['axioms'] or [])}.",
-        f"- {lean['provisions_encoded']:,} provisions encoded ({lean['provisions_not_encoded']:,} structural containers are not); for each instrument Lean proves that identifiers are unique, that every unit has its parent, and that every encoded reference outside a recomputed list of exceptions points at a provision in force.",
+        f"- {lean['provisions_encoded']:,} provisions encoded ({lean['provisions_not_encoded']:,} are not: structural containers such as chapters and annexes, and {lean['provisions_not_encodable'] or 0} provisions whose designation the key cannot hold); for each instrument Lean proves that identifiers are unique, that every unit has its parent, and that every encoded reference outside a recomputed list of exceptions points at a provision in force.",
         f"- References that could not be encoded: {len(lean['references_not_encodable'])}.",
         "",
         "## Review",
@@ -276,6 +333,7 @@ def markdown(report: dict) -> str:
         f"- {review['findings_reviewed']} defect candidates compared with the acts as published: " + ", ".join(f"{n} {v}" for v, n in review["verdicts"].items()) + ".",
         *[f"- Reviewer: {name}." for name in review["reviewers"]],
         f"- Sample of resolved references read against source and target: {review['resolved_sample'].get('checked', 0)} checked, {review['resolved_sample'].get('correct', 0)} correct, {review['resolved_sample'].get('incorrect', 0)} incorrect.",
+        *([f"- The same reading on every consolidated diploma: {wider.get('checked', 0)} checked, {wider.get('correct', 0)} correct, {wider.get('incorrect', 0)} incorrect."] if (wider := review.get("resolved_sample_whole_corpus")) else []),
         f"- To contest a finding, open an issue with its `F-` id: {CONTEST_URL}",
         "",
         "## Defect candidates, ranked",
@@ -325,6 +383,8 @@ def markdown(report: dict) -> str:
         *(["| Instrument | Repeal takes effect | References | Citing articles | Other instruments citing |", "|---|---|---:|---:|---:|"] if report["pending_repeals"] else []),
         *[f"| {entry['name']} (`{entry['instrument']}`) | {entry['takes_effect']} | {entry['references']} | {entry['citing_articles']} | {entry['other_citing_instruments']} |" for entry in report["pending_repeals"]],
         *([""] if report["pending_repeals"] else []),
+        *_repealed_acts(report["repealed_acts_still_cited"]),
+        *_unconstitutional(report["declared_unconstitutional"]),
         "## Limitations",
         "",
         *[f"- {line}" for line in report["limitations"]],

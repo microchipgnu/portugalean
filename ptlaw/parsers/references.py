@@ -56,11 +56,52 @@ _NUMVAL = r"\d{1,3}(?:\.[ºo°])?\)?(?![\d/]|-[A-Z]\b|\.\d|\s?\d{3}\b)"
 _NUMBER_OWNERS = re.compile(
     r"(?:\b(?:leis?|decretos?(?:-leis?)?|portarias?|despachos?|avisos?|regulamentar(?:es)?|normativos?|ministros|"
     r"república|governo|rec?tificação|orgânica|regulamentos?|resoluç(?:ão|ões)|recomendaç(?:ão|ões)|série|"
-    r"(?:sub)?a[cç]{1,2}(?:ão|ões)|medidas?|verbas?|modelo|oficial|tabelas?|anexos?|mapas?|quadros?|(?:sub)?programas?|"
+    r"(?:sub)?a[cç]{1,2}(?:ão|ões)|medidas?|verbas?|modelos?|oficial|tabelas?|anexos?|mapas?|quadros?|(?:sub)?programas?|"
     r"prioritário|área|operaç(?:ão|ões)|exemplar|acta|ata|baliza|internacional|contabilidade|contabilísticas?|"
-    r"fitossanitárias|regional|processos?|ofícios?|circular(?:es)?|normas?|dire[c]?triz(?:es)?)|ONU|NIMF)[\s,(«]*$",
+    r"fitossanitárias|regional|processos?|ofícios?|circular(?:es)?|normas?|dire[c]?triz(?:es)?|"
+    # "a sul com a estrada nacional n.º 119" (Decreto-Lei n.º 151/94, art. 1.º); "continuando pela
+    # estrada municipal n.º 540"; "O boné de pala do padrão n.º 2 é idêntico ao descrito no artigo
+    # 55.º" and "conforme figura n.º 178" (Portaria n.º 1445-A/95, arts. 56.º and 187.º)
+    r"estradas?\s+(?:nacional|nacionais|municipal|municipais)|padr(?:ão|ões)|figuras?|"
+    # "Uniforme n.º 1 ou uniforme de representação"; "A ficha n.º 1 ao pessoal técnico superior";
+    # "as condições da publicação n.º 16, 2.ª edição, do Comité"; "respectivo apêndice n.º 1";
+    # "No que se refere ao ensaio n.º 1"; "dos contingentes n.os 1 a 5 e 10 a 14 referidos no anexo
+    # IV"; "o painel n.º 1 indica se a via está «aberta»"; "nas normas portuguesas n.os 776, 777";
+    # "aos níveis remuneratórios n.os 79, 68, 47 e 39 da tabela remuneratória única"; "Nas fichas de
+    # notação n.os 1, 2, 3 e 4"; "definida a sul pela bóia n.º 1"; "anexo n.º 16, volume n.º 1, parte
+    # II"; "no saco n.º 1 e no saco n.º 2"; "partes pertencentes ao grupo n.º 1"
+    r"uniformes?|fichas?|publicaç(?:ão|ões)|apêndices?|ensaios?|contingentes?|painel|painéis|portuguesas?|"
+    r"remuneratórios?|notação|bóias?|volumes?|sacos?|grupos?)|ONU|NIMF)[\s,(«]*$",
     re.IGNORECASE,
 )
+# A name right before "n.º" owns the number too: "O Regimento de Infantaria n.º 14" (Decreto
+# Regulamentar n.º 11/2015, art. 59.º), "na Base Aérea n.º 4", "do Regulamento UNECE n.º 48",
+# "(Convenção n.º 188)", "sito na Rua da Junqueira, n.os 20 a 40", "publicado no Boletim do
+# Trabalho e Emprego, n.º 22", "(JO, n.º 140, de 8.6.1977". Not the words that open a sentence
+# about a número ("O n.º 1 não é aplicável", "[Anterior n.º 5]", "(Antigo n.º 2.)"), not a
+# roman numeral ("anexo I, n.º 3", which stays ambiguous), not the letter of an article
+# ("nos artigos 90.º, n.º 1, 90.º-A, n.º 1, e 90.º-B, n.º 2"), and not the act an article was
+# just said to belong to ("decorrente do artigo 41.º do RJOC, n.os 1, 4 e 5").
+_NAME_BEFORE_NUMBER = re.compile(
+    r"(?<![\wÀ-ÿ.\-])(?!(?:Os?|As?|N[oa]s?|Aos?|D[oa]s?|Pel[oa]s?|E|Ou|Anterior(?:es)?|Antigos?|Ac?tua(?:l|is)|Novos?|[IVXLCDM]+)[\s,(«]*$)"
+    r"[A-ZÀ-Ý][\wÀ-ÿ-]*[\s,(«]*$"
+)
+_ARTICLE_OF_A_NAME = re.compile(r"\bart(?:igos?|s?\.)\s+[\d.ºo°\-A-Z]+\s+d[aeo]s?\s+[^,;.]{1,40},\s*$", re.IGNORECASE)
+# A número of an article is a citation whatever stands before it: "«ANEXO 7 Bancos (N.º 7 do
+# artigo 4.º, n.º 3 do artigo 55.º" (Resolução da Assembleia da República n.º 22/85).
+_OF_AN_ARTICLE = re.compile(r"\s*,?\s*d[eo]s?\s+art(?:igos?|s?\.)\s", re.IGNORECASE)
+# The labels of a list that began with an owned number: "dos padrões n.º 1: fita com 0,040 m de
+# largura e quatro cordões; n.º 2: fita com 0,016 m de largura e dois cordões; n.º 3: fita ..."
+# (Portaria n.º 1445-A/95, art. 175.º).
+_NEXT_LABEL = re.compile(r"[^.\n]{0,120}[;,]\s*(?:e\s+)?")
+# An alínea of a numbered technical norm: "nos termos das normas JAR-OPS 1.340, alínea d), e
+# 3.340, alíneas b) e d)" (Decreto-Lei n.º 289/2003, art. 21.º).
+_NORM_NUMBER = re.compile(r"\b\d{1,2}\.\d{2,4},\s*$")
+# An entry in a register: "inscrito no livro modelo n.º 26 da 1.ª Repartição de Finanças de Castelo
+# Branco sob o n.º 85" (Decreto-Lei n.º 151/94, art. 1.º), "descrito sob o n.º 43 do livro modelo
+# n.º 26" (Decreto-Lei n.º 62/93, art. 1.º). Not "as licenças indicadas sob os n.os 1), 2) ... da
+# alínea ss) do n.º 1 do artigo 10.º" (Decreto-Lei n.º 265/72, art. 244.º), which cites.
+_REGISTER_ENTRY = re.compile(r"\b(?:descrit|inscrit|registad)[oa]s?\b[^;]{0,400}\bsob\s+os?\s*$", re.IGNORECASE)
 _NUM = re.compile(
     rf"(?<![A-Za-zÀ-ÿ])(?P<head>n\.\s?[ºo°]s|n\.\s?os|números|n\.\s?[ºo°]|número)\s+"
     rf"(?P<list>{_NUMVAL}(?:{_LIST_SEP}{_NUMVAL})*)(?P<open>\s+e\s+seguintes)?",
@@ -259,13 +300,23 @@ def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
 
     for match in _ART.finditer(text):
         offset = match.start("list")
+        if not re.match(_ARTNUM, match.group("list")) and _MATRIZ.search(text, max(0, match.start() - 160), match.start()):
+            continue
         items = _items(match.group("list"), offset, rf"{_ARTNUM}|\d{{1,4}}{_SUFFIX}?", _article_value)
         plural = fold(match.group("head")) in ("artigos", "arts.")
         found.append(Token("artigo", match.start(), match.end(), items, plural=plural, open_ended=bool(match.group("open"))))
     for match in _ART_UNICO.finditer(text):
         found.append(Token("artigo", match.start(), match.end(), [Item("unico", match.start(), match.end())]))
+    owned_until = -1  # where the last number that belonged to a noun or a name ended
     for match in _NUM.finditer(text):
-        if _NUMBER_OWNERS.search(text, max(0, match.start() - 40), match.start()):
+        before = max(0, match.start() - 40), match.start()
+        if (
+            _NUMBER_OWNERS.search(text, *before)
+            or _REGISTER_ENTRY.search(text, max(0, match.start() - 420), match.start())
+            or (_NAME_BEFORE_NUMBER.search(text, *before) and not _ARTICLE_OF_A_NAME.search(text, max(0, match.start() - 90), match.start()) and not _OF_AN_ARTICLE.match(text, match.end()))
+            or (owned_until >= 0 and text[match.end() : match.end() + 1] == ":" and _NEXT_LABEL.fullmatch(text, owned_until, match.start()))
+        ):
+            owned_until = match.end()
             continue
         plural = match.group("head").lower().endswith("s")
         listing = match.group("list")
@@ -287,6 +338,8 @@ def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
         whole = end == match.start("list") + len(listing)
         found.append(Token("numero", match.start(), match.end() if whole else end, items, open_ended=whole and bool(match.group("open"))))
     for match in _AL.finditer(text):
+        if _NORM_NUMBER.search(text, max(0, match.start() - 12), match.start()):
+            continue
         items = _items(match.group("list"), match.start("list"), _ALVAL, lambda raw: raw[:-1].lower())
         found.append(Token("alinea", match.start(), match.end(), items, open_ended=bool(match.group("open"))))
     for match in _SUB.finditer(text):
@@ -380,21 +433,38 @@ def _act_info(match: re.Match) -> dict:
 
 # -------------------------------------------------------------------- chains
 
+# "do n.º 2 do seu artigo 58.º" (Decreto-Lei n.º 50/2019, art. 14.º): the possessive belongs to the chain.
 _OF = re.compile(
     r"\s*,?\s*(?:(?:amb[oa]s|tod[oa]s)\s+)?(?:d[oa]s?|n[oa]s?|de|deste|desta|daquele|daquela|desse|dessa)\s+"
-    r"(?:(?:presente|mesm[oa]|referid[oa]|citad[oa]|nov[oa])\s+)?",
+    r"(?:(?:presente|mesm[oa]|referid[oa]|citad[oa]|nov[oa]|seus?|suas?|respe[c]?tiv[oa]s?)\s+)?",
     re.IGNORECASE,
 )
 _COMMA = re.compile(r"\s*,\s*")
 # Strictly "da": "n.º 1, na alínea a) do n.º 2" is a número followed by a new chain.
 _ITEM_OF = re.compile(r"\s+d[ao]\s+(?:(?:presente|mesm[oa]|referid[oa]|citad[oa])\s+)?|\s+(?:desta|dessa|daquela)\s+", re.IGNORECASE)
 _PART = re.compile(r"\b(?:primeira|segunda|terceira|última)\s+parte\s+d[oa]s?\b", re.IGNORECASE)
-# What can own an article: an instrument word, or an acronym ("do RERE", "da LGT").
-_TAIL = re.compile(
-    r"\s+(?i:d[oa]s?)\s+(?P<what>(?:(?i:(?:referid|citad|mencionad|mesm|aludid|respetiv|respectiv)[oa]s?\s+)?"
+# What can own a provision: an instrument word, an acronym ("do RERE", "da LGT"), or a name
+# ("n.º 5 do artigo 3.º da Orgânica da AIMA, I. P.", Decreto Regulamentar n.º 84/2007, art. 51.º;
+# "regra n.º 10 do Regulamento Internacional para Evitar Abalroamentos no Mar", Decreto-Lei
+# n.º 198/2006, art. 4.º).
+_OWNER = (
+    r"(?:(?i:(?:referid|citad|mencionad|mesm|aludid|respetiv|respectiv)[oa]s?\s+)?"
     r"(?i:regimes?|lei|decreto|diploma|código|estatutos?|regulamento|tratado|convenção|acordo|anexo|protocolo|diretiva|directiva|"
-    r"portaria|despacho|carta|pacto|contrato|convenções)\b|[A-Z]{2,}\b)[^,;.:()«»\n<]{0,70})"
+    r"portaria|despacho|carta|pacto|contrato|convenções)\b|[A-Z]{2,}\b)"
 )
+_TAIL = re.compile(rf"\s+(?:(?i:amb[oa]s|tod[oa]s)\s+)?(?i:d[oa]s?)\s+(?P<what>(?:{_OWNER}|[A-ZÀ-Ý][\wÀ-ÿ-]+)[^,;.:()«»\n<]{{0,70}})")
+# After a comma the owner of an article may still follow: "artigo 53.º, n.º 1, da Lei Postal"
+# (Portaria n.º 216/2024/1, art. 3.º), "artigo 82.º-A, da LPCJP", "e no artigo 386.º, ambos do CCP"
+# (Lei n.º 41/2015, art. 37.º). So may another clause: "o parecer referido no n.º 3 do artigo 12.º,
+# da Direcção Regional de Educação do Algarve" (Portaria n.º 231/2011, art. 14.º), "quanto à
+# alínea c), do IAPMEI, I. P." (Estatuto dos Benefícios Fiscais, art. 58.º-A). Without "ambos" or
+# "todos", only an instrument word or an acronym counts, and only after a chain with an article.
+_TAIL_AFTER_COMMA = re.compile(
+    rf"\s*,\s+(?:(?P<all>(?i:amb[oa]s|tod[oa]s))\s+)?(?i:d[oa]s?)\s+(?P<what>(?:{_OWNER}|(?P<name>[A-ZÀ-Ý][\wÀ-ÿ-]+))[^,;.:()«»\n<]{{0,70}})"
+)
+# "inscrito na matriz predial urbana sob o artigo 6475 da freguesia da Sé" (Decreto-Lei n.º 62/93,
+# art. 1.º): an entry of the land register, written without the ordinal mark of a law's articles.
+_MATRIZ = re.compile(r"\bmatri(?:z|zes|ciais|cial)\b", re.IGNORECASE)
 _SPACE = re.compile(r"\s*,?\s*")
 # Words that coordinate two citations: "no n.º 1 e no n.º 3 do artigo 10.º"
 _COORD = re.compile(
@@ -511,11 +581,15 @@ def build_citations(text: str, tokens: list[Token]) -> list[Citation]:
                 used[last + 1] = True
                 last += 1
 
-        if citation.inst is None and citation.artigo is not None and citation.artigo.kind == "artigo":
-            # "artigo 22.º-A do regime jurídico das obras ...": the article belongs to
-            # something this parser cannot name. It is then not an article of this law.
-            tail = _TAIL.match(text, citation.artigo.end)
-            if tail and citation.artigo is top:
+        if citation.inst is None and top.kind != "rel":
+            # "artigo 22.º-A do regime jurídico das obras ...": the provision belongs to
+            # something this parser cannot name. It is then not a provision of this law.
+            tail = _TAIL.match(text, top.end)
+            if tail is None:
+                tail = _TAIL_AFTER_COMMA.match(text, top.end)
+                if tail and not tail.group("all") and (tail.group("name") or citation.artigo is None or citation.artigo.kind != "artigo"):
+                    tail = None
+            if tail:
                 citation.tail = tail.group("what").strip()
 
         citation.start = min(t.start for t in citation.tokens)
