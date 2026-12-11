@@ -1,0 +1,97 @@
+"""The contributed readings and the web pages built from the committed reports."""
+
+import gzip
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from ptlaw import paths, schema
+
+CONTRIBUTED = paths.DATASETS_DIR / "reviews" / "contributed"
+
+
+def candidates(snapshot: str) -> set[str]:
+    """Ids a reading may be about: the candidates of the whole corpus, or of the nine codes."""
+    everything = paths.REPORTS_DIR / f"{snapshot}-all" / "report.json.gz"
+    if everything.exists():
+        report = json.loads(gzip.decompress(everything.read_bytes()))
+    else:
+        report = json.loads((paths.REPORTS_DIR / snapshot / "report.json").read_text(encoding="utf-8"))
+    return {defect["id"] for defect in report["defects"]}
+
+
+def problems(name: str, review: dict, known: set[str]) -> list[str]:
+    """Why a contributed reading cannot be accepted; empty when it can."""
+    found = schema.errors(review, schema.load("contributed_review"))
+    if found:
+        return found
+    reviewer = review["reviewer"]
+    if name != f"{review['finding']}.{reviewer['github']}.json":
+        found.append(f"the file must be called {review['finding']}.{reviewer['github']}.json")
+    if review["finding"] not in known:
+        found.append(f"{review['finding']} is not a candidate of snapshot {review['snapshot']}")
+    if reviewer["kind"] == "ai_agent" and not reviewer.get("model", "").strip():
+        found.append("an AI agent must name its model")
+    if not review["checked_against"]:
+        found.append("no act was read: checked_against is empty")
+    if len(review["note"].strip()) < 40:
+        found.append("the note does not say what was read")
+    return found
+
+
+class Contributed(unittest.TestCase):
+    GOOD = {
+        "finding": "F-9ed284142f", "snapshot": "2026-12-10", "verdict": "confirmed",
+        "note": "Código do Trabalho art. 463.º n.º 3 cites 'alínea e) do número anterior'; n.º 2 has no alíneas, the alínea is in n.º 1.",
+        "reviewer": {"github": "someone", "kind": "lawyer", "name": "Someone"},
+        "date": "2026-12-11", "checked_against": ["https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"],
+    }  # fmt: skip
+
+    def test_what_a_reading_must_carry(self):
+        known = candidates("2026-12-10")
+        self.assertEqual(problems("F-9ed284142f.someone.json", self.GOOD, known), [])
+        self.assertTrue(problems("F-9ed284142f.other.json", self.GOOD, known))
+        for change in (
+            {"finding": "F-0000000000"},  # not a candidate
+            {"checked_against": []},
+            {"checked_against": ["https://example.org/lei"]},  # not the Diário da República
+            {"note": "looks right"},
+            {"verdict": "true"},
+            {"reviewer": {"github": "someone", "kind": "ai_agent"}},  # an agent that does not say which model
+        ):
+            review = {**self.GOOD, **change}
+            self.assertTrue(problems(f"{review['finding']}.someone.json", review, known), change)
+
+    def test_every_contributed_reading_is_acceptable(self):
+        for path in sorted(CONTRIBUTED.glob("*/*.json")):
+            review = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(path.parent.name, review.get("snapshot"), path)
+            self.assertEqual(problems(path.name, review, candidates(path.parent.name)), [], path)
+
+
+class Site(unittest.TestCase):
+    def test_pages_are_built_from_the_committed_reports(self):
+        with tempfile.TemporaryDirectory() as out:
+            subprocess.run([sys.executable, str(paths.ROOT / "scripts" / "make_site.py"), "--out", out], check=True, capture_output=True)
+            data = json.loads((Path(out) / "candidates.json").read_text(encoding="utf-8"))
+            index = (Path(out) / "index.html").read_text(encoding="utf-8")
+            board = (Path(out) / "quadro.html").read_text(encoding="utf-8")
+        ids = [candidate["i"] for candidate in data["candidates"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(ids), candidates(data["snapshot"]))
+        nine = json.loads((paths.REPORTS_DIR / data["snapshot"] / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(index.count('<article class="finding"'), len(nine["defects"]))
+        # Every finding of the nine codes is on the board too, with its reading by the project's AI reviewer.
+        read = {candidate["i"] for candidate in data["candidates"] if candidate["r"]}
+        self.assertEqual(read, {defect["id"] for defect in nine["defects"] if defect["review"]})
+        # "${...}" is the board's own JavaScript; a bare "{name[" would be Python that was never formatted.
+        self.assertIsNone(re.search(r"(?<!\$)\{[a-z_]+\[", index + board), "an unformatted placeholder was written to a page")
+        self.assertIn("candidates.js", board)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,6 +8,8 @@ make check      # Lean build + source guard + axiom audit (about 15 s clean)
 make offline    # whole pipeline from datasets/snapshots/<date>, no network
 make all        # whole pipeline from DRE; cached after the first run
 make reviews    # cross-check + verdicts + re-classify + report
+make full       # the pipeline on every diploma in the raw cache, in a copy under build/full
+make site       # the web pages, from the committed reports and readings
 ```
 
 Pipeline order: `fetch → normalize → references → lean → check → analyze → report`, then
@@ -29,7 +31,7 @@ result and the review file, so it runs after them.
    rejects them and audits the axioms of every theorem.
 6. **No numbers typed by hand in reports.** They come from the database.
 7. **Nothing is published, pushed or announced without the owner's approval.** That includes
-   the findings.
+   the findings. Work from outside arrives as a pull request, which the owner merges.
 8. **One request per second to DRE, everything cached.** Do not add parallel fetching.
 
 ## Where things are
@@ -46,6 +48,19 @@ result and the review file, so it runs after them.
 | the Lean generator | `ptlaw/verification/leangen.py` |
 | record formats | `schemas/*.schema.json`, checked by `ptlaw/schema.py` |
 | review verdicts | `scripts/make_reviews.py` → `datasets/reviews/<as-of>.json` |
+| readings from outside | `datasets/reviews/contributed/<as-of>/`, format in `schemas/contributed_review.schema.json` |
+| the site | `scripts/make_site.py` → `build/site`; deployed by `.github/workflows/pages.yml` |
+
+## Reviewing candidates
+
+To read a candidate and record a verdict, follow [CONTRIBUTING.md](CONTRIBUTING.md); nothing
+in the code changes. In short: one file per reading under
+`datasets/reviews/contributed/<snapshot>/`, `kind: ai_agent` with the model named, and in
+`checked_against` only acts you opened at `diariodarepublica.pt`. If the act cannot be
+opened, there is no reading to submit. `tests/test_site.py` checks the files.
+
+Contributed readings are shown on the site. They are not read by `analyze`: a finding
+becomes verified only through `scripts/make_reviews.py`.
 
 ## Conventions
 

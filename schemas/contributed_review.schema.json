@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Contributed review",
+ "description": "One reading of one candidate by one reviewer: datasets/reviews/contributed/<snapshot>/<finding>.<github login>.json. See CONTRIBUTING.md.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "finding",
+  "snapshot",
+  "verdict",
+  "note",
+  "reviewer",
+  "date",
+  "checked_against"
+ ],
+ "properties": {
+  "finding": {
+   "type": "string",
+   "pattern": "^F-[0-9a-f]{10}$"
+  },
+  "snapshot": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "verdict": {
+   "enum": [
+    "confirmed",
+    "uncertain",
+    "rejected"
+   ]
+  },
+  "note": {
+   "type": "string",
+   "description": "What was read and what it shows, in English or Portuguese"
+  },
+  "reviewer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "github",
+    "kind"
+   ],
+   "properties": {
+    "github": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9-]{1,39}$",
+     "description": "The account that submits the review; for an AI agent, the account of the person who runs it"
+    },
+    "name": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "lawyer",
+      "person",
+      "ai_agent"
+     ],
+     "description": "As declared by the reviewer; nobody checks it"
+    },
+    "model": {
+     "type": "string",
+     "description": "Required for an AI agent: which model read the acts"
+    }
+   }
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "checked_against": {
+   "type": "array",
+   "description": "The acts read, as published in the Diário da República",
+   "items": {
+    "type": "string",
+    "pattern": "^https://(files\\.)?diariodarepublica\\.pt/"
+   }
+  }
+ }
+}

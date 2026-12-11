@@ -1,42 +1,52 @@
-name: Contest a finding / Contestar um resultado
-description: A finding in the report is wrong, or its verdict is. / Um resultado do relatório está errado, ou o seu veredicto.
+name: Review a finding / Rever um resultado
+description: Say whether a finding or candidate is right. / Diga se um resultado ou candidato está certo.
 title: "F-…: "
 labels: ["finding"]
 body:
   - type: markdown
     attributes:
       value: |
-        Every finding in the [report](https://github.com/microchipgnu/portugalean/blob/main/reports/2026-12-10/report.md) has an id such as `F-1052728494`. The comparison with the acts as published was made by an AI agent, not by a lawyer, so corrections from people who know the law are what this form is for.
+        Every finding and candidate on the [board](https://microchipgnu.github.io/portugalean/quadro.html) has an id such as `F-1052728494`. The program says the citation points at a provision that does not exist or is repealed. Open the act, read the sentence, and say whether that is true. What counts as confirmed, uncertain or rejected is in [CONTRIBUTING.md](https://github.com/microchipgnu/portugalean/blob/main/CONTRIBUTING.md).
 
-        A contested finding is read again against the acts as published in the Diário da República. If you are right, its verdict changes in the next report and this issue is cited as the reason.
+        Your reading is recorded under the finding, apart from readings made by AI. It is published with your GitHub name only if you tick the box below.
 
-        **Pode escrever em português.** Cada resultado do relatório tem um identificador como `F-1052728494`. A confirmação contra os diplomas publicados foi feita por IA, não por juristas: as correções de quem conhece a lei são o objetivo deste formulário.
+        **Pode escrever em português.** Cada resultado do [quadro](https://microchipgnu.github.io/portugalean/quadro.html) tem um identificador como `F-1052728494`. O programa diz que a remissão aponta para uma norma que não existe ou que está revogada. Abra o diploma, leia a frase e diga se é verdade. A sua leitura fica registada junto do resultado, separada das leituras feitas por IA.
   - type: input
     id: finding
     attributes:
       label: Finding / Resultado
-      description: The id printed next to "Finding" in the report. / O identificador que aparece junto a "Finding" no relatório.
+      description: The id printed on the card. / O identificador que aparece no cartão.
       placeholder: F-1052728494
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Your reading / A sua leitura
+      options:
+        - Confirmed, the citation is broken as described / Confirmado, a remissão está partida como descrito
+        - Uncertain, the cited provision may still apply / Incerto, a norma citada pode ainda aplicar-se
+        - Rejected, this is not a defect / Rejeitado, não é um defeito
     validations:
       required: true
   - type: dropdown
     id: reason
     attributes:
-      label: What is wrong / O que está errado
+      label: If it is wrong, why / Se está errado, porquê
       options:
         - The cited provision exists or is in force / A norma citada existe ou está em vigor
         - The citation points somewhere else / A remissão aponta para outra norma
         - A transitional rule keeps the cited provision applicable / Uma norma transitória mantém aplicável a norma citada
+        - The sentence cites the provision on purpose, to repeal or replace it / A frase cita a norma de propósito, para a revogar ou substituir
         - The consolidated text differs from the act as published / O texto consolidado difere do diploma publicado
-        - The finding is right but its verdict is not / O resultado está certo, mas o veredicto não
         - Other / Outro
     validations:
-      required: true
+      required: false
   - type: textarea
     id: explanation
     attributes:
-      label: Why / Porquê
-      description: The reading you think is right, and the article, número or alínea it rests on. / A leitura que considera correta e o artigo, número ou alínea em que se baseia.
+      label: What you read / O que leu
+      description: One or two sentences, and the article, número or alínea they rest on. / Uma ou duas frases e o artigo, número ou alínea em que se baseiam.
     validations:
       required: true
   - type: input
@@ -46,10 +56,10 @@ body:
       description: A link to the act in the Diário da República, or its citation (for example "Lei n.º 49/2018, artigo 3.º"). / Ligação para o diploma no Diário da República, ou a sua citação.
     validations:
       required: false
-  - type: input
-    id: background
+  - type: checkboxes
+    id: who
     attributes:
-      label: Your background, if you wish to say / A sua formação, se quiser indicar
-      description: For example lawyer, judge, law student, engineer. A verdict by a named reviewer is recorded as theirs only with their consent. / Por exemplo advogado, magistrado, estudante de Direito, engenheiro.
-    validations:
-      required: false
+      label: About you / Sobre si
+      options:
+        - label: I am a lawyer or jurist (nobody checks this) / Sou jurista (ninguém o verifica)
+        - label: You may publish my GitHub name with this reading / Podem publicar o meu nome do GitHub com esta leitura

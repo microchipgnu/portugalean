@@ -11,6 +11,10 @@ references between them, and reports the ones that point at a provision that doe
 or is repealed. Each such finding is proved against the dataset in Lean and compared with
 the acts as published.
 
+**[The site](https://microchipgnu.github.io/portugalean/)** shows the findings; the **[board](https://microchipgnu.github.io/portugalean/quadro.html)** lists the
+candidates from every consolidated act, which nobody has read yet. Reading one and saying
+whether it is right is the most useful thing you can do here: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 > **This is not an official version of Portuguese law, and its findings are not legal
 > advice.** The consolidated text it reads has no legal value; the authoritative text is the
 > [Diário da República](https://diariodarepublica.pt). The cross-check was made by an AI
@@ -49,6 +53,28 @@ that a practitioner reads past. What the numbers leave out is in
 with its `F-` id. No lawyer has read these yet; review by people who know the law is what
 the project needs most. Pode escrever em português.
 
+## Every consolidated act, not reviewed
+
+The same pipeline was then run on every consolidated diploma DRE lists. Nobody has read
+this output. It is published so that it can be checked, not as a result.
+
+| | |
+|---|---:|
+| Instruments | 6,068 |
+| Provisions | 1,094,953 |
+| References extracted | 406,473 |
+| Resolved to a provision in force | 226,115 |
+| Theorems checked by the Lean kernel | 52,923 |
+| Defect candidates | 4,502 |
+| of which read by anyone | 32, the ones above |
+
+Expect many false alarms among them: 1,817 of these instruments have no article left in
+force, and a transitional rule that names what it replaces looks, to the program, like a
+citation of a repealed provision. The candidates are on the [board](https://microchipgnu.github.io/portugalean/quadro.html) and,
+with their evidence, in `reports/2026-12-10-all/report.json.gz`. A reading by a person or by
+an AI agent is recorded next to the candidate, labelled with who made it; the two kinds are
+never counted together.
+
 ## Running it
 
 Requirements: Python 3.12 or later (standard library only) and, for the proofs,
@@ -61,6 +87,8 @@ make check      # build and audit the Lean proofs for the nine codes (about 15 s
 make all        # fetch from DRE (one request per second, cached), then the whole pipeline
 make offline    # the same from datasets/snapshots/<date>, without network
 make reviews    # compare defect candidates with the acts as published, record verdicts
+make full       # the pipeline on every diploma in the raw cache (after `ptlaw fetch --all`)
+make site       # the web pages, from the committed reports
 make help
 ```
 
@@ -96,6 +124,7 @@ review against the acts as published confirmed it.
 | [docs/methodology.md](docs/methodology.md) | grammar, resolution rules, classification, cross-check, what Lean proves |
 | [docs/limitations.md](docs/limitations.md) | what the results do not show |
 | [PROGRESS.md](PROGRESS.md) | state of the work and what is next |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | how to review a candidate, as a person or as an AI agent |
 | [AGENTS.md](AGENTS.md) | notes for people and coding agents changing the code |
 
 Inspired by [lean-dutch-law](https://github.com/degrootruben/lean-dutch-law).

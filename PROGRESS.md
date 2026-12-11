@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-10. The repository was made public on this date.
+Last updated 2026-12-11. The repository was made public on 2026-12-10.
 
 ## Milestones
 
@@ -8,13 +8,13 @@ Last updated 2026-12-10. The repository was made public on this date.
 |---|---|---|
 | 1 | Research of sources, with tested endpoints | done: docs/research.md |
 | 2 | Data model with stable identifiers and temporal fields | done: `ptlaw/db.py`, `schemas/`, docs/architecture.md |
-| 3 | Ingestion pipeline for the initial corpus | done for the nine codes; catalog of the known universe partial (2,260 of 6,120 headers) |
+| 3 | Ingestion pipeline for the initial corpus | done for the nine codes; every consolidated diploma DRE lists is now in the raw cache (6,069 of 6,120; the other 51 have no consolidated text at DRE). The committed snapshot of the nine codes still carries the partial catalog (2,260 headers) |
 | 4 | Reference parser and resolver, dependency graph | done: 12,812 references, incoming and outgoing queries |
 | 5 | Static analysis with the eight classifications | done |
 | 6 | Lean 4 verification | done: 27,205 provisions, 115 theorems, axiom audit clean |
 | 7 | Reports (JSON and Markdown) and manual cross-check | done: 32 of 32 candidates cross-checked, 40 resolved references sampled |
 | 8 | Monitoring | design only, in docs/architecture.md, as the brief asks |
-| 9 | Tests, CI, documented commands | 45 tests; CI runs them, the Lean check and the schema checks on every push |
+| 9 | Tests, CI, documented commands | 49 tests; CI runs them, the Lean check and the schema checks on every push |
 | 10 | Final report | delivered with this state |
 
 ## Measured results (snapshot 2026-12-10)
@@ -42,6 +42,32 @@ From `reports/2026-12-10/report.json`.
 | Data anomalies | 321 |
 | Lean | 115 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound` only |
 
+## The whole corpus (snapshot 2026-12-10, not reviewed)
+
+From `reports/2026-12-10-all/report.json.gz`, produced by `make full`. Nobody has read these
+candidates; the 22 verified ones are those of the nine codes.
+
+| | |
+|---|---:|
+| Instruments / provisions / articles | 6,068 / 1,094,953 / 187,457 |
+| References | 406,473 |
+| resolved | 226,115 |
+| unsupported | 70,027 |
+| historical | 47,823 |
+| ambiguous | 33,282 |
+| external_named / not_ingested / eu | 11,649 / 6,924 / 5,139 |
+| resolved_revoked | 3,185 |
+| target_missing | 1,317 |
+| unverifiable_structure | 1,012 |
+| Defect candidates | 4,502 (22 verified, 4,480 potential; 4,361 with a kernel-checked theorem) |
+| Instruments with no article in force | 1,817 |
+| Lean | 1,035,145 provisions encoded, 52,923 theorems audited, the same three axioms |
+
+Running it needed four changes, none of which alters the nine codes: Lean module names
+derived from the act's identifier, repeated designations numbered by key, numbering bodies
+found through the parent chain where DRE gives a nested fragment level 0, and an index for
+the neighbouring-reference query.
+
 ## Decisions taken along the way
 
 - DRE's internal endpoints are the source; no other source tested had article-level
@@ -64,17 +90,21 @@ From `reports/2026-12-10/report.json`.
   Citations inside clauses that amend or repeal what they cite are `historical`.
 - The full-text dataset was first kept out of Git because DRE states no licence. It was
   committed on 2026-12-10, after the owner confirmed permission to crawl and to redistribute.
+- The whole corpus is run in a copy (`make full`) and only its report is committed, so the
+  reviewed dataset of the nine codes and its proofs stay as they were published.
+- Readings from outside are data shown next to a candidate, in two tiers that are never
+  added together (AI, people); "lawyer" is self-declared. They do not feed `analyze`.
 - Manifest hashes of dataset files are taken over the uncompressed content: gzip output
   differs between Python builds (found by running the tests on two versions).
 
 ## Open, in order of value
 
 1. **A lawyer reads the 32 findings.** The review file is prepared for it: one paragraph of
-   reasons and the URLs of the acts per finding.
-2. **Widen the corpus to every consolidated diploma.** `python -m ptlaw fetch --all`
-   downloads all 6,120 (some hours at one request per second, resumable) and completes the
-   catalog. Normalizing them and resolving references across them comes next, so that the
-   `external_named` and `not_ingested` references can be checked.
+   reasons and the URLs of the acts per finding. The site and the issue form now ask for it.
+2. **The 4,480 unread candidates of the whole corpus get read**, by people and by AI agents
+   (CONTRIBUTING.md), and each class of false alarm found becomes a resolver rule. Known
+   classes: clauses that redirect references ("consideram-se feitas para"), citations of
+   acts replaced as a whole, acts that approve two codes.
 3. **Measure recall** of the reference grammar on a hand-annotated sample of articles.
 4. **Resolve the alíneas of lists that follow a shared head**, and references to chapters,
    sections and annexes.
