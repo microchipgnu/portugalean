@@ -1,0 +1,17 @@
+{
+ "finding": "F-1d8593ec57",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence is artigo 13.º, n.º 1, of Decreto-Lei n.º 226-A/2007, as republished in annex XI of Decreto-Lei n.º 11/2023 ('Republicação do Decreto-Lei n.º 226-A/2007, de 31 de maio'): the ARH may delegate its licensing powers 'nos termos do n.º 7 do artigo 9.º da Lei n.º 58/2005, de 29 de dezembro'. Decreto-Lei n.º 130/2012, artigo 3.º, repealed 'o artigo 9.º' of Lei n.º 58/2005, and its five articles have no clause on references to it. Artigo 23.º of Decreto-Lei n.º 11/2023 does not amend artigo 13.º, so the republication of 2023 prints the 2007 words again; DRE's consolidated text of Decreto-Lei n.º 226-A/2007 shows the article in force, unchanged. The defect is real and belongs to Decreto-Lei n.º 226-A/2007, where the same citation is candidate F-5cb236e552; this copy in the reprint is not counted.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/11-2023-207272800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/226-a-2007-340237",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/130-2012-178512"
+ ]
+}

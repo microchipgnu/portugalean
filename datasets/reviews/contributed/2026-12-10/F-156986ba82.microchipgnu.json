@@ -1,0 +1,15 @@
+{
+ "finding": "F-156986ba82",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 16/2022 (Lei das Comunicações Eletrónicas), artigo 137.º, n.º 3, speaks of the grounds 'referidos na alínea d) no número anterior'. The número anterior is n.º 2, one sentence with no alíneas ('A suspensão mantém-se durante o período de tempo em que durar o motivo justificativo da mesma'). The only alínea d) of the article is in n.º 1, and n.º 4 of the same article cites it as 'alínea d) do n.º 1'. These are the words of the law as published; DRE's consolidated text prints them unchanged and records no amendment or rectification of the article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/16-2022-187481298"
+ ]
+}

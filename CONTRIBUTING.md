@@ -6,8 +6,8 @@ programa tem razão. Cada cartão tem um botão «Rever»; pode escrever em port
 
 The program has run over every consolidated act of the Diário da República and listed the
 references it believes point at a provision that does not exist or is repealed. Nine codes
-were checked by hand, and an AI agent read a sample of 50 of the rest; nearly all of the output
-is still unread. **What the project needs most is readers.** Code comes second.
+were checked by hand, and an AI agent read two samples, 250 in all, of the rest; most of
+the output is still unread. **What the project needs most is readers.** Code comes second.
 
 | You are | Do this |
 |---|---|
@@ -52,6 +52,14 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
   sul com a estrada nacional n.º 119".
 - An article number beyond the last article of the act, in a sentence that names no act.
 - An act made for one year or one occasion, such as a budget, citing the law of its time.
+- The rule of transition of the very act that repeals what is cited ("obtido nos termos do
+  artigo 37.º do Decreto-Lei n.º 73/90", under "Transição de graus").
+- A citation printed in a republication of another act, annexed to the act the candidate
+  names. Whether it is a defect is decided in the act republished, where the same citation
+  is a candidate of its own if that act is still in force; a later republication may have
+  replaced this one.
+- Números that follow their article in a list ("107.º n.os 1, 4 e 5, 111.º, n.º 2"), "artigo
+  n.º 14 do Decreto Legislativo Regional n.º 3/2015/A", "neste número" after a count.
 - A number that belongs to a name: "O Regimento de Infantaria n.º 14", "do Regulamento UNECE
   n.º 48", "nos termos das normas JAR-OPS 1.340, alínea d)".
 - An error of DRE's consolidation: an act repealed as a whole with a few articles left in
@@ -61,9 +69,9 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
   referências aos diplomas ora revogados entendem-se feitas para as correspondentes normas da
   presente lei"). The program knows the clauses that call the act repealed, not those that
   name it.
-- A republication annexed to an amending act, which a later republication has replaced.
-- A provision that did its work once ("cessam com a entrada em vigor do presente diploma"), or
-  a sentence that keeps something alive on purpose ("Mantêm-se em vigor ...").
+- A provision that did its work once ("cessam com a entrada em vigor do presente diploma", a
+  mandate to regulate within a period that has run), or a sentence that keeps something alive
+  on purpose ("Mantêm-se em vigor ...").
 
 When the text allows two readings, the answer is `uncertain`, not a guess.
 

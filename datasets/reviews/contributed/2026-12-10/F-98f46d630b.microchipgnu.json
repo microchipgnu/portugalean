@@ -1,0 +1,17 @@
+{
+ "finding": "F-98f46d630b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 312/84, artigo 5.º, n.º 1, sets conditions for recruiting teaching staff 'Para as disciplinas previstas nos protocolos referidos no artigo 1.º do presente diploma'; Decreto-Lei n.º 294/85 rewrote only n.º 2 of that article. Decreto-Lei n.º 206/2004, artigo 15.º, n.º 1, alínea a), repealed 'Os artigos 1.º e 16.º' of Decreto-Lei n.º 312/84; its artigo 3.º provides for new protocols and no clause says how references to artigo 1.º are read. Its artigo 11.º, n.º 2, has clinical teaching by the medical staff of the units 'regulada pelo disposto no Decreto-Lei n.º 312/84', and artigo 15.º, n.º 3, keeps the old protocols until the new ones come into force. The citation points at a repealed article, inside a regime that the repealing act itself keeps in use.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/312-1984-399665",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/294-1985-183262",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/206-2004-480522"
+ ]
+}

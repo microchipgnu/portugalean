@@ -1,0 +1,17 @@
+{
+ "finding": "F-66d8d4840b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 57/2016, artigo 3.º, alínea c), counts among the institutions of the SCTN 'As instituições privadas de investigação a que se refere o artigo 5.º do Decreto-Lei n.º 125/99, de 20 de abril'. Decreto-Lei n.º 63/2019, artigo 48.º, alínea a), repealed Decreto-Lei n.º 125/99 as a whole; its final provisions (artigos 47.º to 49.º) have no clause on references to the repealed act and no transitional rule. Lei n.º 57/2017, the amendment of the citing act that DRE's notes record, changed artigos 5.º, 6.º, 8.º, 10.º, 15.º and 23.º and left artigo 3.º as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2016-75216371",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/63-2019-122317422",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2017-107709503"
+ ]
+}

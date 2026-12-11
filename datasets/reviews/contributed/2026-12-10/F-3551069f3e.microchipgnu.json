@@ -1,0 +1,16 @@
+{
+ "finding": "F-3551069f3e",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 145/2009, artigo 66.º, n.º 1, alínea c), applies to in vitro diagnostic devices 'Os artigos 36.º a 41.º, relativos ao exercício da actividade de distribuição por grosso'. Decreto-Lei n.º 29/2024, artigo 53.º, repealed the 2009 decree 'Sem prejuízo do disposto no artigo anterior', and artigo 52.º, n.º 6, says 'mantêm-se em vigor as disposições constantes dos artigos 66.º, 67.º e 68.º' until an act implements Regulation (EU) 2017/746. Artigos 36.º to 41.º are not among the provisions kept, except alínea b) of n.º 1 of artigo 41.º for distributors (artigo 52.º, n.º 2). The text allows two readings: keeping artigo 66.º in force keeps what it makes applicable to in vitro devices, or artigo 66.º now points at repealed articles.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/145-2009-494558",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2024-859517101"
+ ]
+}

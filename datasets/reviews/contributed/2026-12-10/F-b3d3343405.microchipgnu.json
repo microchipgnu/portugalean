@@ -1,0 +1,18 @@
+{
+ "finding": "F-b3d3343405",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 78/2003, artigo 6.º, n.º 6, in the wording of Decreto-Lei n.º 40/2008: the publication of selection procedures 'rege-se pelo disposto no n.º 2 do artigo 34.º da Lei n.º 53/2006'. Lei n.º 64-A/2008, artigo 32.º, n.º 4, repealed that artigo 34.º from 1 January 2009 and corrected only the references inside Lei n.º 53/2006. Lei n.º 80/2013, artigo 45.º, then repealed Lei n.º 53/2006 as a whole, and its artigo 48.º reads 'Todas as referências realizadas à Lei n.º 53/2006' as made to Lei n.º 80/2013, naming no provision; Lei n.º 25/2017, artigo 12.º, repealed Lei n.º 80/2013 in turn. The cited article is gone since 2009; what the 2013 clause makes of a citation of an article repealed five years before it is not clear.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/40-2008-247223",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-a-2008-243747",
+  "https://diariodarepublica.pt/dr/detalhe/lei/80-2013-484160",
+  "https://diariodarepublica.pt/dr/detalhe/lei/25-2017-107094720"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-deaf071022",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 145/2009, artigo 66.º, n.º 1, a), applies to in vitro diagnostic devices 'Os artigos 27.º e 28.º' of the same decree-law. Decreto-Lei n.º 29/2024, artigo 53.º, repeals Decreto-Lei n.º 145/2009 'Sem prejuízo do disposto no artigo anterior', and artigo 52.º, n.º 6, says that until the act executing Regulation (EU) 2017/746 'mantêm-se em vigor as disposições constantes dos artigos 66.º, 67.º e 68.º'. Artigo 27.º is not among the articles kept. Artigo 66.º is kept on purpose and consists of references to other articles of the decree-law: either those articles still apply to in vitro devices through it, or the reference is empty. The text allows both readings.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/145-2009-494558",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2024-859517101"
+ ]
+}

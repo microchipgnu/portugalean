@@ -1,0 +1,16 @@
+{
+ "finding": "F-6de50a1300",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 310/82, artigo 40.º ('Normas de transição'), n.º 12: 'Não se aplicam os n.os 1 e 2 do artigo 10.º do presente diploma aos médicos que já tenham iniciado o internato à data de entrada em vigor deste diploma'. It is a rule of transition of 1982, which exempts the doctors who had begun their internship when the decree came into force from the working hours of artigo 10.º. Decreto-Lei n.º 128/92, artigo 33.º, alínea a), repealed artigo 10.º ten years later, and its artigo 28.º, n.º 1, put 'Os actuais internos' under the new decree. The sentence only says that a rule does not apply to a closed group; with the rule repealed it sends no reader to a provision that is missing.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/310-1982-397295",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/128-1992-288258"
+ ]
+}

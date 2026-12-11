@@ -1,0 +1,15 @@
+{
+ "finding": "F-4e67e972f2",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 315/2024/1, artigo 13.º, n.º 4, as published: 'Para as Regiões Autónomas, os limites referidos nas alíneas a) e c) do número anterior são regulados por diploma próprio'. The número anterior is n.º 3, which has only alíneas a) and b) and sets no limit of its own: it lowers 'O limiar fixado na alínea c) do número anterior'. The limits meant are those of alíneas a) and c) of n.º 2 (the minimum areas of anexo I and the 20 hectares). The words are in the portaria as published, and DRE's consolidated text carries them with the wording of 2024-12-05 and no amendment note.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/315-2024-898989649"
+ ]
+}

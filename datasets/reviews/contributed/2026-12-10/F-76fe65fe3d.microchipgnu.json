@@ -1,0 +1,15 @@
+{
+ "finding": "F-76fe65fe3d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento Geral e Disciplinar dos Centros Educativos (annex to Decreto-Lei n.º 323-D/2000), artigo 64.º, n.º 2: 'O disposto nos n.os 7 e 8 do artigo 52.º do presente Regulamento aplica-se à guarda de objectos pessoais'. Artigo 52.º as published, 'Colaboração com as autoridades policiais', has only n.os 1 and 2 and does not deal with objects. The rule on objects the educando may not keep is in artigo 53.º, n.os 8 and 9 ('será lavrado um auto de entrega ao centro educativo'). The mismatch is in the act as published, and DRE's consolidated text shows artigos 52.º, 53.º and 64.º in their wording of 2000, with no amendment.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/323-d-2000-315335"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-87b5a15a40",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Resolução da Assembleia da República n.º 205/2025, artigo 2.º, gave artigo 2.º, alínea a), of the Regulamento approved by Resolução n.º 49/2015 the words 'Mudança de categoria, nos termos do n.º 4 do artigo 21.º do Estatuto dos Funcionários Parlamentares (EFP)'. Artigo 21.º of the Estatuto has two números in each version printed: in Lei n.º 23/2011, as amended by Lei n.º 103/2019, and as rewritten by Lei n.º 73-C/2025 ('Artigo 21.º Carreiras parlamentares'). Lei n.º 73-C/2025, approved on 19 December 2025 like the resolution and in force on the same 1 January 2026, puts the rule on candidates 'com avaliação de desempenho positiva' in n.º 4 of artigo 22.º, 'Acesso às categorias superiores'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/205-2025-992627239",
+  "https://diariodarepublica.pt/dr/detalhe/lei/73-c-2025-993605848",
+  "https://diariodarepublica.pt/dr/detalhe/lei/23-2011-287780",
+  "https://diariodarepublica.pt/dr/detalhe/lei/103-2019-124500717"
+ ]
+}

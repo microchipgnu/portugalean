@@ -1,0 +1,15 @@
+{
+ "finding": "F-d271b4745e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto da Ordem dos Advogados (Lei n.º 145/2015), artigo 47.º-A, added by Lei n.º 6/2024, artigo 3.º. N.º 4 says the members of the conselho de supervisão 'referidos nas alíneas a) e b) do número anterior' are elected by universal suffrage. The número before it is n.º 3, one sentence with no alíneas ('Os membros do conselho de supervisão elegem o presidente de entre os membros não inscritos na Ordem dos Advogados'). The alíneas a) and b) that list members are in n.º 2 ('a) Seis membros advogados inscritos na Ordem dos Advogados'). The act as published has the slip, Lei n.º 6/2024 has no republication, and DRE's consolidated text prints the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/6-2024-837135326"
+ ]
+}

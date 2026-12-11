@@ -1,0 +1,17 @@
+{
+ "finding": "F-acedb4683c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 336/89, artigo 12.º, n.º 1, alínea c): 'Não se aplica aos APA a modalidade de integração parcial prevista no n.º 3 do artigo 2.º'. Artigo 2.º ('Objectivos') is a single sentence with no números. The partial integration is in artigo 1.º, n.º 3, as artigo 3.º, n.º 2, of the same decree says: 'Na modalidade de integração parcial prevista no n.º 3 do artigo 1.º'. The act as published prints 'artigo 2.º' in artigo 12.º; Decreto-Lei n.º 339/90 only adds artigo 12.º-A, and DRE's consolidated text keeps the 1989 wording of artigo 12.º. Decreto-Lei n.º 382/93, which also amends this decree, changes artigo 3.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/336-1989-548383",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/339-1990-565862",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/382-1993-676432"
+ ]
+}

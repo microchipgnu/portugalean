@@ -1,0 +1,15 @@
+{
+ "finding": "F-62258e9b45",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei Orgânica n.º 4/2000, artigo 77.º, n.º 1, as published: 'Os nomes dos membros das mesas, designados através dos processos previstos no número anterior, são publicados por edital'. A n.º 1 has no número before it in its article. The processes of designation are in artigo 76.º, headed 'Processo de designação': a meeting of the parties' representatives to choose the members in its n.º 1 and, in its n.º 2, 'Se na reunião se não chegar a acordo, a designação resultará de sorteio'. The plural 'processos' takes in both números, so the reference fits only 'artigo anterior'. DRE's consolidated text prints the same words, with the wording of 2000-08-24.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/4-2000-330217"
+ ]
+}

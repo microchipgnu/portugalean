@@ -1,0 +1,17 @@
+{
+ "finding": "F-96c7d7a319",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 197-A/2003 wrote this n.º 2 under the old numbering ('Artigo 153.º', citing 'n.º 3 do artigo 171.º') and then renumbered and republished the Estatuto: artigo 152.º, n.º 2, of the republication reads 'nos termos constantes do n.º 3 do artigo 170.º do presente Estatuto', and artigo 170.º ('Abate aos QP') has a n.º 3 on how the indemnity is fixed. DRE shows the old number 171.º under the renumbered artigo 152.º; Decreto-Lei n.º 166/2005 left the n.º 2 unchanged ('2 - ...'). The provision is also no longer law: Decreto-Lei n.º 90/2015, artigo 23.º, alínea a), repealed Decreto-Lei n.º 236/99, and its artigo 9.º keeps of artigo 152.º only 'alínea b)', until 31 December 2016.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/197-a-2003-426744",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2005-147857",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/90-2015-67348942"
+ ]
+}

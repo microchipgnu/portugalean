@@ -1,0 +1,16 @@
+{
+ "finding": "F-d60fe4ddec",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 265/72 (Regulamento Geral das Capitanias), artigo 244.º, n.º 1: 'As licenças indicadas sob os n.os 1), 2), 5), 7), 8), 11), 12), 17), 18), 19), 20) e 24) da alínea ss) do n.º 1 do artigo 10.º' are granted by the maritime authority 'nos termos da mesma alínea e da alínea m) do artigo 11.º'. Decreto-Lei n.º 44/2002, artigo 23.º, n.º 1, repealed 'os artigos 1.º, n.º 2, 7.º, 10.º e 11.º do Decreto-Lei n.º 265/72': the whole of artigo 10.º, not only its n.º 11) 'Amarrar pontões'. Its n.º 2 keeps in force, until the regulation the decree-law provides for, 'todas as disposições legais correspondentes', and names none. The acts in the cache do not show whether that covers the list of licences of alínea ss), nor whether that regulation is in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/265-1972-408513",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2002-251979"
+ ]
+}

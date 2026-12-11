@@ -1,0 +1,16 @@
+{
+ "finding": "F-efedfef08d",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 332/2012, artigo 2.º, alínea m), defines «Regulamento Tarifário» as the one 'previsto no artigo 62.º do Decreto-Lei n.º 29/2006, de 15 de fevereiro'; the sentence is in the portaria as published. Decreto-Lei n.º 15/2022, artigo 305.º, alínea b), repealed Decreto-Lei n.º 29/2006 as a whole and has no clause on references to it. Its artigo 306.º keeps the regulation of the repealed decrees in force 'em tudo o que não contrarie o disposto no presente decreto-lei, até à respetiva atualização': the portaria stands, and its definition points at an article that is gone.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/332-2012-192416",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-f287bb7447",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto dos Benefícios Fiscais, artigo 44.º, n.º 1, alínea m), as printed by Decreto-Lei n.º 108/2008: the IMI exemption depends on a deliberation of the assembleia municipal 'nos termos previstos pelo n.º 2 do artigo 12.º da Lei n.º 2/2007, de 15 de Janeiro'. Lei n.º 73/2013, artigo 91.º: 'É revogada a Lei n.º 2/2007, de 15 de janeiro', in force from 1 January 2014. It has no clause on references to that law; its transitional rules keep alínea a) of artigo 10.º, the annex and the rules for existing saneamento contracts, not artigo 12.º. Later amendments of artigo 44.º (Lei n.º 82-D/2014, Lei n.º 114/2017) print alínea m) as unchanged.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/108-2008-456221",
+  "https://diariodarepublica.pt/dr/detalhe/lei/73-2013-499528",
+  "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-d-2014-66022084"
+ ]
+}

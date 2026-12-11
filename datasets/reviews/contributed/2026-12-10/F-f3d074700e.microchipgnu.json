@@ -1,0 +1,15 @@
+{
+ "finding": "F-f3d074700e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 176/2006, artigo 175.º-A, n.º 1, added by Decreto-Lei n.º 20/2013, artigo 4.º: 'no portal europeu de medicamentos referido no n.º 1 do artigo 170.º-A'. Artigo 170.º-A, added by the same decree, has no números: it is one sentence, 'O INFARMED, I.P., cria e gere, na sua página eletrónica na Internet, um portal nacional de medicamentos, que deve estar ligado ao portal europeu de medicamentos', followed by alíneas a) to e). Decreto-Lei n.º 20/2013 prints both articles twice, and artigo 170.º-A has no números in either printing. The article cited exists and names the European portal; the n.º 1 cited does not exist.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-2013-258706"
+ ]
+}

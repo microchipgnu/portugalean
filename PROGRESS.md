@@ -12,7 +12,7 @@ Last updated 2026-12-11. The repository was made public on 2026-12-10.
 | 4 | Reference parser and resolver, dependency graph | done: 12,812 references, incoming and outgoing queries |
 | 5 | Static analysis with the eight classifications | done |
 | 6 | Lean 4 verification | done: 27,205 provisions, 116 theorems, axiom audit clean |
-| 7 | Reports (JSON and Markdown) and manual cross-check | done: 33 of 33 candidates cross-checked, 40 resolved references sampled (and 60 of the whole corpus); for the whole corpus the evidence was gathered for every candidate and a sample of 50 was read |
+| 7 | Reports (JSON and Markdown) and manual cross-check | done: 33 of 33 candidates cross-checked, 40 resolved references sampled (and 60 of the whole corpus); for the whole corpus the evidence was gathered for every candidate and two samples, 250 in all, were read |
 | 8 | Monitoring | design in docs/architecture.md, as the brief asks; its first step exists: a second snapshot (2026-12-11) and `ptlaw diff` |
 | 9 | Tests, CI, documented commands | 67 tests; CI runs them, the Lean check and the schema checks on every push |
 | 10 | Final report | delivered with this state |
@@ -50,43 +50,58 @@ candidates are those of the nine codes.
 | | |
 |---|---:|
 | Instruments / provisions / articles | 6,068 / 1,094,953 / 187,457 |
-| References | 404,724 |
-| resolved | 224,913 |
+| References | 404,730 |
+| resolved | 224,918 |
 | unsupported | 70,164 |
-| historical | 48,073 |
-| ambiguous | 32,620 |
-| external_named / not_ingested / eu | 13,226 / 6,921 / 5,139 |
-| resolved_revoked | 2,106 |
-| target_missing | 827 |
+| historical | 48,167 |
+| ambiguous | 32,631 |
+| external_named / not_ingested / eu | 13,238 / 6,921 / 5,139 |
+| resolved_revoked | 2,003 |
+| target_missing | 814 |
 | unverifiable_structure | 735 |
-| Defect candidates | 2,933 (23 verified, 2,910 potential; 2,799 with a kernel-checked theorem) |
-| by kind | 827 missing targets, 1,288 repealed targets, 818 targets in an act with no article in force |
-| citing words found in an act as published | 2,512 |
-| Read | 33 by the project's review (the nine codes), 41 contributed readings by an AI agent |
+| Defect candidates | 2,817 (23 verified, 2,794 potential; 2,683 with a kernel-checked theorem) |
+| by kind | 814 missing targets, 1,235 repealed targets, 768 targets in an act with no article in force |
+| citing words found in an act as published | 2,405 |
+| Read | 33 by the project's review (the nine codes), 225 contributed readings by an AI agent |
 | Instruments with no article in force | 1,817 |
 | Data anomalies | 23,828 |
-| Lean | 1,035,294 provisions encoded, 51,361 theorems audited, the same three axioms |
+| Lean | 1,035,294 provisions encoded, 51,245 theorems audited, the same three axioms |
 
-The candidates were 4,502 on 2026-12-10. They fell as each class of false alarm found by
-reading was given a rule (below); no rule was added without reading the references it moved.
+The candidates were 4,502 on 2026-12-10, 2,933 after the first sample was read and 2,817
+after the second. They fell as each class of false alarm found by reading was given a rule
+(below); no rule was added without reading the references it moved.
 
-**The sample.** For each kind, the candidates with the smallest `sha256("reading-1|" + uid)`
-were read against the acts as published: 20 missing targets, 20 repealed targets, 10 targets
-in a repealed act. Nine were false alarms of four kinds that then became rules, and left the
-board. The readings of the other 41 are in `datasets/reviews/contributed/2026-12-10/`:
+**The samples.** For each kind, the candidates with the smallest `sha256("reading-1|" + uid)`
+were read against the acts as published. First 50: 20 missing targets, 20 repealed targets,
+10 targets in a repealed act. Then the next 200 that nobody had read, in proportion to the
+kinds on the board (56, 88, 56). Of the 250, 25 were false alarms of kinds that then became
+rules, and left the board: 9 of the first sample, 16 of the second. The readings of the
+other 225 are in `datasets/reviews/contributed/2026-12-10/`:
 
 | Kind | Read | Confirmed | Uncertain | Rejected |
 |---|---:|---:|---:|---:|
-| missing target | 20 | 16 | 0 | 4 |
-| repealed target | 14 | 7 | 4 | 3 |
-| target in an act with no article in force | 7 | 3 | 2 | 2 |
+| missing target | 75 | 48 | 1 | 26 |
+| repealed target | 92 | 41 | 23 | 28 |
+| target in an act with no article in force | 58 | 26 | 13 | 19 |
 
-Of the 9 rejected, 6 are errors of DRE's consolidated text: an act repealed as a whole whose
-articles DRE still shows in force (Decreto-Lei n.º 306/2007, Decreto-Lei n.º 381/98), a número
-repealed in the act and not in the consolidation, an article cut short, an article number
-that the republication does not print. The other 3: a republication that a later one
-replaced, a provision that did its work once, and a sentence that keeps a repealed
-supplement alive on purpose.
+The second sample is the better measure, because it was drawn from the whole board as it
+stood: of 200, 89 confirmed, 31 uncertain, 80 rejected. Twenty AI readers took ten each; the
+agent that ran them read every note again and corrected 23 against the acts, three of them
+to a less favourable verdict (two were copies, in a republication, of a candidate that is
+judged in the act republished).
+
+Of the second sample's 64 rejected that stay on the board, as their reader classed them: 26
+are in an act made for one occasion or in a provision that has done its work, 13 are
+sentences the program misreads, 9 are in a republication annexed to another act, 8 are
+errors of DRE's consolidated text, 5 cite what a repealing act redirects without calling it
+repealed, and 3 cite from an act repealed as a whole. docs/limitations.md describes them.
+
+Of the first sample's 9 rejected, 6 are errors of DRE's consolidated text: an act repealed
+as a whole whose articles DRE still shows in force (Decreto-Lei n.º 306/2007, Decreto-Lei
+n.º 381/98), a número repealed in the act and not in the consolidation, an article cut
+short, an article number that the republication does not print. The other 3: a republication
+that a later one replaced, a provision that did its work once, and a sentence that keeps a
+repealed supplement alive on purpose.
 
 **Two days.** The corpus was fetched again on 2026-12-11 and compared with `ptlaw diff`
 (docs/limitations.md has the result).
@@ -132,6 +147,17 @@ the neighbouring-reference query.
   anomalies: a label DRE gives without the word "Artigo", an article number that a body has
   more than once, and a relative form in an article that could not be split. The classes
   found and left without a rule are listed in docs/limitations.md.
+- The second sample gave seven more, on the same terms: an article number with three
+  letters or a Latin ordinal; `Orçamento do Estado 2015` as the name of a budget; a sentence
+  that revives what it cites; a clause on when the act's own articles take effect; a decree
+  for one period of state of emergency; an act that cites what it repeals (all
+  `historical`); and a name followed by an approving act that is not the instrument found
+  (`ambiguous`). They moved 103 references out of `resolved_revoked` and 13 out of
+  `target_missing`, and none into either.
+- The last of those was first written to read the citation as one of the act named. Over the
+  whole corpus that took more than 1,400 references out of `resolved` and `historical`:
+  texts name the first approving act of a code that DRE keeps under a later one, and some
+  name the wrong act. It now touches only a citation that would otherwise be a candidate.
 - A reading that finds DRE's consolidated text wrong and the act as published right is
   `rejected`, and names the error. Those are errors to report to DRE, not defects of the law.
 - The cross-check of the whole corpus (2,529 requests to DRE, one per second) gathers
@@ -144,10 +170,10 @@ the neighbouring-reference query.
 
 1. **A lawyer reads the 33 findings.** The review file is prepared for it: one paragraph of
    reasons and the URLs of the acts per finding. The site and the issue form now ask for it.
-2. **The 2,859 unread candidates of the whole corpus get read**, by people and by AI agents
+2. **The 2,559 unread candidates of the whole corpus get read**, by people and by AI agents
    (CONTRIBUTING.md), and each class of false alarm found becomes a resolver rule. The classes
    already known and not handled are in docs/limitations.md.
-3. **DRE is told of the errors of consolidation** that the sample found. The owner decides.
+3. **DRE is told of the errors of consolidation** that the samples found. The owner decides.
 4. **Measure recall** of the reference grammar on a hand-annotated sample of articles.
 5. **Resolve the alíneas of lists that follow a shared head**, references to chapters,
    sections and annexes, and citations made from articles kept under a fragment id.

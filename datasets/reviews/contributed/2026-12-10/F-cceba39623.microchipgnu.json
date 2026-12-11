@@ -1,0 +1,16 @@
+{
+ "finding": "F-cceba39623",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Resolução do Conselho de Ministros n.º 55-A/2020, annexed regime, artigo 11.º, n.º 1: opening hours may be adjusted 'sem prejuízo do disposto no número seguinte'. Resolução do Conselho de Ministros n.º 63-A/2020, n.º 3, repealed 'os n.os 2 e 4 do artigo 11.º', and its republication prints n.º 1 unchanged, followed by '2 - [Revogado.]': the reference was left behind by that repeal. The regime was temporary: the resolution, as amended by the same act, declares the situation of contingency and alert 'até às 23:59 h do dia 31 de agosto de 2020', and DRE shows no wording of any of its articles later than 2020-08-14. The reference pointed at nothing while the regime applied; the act is spent.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/63-a-2020-140346324",
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/55-a-2020-139207969"
+ ]
+}

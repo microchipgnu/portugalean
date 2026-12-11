@@ -1,0 +1,16 @@
+{
+ "finding": "F-afc4bdf690",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 387-C/87, artigo 85.º ('Normas de transição'), n.º 4: 'São equiparados ao curso previsto no artigo 77.º os cursos técnicos especializados de medicina legal iniciados antes da entrada em vigor do presente diploma.' It is a transitional rule about courses begun before the decree of 1987 came into force, and it names a course by the article that set it up. Decreto-Lei n.º 239/90, artigo 4.º, repealed 'a secção III do capítulo V', where artigo 77.º is, and its own artigo 3.º goes on naming that course, in the past tense, as a qualification for the career that replaced the old one: 'o curso técnico especializado de medicina legal a que se referia o artigo 77.º do Decreto-Lei n.º 387-C/87'. The citation identifies a course; it does not send the reader to a rule that is gone.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/387-c-1987-670073",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/239-1990-573115"
+ ]
+}

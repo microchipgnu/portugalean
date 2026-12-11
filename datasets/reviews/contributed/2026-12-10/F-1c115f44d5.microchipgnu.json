@@ -1,0 +1,16 @@
+{
+ "finding": "F-1c115f44d5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An act made for one year, citing the law of its time. Portaria n.º 314-A/2018, as reprinted in full by Portaria n.º 326-A/2018, artigo 1.º, n.º 1: it defines the reference countries 'a considerar em 2019' for the prices of new medicines and the annual price review, and artigo 2.º, n.º 2, applies them to 'os novos preços a autorizar no ano de 2019'. Decreto-Lei n.º 97/2015, whose artigo 10.º is cited by artigo 2.º, n.º 1, was repealed by Decreto-Lei n.º 118/2026, artigo 61.º, in force from 1 July 2026. Its artigo 62.º adds that references to the repealed act 'consideram-se efetuadas para as correspondentes disposições do presente decreto-lei'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/326-a-2018-117418432",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/118-2026-1133485780"
+ ]
+}

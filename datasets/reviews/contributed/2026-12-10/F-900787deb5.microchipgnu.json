@@ -1,0 +1,16 @@
+{
+ "finding": "F-900787deb5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 55/2020, artigo 16.º ('Recursos financeiros para os anos de 2020 a 2022'), n.º 4: 'Até 30 de maio de 2021 é publicado' a despacho with the amounts that 'no âmbito dos artigos 10.º e 11.º, são transferidos para os municípios no ano de 2022'. The provision set a task for 2021 about the transfers of 2022 and is spent. Artigo 11.º is repealed by Decreto-Lei n.º 166/2026, artigo 62.º, alínea p); under its artigo 63.º that decree 'produz efeitos a 31 de dezembro de 2026', which is after the date of the consolidated text read (2026-12-10).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/55-2020-140087205",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556"
+ ]
+}

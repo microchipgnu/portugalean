@@ -1,0 +1,17 @@
+{
+ "finding": "F-7f0415a01a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 12-A/2008, artigo 106.º, n.º 7, in the wording of Lei n.º 3-B/2010: competitions for the subsisting careers are governed, among others, by 'n.º 11 do artigo 28.º da Portaria n.º 83-A/2009, de 22 de Janeiro'. Lei n.º 35/2014, artigo 42.º, n.º 1, alínea c), repealed Lei n.º 12-A/2008 'com exceção das normas transitórias abrangidas pelos artigos 88.º a 115.º', so artigo 106.º stands. Portaria n.º 125-A/2019, artigo 49.º, repealed Portaria n.º 83-A/2009 as a whole and has no clause on references to it. Its artigo 48.º applies the new portaria to competitions 'publicitados após a data da sua entrada em vigor', which leaves the old one only for competitions opened before 1 May 2019.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/3-b-2010-609990",
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2014-25676932",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/125-a-2019-122202602"
+ ]
+}

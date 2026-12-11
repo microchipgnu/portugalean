@@ -1,0 +1,18 @@
+{
+ "finding": "F-a7654e5902",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 221/2000, artigo 2.º-B, n.º 1, alínea a), leaves an indirect participant out of the count of participants, 'excepto quando este seja considerado participante nos termos da alínea h) do artigo 2.º'. Artigo 2.º-B was added by Decreto-Lei n.º 85/2011, artigo 3.º. The same decree prints 'h) (Revogada.)' in its new wording of artigo 2.º, and its artigo 7.º says 'São revogadas as alíneas a), h), i), m) e o) do artigo 2.º'. Alínea h) was the 2000 definition of 'Participante'; the citation pointed at a repealed alínea from its first day. Lei n.º 23-A/2022 and Lei n.º 68/2025 amend artigos 2.º and 2.º-B and print alínea h) and n.º 1 as '[...]', unchanged.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/85-2011-670530",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/221-2000-577713",
+  "https://diariodarepublica.pt/dr/detalhe/lei/23-a-2022-204552612",
+  "https://diariodarepublica.pt/dr/detalhe/lei/68-2025-989749707"
+ ]
+}

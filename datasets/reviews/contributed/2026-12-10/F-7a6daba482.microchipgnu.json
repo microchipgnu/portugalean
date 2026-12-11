@@ -1,0 +1,15 @@
+{
+ "finding": "F-7a6daba482",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 139/2019, artigo 18.º, n.º 1: the child is prepared for the transition except in an emergency 'que determine a integração urgente a que se refere o n.º 3 do artigo anterior'. The article before it, artigo 17.º (Fases do acolhimento), is one sentence with alíneas a) to e) and has no n.º 3. The urgent placement is in n.º 3 of artigo 16.º: '3 - A integração urgente é determinada pela necessidade de proteção imediata'. The words are those of the decree as published in 2019, and the reference is one article short.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2019-124716448"
+ ]
+}

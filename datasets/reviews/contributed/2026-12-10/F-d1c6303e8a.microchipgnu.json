@@ -1,0 +1,16 @@
+{
+ "finding": "F-d1c6303e8a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 23/2010, artigo 20.º, in the wording of Decreto-Lei n.º 68-A/2015: to cogeneration applies 'o disposto nos artigos 15.º, 18.º, 20.º-A, 20.º-B, 21.º, 23.º, 24.º, 25.º, 26.º, 27.º, 28.º e 30.º do Decreto-Lei n.º 172/2006'. Decreto-Lei n.º 15/2022, artigo 305.º, d), repeals Decreto-Lei n.º 172/2006 as a whole. Its artigo 2.º, n.º 2, a), leaves cogeneration to Decreto-Lei n.º 23/2010, and its artigo 306.º keeps only 'A regulamentação vigente e relativa aos decretos-leis revogados' and their sanctions. It has no clause on references to the decree-laws it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/68-a-2015-67123272",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

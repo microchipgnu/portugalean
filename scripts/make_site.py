@@ -256,8 +256,8 @@ def index(nine: dict, full: dict | None, read: dict) -> str:
         corpus = f"""
 <section id="corpus">
   <h2>{both('Todo o Diário da República', 'The whole Diário da República')}</h2>
-  <p>{both('O mesmo programa correu sobre todos os diplomas consolidados. Aqui quase nada foi lido: são candidatos, e parte deles vai revelar-se falso alarme. Cada um precisa de alguém que abra o diploma e diga se é verdade.',
-            'The same program ran over every consolidated act. Almost none of these results has been read: they are candidates, and some will turn out to be false alarms. Each one needs someone to open the act and say whether it is true.')}</p>
+  <p>{both('O mesmo programa correu sobre todos os diplomas consolidados. Aqui a maior parte não foi lida: são candidatos, e parte deles vai revelar-se falso alarme. Cada um precisa de alguém que abra o diploma e diga se é verdade.',
+            'The same program ran over every consolidated act. Most of these results have not been read: they are candidates, and some will turn out to be false alarms. Each one needs someone to open the act and say whether it is true.')}</p>
   <div class="tiles">{''.join(f'<div class="tile"><b>{number(value)}</b><span>{both(pt, en)}</span></div>' for value, pt, en in corpus_tiles)}</div>
   <p class="actions"><a class="button" href="quadro.html">{both('Abrir o quadro de candidatos', 'Open the candidate board')}</a></p>
 </section>"""
@@ -332,8 +332,8 @@ def board(full: dict, data: dict) -> str:
 <section class="hero small">
   <p class="kicker">{both(f'Instantâneo de {e(full["snapshot"])}', f'Snapshot of {e(full["snapshot"])}')}</p>
   <h1>{both('Quadro de candidatos', 'Candidate board')}</h1>
-  <p class="lede">{both('Remissões que, segundo o programa, apontam para uma norma que não existe ou que está revogada, em todos os diplomas consolidados do Diário da República. São resultado de máquina e quase nenhum foi lido: parte deles são falsos alarmes, por exemplo erros do texto consolidado ou normas que citam de propósito o que foi revogado.',
-                         'References that, according to the program, point at a provision that does not exist or is repealed, across every consolidated act of the Diário da República. They are machine output and almost none has been read: some are false alarms, for example errors of the consolidated text or provisions that cite on purpose what was repealed.')}</p>
+  <p class="lede">{both('Remissões que, segundo o programa, apontam para uma norma que não existe ou que está revogada, em todos os diplomas consolidados do Diário da República. São resultado de máquina e a maior parte não foi lida: parte deles são falsos alarmes, por exemplo erros do texto consolidado ou normas que citam de propósito o que foi revogado.',
+                         'References that, according to the program, point at a provision that does not exist or is repealed, across every consolidated act of the Diário da República. They are machine output and most have not been read: some are false alarms, for example errors of the consolidated text or provisions that cite on purpose what was repealed.')}</p>
   <div class="progress">
     <div><b>{number(len(candidates))}</b> {both('candidatos', 'candidates')}</div>
     <div><b>{number(unread)}</b> {both('por ler', 'unread')}</div>

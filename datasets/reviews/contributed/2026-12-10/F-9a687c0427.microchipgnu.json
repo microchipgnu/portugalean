@@ -1,0 +1,15 @@
+{
+ "finding": "F-9a687c0427",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 59/2006/A, artigo 18.º, n.º 3: while the property cannot be sold 'é obrigatória a constituição do seguro referido na alínea g) do número anterior'. The número anterior is n.º 2, one sentence on the time limit for finishing the works, with no alíneas. The insurance is in alínea g) of n.º 1: 'Constituir, no prazo máximo de 30 dias após a emissão da licença de utilização, seguro sobre o imóvel'. These are the words of the act as published on 29 December 2006; DRE's consolidated text records no amendment or rectification of the article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/59-2006-552336"
+ ]
+}

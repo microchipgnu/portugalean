@@ -1,0 +1,15 @@
+{
+ "finding": "F-121c0feca0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 27-A/2020, anexo IV (regime especial de transmissão de prejuízos fiscais), artigo 4.º, n.º 1, as published: 'O benefício fiscal previsto no número anterior só pode ser utilizado quando se verifiquem, cumulativamente, os seguintes requisitos'. A n.º 1 has no número before it in its article. The benefit is in artigo 3.º, headed 'Benefício fiscal', n.º 1; the número that comes just before in the text, artigo 3.º, n.º 3, is about the acquired company's declaration of consent and grants nothing. The reference fits only 'artigo anterior'. DRE's consolidated text prints the same words, with the wording of 2020-07-24.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/27-a-2020-138762310"
+ ]
+}

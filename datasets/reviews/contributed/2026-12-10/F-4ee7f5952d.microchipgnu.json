@@ -1,0 +1,17 @@
+{
+ "finding": "F-4ee7f5952d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 24/2014, artigo 5.º, n.º 2, as printed in Decreto-Lei n.º 78/2018 and again in the republication annexed to Lei n.º 10/2023, requires the information 'previstas nas alíneas d), e), f), g), h), i), q) e u) do n.º 1 do artigo anterior'. Decreto-Lei n.º 109-G/2021, artigo 12.º, added 'os artigos 4.º-A e 4.º-B' and left this n.º 2 as it was ('2 - [...]'). The article before artigo 5.º is now artigo 4.º-B ('Sistemas de avaliação'), whose n.º 1 has alíneas a) to d) only. The words were written for artigo 4.º; read that way the citation is still off, because the same decree relettered n.º 1 of artigo 4.º: 'r) [Anterior alínea q).]' and 'v) [Anterior alínea u).]'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2018-116673878",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207"
+ ]
+}

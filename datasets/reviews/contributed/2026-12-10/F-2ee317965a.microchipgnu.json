@@ -1,0 +1,17 @@
+{
+ "finding": "F-2ee317965a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 66-B/2012 is the State Budget for 2013. Its artigo 34.º, n.º 1, halves the percentages 'previstas nos n.os 5 e 12 do artigo 32.º da Lei n.º 53/2006, de 7 de dezembro' and calls that article 'aplicável às licenças extraordinárias vigentes'. The citation is made on purpose: Lei n.º 64-B/2011, artigo 38.º, n.º 3, had already repealed artigo 32.º, and its n.º 6 kept staff on such leave 'nessa situação, aplicando-se-lhe o regime previsto naquela disposição'. Lei n.º 80/2013, which repealed Lei n.º 53/2006 as a whole (artigo 45.º, alínea a)), repeats that saving rule. A budget rule for one year, citing a provision kept alive for the leaves already granted.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-b-2011-243769",
+  "https://diariodarepublica.pt/dr/detalhe/lei/80-2013-484160"
+ ]
+}

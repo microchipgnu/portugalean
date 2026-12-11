@@ -1,0 +1,18 @@
+{
+ "finding": "F-2b91b55cbe",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 340/2012, artigo 5.º, n.º 7, alínea e), in the wording of Portaria n.º 126/2017: the ARS give the commissions the 'Justificações técnico-científicas apresentadas nos termos do n.º 3 do artigo 6.º e do n.º 3 do artigo 7.º da Portaria n.º 224/2015'. Portaria n.º 286-B/2026/1, artigo 3.º, repealed 'o artigo 7.º' of Portaria n.º 224/2015 from 4 July 2026; it has four articles and none on references or on pending cases. The citing provision is not formally repealed: Decreto-Lei n.º 54/2024, which extinguished the ARS, does not list Portaria n.º 340/2012 in its artigo 29.º (Norma revogatória), and its artigo 27.º says to whom references to the ARS are now made.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/126-2017-106667546",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/286-b-2026-1144096118",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/224-2015-69879391",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/54-2024-887091776"
+ ]
+}

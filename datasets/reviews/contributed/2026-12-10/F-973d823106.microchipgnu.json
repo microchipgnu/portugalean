@@ -1,0 +1,16 @@
+{
+ "finding": "F-973d823106",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 2/2014, artigo 7.º (an article of the law itself, not of the Code it amends): 'Não obstante o disposto na alínea c) do n.º 1 do artigo 2.º do Decreto-Lei n.º 36-A/2011, de 9 de março', companies under the simplified regime may adopt the accounting regime for microentities 'previsto naquele diploma'. Decreto-Lei n.º 98/2015, artigo 13.º, alínea d), repealed 'os artigos 2.º, 3.º, 4.º' and others of Decreto-Lei n.º 36-A/2011 and moved the definition of microentities to artigo 9.º of Decreto-Lei n.º 158/2009, for periods beginning on or after 1 January 2016 (artigo 15.º). It has no clause on references to what it repeals, and DRE's consolidated text shows no later change to artigo 7.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/98-2015-67356342"
+ ]
+}

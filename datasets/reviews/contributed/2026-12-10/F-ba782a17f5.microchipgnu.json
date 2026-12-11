@@ -1,0 +1,15 @@
+{
+ "finding": "F-ba782a17f5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Regulamento da CMVM n.º 3/2015, artigo 18.º, n.º 3, alínea a), lists the contents of the merger project in items i) to xii); item xii) asks for an auditor's report 'sobre as matérias enunciadas nas alíneas v), vi) e vii)'. These are roman numerals: items v), vi) and vii) of the same list, which the regulation prints, beginning with 'v) Os critérios adotados na avaliação dos ativos e passivos e justos valores utilizados'. The text calls them alíneas here and 'subalínea iv) da alínea a)' in n.º 4; nothing is missing.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/regulamento-cmvm/3-2015-70890433"
+ ]
+}

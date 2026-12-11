@@ -1,0 +1,17 @@
+{
+ "finding": "F-49f16f80bc",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing provision is not law. Artigo 6.º, n.º 4, of the Regulamento do RPU ('Sem prejuízo do disposto no artigo seguinte') belongs to the regulation that Portaria n.º 68/2010, artigo 1.º, approves 'em anexo à presente portaria, dela fazendo parte integrante'. Portaria n.º 57/2015, artigo 3.º, alínea a), repealed 'A Portaria n.º 68/2010, de 3 de fevereiro' as a whole, and its only transitional rule (artigo 35.º) is about its own artigo 15.º. DRE's consolidated text marks artigos 4.º, 5.º and 6.º of the regulation as in force and the others as repealed; they were repealed with the others.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/57-2015-66619896",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/68-2010-617116",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/62-2012-553641"
+ ]
+}

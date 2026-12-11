@@ -1,0 +1,18 @@
+{
+ "finding": "F-2728534482",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 229-A/2014, artigo 5.º, n.º 2: the payment of the waste management fee by the taxable person to the ANR 'decorrerá nos termos do artigo 5.º da Portaria n.º 72/2010, de 4 de fevereiro'. Portaria n.º 278/2015, artigo 14.º, repealed Portaria n.º 72/2010 as a whole and has no clause on references to it. The citing portaria is an exceptional regime for one removal contract, which by its artigo 7.º 'vigora até à conclusão dos trabalhos de remoção dos resíduos'. It was not spent when the repeal came: Portaria n.º 308-A/2020 amended its artigos 3.º and 4.º in December 2020, 'decorridos seis anos', and left artigo 5.º, with this citation, as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/229-a-2014-58801098",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/278-2015-70262479",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/308-a-2020-152531791",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/72-2010-617107"
+ ]
+}

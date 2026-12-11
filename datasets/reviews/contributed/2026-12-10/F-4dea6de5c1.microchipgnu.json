@@ -1,0 +1,17 @@
+{
+ "finding": "F-4dea6de5c1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto dos Funcionários de Justiça (Decreto-Lei n.º 343/99), artigo 134.º, n.º 1: the State Budget bears the pay of the staff 'a que se referem as alíneas b) a f) do artigo 2.º'. Artigo 2.º of the Estatuto listed the staff groups, from 'b) Pessoal de informática' to 'f) Pessoal operário'. Decreto-Lei n.º 27/2025, artigo 29.º, alínea a), repealed 'Os artigos 2.º, 3.º, 6.º, 36.º, 37.º, 38.º, 65.º, 80.º, 85.º e 86.º' of Decreto-Lei n.º 343/99 and left artigo 134.º as it was. Its artigo 28.º on references speaks only of references 'às carreiras e categorias extintas pelo presente decreto-lei', not of the staff groups of artigo 2.º. Decreto-Lei n.º 181/2026 repealed more articles of the Estatuto and artigo 134.º is not among them.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/343-1999-428653",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/27-2025-911648873",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/181-2026-1168451282"
+ ]
+}

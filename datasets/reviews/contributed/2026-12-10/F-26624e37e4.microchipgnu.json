@@ -1,0 +1,16 @@
+{
+ "finding": "F-26624e37e4",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 320/2002, artigo 7.º, n.º 3, as published in 2002: 'as câmaras municipais podem recorrer às entidades previstas no artigo 10.º', the entidades inspectoras (EI). Lei n.º 65/2013, artigo 40.º, repealed 'o artigo 10.º' and anexo IV, did not touch n.º 3 of artigo 7.º, and has no clause on references. Its artigo 38.º, n.º 2, keeps the EI that existed at its entry into force: they 'mantêm o seu reconhecimento até ao termo da sua validade, podendo desempenhar as funções atribuídas às EIIE durante esse prazo'. The reference is to a repealed article; the acts do not show whether any recognition kept by that rule still runs.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/320-2002-391196",
+  "https://diariodarepublica.pt/dr/detalhe/lei/65-2013-499523"
+ ]
+}

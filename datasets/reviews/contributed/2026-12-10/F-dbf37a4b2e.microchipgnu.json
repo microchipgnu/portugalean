@@ -1,0 +1,16 @@
+{
+ "finding": "F-dbf37a4b2e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 129/2012, artigo 17.º, n.º 5: the holder of a directive post in a school is placed 'num dos níveis referidos nas alíneas g) e h) do número anterior'. The número anterior is n.º 4, a single sentence on despesas de representação with no alíneas; the levels 'g) Diretor de nível iv - 51 %' and 'h) Diretor de nível v - 35 %' are alíneas of n.º 3. The words are in the decree as published in 2012, and DRE's consolidated text prints the same n.º 5. Decreto-Lei n.º 51/2023, from which DRE dates the article's wording, amends artigos 2.º, 3.º, 7.º and 8.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/129-2012-178510",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/51-2023-215085998"
+ ]
+}

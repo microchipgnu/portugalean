@@ -1,0 +1,16 @@
+{
+ "finding": "F-3620b9b0d1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 180/2009, artigo 18.º, n.º 2, lets a public authority charge for 'serviços referidos na alínea b) do n.º 1 do artigo 15.º'. In the act as published, n.º 1 of artigo 15.º is one sentence with no alíneas; the services are listed in the alíneas of n.º 2 ('b) Serviços de visualização'). Artigo 15.º, n.º 4, makes the same slip about its own list ('referidos na alínea d) do n.º 1'). Decreto-Lei n.º 29/2017 amended other articles and republished the decree: the republication prints artigo 18.º, n.º 2, with the same words, and artigo 15.º, n.º 1, still without alíneas.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/180-2009-494010",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2017-106616122"
+ ]
+}

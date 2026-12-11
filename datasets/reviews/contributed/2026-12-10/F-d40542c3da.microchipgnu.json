@@ -1,0 +1,17 @@
+{
+ "finding": "F-d40542c3da",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Regulamentar Regional n.º 4/2001/M (Estatuto do Centro de Estudos de História do Atlântico), artigo 13.º: the conselho científico 'se rege pelo disposto no artigo 69.º do Decreto-Lei n.º 124/99, de 20 de Abril'. Lei n.º 55/2025, artigo 4.º, repealed the Estatuto da Carreira de Investigação Científica approved by that decree-law as a whole, 'sem prejuízo do disposto no artigo anterior'. Artigo 3.º, n.º 1, keeps in force only 'os artigos 7.º, 8.º, 39.º e 40.º' of the old Estatuto, for procedures and contracts running at that date; artigo 69.º is not among them, and the law has no clause on references to the repealed Estatuto.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/4-2001-348307",
+  "https://diariodarepublica.pt/dr/detalhe/lei/55-2025-916177977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/124-1999-534996"
+ ]
+}

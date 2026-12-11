@@ -1,0 +1,17 @@
+{
+ "finding": "F-b6e424f509",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Legislativo Regional n.º 12/2008/A, artigo 19.º, n.º 8, applies to regional public managers 'o disposto nos artigos 8.º, 9.º, 9.º-A, 11.º, 12.º e 14.º e no n.º 4 do artigo 13.º da Lei n.º 64/93'. Lei n.º 52/2019, artigo 24.º, n.º 1, alínea b), repealed Lei n.º 64/93, with no clause on references to it. Its n.º 2 keeps the provisions of that law in force, until the regional statutes are amended, for the office holders of 'alínea b) do n.º 2 do artigo 1.º', who are 'Os membros dos Governos Regionais' (wording of Lei n.º 28/95). Regional public managers are not among them, but the cited articles are still law for some office holders; whether the regional decree's reference still works through them is open.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/12-2008-249269",
+  "https://diariodarepublica.pt/dr/detalhe/lei/52-2019-123610180",
+  "https://diariodarepublica.pt/dr/detalhe/lei/28-1995-434626"
+ ]
+}

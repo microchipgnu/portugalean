@@ -18,6 +18,10 @@ from ptlaw.analysis.pipeline import (
     _BARE_ARTICLE_LABEL,
     _BUDGET_YEAR,
     _CALLED_REPEALED,
+    _EMERGENCY_DECREE,
+    _REVIVES,
+    _TAKES_EFFECT,
+    approving_act,
     _EMBEDDED_HEADING,
     _OF_THE_ACT,
     _OPERATIVE,
@@ -385,9 +389,43 @@ class NotTodaysText(unittest.TestCase):
             ("Orçamento do Estado para 2011", "2011"),
             ("Estabelece as normas de execução do Orçamento do Estado para 2017", "2017"),
             ("Orçamento da Região Autónoma dos Açores para o ano de 2021", "2021"),
+            ("Orçamento do Estado 2015", "2015"),  # DRE's name for Lei n.º 82-B/2014
         ):
             self.assertEqual(_BUDGET_YEAR.search(name).group(1), year)
         self.assertIsNone(_BUDGET_YEAR.search("Lei de Enquadramento Orçamental"))
+
+    def test_name_followed_by_the_act_that_approved_it(self):
+        # Decreto-Lei n.º 187/2014, artigo 2.º, in the wording of Decreto-Lei n.º 19/2022.
+        text = "e no artigo 27.º da Lei Orgânica de Bases da Organização das Forças Armadas (LOBOFA), aprovada pela Lei Orgânica n.º 2/2021, de 9 de agosto;"
+        act = approving_act(text, text.index(" (LOBOFA)"))
+        self.assertEqual((act["type"], act["number"], act["year"]), ("leiorg", "2", 2021))
+        # Decreto-Lei n.º 107/2009, artigo 2.º: no abbreviation between the name and the act.
+        text = "nos termos previstos na alínea a) do n.º 1 do artigo 7.º da Lei da Água, aprovada pela Lei n.º 58/2005, de 29 de Dezembro, e no"
+        self.assertEqual(approving_act(text, text.index(", aprovada"))["number"], "58")
+        # Decreto-Lei n.º 262/2012, artigo 10.º: the text says nothing of who approved it.
+        text = "a que se refere o artigo 10.º do Decreto-Lei n.º 174/2002, de 25 de julho, na sua redação atual."
+        self.assertIsNone(approving_act(text, text.index(", na sua")))
+
+    def test_sentence_that_revives_what_it_cites_or_says_when_it_starts(self):
+        # Lei n.º 83-C/2013, artigo 225.º
+        self.assertTrue(_REVIVES.search("Sem prejuízo do disposto no número seguinte, são repristinados, durante o ano de 2014, o "))
+        # Decreto-Lei n.º 312/90, artigo 14.º: "O disposto nos artigos 3.º a 11.º entra em vigor ..."
+        self.assertTrue(_TAKES_EFFECT.match(" entra em vigor 60 dias após a data de publicação do presente diploma."))
+        self.assertFalse(_TAKES_EFFECT.match(" do diploma que entra em vigor"))
+        # Decreto-Lei n.º 519-F2/79, artigo 96.º: "... os artigos 42.º, 43.º, 89.º e 90.º, que entram ..."
+        self.assertTrue(_TAKES_EFFECT.match(", que entram imediatamente em vigor."))
+
+    def test_decree_for_one_period_of_emergency(self):
+        # The summaries of Decreto n.º 7/2021, Decreto n.º 2-C/2020, Decreto n.º 9/2020 and Decreto n.º 2-A/2020.
+        for summary in (
+            "Regulamenta o estado de emergência decretado pelo Presidente da República",
+            "Regulamenta a prorrogação do estado de emergência decretado pelo Presidente da República",
+            "Regulamenta a aplicação do estado de emergência decretado pelo Presidente da República",
+            "Procede à execução da declaração do estado de emergência efetuada pelo Decreto do Presidente da República n.º 14-A/2020, de 18 de março",
+        ):
+            self.assertTrue(_EMERGENCY_DECREE.search(summary), summary)
+        # Portaria n.º 91/2020 lasts longer than any one period.
+        self.assertFalse(_EMERGENCY_DECREE.search("Define, em execução do disposto no n.º 2 do artigo 3.º da Lei n.º 4-C/2020, de 6 de abril, que estabelece um regime excecional"))
 
     def test_numero_of_the_act_itself(self):
         # Portaria n.º 4/2019, artigo 5.º-A: "... no despacho a que se refere o n.º 2 da presente portaria."

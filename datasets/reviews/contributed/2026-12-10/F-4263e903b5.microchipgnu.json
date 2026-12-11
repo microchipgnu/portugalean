@@ -1,0 +1,16 @@
+{
+ "finding": "F-4263e903b5",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Resolução da Assembleia Legislativa da Região Autónoma dos Açores n.º 1/2021/A, artigo 8.º: each committee has an administrative assistant and a técnico superior 'nos termos previstos na alínea a) do artigo 20.º, na alínea a) do n.º 1 do artigo 31.º e na alínea b) do artigo 33.º do Decreto Legislativo Regional n.º 54/2006/A'. Decreto Legislativo Regional n.º 36/2021/A, artigo 50.º, alínea a), repealed that decree as a whole, and its final articles (47.º to 51.º) say nothing on references to it: the structural fact holds. The resolution of December 2020 is tied to the Assembly as then composed: artigo 7.º gives the Comissão Permanente 'oito do PS, cinco do PSD, um do CDS-PP, dois do CH, dois do BE'. The 2021 decree as published speaks of 'até ao termo da XII Legislatura', still to come; DRE's text of it, amended in 2025, of the XIII. No later resolution on the committees is in the cache.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-legislativa-regiao-autonoma-acores/1-2021-153013707",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/36-2021-175129349"
+ ]
+}

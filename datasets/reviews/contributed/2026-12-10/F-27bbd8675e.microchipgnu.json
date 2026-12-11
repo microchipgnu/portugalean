@@ -1,0 +1,16 @@
+{
+ "finding": "F-27bbd8675e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 8/2009, artigo 6.º ('Participantes externos'), is one paragraph with no números: the council may invite 'representantes das entidades referidas no número anterior que não disponham do estatuto de observador permanente'. No número precedes it; the entities that may be given 'o estatuto de observador permanente' are those of artigo 5.º ('Observadores'), the article before it. Printed so in 2009. Lei n.º 6/2012 amended other articles and republished the law; the republication prints artigo 6.º with the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/8-2009-602018",
+  "https://diariodarepublica.pt/dr/detalhe/lei/6-2012-543065"
+ ]
+}

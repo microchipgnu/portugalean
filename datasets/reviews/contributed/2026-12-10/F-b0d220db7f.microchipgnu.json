@@ -1,0 +1,22 @@
+{
+ "finding": "F-b0d220db7f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 54-A/2023, artigo 60.º, n.º 4: a partial transfer of the commitment requires the application to be changed 'nos termos do disposto nos n.os 1 e 2 do artigo 58.º'. Portaria n.º 83-A/2024/1, artigo 5.º, n.º 1, repealed 'os n.os 1, 2, 3 e 5 do artigo 58.º', with effects from 1 January 2024. Its artigo 2.º amends 'Os artigos 20.º, 22.º, 26.º, 45.º, 53.º, 54.º e 58.º', not artigo 60.º, and its only transitional rule (artigo 6.º) is about Portaria n.º 54-C/2023. Portaria n.º 246-A/2026/1, a later amendment, changes artigos 15.º to 22.º and anexo II and mentions neither article. The five other later amendments (Portarias n.os 278/2024/1, 363/2024/1, 366/2025/1, 482-B/2025/1 and 432/2026/1) change other articles and mention neither.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/54-a-2023-207942895",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/83-a-2024-854483071",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/246-a-2026-1128770882",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/278-2024-893516875",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/363-2024-901536095",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/366-2025-941845860",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/482-b-2025-993315591",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/432-2026-1171008709"
+ ]
+}

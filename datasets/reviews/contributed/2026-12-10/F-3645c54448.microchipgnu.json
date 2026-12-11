@@ -1,0 +1,17 @@
+{
+ "finding": "F-3645c54448",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 79/2011, anexo IV, artigo 8.º, n.º 4: 'O parecer da DGV previsto na alínea f) do n.º 1 do artigo 9.º do Decreto-Lei n.º 214/2008, de 10 de Novembro, é vinculativo'. Decreto-Lei n.º 81/2013, artigo 67.º, alínea b), repealed Decreto-Lei n.º 214/2008 as a whole. The 2013 decree has no clause on references to the decree it repeals, and its transitional chapter (artigos 57.º to 64.º) does not keep the old artigo 9.º applicable. In its own artigo 9.º, n.º 1, the veterinary authority is 'e) DGAV' and alínea f) is the 'Direção regional da autoridade para as condições de trabalho'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/79-2011-670027",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/214-2008-439393",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/81-2013-496729"
+ ]
+}

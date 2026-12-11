@@ -1,0 +1,16 @@
+{
+ "finding": "F-04ed3b5eb1",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 359/2017, artigo 2.º, n.º 1, names the reference countries 'Para efeitos do disposto nos n.os 1 e 5 do artigo 10.º do Decreto-Lei n.º 97/2015'. The Portaria was made for one year: artigo 1.º defines the countries 'a considerar em 2018', and artigo 2.º, n.º 2, applies them to 'os novos preços a autorizar no ano de 2018'. It was spent long before Decreto-Lei n.º 118/2026, artigo 61.º, repealed Decreto-Lei n.º 97/2015 (in force on 'o primeiro dia do mês seguinte ao da sua publicação', which was 17 June 2026). That decree also has a clause on references (artigo 62.º): they 'consideram-se efetuadas para as correspondentes disposições do presente decreto-lei'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/359-2017-114223781",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/118-2026-1133485780"
+ ]
+}

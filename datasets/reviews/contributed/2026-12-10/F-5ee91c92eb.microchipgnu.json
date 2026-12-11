@@ -1,0 +1,18 @@
+{
+ "finding": "F-5ee91c92eb",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 142/99, artigo 1.º, n.º 5 (wording of Decreto-Lei n.º 185/2007), applies 'sem prejuízo do n.º 3 do artigo 303.º' of the 2003 Código do Trabalho (Lei n.º 99/2003). Lei n.º 7/2009, artigo 12.º, repealed that code; by its n.º 3, alínea a), the repeal of 'Artigos 272.º a 312.º' took effect when the act regulating the same matter came into force. That act is Lei n.º 98/2009, whose artigo 181.º says that references 'para a legislação revogada com a entrada em vigor da presente lei consideram-se referidas às disposições correspondentes do Código do Trabalho e da presente lei'. Its artigo 79.º, n.º 3, is the corresponding rule on the insurer where the employer is at fault. Artigo 186.º lists three other acts as repealed; this reading takes artigo 181.º to cover also the code articles whose repeal took effect on the same day.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2007-520664",
+  "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+  "https://diariodarepublica.pt/dr/detalhe/lei/98-2009-489505",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-2003-632906"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-6c51021a85",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 270/2003, artigo 82.º, n.º 9, added by Decreto-Lei n.º 231/2007 under 'Disposições transitórias': the 12 months that n.º 7 gives companies already operating when the 2003 decree came into force to adapt to the safety certification rules run 'a partir da data de entrada em vigor do regulamento previsto no artigo 66.º-I'. Decreto-Lei n.º 85/2020, artigo 26.º, repealed 'os artigos 63.º-A a 66.º-R', which held those certification rules and artigo 66.º-I; its artigo 25.º, n.º 1, keeps in force the national rules approved under the 2003 decree. The citation only fixes the start of a one-time adaptation period to rules since repealed. The regulation is not in the cache, so the date it gives was not read.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/231-2007-639146",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/85-2020-145102352"
+ ]
+}

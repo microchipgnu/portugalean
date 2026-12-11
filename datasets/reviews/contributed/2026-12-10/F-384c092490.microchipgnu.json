@@ -1,0 +1,16 @@
+{
+ "finding": "F-384c092490",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 11/2011, artigo 26.º, n.º 8, in the wording of Decreto-Lei n.º 139-E/2023, which printed alíneas d) to j) of n.º 2 and this n.º 8: 'As contraordenações previstas nas alíneas d) a j) do n.º 2, são imputáveis ao inspetor'. Decreto-Lei n.º 132/2026, artigo 47.º, repealed 'os n.os 1 a 4 e 6 do artigo 26.º' of Lei n.º 11/2011 and left n.º 8 as it was. Its artigo 38.º amends only artigo 1.º of the law, and its artigos 42.º to 48.º have no clause on references to what is repealed or on keeping n.º 2 applicable. It entered into force 90 days after its publication on 3 July 2026.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-e-2023-835994081",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/132-2026-1143461618"
+ ]
+}

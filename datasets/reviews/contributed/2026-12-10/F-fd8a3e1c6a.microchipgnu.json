@@ -1,0 +1,17 @@
+{
+ "finding": "F-fd8a3e1c6a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 325/2023, annexed regulation, artigo 25.º: n.º 1 ends with alínea 'j) Subsídio de alojamento, até ao limite máximo mensal de 50 % do IAS', and n.º 2 follows at once: 'O subsídio referido na alínea anterior pode ser atribuído em espécie, não podendo o seu montante ultrapassar os limites nela previstos'. The alínea immediately before n.º 2 is alínea j) of n.º 1, which is a subsidy with a ceiling; it exists and is in force. The wording is loose ('alínea anterior' for 'alínea j) do número anterior') and points at one provision. Portaria n.º 152/2024/1 and Portaria n.º 268/2025/1 amended the article without adding an alínea after j), and the republication of 2025 prints n.º 2 in the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/325-2023-223473637",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/268-2025-924866617",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/152-2024-860806291"
+ ]
+}

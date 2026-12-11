@@ -1,0 +1,17 @@
+{
+ "finding": "F-d6f82e5e7f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 127/2013, artigo 39.º, n.º 1, alínea c), has the licence application made public on 'Renovação da LA ao abrigo do disposto no artigo 21.º'. Decreto-Lei n.º 11/2023, artigo 36.º, alínea e), repealed 'o artigo 21.º' and gave artigo 40.º a n.º 8, 'As LA não possuem prazo de validade e não estão sujeitas a renovação'; its artigo 15.º amended six other articles and left artigo 39.º, and its artigo 35.º applies the changes to pending procedures. Decreto-Lei n.º 89/2025 amended the decree again, in twelve other articles and two annexes, and does not mention artigo 39.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/127-2013-499546",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/11-2023-207272800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/89-2025-928506355"
+ ]
+}

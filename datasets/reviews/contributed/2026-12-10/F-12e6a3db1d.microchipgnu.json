@@ -1,0 +1,17 @@
+{
+ "finding": "F-12e6a3db1d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 185/2005, artigo 17.º, n.º 1, alínea g), makes it an offence to treat animals 'em desrespeito das condições estabelecidas no n.º 2 do artigo 6.º'. Decreto-Lei n.º 148/2008, artigo 131.º, n.º 1, alínea h), repealed 'artigos 6.º e 11.º do Decreto-Lei n.º 185/2005' and has no clause on references to what it repeals. Decreto-Lei n.º 146/2009 then added an artigo 6.º-A, which lists the cases in which administration is authorised and has no números, and amended only artigos 3.º and 4.º and annex I. Artigo 17.º was left citing the repealed n.º 2; alíneas c), h) and m) of the same n.º 1 also cite artigos 6.º and 11.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2005-583786",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/148-2008-454810",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/146-2009-491973"
+ ]
+}

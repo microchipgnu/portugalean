@@ -1,0 +1,17 @@
+{
+ "finding": "F-7fb42e9cff",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto Legislativo Regional n.º 12/2010/M, artigo 12.º, n.º 3, alínea a), in the wording of Decreto Legislativo Regional n.º 31/2013/M: management contracts carry out 'orientações impostas nos termos do artigo 11.º do Decreto Legislativo Regional n.º 13/2010/M'. Decreto Legislativo Regional n.º 15/2021/M, artigo 3.º, repealed that act, and artigo 61.º of the regime it approves says references to the repealed regime 'consideram-se feitas para as disposições equivalentes do presente diploma'. The old artigo 11.º was 'Orientações estratégicas de gestão'; the new regime has artigo 23.º, 'Orientações estratégicas e setoriais', whose n.º 3 binds managers under the same Estatuto do Gestor Público. The citation is redirected there by law.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/31-2013-484080",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/15-2021-166099800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/13-2010-333368"
+ ]
+}

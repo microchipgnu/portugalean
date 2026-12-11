@@ -1,0 +1,17 @@
+{
+ "finding": "F-15ba99f50e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 9/2017, artigo 31.º, n.º 1, alínea d): operators keep the data collected 'com respeito pelo estipulado nos artigos 14.º e 15.º da Lei da Proteção de Dados Pessoais, aprovada pela Lei n.º 67/98, de 26 de outubro'; alíneas c) and e) use the same words. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 as a whole, in force the day after publication. Its artigo 62.º, n.º 1, keeps in force the data protection rules of special legislation, which covers the citing rule and not the repealed articles, and the law has no clause on references to Lei n.º 67/98.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/9-2017-105711868",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-1998-239857"
+ ]
+}

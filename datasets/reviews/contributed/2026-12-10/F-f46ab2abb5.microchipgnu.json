@@ -1,0 +1,18 @@
+{
+ "finding": "F-f46ab2abb5",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 58/2019, Regulamento do PROF de Entre Douro e Minho, artigo 13.º, n.º 1: the sensitive forest areas 'a que se refere o artigo 6.º do Decreto-Lei n.º 124/2006' are in the Carta Síntese. That artigo 6.º, headed 'Zonas críticas', was repealed with the whole decree-law by Decreto-Lei n.º 82/2021, artigo 80.º, alínea c), in force on 1 January 2022. But artigo 79.º, n.º 8, of the repealing act says that references to «zonas críticas» 'constantes do Decreto-Lei n.º 124/2006' are taken as made to the APPS it defines. If that covers references from other acts to the zonas críticas of artigo 6.º, this one has a new target; if it covers only the words inside Decreto-Lei n.º 124/2006, it has none.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/58-2019-119386291",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/82-2021-172745163",
+  "https://diariodarepublica.pt/dr/detalhe/lei/76-2017-108010872",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/124-2006-358491"
+ ]
+}

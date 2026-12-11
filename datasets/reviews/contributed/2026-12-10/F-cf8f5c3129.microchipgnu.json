@@ -1,0 +1,15 @@
+{
+ "finding": "F-cf8f5c3129",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 45/2002, artigo 9.º, as published. N.º 1 lists the accessory sanctions in alíneas a) and b); n.º 2 restricts the 'sanção acessória prevista na alínea a) do número anterior'; n.º 3 then restricts the 'sanção acessória prevista na alínea b) do número anterior', and the número before n.º 3 is n.º 2, which has no alíneas. The alínea b) that n.º 3 means is that of n.º 1, 'Suspensão de licenças ou autorizações', since n.º 3 speaks of 'a licença ou autorização'. The words are as printed in the Diário da República, and DRE's consolidated text shows no amendment or rectification of the article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/45-2002-251982"
+ ]
+}

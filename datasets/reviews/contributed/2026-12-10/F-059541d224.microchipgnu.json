@@ -1,0 +1,19 @@
+{
+ "finding": "F-059541d224",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 79/2013, artigo 3.º, n.º 1, alínea f), defines «Dispositivo médico» as 'um dispositivo médico na aceção da alínea t) do artigo 3.º do Decreto-Lei n.º 145/2009, de 17 de junho'; Decretos-Leis n.os 30/2016 and 59/2019 amend the article and leave alínea f) as it was. Decreto-Lei n.º 29/2024, artigo 53.º, repealed Decreto-Lei n.º 145/2009 as a whole, 'Sem prejuízo do disposto no artigo anterior'. Artigo 52.º keeps for a time artigos 9.º, 10.º, 62.º and 66.º to 68.º, parts of artigos 11.º, 41.º and 61.º, and capítulo XIII; artigo 3.º, where the definition is, is not among them, and the decree-law has no clause on references to what it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/79-2013-496704",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2024-859517101",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/145-2009-494558",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/30-2016-74788785",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/59-2019-122242530"
+ ]
+}

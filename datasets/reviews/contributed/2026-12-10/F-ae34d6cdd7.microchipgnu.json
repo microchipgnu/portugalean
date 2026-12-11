@@ -1,0 +1,19 @@
+{
+ "finding": "F-ae34d6cdd7",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 272/2024/1, artigo 21.º, n.º 1, admits operations 'que se enquadrem nos objetivos do n.º 3 do artigo 2.º'. Artigo 2.º ('Objetivo específico') is one sentence with no números; the parallel artigos 6.º and 13.º say 'no objetivo do artigo 2.º'. Portaria n.º 426/2026/1, artigo 2.º, amended artigo 21.º and reprinted its n.º 1 as '1 - [...]'; neither it nor Portaria n.º 320-C/2026/1 amends artigo 2.º. The first two amending acts leave both articles alone: Portaria n.º 203/2025/1 changes annexes IV and V and adds artigo 37.º-A, and Portaria n.º 56/2026/1 changes artigo 17.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/272-2024-891867282",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/426-2026-1167945131",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/320-c-2026-1153698652",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/203-2025-915820788",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/56-2026-1031110261"
+ ]
+}

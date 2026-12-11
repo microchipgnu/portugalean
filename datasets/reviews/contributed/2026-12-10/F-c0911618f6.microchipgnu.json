@@ -1,0 +1,16 @@
+{
+ "finding": "F-c0911618f6",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código das Sociedades Comerciais, artigo 420.º, n.º 6, in the wording of Decreto-Lei n.º 185/2009: the opinion includes the declaration 'prevista na alínea c) do n.º 1 do artigo 245.º do Código dos Valores Mobiliários'. Lei n.º 99-A/2021, artigo 21.º, g), repeals 'os artigos 243.º a 248.º-B' of that code, and its artigo 16.º adds a new artigo 29.º-G ('Relatório e contas anuais'), whose n.º 1, c), has the same declarations. The law does not touch artigo 420.º and has no clause on references to the articles it repeals; its transitional artigo 19.º, n.º 1, kept the earlier rules for sociedades abertas only 'até 31 de dezembro de 2022'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2009-493506",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}

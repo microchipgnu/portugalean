@@ -1,0 +1,15 @@
+{
+ "finding": "F-456cc9a489",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Código de Justiça Militar (Lei n.º 100/2003), artigo 22.º, alínea e): the court weighs that the crime was committed where there were '10 ou mais militares que tenham presenciado o crime, não se compreendendo neste número os agentes do crime'. 'Neste número' is the count of ten soldiers, from which the offenders are left out; it is not a número of the article, which has only alíneas. Nothing is cited.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/100-2003-446475"
+ ]
+}

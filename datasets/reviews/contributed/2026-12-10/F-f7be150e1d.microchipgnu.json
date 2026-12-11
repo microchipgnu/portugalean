@@ -1,0 +1,19 @@
+{
+ "finding": "F-f7be150e1d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto do Aluno annexed to Decreto Legislativo Regional n.º 18/2007/A, artigo 103.º, n.º 2: 'O plano de segurança e evacuação previsto no artigo 26.º do Decreto Legislativo Regional n.º 27/2005/A'. Decreto Legislativo Regional n.º 6/2015/A, artigo 35.º, repealed 'os artigos 26.º a 30.º' of that decree and has no clause on references. The citing article is itself kept provisionally: Decreto Legislativo Regional n.º 32/2011/A, artigo 2.º, repealed the 2007 decree but 'mantêm-se em vigor os artigos 53.º a 55.º e 91.º a 137.º do anexo' until a decree on school social action comes into force. Decreto Legislativo Regional n.º 6/2023/A, artigo 14.º, repealed artigos 104.º a 112.º and says again that 'mantêm-se em vigor os artigos 91.º a 103.º e 113.º a 137.º'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/18-2007-636050",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/27-2005-584639",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/6-2015-66674011",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/32-2011-146204",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/6-2023-207577646"
+ ]
+}

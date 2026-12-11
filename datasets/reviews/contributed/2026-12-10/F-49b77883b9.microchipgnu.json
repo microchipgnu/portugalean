@@ -1,0 +1,17 @@
+{
+ "finding": "F-49b77883b9",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 340/2012, artigo 3.º, alínea a), subalínea iii), as worded by Portaria n.º 126/2017: the commissions assess the technical justifications presented 'nos termos do n.º 3 do artigo 6.º e do n.º 3 do artigo 7.º da Portaria n.º 224/2015'. Portaria n.º 286-B/2026/1, artigo 3.º, repealed 'o artigo 7.º' of Portaria n.º 224/2015, in force the day after 3 July 2026. It has four articles, none on references or transition, and does not touch Portaria n.º 340/2012. The first half of the citation, n.º 3 of artigo 6.º, still stands, without its alínea c).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/126-2017-106667546",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/286-b-2026-1144096118",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/224-2015-69879391"
+ ]
+}

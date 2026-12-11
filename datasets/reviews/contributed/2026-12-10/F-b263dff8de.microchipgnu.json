@@ -1,0 +1,16 @@
+{
+ "finding": "F-b263dff8de",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing provision is not law. Alínea ee) of artigo 31.º, n.º 2, of Decreto-Lei n.º 306/2007, in the wording of Decreto-Lei n.º 152/2017 ('nos termos previstos nos n.os 5 e 6 do artigo 30.º'), was repealed with the whole decree by Decreto-Lei n.º 69/2023, artigo 54.º, alínea a). Artigo 55.º, n.º 2, delays that repeal to 1 January 2028 only 'no que respeita ao artigo 14.º-A e às alíneas m), n), o) e p) do n.º 2 do artigo 31.º'. That is why DRE's consolidated text still shows artigo 31.º in force as a whole; alínea ee) and the artigo 30.º it cites were repealed together.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/69-2023-220113533",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/152-2017-114315242"
+ ]
+}

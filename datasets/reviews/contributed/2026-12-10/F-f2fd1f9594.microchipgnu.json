@@ -1,0 +1,17 @@
+{
+ "finding": "F-f2fd1f9594",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 275/93, artigo 52.º, n.º 1. Decreto-Lei n.º 180/99 printed 'nos casos previstos na alínea f) do n.º 3 do artigo 48.º'; Decreto-Lei n.º 22/2002 then moved that número of artigo 48.º ('5 - (Anterior n.º 3.)') and left artigo 52.º alone. The republication annexed to Decreto-Lei n.º 37/2011 (artigo 8.º), the latest official printing, has artigo 52.º, n.º 1, as 'nos casos previstos na alínea f) do n.º 5 do artigo 48.º', and artigo 48.º, n.º 5, alínea f), exists there. DRE's consolidated text keeps the 1999 wording. Artigo 2.º of Decreto-Lei n.º 37/2011 does not list artigo 52.º among the articles it amends: the correction is in the republication only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/180-1999-321690",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/22-2002-276449",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/37-2011-279446"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-2f4f1ca055",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 91/2020, artigo 45.º, n.º 1, alínea a), excepts the requirements on 'competências exigidas ao seu pessoal nos termos da alínea c) do n.º 1 do artigo 35.º'. Artigo 35.º, n.º 1, as published is one sentence with no alíneas, on the legal personality of the bodies. The staff's knowledge is in artigo 37.º ('Pessoal dos organismos de avaliação da conformidade'), n.º 1, alínea c), two articles on; alínea b) of artigo 45.º, n.º 1, is off by the same two, citing 'n.º 4 do artigo 36.º' for the documents that artigo 38.º, n.º 4, deals with. Decreto-Lei n.º 215/2026, the first amendment of the decree, adds artigos 8.º-A and 19.º-A and changes nothing else in it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/91-2020-145875116",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/215-2026-1194495725"
+ ]
+}

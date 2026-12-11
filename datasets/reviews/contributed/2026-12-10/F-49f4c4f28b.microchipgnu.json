@@ -1,0 +1,16 @@
+{
+ "finding": "F-49f4c4f28b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Decreto-Lei n.º 198/2012 ends at its artigo 11.º ('Entrada em vigor'). The 'Artigo 14.º Infrações detetáveis no decurso da circulação de bens' is in its annex, the 'Republicação do regime de bens em circulação objeto de transações entre sujeitos passivos de IVA, aprovado em anexo ao Decreto-Lei n.º 147/2003'. The 'n.os 4 e 8 do artigo 4.º' cited in n.º 2 of that article are those of artigo 4.º of that regime ('Documentos de transporte'), which the same annex prints with a n.º 4 and a n.º 8. They are not artigo 4.º of Decreto-Lei n.º 198/2012 ('Aditamento ao Estatuto dos Benefícios Fiscais'), the article that Lei n.º 12/2022 repealed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/198-2012-174543",
+  "https://diariodarepublica.pt/dr/detalhe/lei/12-2022-185224662"
+ ]
+}

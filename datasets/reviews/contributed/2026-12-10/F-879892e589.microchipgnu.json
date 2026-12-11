@@ -1,0 +1,17 @@
+{
+ "finding": "F-879892e589",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 83-C/2013, the State Budget for 2014, artigo 38.º ('Situações vigentes de licença extraordinária'), n.º 1, halves the percentages 'previstas nos n.os 5 e 12 do artigo 32.º da Lei n.º 53/2006', which it calls 'aplicável às licenças extraordinárias vigentes'. Lei n.º 64-B/2011, artigo 38.º, n.º 3, had repealed artigo 32.º, and Lei n.º 80/2013, artigo 45.º, alínea a), repealed Lei n.º 53/2006 as a whole; both keep the workers already granted that licence 'nessa situação', under 'o regime previsto naquela disposição' (n.º 6 of artigo 38.º and n.º 6 of artigo 47.º). The budget law cites artigo 32.º on purpose, as the rule those two laws keep for licences in course, and it is a law made for the year 2014.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/83-c-2013-164404",
+  "https://diariodarepublica.pt/dr/detalhe/lei/80-2013-484160",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-b-2011-243769"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-67b76b853f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 42-A/2016, artigo 4.º, n.º 1, alínea e), was rewritten by Decreto-Lei n.º 114/2021 of 15 December 2021: the Fund receives the share of the taxa de gestão de resíduos 'nos termos dos artigos 114.º e 115.º do Decreto-Lei n.º 102-D/2020, de 10 de dezembro, e do artigo 58.º do Decreto-Lei n.º 178/2006'. Decreto-Lei n.º 102-D/2020, artigo 17.º, alínea a), had already repealed Decreto-Lei n.º 178/2006, with effect from 1 July 2021, and its artigo 11.º, n.º 4, keeps that decree for the tax 'referente aos anos civis de 2019 e 2020'. The sentence was written after the repeal and names the old article beside the new ones, for the tax still due under the old rules. It was not left behind.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/114-2021-175923959",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012"
+ ]
+}

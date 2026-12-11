@@ -1,0 +1,16 @@
+{
+ "finding": "F-0766d509c1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 157/2017, artigo 8.º, n.º 2, speaks of a technological treatment 'que não esteja definido no n.º 3 do artigo 2.º'; the sentence names no other act. Artigo 2.º of the decree as published has no números: it is one sentence followed by alíneas a) to e), and the treatments are listed in its alínea c), 'Quanto ao tratamento a que o arroz é sujeito'. Decreto-Lei n.º 3/2020, artigo 2.º, reworded alínea c) of n.º 1 of artigo 8.º and left n.º 2 as it was ('2 - ...'). DRE's consolidated text shows artigo 2.º in its wording of 2017 and artigo 8.º, n.º 2, with the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/157-2017-114420282",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/3-2020-129113818"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-8271332cdb",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 250/2012, artigo 2.º, gave artigo 46.º, n.º 8, of the Código do Registo Comercial the words 'Sem prejuízo do disposto no n.º 8 do artigo 114.º' and, in the same article, gave artigo 114.º eight números: three new ones, '4 - (Anterior n.º 1.)' to '7 - (Anterior n.º 4.)', and '8 - Quando não forem pagos os emolumentos e taxas devidas e não tiver havido rejeição, o serviço de registo notifica o interessado'. DRE's consolidated artigo 114.º, which names Decreto-Lei n.º 250/2012 as its last amendment, stops at n.º 7 and leaves out that n.º 8.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/250-2012-191168"
+ ]
+}

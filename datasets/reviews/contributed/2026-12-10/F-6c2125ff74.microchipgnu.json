@@ -1,0 +1,17 @@
+{
+ "finding": "F-6c2125ff74",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 39/2018, artigo 24.º, n.º 1, exempts the sources 'a que se referem as alíneas c), d) e e) do n.º 1 do artigo 2.º'. Decreto-Lei n.º 11/2023, artigo 36.º, alínea j), repealed 'As alíneas d) e e) do n.º 1 do artigo 2.º', and its artigo 17.º prints them as '(Revogada.)' while rewording alínea c); it did not touch artigo 24.º, and its transitional artigo 35.º keeps nothing of the old alíneas. Decreto-Lei n.º 124/2026 amends artigo 2.º again (adding alínea f)) and other articles, not artigo 24.º. Of the three alíneas cited, only c) is left.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/39-2018-115487878",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/11-2023-207272800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/124-2026-1139191703"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-a1c7eae82a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program took the wrong artigo 7.º. The definition of 'Edifícios isolados' (n.º 20, alínea b)) is in artigo 1.º of 'ANEXO I Definições a que se refere o artigo 2.º do Regulamento Técnico', an annex with its own article numbers, whose artigo 7.º ('Controlo de fumo') has no n.º 8. The words 'alínea a) do n.º 8 do artigo 7.º deste regulamento' cite artigo 7.º of the Regulamento itself ('Paredes exteriores tradicionais'). Portaria n.º 135/2020, which prints the definition, prints that article too, with n.º 8, 'As paredes exteriores em confronto de edifícios distintos', and its alínea 'a) Garantir, no mínimo, a classe de resistência ao fogo padrão EI 60 ou REI 60'. The cited provision exists.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/135-2020-134991810",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1532-2008-444380"
+ ]
+}

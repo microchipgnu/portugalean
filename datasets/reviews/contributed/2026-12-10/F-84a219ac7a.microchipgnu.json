@@ -1,0 +1,16 @@
+{
+ "finding": "F-84a219ac7a",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto da Aposentação (Decreto-Lei n.º 498/72), artigo 101.º, n.º 2: the time limits for asking for a review 'nos casos da alínea a) do número anterior' are those of artigo 104.º, n.º 1. In 1972 n.º 1 had alíneas a) and b). Decreto-Lei n.º 503/99, artigo 54.º, rewrote n.º 1 as one sentence without alíneas, made of the old alínea a), and kept n.º 2 as it was ('2 - ...'). Since then n.º 1 has no alínea a). The case meant is still recognisable, since it is now the whole of n.º 1.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/498-1972-685188",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/503-1999-643282"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-245056af30",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 185/2005, artigo 12.º, n.º 2, lets horses be traded before the end of the withdrawal period when they were given medicines with 'alilotrembolona ou beta-agonistas para os fins indicados no artigo 6.º'. Decreto-Lei n.º 148/2008, artigo 131.º, n.º 1, alínea h), repealed 'artigos 6.º e 11.º do Decreto-Lei n.º 185/2005', and has no clause on references. Decreto-Lei n.º 146/2009 then added an artigo 6.º-A with the conditions of administration and reworded artigos 3.º and 4.º to cite 'artigo 6.º-A'; it did not touch artigo 12.º, which still cites the repealed artigo 6.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2005-583786",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/148-2008-454810",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/146-2009-491973"
+ ]
+}

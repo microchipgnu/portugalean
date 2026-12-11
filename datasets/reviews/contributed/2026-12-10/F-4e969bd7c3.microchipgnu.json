@@ -1,0 +1,17 @@
+{
+ "finding": "F-4e969bd7c3",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 18/2004/A, artigo 10.º, adds a type 2 deficiency to those 'graduadas no artigo 9.º do Decreto-Lei n.º 554/99, de 16 de dezembro'. The sentence is in the act of 2004 and again in the republication annexed to Decreto Legislativo Regional n.º 13/2025/A of 24 March 2025. Decreto-Lei n.º 144/2012, artigo 17.º, repealed Decreto-Lei n.º 554/99 as a whole. Its artigo 15.º, n.º 2, keeps in force only 'As disposições regulamentares aprovadas ao abrigo do disposto no Decreto-Lei n.º 554/99' until they are replaced, and the decree has no clause on references to the repealed one.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/18-2004-268646",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/13-2025-912066250",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/144-2012-179784"
+ ]
+}

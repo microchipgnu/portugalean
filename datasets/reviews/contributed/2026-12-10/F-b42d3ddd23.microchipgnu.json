@@ -1,0 +1,15 @@
+{
+ "finding": "F-b42d3ddd23",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 75/2015, artigo 18.º, alínea f): the holder stops the installation 'até que sejam executadas as medidas previstas nas subalíneas ii) e iii) do número anterior'. Artigo 18.º as published has no números: it is one opening sentence followed by alíneas, so there is no 'número anterior'. The only subalíneas ii) and iii) of the article are those of alínea e), the one before ('ii) Executar as medidas necessárias para repor as condições estipuladas no TUA'): the text says 'número' where the article has an alínea. DRE's consolidated text prints the same words and shows no amendment of the article since 2015.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/75-2015-67185043"
+ ]
+}

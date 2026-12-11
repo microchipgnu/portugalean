@@ -1,0 +1,16 @@
+{
+ "finding": "F-ae4381ba95",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 57/2002 of 11 March 2002, artigo 2.º, n.º 1: the time limit 'previsto no n.º 2 do artigo 49.º do Decreto-Lei n.º 168/97' for existing restaurants and bars to meet the requirements 'é prorrogado por mais dois anos, a contar da data da entrada em vigor do presente diploma'. The extension ran out in 2004. Decreto-Lei n.º 234/2007 of 19 June 2007, artigo 26.º, alínea a), repealed Decreto-Lei n.º 168/97 three years later. The sentence extended a deadline once and has nothing left to do.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2002-250611",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-2007-639279"
+ ]
+}

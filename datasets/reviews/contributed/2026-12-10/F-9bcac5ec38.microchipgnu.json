@@ -1,0 +1,17 @@
+{
+ "finding": "F-9bcac5ec38",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 73/90, artigo 9.º, n.º 7, alínea d): private practice 'exercidas em instalações do respectivo serviço ou estabelecimento de saúde, nos termos do artigo 32.º deste diploma'. Decreto-Lei n.º 177/2009, artigo 36.º, alínea a), repealed Decreto-Lei n.º 73/90 except 'n.os 5 a 9 e 11 a 14 do artigo 24.º' and 'n.os 5 a 16 do artigo 31.º': artigo 9.º and artigo 32.º both went. Decreto-Lei n.º 93/2011, artigo 1.º, brought back part of it: 'São repristinados o artigo 9.º e os n.os 3 e 4 do artigo 11.º', and by artigo 2.º only for contracts of general practitioners in health centres made under Decreto-Lei n.º 177/2009. Artigo 32.º was not revived, so the revived alínea d) cites a repealed article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-1990-332425",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/177-2009-493010",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/93-2011-669540"
+ ]
+}

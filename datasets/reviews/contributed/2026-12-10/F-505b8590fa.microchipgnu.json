@@ -1,0 +1,15 @@
+{
+ "finding": "F-505b8590fa",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Artigo 13.º, n.º 1, of the regime annexed to Decreto-Lei n.º 72/2008 lists the mandatory provisions, each article followed by its números: '100.º a 104.º, 107.º n.os 1, 4 e 5, 111.º, n.º 2, 112.º'. The 'n.os 1, 4 e 5' are those of artigo 107.º ('Estorno do prémio por cessação antecipada'), which has five números; the comma after '107.º' is missing. Artigo 111.º is cited by the words after it, 'n.º 2', which it has.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2008-249804"
+ ]
+}

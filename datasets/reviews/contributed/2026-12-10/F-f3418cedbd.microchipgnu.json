@@ -1,0 +1,16 @@
+{
+ "finding": "F-f3418cedbd",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Artigo 23.º (Norma Transitória) of the Regulamento approved by Portaria n.º 50/2016 was added by Portaria n.º 82-B/2020, artigo 6.º: 'são derrogadas, no período de 18 de março a 31 de dezembro de 2020', among others, 'Subalínea iv) da alínea b) do n.º 4 do artigo 8.º'. It names the subalínea on purpose, to set it aside for that period. Portaria n.º 176/2021, artigo 2.º, printed 'iv) (Revogada.)' only on 20 August 2021, after the period had ended. The derogation had done its work before its object was repealed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/82-b-2020-130954770",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/176-2021-169945280"
+ ]
+}

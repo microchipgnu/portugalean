@@ -1,0 +1,16 @@
+{
+ "finding": "F-8bd1db608f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The words are not in an article of Lei n.º 31/2003: they are in artigo 1978.º of the Código Civil, in the republication of 'o título IV do livro IV do Código Civil' annexed under artigo 12.º. The slip was real in 2003: artigo 1.º added n.os 2 and 3 and made the old n.º 2 the new n.º 4 ('4 - (Anterior n.º 2.)'), so its 'alíneas a), c), d) e e) do número anterior' came to follow a n.º 3 with no alíneas. Lei n.º 143/2015 reworded artigo 1978.º, n.º 4, of the Código Civil, which now cites 'alíneas a), c), d) e e) do n.º 1'. The 2003 republication is superseded.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/31-2003-656109",
+  "https://diariodarepublica.pt/dr/detalhe/lei/143-2015-70215247"
+ ]
+}

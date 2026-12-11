@@ -1,0 +1,16 @@
+{
+ "finding": "F-ea56dcdb47",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 13/2003, artigo 6.º, n.º 1, alínea g) (wording of Lei n.º 100/2019), requires registration at a job centre 'sem prejuízo do disposto no artigo seguinte', which is artigo 6.º-A. Decreto-Lei n.º 166/2026 of 13 August 2026, artigo 62.º, alínea h), repeals 'A Lei n.º 13/2003, de 21 de maio' as a whole, and artigo 63.º says the decree 'produz efeitos a 31 de dezembro de 2026'. The citing alínea and artigo 6.º-A go by the same clause on the same day. DRE's consolidated text marks artigo 6.º-A repealed and still shows artigo 6.º and nine other articles in force, though its own note on artigo 6.º records the repeal.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/100-2019-124500714",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556"
+ ]
+}

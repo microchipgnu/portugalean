@@ -1,0 +1,16 @@
+{
+ "finding": "F-adc8d8096f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Lei Orgânica n.º 2/2000 amended the article in the old numbering, as artigo 32.º with 'n.º 5 do artigo 30.º', and republished the law renumbered: there artigo 33.º, n.º 2, counts the time limit from 'a afixação das listas a que se refere o n.º 5 do artigo 31.º'. The republication annexed to Lei Orgânica n.º 5/2006 prints the same words. Artigo 31.º (Reclamações) has that n.º 5, on the posting of the admitted lists. DRE's consolidated artigo 33.º carries the old-numbering words 'n.º 5 do artigo 30.º'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/2-2000-319955",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/5-2006-540392"
+ ]
+}

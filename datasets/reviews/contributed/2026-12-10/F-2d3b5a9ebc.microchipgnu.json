@@ -1,0 +1,17 @@
+{
+ "finding": "F-2d3b5a9ebc",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 139-B/2023, artigo 4.º, n.º 7: when no qualified teacher is left, 'aplica-se o disposto no n.º 9 do artigo 40.º do Decreto-Lei n.º 32-A/2023, de 8 de maio'. Decreto-Lei n.º 209/2026, artigo 28.º, repealed that decree 'com exceção das disposições dos artigos 39.º e 40.º relativas à contratação de técnicos especializados'; n.º 9 is about 'docentes com habilitação própria', so the exception does not cover it, and there is no clause on references. But artigo 27.º, n.º 2, keeps Decreto-Lei n.º 32-A/2023 'aplicável aos procedimentos concursais destinados ao ano escolar de 2026/2027', and the new regime takes effect 'para o ano escolar de 2027/2028 e seguintes'. The cited número is kept for the competitions of 2026/2027; from 2027/2028 the citation points at a repealed provision.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-b-2023-835994078",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/209-2026-1190370816",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/32-a-2023-212770101"
+ ]
+}

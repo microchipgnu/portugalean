@@ -1,0 +1,17 @@
+{
+ "finding": "F-fdce44ab21",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código dos Regimes Contributivos, annexed to Lei n.º 110/2009, artigo 241.º, n.º 1, lowers the fines when the obligations of, among others, 'n.º 1 do artigo 153.º' are met within 30 days of the time limit. Lei n.º 55-A/2010, artigo 71.º, n.º 2, repealed 'o artigo 153.º' of the Code from 1 January 2011; its artigo 69.º amended other articles of the Code and not artigo 241.º, and artigo 71.º says nothing on references to what it repeals. Decreto-Lei n.º 2/2018, from whose date DRE dates its version of artigo 153.º, amends seventeen other articles of the Code and mentions neither artigo 153.º nor artigo 241.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/110-2009-490249",
+  "https://diariodarepublica.pt/dr/detalhe/lei/55-a-2010-344942",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/2-2018-114484243"
+ ]
+}

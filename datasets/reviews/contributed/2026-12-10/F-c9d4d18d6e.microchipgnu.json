@@ -1,0 +1,15 @@
+{
+ "finding": "F-c9d4d18d6e",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Lei n.º 114/2017, artigo 260.º, is headed 'Norma transitória no âmbito do Código do Imposto Municipal sobre Imóveis', and its 'n.º 6 do artigo 135.º-D' is of that code, not of the budget law. Artigo 257.º of the same law gives artigo 135.º-D of the Código do IMI its n.º 6: 'A opção a que se refere o n.º 1 é válida até ao exercício da respetiva renúncia'. The provision cited exists; DRE's consolidated Código do IMI has it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586"
+ ]
+}

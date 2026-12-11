@@ -1,0 +1,16 @@
+{
+ "finding": "F-aad2a4e433",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 207-A/2017, artigo 9.º, n.º 1: 'Os destiladores referidos no n.º 2 do artigo 4.º' may receive the aid of artigo 1.º, n.º 2. Portaria n.º 134/2023, artigo 9.º, repealed 'o n.º 1 do artigo 1.º e os artigos 2.º a 8.º' of Portaria n.º 207-A/2017, with effect from 1 August 2023, and left artigo 9.º as it was. Portaria n.º 134/2023 has ten articles and none says how references to the repealed articles are read; the rule on the distillers to whom deliveries are made is now its own artigo 4.º, n.º 2.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/207-a-2017-107677706",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/134-2023-213069633"
+ ]
+}

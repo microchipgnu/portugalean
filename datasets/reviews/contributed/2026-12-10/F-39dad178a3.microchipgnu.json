@@ -1,0 +1,18 @@
+{
+ "finding": "F-39dad178a3",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 166/2008, artigo 34.º: 'A inclusão de áreas municipais na REN constitui fator de discriminação positiva para efeitos de aplicação da alínea a) do n.º 2 do artigo 6.º da Lei n.º 2/2007, de 15 de janeiro.' Lei n.º 73/2013, artigo 91.º, repealed Lei n.º 2/2007 as a whole from 1 January 2014 (artigo 92.º). Its transitional articles keep alínea a) of artigo 10.º (artigo 81.º), the rules for existing contracts (artigo 86.º) and the annex (artigo 88.º), not artigo 6.º, and it has no clause on references. The republication of the decree annexed to Decreto-Lei n.º 124/2019 prints artigo 34.º with the same words, five years after the repeal.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2008-453518",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/124-2019-124256708",
+  "https://diariodarepublica.pt/dr/detalhe/lei/73-2013-499528",
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2007-522789"
+ ]
+}

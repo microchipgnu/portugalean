@@ -1,0 +1,17 @@
+{
+ "finding": "F-bf6d9053cd",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 139-B/2023, artigo 16.º, n.º 10, opens a place in the school abroad on 'A verificação das condições previstas nos n.os 1 e 2 do artigo 43.º do Decreto-Lei n.º 32-A/2023, de 8 de maio'; Decreto-Lei n.º 78/2025, artigo 8.º, left that número as it was ('10 - [...]'). Decreto-Lei n.º 209/2026, artigo 28.º, repeals Decreto-Lei n.º 32-A/2023 except parts of artigos 39.º and 40.º, artigo 44.º and anexo II, so artigo 43.º goes; it does not amend Decreto-Lei n.º 139-B/2023 and has no clause on references. Its artigo 27.º, n.º 2, keeps Decreto-Lei n.º 32-A/2023 'aplicável aos procedimentos concursais destinados ao ano escolar de 2026/2027'. The text does not settle whether that covers the competitions of the schools abroad; beyond that school year the reference has no object.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-b-2023-835994078",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2025-917593145",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/209-2026-1190370816"
+ ]
+}

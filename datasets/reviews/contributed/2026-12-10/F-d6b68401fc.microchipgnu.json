@@ -1,0 +1,17 @@
+{
+ "finding": "F-d6b68401fc",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 411/98, artigo 27.º, in the wording of Lei n.º 30/2006, artigo 33.º: the power to fine may be delegated 'nos termos do disposto na alínea q) do n.º 1 do artigo 38.º e na alínea p) do n.º 2 do artigo 68.º da Lei n.º 169/99'. Lei n.º 75/2013, artigo 3.º, n.º 1, alínea d), repealed 'os artigos 54.º e 55.º, 62.º a 74.º' of Lei n.º 169/99, artigo 68.º among them. Lei n.º 75/2013 has no clause on references to what it repeals; n.os 2 and 3 of its artigo 3.º keep only articles of Leis n.os 45/2008 and 46/2008 and earlier transfers under Lei n.º 159/99.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/30-2006-537249",
+  "https://diariodarepublica.pt/dr/detalhe/lei/75-2013-500023",
+  "https://diariodarepublica.pt/dr/detalhe/lei/5-a-2002-570504"
+ ]
+}

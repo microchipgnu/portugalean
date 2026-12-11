@@ -1,0 +1,16 @@
+{
+ "finding": "F-89750f7b12",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Lei n.º 146/2015, artigo 37.º, n.º 4: 'É aplicável ao certificado provisório o disposto nas alíneas c), d) e e) do n.º 3 e no n.º 4 do artigo anterior.' In 2015, artigo 36.º, n.º 3, said when the certificate lapses, in alíneas a) to e), and n.º 4 built on them. Decreto-Lei n.º 101-F/2020, artigo 5.º, gave artigo 36.º a new n.º 3, without alíneas, and a new n.º 4, both on extending the certificate; the old n.º 3 became n.º 5, its alíneas c), d) and e) now d), e) and f) ('d) [Anterior alínea c) do n.º 3.]'), and the old n.º 4 became n.º 6. Artigo 37.º is not among the articles that artigo 5.º amends, so its n.º 4 still cites the old numbers. Whether the republication of the law annexed to the 2020 decree prints n.º 4 with the new numbers could not be seen: DRE's text of that annex holds the text of another act.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/146-2015-70236274",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/101-f-2020-150570706"
+ ]
+}

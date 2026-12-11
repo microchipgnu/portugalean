@@ -1,0 +1,17 @@
+{
+ "finding": "F-294c41cc10",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 261/95 (Regulamento Interno do Hospital de Sobral Cid), artigo 33.º, n.º 4, allows private practice in the hospital 'Nos termos do disposto no n.º 2 do artigo 32.º do Decreto-Lei n.º 73/90, de 6 de Outubro' (the decree is 'de 6 de Março'; its artigo 32.º, n.º 2, is the rule on doctors in centros de responsabilidade). Decreto-Lei n.º 177/2009, artigo 36.º, alínea a), repealed Decreto-Lei n.º 73/90 except some números of artigos 24.º and 31.º, with no clause on references. Its artigo 32.º, n.º 3, lets doctors who do not opt for the new hours keep 'o respectivo regime de trabalho, remunerações e direitos inerentes', dedicação exclusiva included: whether that keeps the old n.º 2 alive for them is open. The cache has no act on the later fate of the hospital, so whether this 1995 regulation is itself still in force was not checked.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/261-1995-174131",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-1990-332425",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/177-2009-493010"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-f829448212",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the structure of the act. Portaria n.º 334/84 as published is divided into números ('1.º', '2.º', '3.º'), not articles; DRE's consolidated text shows them as 'Artigo 1.º', 'Artigo 2.º', 'Artigo 3.º'. In n.º 3.º, alínea c), 'a condição geral de promoção referida na alínea d) do número anterior' is alínea d) of n.º 2.º, 'd) Aptidão física adequada.', which is there. The reference is sound.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/334-1984-384258"
+ ]
+}

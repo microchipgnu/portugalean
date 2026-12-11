@@ -1,0 +1,17 @@
+{
+ "finding": "F-16eda2f571",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 229-A/2014, artigo 4.º, n.º 1, as worded by Portaria n.º 308-A/2020 of 30 December 2020: 'Após a efetivação da cobrança coerciva prevista no n.º 2 do artigo 69.º do Decreto-Lei n.º 178/2006, de 5 de setembro, na sua redação atual'. Decreto-Lei n.º 102-D/2020, artigo 17.º, alínea a), repealed Decreto-Lei n.º 178/2006 with effect from 1 July 2021 (artigo 19.º), and its artigo 16.º says references to the acts it repeals 'consideram-se feitas para o presente decreto-lei e para a legislação e regulamentação complementar nele prevista'. Artigo 69.º, n.º 2, had the costs of acting 'por conta do infractor' 'cobradas coercivamente'. A search of Decreto-Lei n.º 102-D/2020 for 'coerciv', 'execuções fiscais' and 'situação anterior' finds no provision that takes its place. The reference is redirected by law, and the acts do not show to which provision.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/308-a-2020-152531791",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/178-2006-540016"
+ ]
+}

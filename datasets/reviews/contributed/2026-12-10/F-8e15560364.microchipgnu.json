@@ -1,0 +1,18 @@
+{
+ "finding": "F-8e15560364",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 125/2024/1, annexed Regulamento, artigo 64.º, is one paragraph with alíneas and no números: the operations are those needed 'para a prossecução dos objetivos previstos no número anterior'. No número precedes it in the article; the objectives are in artigo 63.º ('Objetivos específicos'), and the parallel artigos 31.º and 71.º say 'objetivos previstos no artigo anterior'. Portaria n.º 208/2025/1 and Portaria n.º 275/2026/1 list the articles they amend and artigo 64.º is not among them. Portaria n.º 208/2024/1, the first amendment, changes artigos 4.º, 11.º, 39.º, 52.º and 67.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/125-2024-858167926",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/208-2025-917272307",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/275-2026-1139191714",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/208-2024-887665682"
+ ]
+}

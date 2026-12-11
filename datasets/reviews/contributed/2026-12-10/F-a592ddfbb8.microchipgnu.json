@@ -1,0 +1,16 @@
+{
+ "finding": "F-a592ddfbb8",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The words are not in an article of Decreto-Lei n.º 270/2009: they are in artigo 69.º, n.º 6, of the Estatuto da Carreira Docente, republished in anexo I under artigo 10.º, a printing since replaced by the republication annexed to Decreto-Lei n.º 41/2012 (artigo 6.º). The slip itself is real and still there. Artigo 2.º of the 2009 decree gave artigo 69.º a new n.º 2, made the old n.º 3 the new n.º 4 ('c) [Anterior alínea c) do n.º 3.]') and left n.º 6 as it was ('6 - (Anterior n.º 5.)'), citing the 'licença prevista na alínea c) do n.º 3'. N.º 3 now has no alíneas; that licence is in alínea c) of n.º 4. The 2012 republication prints n.º 6 with the same words: the defect belongs to that text (candidate F-cb2a377272).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/270-2009-491219",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2012-542994"
+ ]
+}

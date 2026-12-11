@@ -1,0 +1,15 @@
+{
+ "finding": "F-9f40448e1d",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Decreto-Lei n.º 130/2013, artigo 11.º, n.º 2: ASAE receives the information on products that are a risk 'nos termos do n.º 7 do artigo 11.º, do n.º 7 do artigo 13.º, do n.º 4 do artigo 14.º e do capítulo viii do Regulamento'. The list closes with 'do Regulamento', which artigo 1.º defines as Regulamento (UE) n.º 305/2011 ('adiante designado por Regulamento'). The four items are provisions of that Regulation, not of the decree, which has 18 articles and no chapters. The Regulation is not among the acts that could be opened; the reading does not depend on it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/130-2013-500018"
+ ]
+}

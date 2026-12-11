@@ -1,0 +1,17 @@
+{
+ "finding": "F-e9730cfed4",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 42-A/2016, artigo 4.º, n.º 1, alínea o), in the wording of Decreto-Lei n.º 114/2021, counts as revenue of the Fundo Ambiental the share of the carbon tax on travel set in a budget law 'e na alínea a) do n.º 1 do artigo 8.º da Portaria n.º 38/2021, de 16 de fevereiro'. That alínea gave the Fund '50 % do valor' of the tax collected by the port authorities. Portaria n.º 110/2022, artigo 2.º, of 10 March 2022, rewrote artigo 8.º with 'a) (Revogada.)' and raised the port authority's share to 75 %. It says nothing on references to the alínea, and DRE's consolidated text shows no amendment of artigo 4.º of the decree after Decreto-Lei n.º 114/2021.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/114-2021-175923959",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/38-2021-157567893",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/110-2022-180121060"
+ ]
+}

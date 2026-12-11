@@ -12,7 +12,7 @@ or is repealed. Each such finding is proved against the dataset in Lean and comp
 the acts as published.
 
 **[The site](https://microchipgnu.github.io/portugalean/)** shows the findings; the **[board](https://microchipgnu.github.io/portugalean/quadro.html)** lists the
-candidates from every consolidated act, nearly all of them unread. Reading one and saying
+candidates from every consolidated act, most of them unread. Reading one and saying
 whether it is right is the most useful thing you can do here: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > **This is not an official version of Portuguese law, and its findings are not legal
@@ -55,33 +55,37 @@ the project needs most. Pode escrever em português.
 
 ## Every consolidated act, not reviewed
 
-The same pipeline was then run on every consolidated diploma DRE lists. Almost nobody has
-read this output. It is published so that it can be checked, not as a result.
+The same pipeline was then run on every consolidated diploma DRE lists. No person has read
+this output; an AI agent read two samples of it. It is published so that it can be checked, not as a result.
 
 | | |
 |---|---:|
 | Instruments | 6,068 |
 | Provisions | 1,094,953 |
-| References extracted | 404,724 |
-| Resolved to a provision in force | 224,913 |
-| Theorems checked by the Lean kernel | 51,361 |
-| Defect candidates | 2,933 |
-| of which the citing words were found in an act as published | 2,512 |
-| of which read by anyone | the 33 above, and a sample of 41 |
+| References extracted | 404,730 |
+| Resolved to a provision in force | 224,918 |
+| Theorems checked by the Lean kernel | 51,245 |
+| Defect candidates | 2,817 |
+| of which the citing words were found in an act as published | 2,405 |
+| of which read by anyone | the 33 above, and 225 by an AI agent |
 
-**Expect false alarms among them.** An AI agent read a sample drawn by hash, against the
-acts as published: of 41 candidates it confirmed 26, found 6 uncertain and rejected 9.
+**Expect false alarms among them.** An AI agent read two samples drawn by hash, 250
+candidates in all, against the acts as published: it confirmed 115, found 37 uncertain and
+rejected 98. In the larger sample, 200 drawn from the whole board, 80 were rejected: two
+candidates in five. The readings of the 225 that are still on the board:
 
 | Kind of candidate | On the board | Read | Confirmed | Uncertain | Rejected |
 |---|---:|---:|---:|---:|---:|
-| Cites a provision that does not exist | 827 | 20 | 16 | 0 | 4 |
-| Cites a repealed provision | 1,288 | 14 | 7 | 4 | 3 |
-| Cites an act with no article left in force | 818 | 7 | 3 | 2 | 2 |
+| Cites a provision that does not exist | 814 | 75 | 48 | 1 | 26 |
+| Cites a repealed provision | 1,235 | 92 | 41 | 23 | 28 |
+| Cites an act with no article left in force | 768 | 58 | 26 | 13 | 19 |
 
-Six of the nine rejections are errors of DRE's consolidated text (an act repealed as a whole
-with articles left in force, an article cut short), not of the law. The sample is small and
-its reader was not a lawyer. Nine more candidates of the same sample were false alarms of
-kinds the program now recognises, and are no longer on the board.
+The other 25 rejected were false alarms of kinds the program now recognises, and are no
+longer on the board. Those that remain are mostly provisions that did their work once or
+were made for one occasion, sentences the program misreads, copies of a citation in a
+republication, and errors of DRE's consolidated text (an act repealed as a whole with
+articles left in force, an article cut short), which are not errors of the law. The reader
+was not a lawyer.
 
 The candidates are on the [board](https://microchipgnu.github.io/portugalean/quadro.html) and, with their evidence, in
 `reports/2026-12-10-all/report.json.gz`. A reading by a person or by an AI agent is recorded

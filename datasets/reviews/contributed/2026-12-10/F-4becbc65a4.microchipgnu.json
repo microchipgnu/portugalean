@@ -1,0 +1,15 @@
+{
+ "finding": "F-4becbc65a4",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 265/99, artigo 33.º ('Remissão'), is a single paragraph: 'As referências feitas na legislação em vigor às prestações convertidas nos termos do número anterior devem entender-se como feitas para as correspondentes disposições do presente diploma'. The article has no números, so 'número anterior' has nothing to point at. The meaning can be recovered: the conversion is the subject of the article before it, artigo 32.º ('Conversão do subsídio por assistência de terceira pessoa'). Printed so in 1999; DRE's consolidated text shows artigo 33.º in its 1999 wording, with no rectification.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/265-1999-357518"
+ ]
+}

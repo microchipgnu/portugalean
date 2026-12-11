@@ -1,0 +1,18 @@
+{
+ "finding": "F-929185b55c",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 12/2011, artigo 7.º, n.º 3: '«resíduo» qualquer substância ou objecto abrangido pela alínea u) do artigo 3.º do Decreto-Lei n.º 178/2006'. Decreto-Lei n.º 102-D/2020, artigo 17.º, alínea a), repealed Decreto-Lei n.º 178/2006, and its artigo 16.º says 'As remissões legais e regulamentares para os diplomas identificados no artigo seguinte consideram-se feitas para o presente decreto-lei', so the repeal does not leave the reference without an object. What that clause makes of the alínea is not clear: alínea u) defined «Resíduo» in 2006, Decreto-Lei n.º 73/2011 relettered the definitions so that u) became 'Ponto de retoma' and 'Resíduos' became ee), and the 2020 regime defines 'aa) «Resíduos»'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/12-2011-280914",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/178-2006-540016",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-2011-670034",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012"
+ ]
+}

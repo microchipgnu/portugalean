@@ -1,0 +1,16 @@
+{
+ "finding": "F-84b0c43c63",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence is not a rule of Decreto-Lei n.º 57/2002 itself: it is artigo 14.º, n.º 1, of Decreto-Lei n.º 168/97, printed twice, as new wording given by artigo 1.º and in the republication ordered by artigo 5.º ('O Decreto-Lei n.º 168/97, de 4 de Julho, é republicado em anexo'). Decreto-Lei n.º 234/2007, artigo 26.º, alínea a), repealed Decreto-Lei n.º 168/97. The citing provision is no longer law, so its citation of artigos 62.º and 74.º of Decreto-Lei n.º 555/99 is not a defect of the law in force. DRE's consolidated text of Decreto-Lei n.º 57/2002 still shows the article in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2002-250611",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-2007-639279"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-e17da52764",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 50/2020, artigo 2.º (Beneficiários): the beneficiaries are those who use the products 'nas atividades ou nos equipamentos previstos nas disposições legais referidas no número anterior'. As published, artigo 2.º is a single sentence with alíneas a) to c) and no números, so there is no 'número anterior'. The legal provisions are named in artigo 1.º, the preceding article ('nas alíneas a), c), d), e), h), i) e j) do n.º 1 do artigo 89.º e nas alíneas a) a e) do n.º 3 do artigo 93.º' of the CIEC): the text says 'número' where 'artigo' fits. DRE's consolidated text has the same words, with the wording of 2020-02-27.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/50-2020-129643712"
+ ]
+}

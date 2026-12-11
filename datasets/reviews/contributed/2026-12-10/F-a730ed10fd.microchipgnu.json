@@ -1,0 +1,16 @@
+{
+ "finding": "F-a730ed10fd",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 176/2006, artigo 141.º, n.º 3: INFARMED may subject a traditional herbal medicine 'ao disposto nos artigos 14.º a 39.º ou ao disposto no artigo 137.º'. Decreto-Lei n.º 128/2013, artigo 11.º, repealed 'os artigos 32.º a 36.º, 38.º, 39.º, 46.º e 53.º' of that decree, and its republication prints 'Artigo 39.º Medidas urgentes de segurança [Revogado]' beside the unchanged range in artigo 141.º. The range ends on a repealed article and seven of its articles are repealed; artigos 14.º to 31.º and 37.º are in force in DRE's consolidated text, so the reference keeps its effect for those. Decreto-Lei n.º 128/2013 has no clause on references to the articles it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/176-2006-540387",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/128-2013-499269"
+ ]
+}

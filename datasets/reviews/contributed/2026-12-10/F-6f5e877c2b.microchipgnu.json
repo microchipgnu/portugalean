@@ -1,0 +1,17 @@
+{
+ "finding": "F-6f5e877c2b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence cites the números on purpose and for one year only. Artigo 35.º ('Disposição transitória') of the regulation annexed to Portaria n.º 57/2015, in the wording of Portaria n.º 24-B/2016, says: 'No ano de 2016, excecionalmente, os n.os 5, 6 e 7 do artigo 15.º não são aplicáveis.' (the 2015 text said 'No ano de 2015'). Portaria n.º 321/2016, artigo 5.º, then repealed 'os n.os 5, 6 e 7 do artigo 15.º', with effect 'a 1 de janeiro de 2017' (artigo 6.º). The rule disapplied the three números for 2016 and they were repealed from the first day after that year: the article was spent when its target went.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/24-b-2016-73576686",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/321-2016-105371773",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/57-2015-66619896"
+ ]
+}

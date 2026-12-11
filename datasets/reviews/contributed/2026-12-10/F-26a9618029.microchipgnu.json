@@ -1,0 +1,18 @@
+{
+ "finding": "F-26a9618029",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing número is a transitional rule that is spent. Lei n.º 50/2006, artigo 73.º, n.º 2, reprinted by Lei n.º 114/2015: 'Enquanto não entrar em vigor o decreto-lei referido no n.º 2 do artigo 69.º, a parte das coimas atribuível ao Fundo continua a ser receita do Estado'. Artigo 69.º, n.º 2, as published: 'O regulamento do Fundo deve ser instituído por decreto-lei'. That decree-law was made: Decreto-Lei n.º 150/2008, of 30 July, 'estabelece o regulamento do Fundo de Intervenção Ambiental', so the condition of n.º 2 ended in 2008. Decreto-Lei n.º 42-A/2016, artigo 22.º, repealed artigo 69.º and Decreto-Lei n.º 150/2008 from 1 January 2017; its artigo 2.º, n.º 5, reads references to the extinct funds as made to the Fundo Ambiental.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/114-2015-70133806",
+  "https://diariodarepublica.pt/dr/detalhe/lei/50-2006-540820",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/42-a-2016-75150234",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/150-2008-454828"
+ ]
+}

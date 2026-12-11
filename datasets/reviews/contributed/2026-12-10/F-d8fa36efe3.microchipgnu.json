@@ -1,0 +1,16 @@
+{
+ "finding": "F-d8fa36efe3",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 23/2010, artigo 2.º-A, alínea g), added by Decreto-Lei n.º 68-A/2015: renewable cogeneration is cogeneration from renewable sources 'tal como definidas no artigo 2.º do Decreto-Lei n.º 172/2006, de 23 de agosto'. Decreto-Lei n.º 15/2022, artigo 305.º, alínea d), repealed Decreto-Lei n.º 172/2006 as a whole. It has no clause on references to the acts it repeals: artigo 306.º keeps in force only 'A regulamentação vigente e relativa aos decretos-leis revogados', and artigo 2.º, n.º 2, alínea a), leaves cogeneration to Decreto-Lei n.º 23/2010, which it does not amend.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/68-a-2015-67123272",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

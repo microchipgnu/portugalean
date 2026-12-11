@@ -1,0 +1,16 @@
+{
+ "finding": "F-0e38c7b7e1",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 178-B/2016, artigo 7.º, n.º 3, alínea b), subalínea ii), as worded by Portaria n.º 45-B/2021: DGEG sends the data to the tax authority whenever 'Haja uma mudança das condições de elegibilidade previstas no n.º 1 do artigo 5.º do Decreto-Lei n.º 138-A/2010, de 28 de dezembro'. Decreto-Lei n.º 15/2022, artigo 305.º, alínea h), repealed Decreto-Lei n.º 138-A/2010 as a whole, so the structural fact holds. Its artigo 306.º keeps the regulations of the repealed decree-laws in force 'em tudo o que não contrarie o disposto no presente decreto-lei, até à respetiva atualização'. The portaria is kept alive on purpose, and the decree-law has no clause saying how its references to the repealed decree-law are read: either they now reach the rules that replaced it, or they point at nothing.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/45-b-2021-158545440",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

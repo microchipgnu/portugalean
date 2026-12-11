@@ -22,6 +22,7 @@ import re
 import sqlite3
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import date, timedelta
 
 from ptlaw import paths
 from ptlaw.analysis import model as M
@@ -65,6 +66,34 @@ _PINNED_WORDING = re.compile(
     r"(?:dada|conferida|introduzida|anterior|origin[áa]ri?a|original|inicial|primitiva|(?:vigente|em\s+vigor)\s+(?:antes|até|à\s+data|em\s))",
     re.IGNORECASE,
 )
+# "são repristinados, durante o ano de 2014, o n.º 2 do artigo 65.º da Lei n.º 16/2001, de 22 de
+# junho, [...] revogados pelo n.º 1 do artigo 130.º da Lei n.º 55-A/2010" (Lei n.º 83-C/2013,
+# art. 225.º): the sentence revives what it cites, because it is repealed.
+_REVIVES = re.compile(r"\brepristinad[oa]s?\b", re.IGNORECASE)
+# "O disposto nos artigos 3.º a 11.º entra em vigor 60 dias após a data de publicação do presente
+# diploma." (Decreto-Lei n.º 312/90, art. 14.º, with no heading): the clause did its work when
+# those articles began to apply, eleven years before they were repealed. So did "exceptuados os
+# artigos 42.º, 43.º, 89.º e 90.º, que entram imediatamente em vigor" (Decreto-Lei n.º 519-F2/79,
+# art. 96.º).
+_TAKES_EFFECT = re.compile(r"\s*(?:,\s*que\s+)?entram?\s+(?:imediatamente\s+)?em\s+vigor\b", re.IGNORECASE)
+# A decree that regulates one declaration or renewal of a state of emergency lasts as long as it
+# does: "Regulamenta a renovação do estado de emergência efetuada pelo Decreto do Presidente da
+# República n.º 41-A/2021, de 14 de abril" (Decreto n.º 7/2021, art. 1.º), and no such period can
+# "prolongar-se por mais de quinze dias" (Lei n.º 44/86, art. 5.º, n.º 1). DRE shows most of these
+# decrees in force. The pattern is their summary.
+_EMERGENCY_DECREE = re.compile(
+    r"^(?:Regulamenta\s+(?:a\s+(?:aplicação|prorrogação|renovação)\s+d)?o\s+estado\s+de\s+emergência|Procede\s+à\s+execução\s+da\s+declaração\s+do\s+estado\s+de\s+emergência)\b",
+    re.IGNORECASE,
+)
+# After a name the text may say which act approved the thing named: "artigo 27.º da Lei Orgânica de
+# Bases da Organização das Forças Armadas (LOBOFA), aprovada pela Lei Orgânica n.º 2/2021, de 9 de
+# agosto" (Decreto-Lei n.º 187/2014, art. 2.º). The name alone is also that of the law of 2009,
+# which the one of 2021 repealed. The act named does not say which instrument is meant: DRE keeps
+# the Código Penal under Decreto-Lei n.º 48/95 and texts call it "aprovado pelo Decreto-Lei
+# n.º 400/82", and some name the wrong act ("Código Civil, aprovado pelo Decreto-Lei n.º 67/75",
+# Decreto-Lei n.º 116/2008, art. 4.º). So a citation that resolves is left alone, and one that
+# does not is not called broken.
+_APPROVED_BY = re.compile(r"\s*(?:\([^)]{1,40}\)\s*)?,?\s*aprovad[oa]s?\s+(?:em\s+anexo\s+)?(?:pel[oa]|ao|à)\s+", re.IGNORECASE)
 # "o revogado artigo 5.º": the text itself says what it cites is repealed.
 _CALLED_REPEALED = re.compile(r"\b(?:já\s+)?revogad[oa]s?\s+$", re.IGNORECASE)
 # An article that says from when, or to which facts, the act applies speaks of the law as it
@@ -83,7 +112,8 @@ _TRANSITIONAL_HEADING = re.compile(r"transit[óo]ri", re.IGNORECASE)
 # ano de 2021". Such an act is written for its year: "suspendendo-se, durante o período referido
 # no n.º 1, o disposto no n.º 9 do artigo 55.º da Lei n.º 12-A/2008, de 27 de Fevereiro" (Lei
 # n.º 55-A/2010, art. 26.º) cites a provision that stayed in force until 2014.
-_BUDGET_YEAR = re.compile(r"\bOrçamento\b.*?\bpara\s+(?:o\s+ano\s+de\s+)?((?:19|20)\d\d)\b", re.IGNORECASE)
+# DRE names one of them without the preposition: "Orçamento do Estado 2015" (Lei n.º 82-B/2014).
+_BUDGET_YEAR = re.compile(r"\bOrçamento\b.*?\b(?:para\s+(?:o\s+ano\s+de\s+)?|do\s+Estado\s+)((?:19|20)\d\d)\b", re.IGNORECASE)
 # "Todas as referências e remissões feitas em diplomas legais ou regulamentares para o n.º 5 do
 # artigo 219.º do Código de Processo Civil consideram-se feitas para o n.º 14 do artigo 246.º do
 # mesmo diploma" (Decreto-Lei n.º 87/2024, art. 12.º): the clause names the old provision on purpose.
@@ -285,8 +315,10 @@ class Corpus:
                 if _REDIRECTS.search(self.prov[art]["text"] or ""):
                     redirecting.setdefault(inst["original_url"], f"{self.prov[art]['label']} of {inst['name']}")
         self.redirected: dict[str, str] = {}
+        self.repealed_by: dict[str, str] = {}  # provision -> the address of the act that repealed it
         for row in conn.execute("SELECT provision_id, amending_url FROM amendment WHERE action = 'revogado' ORDER BY provision_id, seq DESC"):
             self.redirected[row["provision_id"]] = redirecting.get(row["amending_url"], "")  # the newest note is the first
+            self.repealed_by[row["provision_id"]] = row["amending_url"]
 
     def reprint_of(self, article: sqlite3.Row) -> str | None:
         """The act whose text this article reprints, if that act has an article so numbered."""
@@ -514,6 +546,7 @@ class Target:
     target_id: str | None = None
     note: str = ""
     from_decree: bool = False  # an approving decree citing the code it approves
+    approved_by: str = ""  # the act the text says approved the thing named, when it is not the instrument found
 
 
 class _Stop(Exception):
@@ -572,6 +605,9 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             # n.º 172/2006, which Decreto-Lei n.º 15/2022 repealed, and the reprint was left as it was.
             target.note = f"a reprint of {ctx.corpus.instruments[home]['name']} ({home}), where today's text is; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.HISTORICAL
+        if target.approved_by and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
+            target.note = f"the text says the thing named was approved by {target.approved_by}, which is not the instrument found; was: {target.status} ({target.note})".replace(" ()", "")
+            target.status = M.AMBIGUOUS
         if target.status == M.RESOLVED_REVOKED:
             cited = ctx.corpus.prov[target.target_id]
             clause = ctx.corpus.redirected.get(cited["article_id"] or cited["id"])
@@ -600,6 +636,10 @@ def _speaks_of_the_past(ctx: ArticleContext, citation: Citation, unit: Unit | No
     lo, hi = ctx.sentence_of(citation.start, unit)
     if _REFERENCES_TO.search(ctx.text, lo, citation.start) and _READ_AS.search(ctx.text, citation.end, hi):
         return "a clause that says how references to what it cites are to be read"
+    if target.status != M.TARGET_MISSING and _REVIVES.search(ctx.text, lo, citation.start):
+        return "the sentence revives what it cites, which it knows to be repealed"
+    if target.status != M.TARGET_MISSING and target.instrument == ctx.inst["id"] and _TAKES_EFFECT.match(ctx.text, citation.end):
+        return "a clause on when the provisions it cites take effect, written before they were repealed"
     heading = ctx.article["epigrafe"] or ""
     if target.instrument != ctx.inst["id"]:
         if _TEMPORAL_HEADING.search(heading) or _TRANSITIONAL_HEADING.search(heading):
@@ -618,6 +658,23 @@ def _speaks_of_the_past(ctx: ArticleContext, citation: Citation, unit: Unit | No
         repealed_on = ctx.corpus.prov[target.target_id]["repealed_on"]
         if repealed_on and repealed_on > f"{budget.group(1)}-12-31":
             return f"the budget of {budget.group(1)}, citing what stayed in force until {repealed_on}"
+    if target.status == M.RESOLVED_REVOKED and target.instrument != ctx.inst["id"]:
+        repealed_on = ctx.corpus.prov[target.target_id]["repealed_on"]
+        if _EMERGENCY_DECREE.search(ctx.inst["sumario"] or "") and repealed_on and ctx.inst["publication_date"]:
+            # Thirty days, not fifteen: the decree may come out before the period it regulates begins.
+            if repealed_on > (date.fromisoformat(ctx.inst["publication_date"]) + timedelta(days=30)).isoformat():
+                return f"a decree for one period of state of emergency, citing what stayed in force until {repealed_on}"
+        # The act that repeals a provision and cites it in another of its articles does so
+        # knowingly: "mantêm-se as previstas nos artigos 18.º e 20.º do Decreto-Lei n.º 73/2013"
+        # (Decreto-Lei n.º 45/2019, art. 38.º, n.º 2, whose art. 41.º repeals that decree "sem
+        # prejuízo do disposto nos n.os 2 e 3 do artigo 38.º"); "o grau de especialista em saúde
+        # pública, obtido nos termos do artigo 37.º do Decreto-Lei n.º 73/90" (Decreto-Lei
+        # n.º 177/2009, art. 29.º, "Transição de graus", whose art. 36.º repeals it).
+        cited = target.target_id
+        while cited and ctx.inst["original_url"]:
+            if ctx.corpus.repealed_by.get(cited) == ctx.inst["original_url"]:
+                return "cited by the act that repeals it: a rule of transition, or a statement of what the act does"
+            cited = ctx.corpus.prov[cited]["parent_id"]
     return ""
 
 
@@ -705,6 +762,10 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
             # "presente Código" said in the approving decree means the code it approves.
             body = source_inst["principal_body"] if info["kind"] == "codigo" else article["body"]
             target.method = target.method if target.method != "explicit" else "self_reference"
+        if info["class"] in ("designated", "known"):
+            approver = approving_act(ctx.text, inst_token.end)
+            if approver is not None and target_inst["id"] not in {inst["id"] for inst in _acts_numbered(corpus, approver)}:
+                target.approved_by = re.sub(r"\s+", " ", approver["text"])
     elif rel and any(token.which in ("presente", "anterior", "seguinte") for token in rel.values()):
         target.method = "relative"
     elif citation.artigo is not None or (inherited is not None and inherited.artigo is not None and inherited.artigo.kind != "rel"):
@@ -1058,6 +1119,13 @@ def _outside_numbering(corpus: Corpus, inst: dict, body: int, designation: str |
     if n > max(numbers) and not named:
         return M.AMBIGUOUS, f"its last article is artigo {max(numbers)}.º and the citation names no act, so the article may belong to another text"
     return None
+
+
+def approving_act(text: str, pos: int) -> dict | None:
+    """The act that the text, right after a name ending at ``pos``, says approved the thing named."""
+    said = _APPROVED_BY.match(text, pos)
+    act = _ACT.match(text, said.end()) if said else None
+    return _act_info(act) if act else None
 
 
 def _acts_numbered(corpus: Corpus, info: dict) -> list[dict]:

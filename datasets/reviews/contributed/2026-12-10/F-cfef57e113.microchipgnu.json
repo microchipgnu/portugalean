@@ -1,0 +1,17 @@
+{
+ "finding": "F-cfef57e113",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence cites the provision on purpose, to identify past situations. Decreto Legislativo Regional n.º 7/2019/M, artigo 3.º, n.º 5, alínea f), in the wording given by Decreto Legislativo Regional n.º 22/2021/M, excludes pay changes 'derivadas de aprovação em concurso de provas públicas entre 2007 e 2009, incluindo as situações previstas no n.º 2 do artigo 27.º do Decreto-Lei n.º 248/2009, de 22 de setembro, para a então existente categoria de enfermeiro especialista'. That n.º 2 kept valid the competitions pending when Decreto-Lei n.º 248/2009 came into force. Decreto-Lei n.º 71/2019, artigo 12.º, alínea b), repealed artigo 27.º, which does not change which competitions of 2007 to 2009 it covered.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/22-2021-170221047",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/248-2009-490413",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/71-2019-122403266"
+ ]
+}

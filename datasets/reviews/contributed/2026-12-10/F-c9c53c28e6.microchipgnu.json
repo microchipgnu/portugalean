@@ -1,0 +1,15 @@
+{
+ "finding": "F-c9c53c28e6",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 23/2010/A, artigo 43.º, is one sentence followed by alíneas a) and b), with no números. Alínea b) reads 'Seis meses após o prazo referido no número anterior'. The article has no número for these words to point at. The only time limit before them is the six months of alínea a), so they are a slip for 'alínea anterior': the meaning is plain, the designation is wrong. The act as published prints it so, and DRE's consolidated text shows no rectification or amendment of the article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/23-2010-334973"
+ ]
+}

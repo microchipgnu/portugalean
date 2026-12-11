@@ -1,0 +1,17 @@
+{
+ "finding": "F-791a2f7ecb",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Resolução do Conselho de Ministros n.º 55-A/2020 declares the situation of contingency and alert 'até às 23:59 h do dia 14 de agosto de 2020', a date that Resolução n.º 63-A/2020 moved to 'até às 23:59 h do dia 31 de agosto de 2020'; its annexed regime sets 'medidas excecionais e temporárias' within that declaration. Artigo 4.º, n.º 2, a), of the regime cites 'artigo 25.º-A do Decreto-Lei n.º 10-A/2020'. Decreto-Lei n.º 66-A/2022, of 30 September 2022, artigo 2.º, n.º 1, a), lists artigo 25.º-A among the articles it considers repealed, two years after the declaration had ended. The citation was to the law of its time; DRE shows the resolution as in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/55-a-2020-139207969",
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/63-a-2020-140346324",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/66-a-2022-201773286"
+ ]
+}

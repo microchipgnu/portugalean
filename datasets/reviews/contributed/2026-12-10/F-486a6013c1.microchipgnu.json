@@ -1,0 +1,19 @@
+{
+ "finding": "F-486a6013c1",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 82-C/2020 created a measure 'de natureza temporária e excecional' for the COVID-19 pandemic; its artigo 7.º, n.º 3, saves the duration of projects 'prevista no n.º 3 do artigo 5.º da Portaria n.º 128/2009'. Portaria n.º 162/2020 made that regime apply 'até à data de cessação da produção de efeitos da presente portaria'. The last wording of artigo 10.º, given by Portaria n.º 314/2021, is 'produz efeitos até 31 de março de 2022'. Portaria n.º 128/2009 was repealed by Portaria n.º 118/2025/1, artigo 19.º, published in March 2025, after the measure had ended. The citing provision is spent.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/82-c-2020-130956136",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/162-2020-136900602",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/302-2020-152197940",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/118-2025-911089451",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/314-2021-176317415"
+ ]
+}

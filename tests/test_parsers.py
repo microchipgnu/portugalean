@@ -84,6 +84,14 @@ class Citations(unittest.TestCase):
     def test_suffixed_article(self):
         self.assertEqual(cite("ao abrigo do estabelecido no n.º 2 do artigo 28.º-A, consideram-se")[0]["artigo"], ["28-A"])
 
+    def test_article_with_a_three_letter_suffix(self):
+        # Portaria n.º 268/2025/1, artigo 230.º-XXX
+        self.assertEqual(cite("no que respeita às ações previstas nas alíneas a) e b) do artigo 230.º-VVV, tendo em conta a missão que prossegue;")[0]["artigo"], ["230-VVV"])
+        # Código da Propriedade Industrial, artigo 231.º: an article of the treaty, not artigo 6.º of the code.
+        text = "quaisquer sinais abrangidos pelo artigo 6.º-ter da Convenção da União de Paris para a Proteção da Propriedade Industrial, salvo autorização;"
+        (citation,) = build_citations(text, tokenize(text))
+        self.assertEqual(text[citation.start : citation.end], "artigo 6.º-ter da Convenção da União de Paris para a Proteção da Propriedade Industrial")
+
     def test_list_and_range_of_alineas(self):
         found = cite("isentas ao abrigo das alíneas a) a j), p) e q) do n.º 1 do artigo 14.º")[0]
         self.assertEqual((found["artigo"], found["numero"]), (["14"], ["1"]))

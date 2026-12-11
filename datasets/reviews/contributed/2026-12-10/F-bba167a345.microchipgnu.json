@@ -1,0 +1,17 @@
+{
+ "finding": "F-bba167a345",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 67-A/2007 (Orçamento do Estado para 2008), artigo 79.º, recognises support for the Plano Nacional de Leitura granted from 2007 to 2013 'para os efeitos previstos nos artigos 56.º-C a 56.º-H do Estatuto dos Benefícios Fiscais'. Those articles existed then: Lei n.º 53-A/2006 added them as the chapter on mecenato. Decreto-Lei n.º 108/2008, artigo 3.º, renumbered the Estatuto and says references to its earlier wording 'consideram-se efectuadas para as disposições correspondentes resultantes da nova redacção'. Its republication prints that chapter as artigos 61.º to 66.º, from 'Noção de donativo' (was 56.º-C) to 'Obrigações acessórias das entidades beneficiárias' (was 56.º-H), and that is where the citation points.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-a-2007-529450",
+  "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2006-197511",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/108-2008-456221"
+ ]
+}

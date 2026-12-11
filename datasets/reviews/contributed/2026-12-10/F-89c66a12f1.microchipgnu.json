@@ -1,0 +1,16 @@
+{
+ "finding": "F-89c66a12f1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 275/2010, artigo 3.º, n.º 1: to the reappraisal of acts on the alteration of an authorisation 'aplicam-se as taxas referidas nas alíneas a), b) e c) do artigo anterior'. Portaria n.º 44/2026/1, artigo 4.º, repeals 'a alínea c) do artigo 2.º' and gives new wording to artigos 2.º, 4.º and 5.º only, so artigo 3.º still names alínea c). Its transitional artigo 3.º speaks only of the updated amounts ('As taxas atualizadas pela presente portaria aplicam-se apenas aos requerimentos apresentados após a sua entrada em vigor') and does not keep alínea c). Portaria n.º 189/2015, the first amendment, is not in the cache; DRE's notes show it changing artigo 5.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/275-2010-614976",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/44-2026-1027770662"
+ ]
+}

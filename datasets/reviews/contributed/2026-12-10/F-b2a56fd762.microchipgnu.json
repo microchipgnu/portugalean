@@ -1,0 +1,16 @@
+{
+ "finding": "F-b2a56fd762",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 102-A/2021, artigo 12.º, n.º 4, gives an additional payment to the employer who 'no mês de junho de 2021, se mantenha em situação de crise empresarial, nos termos do artigo 3.º do Decreto-Lei n.º 46-A/2020', to be claimed 'entre os meses de julho e setembro de 2021'. The sentence applies the law of June 2021 to a fact of June 2021, and the time to claim ended a year before Decreto-Lei n.º 66-A/2022, artigo 2.º, repealed Decreto-Lei n.º 46-A/2020 together with other COVID-19 decrees. Artigo 5.º, n.º 2, of the repealing decree adds that the repeal 'não prejudica a produção de efeitos no futuro de factos ocorridos durante o período de vigência dos respetivos atos legislativos'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/102-a-2021-163332280",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/66-a-2022-201773286"
+ ]
+}

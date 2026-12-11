@@ -1,0 +1,16 @@
+{
+ "finding": "F-b54ec93a02",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 74-A/2017, artigo 19.º, n.º 3: the information given to lenders of other Member States is provided 'nos termos previstos no artigo 8.º do Decreto-Lei n.º 204/2008, de 14 de outubro'. Decreto-Lei n.º 103/2025, artigo 13.º, alínea a), repealed 'O regime jurídico relativo à Central de Responsabilidades de Crédito, aprovado pelo Decreto-Lei n.º 204/2008' and put a new regime in its anexo II. Its artigo 12.º keeps in force only the regulations made under the old decree, and it has no clause on references to that decree. Its artigo 8.º amends artigos 22.º and 29.º of Decreto-Lei n.º 74-A/2017 and leaves artigo 19.º as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/74-a-2017-107561581",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232"
+ ]
+}

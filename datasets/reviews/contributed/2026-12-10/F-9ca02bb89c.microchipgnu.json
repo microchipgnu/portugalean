@@ -1,0 +1,16 @@
+{
+ "finding": "F-9ca02bb89c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 53/2001, Regulamento, artigo 6.º, n.º 3: 'A condição constante da alínea d) do número anterior não se aplica' to applications for reinforcing management services. The número before it, n.º 2, is one sentence on the recognition procedure and has no alíneas. The conditions, with an alínea d) ('Não terem beneficiado anteriormente de ajudas'), are in n.º 1, which is what n.º 3 means; n.º 4 has the same slip, 'a alínea h) do número anterior'. Portaria n.º 1103-B/2001, n.º 7.º, amended artigo 6.º and left n.os 2 to 4 as they were ('2 - ... 3 - ... 4 - ...'), so the wrong reference stands as printed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/53-2001-315107",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1103-b-2001-650304"
+ ]
+}

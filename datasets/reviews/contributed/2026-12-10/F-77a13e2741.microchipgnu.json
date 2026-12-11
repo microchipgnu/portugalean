@@ -1,0 +1,17 @@
+{
+ "finding": "F-77a13e2741",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 389/99, artigo 7.º, n.º 1, alínea c), asks for a declaration that the applicant meets 'os requisitos constantes das alíneas c) e d) do n.º 1 do artigo 6.º'. Artigo 6.º ('Requisitos') as published is one sentence followed by alíneas a) to d); it has no n.º 1. Alíneas c) and d) exist, so what is meant is plain; the defect is the 'n.º 1', a número the article does not have. Artigo 8.º, n.º 2, of the same decree cites the list as 'requisitos constantes do artigo 6.º'. Decreto-Lei n.º 48/2017, artigo 26.º, repealed the decree and Decreto-Lei n.º 33/2018, artigo 181.º, restored it without reprinting it: 'É repristinado o regime previsto no Decreto-Lei n.º 389/99'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/389-1999-667920",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-2017-107047290",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/33-2018-115312061"
+ ]
+}

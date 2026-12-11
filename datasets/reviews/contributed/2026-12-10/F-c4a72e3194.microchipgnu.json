@@ -1,0 +1,15 @@
+{
+ "finding": "F-c4a72e3194",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Despacho Normativo n.º 61-A/95, artigo 7.º, n.º 1: applications are continuous except for the regimes 'referidos nas alíneas e) e g) do n.º 1 do artigo 2.º'. Artigo 2.º as published is one sentence, 'O SIMIT abrange os seguintes regimes de apoio:', followed by alíneas a) to g); it has no n.º 1. Artigo 3.º of the same despacho cites the same list as 'alíneas f) e g) do artigo 2.º'. Alíneas e) and g) exist, so what is meant is plain; the defect is the 'n.º 1', a número the article does not have.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/despacho-normativo/61-a-1995-392853"
+ ]
+}

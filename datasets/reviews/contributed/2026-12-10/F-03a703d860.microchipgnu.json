@@ -1,0 +1,17 @@
+{
+ "finding": "F-03a703d860",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código Fiscal do Investimento (annex to Decreto-Lei n.º 162/2014), artigo 24.º, n.º 2, as corrected by Declaração de Retificação n.º 49/2014: the limits 'previstos nos n.os 5 e 6 do artigo anterior'. The article before was then artigo 23.º, whose n.os 5 and 6 set those limits ('devem respeitar os limites máximos aplicáveis aos auxílios com finalidade regional'). Lei n.º 7-A/2016, artigo 195.º, placed a new article between the two ('É aditado o artigo 23.º-A') and did not amend artigo 24.º. The article before is now artigo 23.º-A, which has three números. The rule meant is still in n.os 5 and 6 of artigo 23.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/49-2014-59231564",
+  "https://diariodarepublica.pt/dr/detalhe/lei/7-a-2016-73958532",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/162-2014-58683382"
+ ]
+}

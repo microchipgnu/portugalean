@@ -1,0 +1,16 @@
+{
+ "finding": "F-71b80b2359",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 54/2010 (Lei da Rádio), artigo 69.º, n.º 1, alínea d), as published in 2010, punishes with a fine of 10 000 to 100 000 euros 'a inobservância do disposto no artigo 3.º'. Lei n.º 78/2015, artigo 20.º, alínea b), repealed 'O artigo 3.º da Lei da Rádio'. Lei n.º 78/2015 names the Lei da Rádio only in its title and in that repeal: it does not amend artigo 69.º, and it has no clause on references to what it repeals.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/54-2010-306576",
+  "https://diariodarepublica.pt/dr/detalhe/lei/78-2015-69889523"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-6674412f00",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 16/2022, annexed Lei das Comunicações Eletrónicas, artigo 50.º, n.º 6: to the offer of access through a rede local via rádio 'é aplicável o disposto no artigo 14.º do Decreto-Lei n.º 7/2004, de 7 de janeiro' ('Artigo 14.º Simples transporte'). Lei n.º 12-A/2026, artigo 35.º, alínea a), repealed 'os artigos 12.º a 19.º' of Decreto-Lei n.º 7/2004. That law does not amend Lei n.º 16/2022 and has no clause on references to the repealed articles; its new wording of artigo 11.º of Decreto-Lei n.º 7/2004 sends the liability of providers to the 'regime comum, com as especificações constantes do Regulamento (UE) 2022/2065'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/16-2022-187481298",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/7-2004-240775",
+  "https://diariodarepublica.pt/dr/detalhe/lei/12-a-2026-1086140524"
+ ]
+}

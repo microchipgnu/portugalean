@@ -1,0 +1,17 @@
+{
+ "finding": "F-0c241f360b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto Político-Administrativo da Região Autónoma da Madeira, artigo 28.º, n.º 2, added by Lei n.º 130/99, artigo 70.º, and printed in the Estatuto annexed to it: the mandate is suspended by 'a substituição interina do Ministro da República, nos termos do n.º 4 do artigo 230.º da Constituição'. In the 1997 text of the Constitution that n.º 4 was the substitution rule. Lei Constitucional n.º 1/2004, artigo 33.º, rewrote artigo 230.º for the Representante da República with three números; the substitution rule is now n.º 3 and there is no n.º 4. Its artigo 45.º, n.º 2, kept the earlier rule only 'No decurso do mandato do actual Presidente da República'. DRE's consolidated text shows artigo 28.º of the Estatuto in the 1999 wording.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/130-1999-434224",
+  "https://diariodarepublica.pt/dr/detalhe/lei-constitucional/1-1997-653562",
+  "https://diariodarepublica.pt/dr/detalhe/lei-constitucional/1-2004-506783"
+ ]
+}

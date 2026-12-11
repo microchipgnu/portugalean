@@ -1,0 +1,17 @@
+{
+ "finding": "F-da90efc8a1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 78/2021, artigo 6.º, n.º 10, leaves out of the price comparison of n.º 2 'o valor da contribuição prevista no artigo 320.º da Lei n.º 75-B/2020, de 31 de dezembro, na sua redação atual'. Lei n.º 82/2023, artigo 317.º, alínea h), repealed 'O artigo 320.º da Lei n.º 75-B/2020' from 1 January 2024 and, in artigo 278.º, put the contribution in new artigos 49.º-A and following of Lei n.º 82-D/2014; it has no clause on references to the repealed article. Decreto-Lei n.º 24/2024, of 26 March 2024, amended artigo 6.º and printed '10 - [...]', leaving the citation as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2021-171871496",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/24-2024-857366010"
+ ]
+}

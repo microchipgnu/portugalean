@@ -1,0 +1,16 @@
+{
+ "finding": "F-f4a5ebfdf8",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 68/2004, artigo 18.º: 'O disposto no n.º 1 do artigo 9.º aplica-se aos contratos celebrados entre consumidores'. Decreto-Lei n.º 10/2024, artigo 24.º, alínea d), repealed 'O artigo 9.º do Decreto-Lei n.º 68/2004, de 25 de março, na sua redação atual', and its artigo 26.º, alínea f), put the end of the duty to present the ficha técnica into force on 1 January 2024. The 2024 decree does not touch artigo 18.º and has no clause on references to the repealed article: its artigo 21.º redirects only references to the alvará.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/68-2004-211028",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/10-2024-836222484"
+ ]
+}

@@ -33,7 +33,10 @@ from dataclasses import dataclass, field
 # --------------------------------------------------------------------- atoms
 
 _ORD = r"(?:\.\s?[ºo°]|[º°])"
-_SUFFIX = r"(?:-[A-Z]{1,2}(?![A-Za-zÀ-ÿ]))"
+# Up to three letters: "nas alíneas a) e b) do artigo 230.º-VVV" (Portaria n.º 268/2025/1, art. 230.º-XXX),
+# and the ordinals of treaties: "artigo 6.º-ter da Convenção da União de Paris" (Código da Propriedade
+# Industrial, art. 231.º), which is not artigo 6.º of the code.
+_SUFFIX = r"(?:-[A-Z]{1,3}(?![A-Za-zÀ-ÿ]))"
 _ARTNUM = rf"\d{{1,4}}{_ORD}{_SUFFIX}?"
 # In a list every further element must carry the ordinal mark, or a bare number
 # after "e" would be swallowed ("artigo 5.º e 30 dias").
@@ -228,7 +231,7 @@ class Token:
 
 
 def _article_value(raw: str) -> str:
-    match = re.match(r"(\d+)\D*?(?:-([A-Z]{1,2}))?$", raw.strip())
+    match = re.match(r"(\d+)\D*?(?:-([A-Z]{1,3}))?$", raw.strip())
     return match.group(1) + (f"-{match.group(2)}" if match and match.group(2) else "")
 
 

@@ -1,0 +1,16 @@
+{
+ "finding": "F-6d4c6c3ebc",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 278-C/2014, artigo 2.º, n.º 5: the supplier asks the network operator for 'a aplicação do desconto previsto no artigo 3.º do Decreto-Lei n.º 138-A/2010'. Decreto-Lei n.º 15/2022, artigo 305.º, alínea h), repealed Decreto-Lei n.º 138-A/2010 as a whole from the day after its publication, and its own artigo 198.º now sets the discount of the social tariff. But artigo 306.º keeps the regulations of the repealed decree-laws in force 'em tudo o que não contrarie o disposto no presente decreto-lei, até à respetiva atualização', and this portaria was made under artigo 6.º of Decreto-Lei n.º 138-A/2010. The portaria is kept alive on purpose, and the repealing act does not say how its citations of the repealed articles are read.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/278-c-2014-66006094",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-0db506247e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 133/2009, artigo 11.º, n.º 2: the Banco de Portugal gives creditors of other Member States access to the Central de Responsabilidades de Crédito 'nos termos previstos no artigo 8.º do Decreto-Lei n.º 204/2008, de 14 de Outubro'. Decreto-Lei n.º 103/2025, artigo 13.º, alínea a), repealed the regime approved by Decreto-Lei n.º 204/2008 as a whole, in force 90 days after publication. The same decree-law amends artigo 14.º and repeals artigo 21.º of Decreto-Lei n.º 133/2009 and leaves artigo 11.º as it was; its artigo 12.º keeps only the regulations made under the 2008 decree-law, and it has no clause on references to that decree-law.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/133-2009-494264",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/204-2008-452697"
+ ]
+}

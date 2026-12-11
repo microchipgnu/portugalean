@@ -1,0 +1,16 @@
+{
+ "finding": "F-942f8a4cb6",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 95/2019, artigo 17.º, n.º 1, alínea c): 'No prazo de 60 dias a contar da data de publicação do presente decreto-lei, são aprovados' several regulations, among them a portaria on the requirements of rehabilitation works 'nos casos previstos no n.º 5 do artigo 28.º, no n.º 5 do artigo 29.º e no n.º 1 do artigo 30.º do Decreto-Lei n.º 118/2013'. Decreto-Lei n.º 101-D/2020, artigo 45.º, alínea a), repealed Decreto-Lei n.º 118/2013 as a whole; its artigo 41.º, n.º 2, redirects one reference to that decree only, the one in Decreto-Lei n.º 68-A/2015. The structural fact holds. The citing clause is a mandate with a period counted from July 2019: if the portaria was made, the clause had done its work before the repeal; if it was not, the mandate was left behind by it. The portaria is not in the cache.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/95-2019-123279819",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/101-d-2020-150570704"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-026de42131",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Código da Propriedade Industrial (Decreto-Lei n.º 110/2018), artigo 308.º, n.º 1: a registration is annullable when 'na sua concessão, tenha sido infringido o previsto nas alíneas a), c), e) e g) do n.º 1 e no n.º 2 do artigo 302.º'. Decreto-Lei n.º 194/2026, artigo 19.º, alínea b), repeals 'Os artigos 301.º e 302.º' of the Code, does not amend artigo 308.º and has no clause on references. The repeal is made 'Sem prejuízo do disposto no artigo anterior', and artigo 18.º keeps artigos 301.º and 302.º applicable to applications filed before 1 December 2025 and not yet decided. Registrations are therefore still to be decided under artigo 302.º, and artigo 308.º looks to what was infringed 'na sua concessão'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/110-2018-117279933",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/194-2026-1173491823"
+ ]
+}

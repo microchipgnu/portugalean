@@ -1,0 +1,17 @@
+{
+ "finding": "F-83c867926c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código das Sociedades Comerciais, artigo 451.º, n.º 5, in the wording of Decreto-Lei n.º 185/2009: the auditor's opinion covers 'as matérias referidas nas alíneas c), d), f), h), i) e m) do n.º 1 do artigo 245.º-A do Código dos Valores Mobiliários'. Lei n.º 99-A/2021, artigo 21.º, alínea g), repealed 'os artigos 243.º a 248.º-B' of that code, and the same law added to it artigo 29.º-H, 'Relatório anual sobre governo das sociedades', which now holds the report. The law has no clause on references to the repealed articles, and its transitional rule for sociedades abertas ran 'até 31 de dezembro de 2022'. Decreto-Lei n.º 89/2017, the last act to amend artigo 451.º, prints n.º 5 as '[...]'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/185-2009-493506",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/89-2017-107773645"
+ ]
+}

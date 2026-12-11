@@ -1,0 +1,16 @@
+{
+ "finding": "F-357ba92173",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento approved by Decreto Legislativo Regional n.º 22/2012/A, artigo 15.º, n.º 7, as worded by Decreto Legislativo Regional n.º 3/2026/A, artigo 2.º: 'aplicando-se o disposto nos n.os 6 e 7 do artigo 25.º, com as necessárias adaptações'. The same decree, artigo 4.º, repeals 'os n.os 4 e 7 do artigo 25.º', and its amending article and its republication both print artigo 25.º with '7 - (Revogado.)'. The ordering priorities that were n.º 7 in the 2021 wording are now in n.º 5 of artigo 25.º. The reference to n.º 6 stands; the reference to n.º 7 points at a número repealed by the act that wrote the citation.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/3-2026-1017369037",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/10-2021-161587773"
+ ]
+}

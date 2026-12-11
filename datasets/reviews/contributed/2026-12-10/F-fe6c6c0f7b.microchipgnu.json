@@ -1,0 +1,16 @@
+{
+ "finding": "F-fe6c6c0f7b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Regulamentar n.º 84/2007, artigo 54.º, n.º 2, as worded by Decreto Regulamentar n.º 1/2024 of 17 January 2024, lists what goes with 'O pedido de dispensa de visto de residência ao abrigo do n.º 2 do artigo 88.º da Lei n.º 23/2007'. Decreto-Lei n.º 37-A/2024, of 3 June 2024, artigo 2.º, repealed 'os n.os 2 e 6 do artigo 88.º' and did not amend the regulation. Its artigo 3.º, n.º 2, leaves the residence procedures begun before it came into force under the law as it stood ('os quais se continuam a reger pela Lei n.º 23/2007, de 4 de julho, na sua redação anterior'). For those procedures the citation still has its object; for requests made later it points at a repealed número. DRE's consolidated text shows artigo 54.º with the wording of January 2024.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/1-2024-837022979",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/37-a-2024-867842979"
+ ]
+}

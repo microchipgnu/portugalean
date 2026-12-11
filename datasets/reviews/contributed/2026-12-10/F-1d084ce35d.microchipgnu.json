@@ -1,0 +1,16 @@
+{
+ "finding": "F-1d084ce35d",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Regulamento do Regime de Incentivos à Produção Audiovisual e Cinematográfica, republished in annex to Portaria n.º 276-B/2026/1, artigo 4.º, alínea f): the beneficiary must not be in breach 'das obrigações previstas nos artigos 14.º a 17.º da Lei n.º 55/2012, de 6 de setembro, sempre que aplicáveis'. Lei n.º 74/2020, artigo 10.º, alínea b), repealed 'o artigo 14.º' of that law, with no clause on references to it. The same law prints new artigos 14.º-A and 14.º-B and, in its artigo 8.º, places 'os artigos 14.º-A a 17.º' in the subsection «Investimento enquadrado». Only the first article of the range is repealed and the range still covers articles in force: the words can be read as a dead citation of artigo 14.º or as a live citation of the block.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/276-b-2026-1139971701",
+  "https://diariodarepublica.pt/dr/detalhe/lei/74-2020-148963298"
+ ]
+}

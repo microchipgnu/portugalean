@@ -39,7 +39,7 @@ in one status:
 | `not_ingested` | a numbered national act that is not in the corpus |
 | `external_named` | an instrument cited by a name that is not in the corpus |
 | `eu` | a European Union act |
-| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, the clause amends or repeals what it cites, it cites a wording in time, the budget of one year cites what was in force that year, or the citing text is a republication annexed to an amending act |
+| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, the clause amends or repeals what it cites, it cites a wording in time, the budget of one year or a decree for one period of emergency cites what was in force then, the sentence revives what it cites or belongs to the act that repeals it, or the citing text is a republication annexed to an amending act |
 | `unsupported` | a pattern recognised and deliberately not resolved |
 | `unverifiable_structure` | the target article could not be split reliably, or its number falls in a gap of DRE's data for that act |
 | `parser_error` | the resolver failed on the article (none in the current run) |
@@ -91,7 +91,30 @@ Rules that keep false positives out, each found by reading real cases:
   `suspendendo-se, durante o período referido no n.º 1, o disposto no n.º 9 do artigo 55.º da
   Lei n.º 12-A/2008, de 27 de Fevereiro` (Lei n.º 55-A/2010, art. 26.º; the provision was
   repealed in 2014). A provision already repealed during the year, or missing, stays a
-  candidate.
+  candidate. The same holds for a decree that regulates one declaration or renewal of a
+  state of emergency (`Regulamenta o estado de emergência decretado pelo Presidente da
+  República`), which lasts as long as that period, at most fifteen days (Lei n.º 44/86,
+  art. 5.º, n.º 1): what it cites and was repealed more than thirty days after the decree
+  is `historical`.
+- **A sentence may know that what it cites is repealed.** It revives it: `são repristinados,
+  durante o ano de 2014, o n.º 2 do artigo 65.º da Lei n.º 16/2001` (Lei n.º 83-C/2013,
+  art. 225.º). It says when the act's own articles begin to apply: `O disposto nos artigos
+  3.º a 11.º entra em vigor 60 dias após a data de publicação do presente diploma`
+  (Decreto-Lei n.º 312/90, art. 14.º). Or it belongs to the very act that repeals what it
+  cites, as a rule of transition or a statement of what the act does: `mantêm-se as previstas
+  nos artigos 18.º e 20.º do Decreto-Lei n.º 73/2013` (Decreto-Lei n.º 45/2019, art. 38.º,
+  whose art. 41.º repeals that decree). All three are `historical`. The last is known from
+  DRE's note on the repealed article, which names the repealing act.
+- **A name may be followed by the act that approved the thing named.** `artigo 27.º da Lei
+  Orgânica de Bases da Organização das Forças Armadas (LOBOFA), aprovada pela Lei Orgânica
+  n.º 2/2021` (Decreto-Lei n.º 187/2014, art. 2.º): the name is also that of the law of 2009,
+  which the one of 2021 repealed. When the act so named is not the instrument the name was
+  matched to, a repealed or missing target is `ambiguous`. A citation that resolves is left
+  as it is: texts name the first approving act of a code that DRE keeps under a later one
+  (`Código Penal, aprovado pelo Decreto-Lei n.º 400/82`), and some name the wrong act.
+- **An article number may carry three letters, or a Latin ordinal.** `artigo 230.º-VVV`
+  (Portaria n.º 268/2025/1) is one article; `artigo 6.º-ter da Convenção da União de Paris`
+  is an article of the treaty, not artigo 6.º of the code that cites it.
 - **The repealing act may say what becomes of references.** `Todas as referências aos
   diplomas ora revogados entendem-se feitas para as correspondentes normas da presente lei`
   (Lei n.º 35/2014, art. 42.º, n.º 3); `As remissões legais e regulamentares para os diplomas
@@ -211,9 +234,9 @@ an AI agent, not a lawyer**, and each record says so. The verdict table is in
 
 For the whole corpus the same evidence was gathered for every candidate (2,529 requests to
 DRE at one per second). The report names, for each candidate, the act in which its words
-were found: 2,512 of the 2,933 on the board. Nobody has read that evidence, except for a
-sample of 50 candidates whose readings are in `datasets/reviews/contributed/` (PROGRESS.md
-has the result). Those readings are shown on the board and are not an input to `analyze`.
+were found: 2,405 of the 2,817 on the board. Nobody has read that evidence, except for two
+samples, 250 candidates in all, whose readings are in `datasets/reviews/contributed/`
+(PROGRESS.md has the result). Those readings are shown on the board and are not an input to `analyze`.
 
 Two patterns were removed during the review because reading them showed they were not
 defects: an approving law listing the articles it repeals (now `historical`), and a

@@ -1,0 +1,17 @@
+{
+ "finding": "F-a76bcebe81",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 230/2008, artigo 1.º, n.º 2, passes the municipal rent on to the tariff 'Em conformidade com o disposto no n.º 2 do artigo 44.º do Decreto-Lei n.º 172/2006, de 23 de Agosto'; Lei n.º 7-A/2016, artigo 211.º, reprinted that número as '2 - ...', unchanged. Decreto-Lei n.º 15/2022, artigo 305.º, alínea d), repealed Decreto-Lei n.º 172/2006 as a whole. Its artigo 306.º keeps only the regulations made under the repealed decrees, and it has no clause on references to them. The rule that was cited is now artigo 118.º, n.º 2, of Decreto-Lei n.º 15/2022, which itself sends to Decreto-Lei n.º 230/2008 'na sua redação atual', so the citing decree is still law.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/230-2008-440570",
+  "https://diariodarepublica.pt/dr/detalhe/lei/7-a-2016-73958532",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

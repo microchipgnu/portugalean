@@ -1,0 +1,16 @@
+{
+ "finding": "F-c4655852df",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Código da Propriedade Industrial (Decreto-Lei n.º 110/2018), artigo 308.º, n.º 1: a registration of a denominação de origem or indicação geográfica is voidable when its grant infringed 'o previsto nas alíneas a), c), e) e g) do n.º 1 e no n.º 2 do artigo 302.º'. Decreto-Lei n.º 194/2026, artigo 19.º, alínea b), repealed 'Os artigos 301.º e 302.º do Código da Propriedade Industrial' and does not touch artigo 308.º: the structural fact holds. The repeal is made 'Sem prejuízo do disposto no artigo anterior', and artigo 18.º keeps artigos 301.º and 302.º applicable to applications for craft and industrial geographical indications filed before 1 December 2025 and not yet decided. Artigo 308.º tests a registration against the grounds that applied 'na sua concessão'; the acts do not say whether it still reaches registrations granted under artigo 302.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/110-2018-117279933",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/194-2026-1173491823"
+ ]
+}

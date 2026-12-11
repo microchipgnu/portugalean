@@ -1,0 +1,17 @@
+{
+ "finding": "F-783722e4af",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 115/2006, artigo 36.º, n.º 2: the social security representative sits on the 'comissão mista de coordenação do plano municipal de ordenamento do território, prevista no n.º 2 do artigo 75.º do Decreto-Lei n.º 380/99'. Decreto-Lei n.º 316/2007, artigo 5.º, repealed 'os n.os 2 a 10 do artigo 75.º' of that decree and prints '2 - (Revogado.)'. Decreto-Lei n.º 80/2015, artigo 205.º, then repealed Decreto-Lei n.º 380/99 as a whole. Neither act has a clause on references to what it repeals; the one clause on references in the 2015 decree is about the Comissão Nacional da Reserva Ecológica Nacional.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/115-2006-344943",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/316-2007-642219",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/80-2015-67212743"
+ ]
+}
