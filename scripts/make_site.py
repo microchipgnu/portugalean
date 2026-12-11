@@ -488,7 +488,8 @@ function render(reset) {
 }
 ['search', 'kind', 'scope', 'state', 'dead'].forEach(id => get(id).addEventListener('input', () => render(true)));
 get('more').onclick = () => render(false);
-if (location.hash.startsWith('#F-')) get('search').value = location.hash.slice(1);
+// A link to one candidate shows it whatever its state; the list otherwise opens on the unread ones.
+if (location.hash.startsWith('#F-')) { get('search').value = location.hash.slice(1); get('state').value = ''; }
 render(true);
 """
 
