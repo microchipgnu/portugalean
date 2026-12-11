@@ -73,7 +73,8 @@
     "numero",
     "alinea",
     "subalinea",
-    "item"
+    "item",
+    "outro"
    ]
   },
   "body": {

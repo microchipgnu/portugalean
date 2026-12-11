@@ -40,6 +40,7 @@ DATA_RULES = {
     "unreadable_article_label": (M.MISSING_SOURCE_DATA, "inconsistent identifier"),
     "malformed_eli": (M.MISSING_SOURCE_DATA, "inconsistent identifier"),
     "structure_anomaly": (M.MISSING_SOURCE_DATA, "irregular numbering in the source text"),
+    "level_mismatch": (M.MISSING_SOURCE_DATA, "inconsistent structure metadata"),
     "unparsed_amendment_note": (M.PARSER_ERROR_CLASS, "amendment note not understood"),
     "unknown_status": (M.MISSING_SOURCE_DATA, "conflicting status metadata"),
 }
@@ -166,7 +167,9 @@ def analyze(*, log=print) -> dict:
             json.dumps(review, ensure_ascii=False, sort_keys=True) if review else None,
         ))  # fmt: skip
 
-    for issue in conn.execute("SELECT * FROM extraction_issue ORDER BY instrument_id, provision_id, code, detail"):
+    # One finding per anomaly: a número that an article repeats five times is recorded five
+    # times with the same words (Decreto-Lei n.º 1-A/2026, artigo 2.º).
+    for issue in conn.execute("SELECT DISTINCT instrument_id, provision_id, code, detail FROM extraction_issue ORDER BY instrument_id, provision_id, code, detail"):
         classification, meaning = DATA_RULES.get(issue["code"], (M.MISSING_SOURCE_DATA, "source data anomaly"))
         basis = f"{issue['instrument_id']}|{issue['provision_id']}|{issue['code']}|{issue['detail']}"
         evidence = {"instrument": issue["instrument_id"], "provision": issue["provision_id"], "detail": issue["detail"], "snapshot": as_of,

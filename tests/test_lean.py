@@ -7,7 +7,7 @@ import unittest
 
 from ptlaw import paths
 from ptlaw.analysis.pipeline import extract_and_resolve
-from ptlaw.verification.leangen import BOUND, decode, encode, generate, provision_key
+from ptlaw.verification.leangen import BOUND, decode, encode, generate, namespace, provision_key
 from tests.support import Workspace, quiet
 
 
@@ -41,6 +41,12 @@ class Keys(unittest.TestCase):
             keys.setdefault((provision_id.split("#")[0], code(key)), []).append(provision_id)
         self.assertEqual([group for group in keys.values() if len(group) > 1], [])
         self.assertGreater(len(ids), 100)
+
+    def test_module_names(self):
+        self.assertEqual(namespace("cc", "pt/dec-lei/47344/1966"), "Cc")  # the committed data keeps its names
+        self.assertEqual(namespace("decreto-lei/2018-115645918", "pt/dec-lei/32/2018"), "Dec_lei_32_2018")
+        self.assertEqual(namespace("lei/2008-34455475", "pt/lei/12-a/2008"), "Lei_12_a_2008")
+        self.assertEqual(namespace("decreto-legislativo-regional/2020-1", "pt/declegreg/1-a/2020/m"), "Declegreg_1_a_2020_m")
 
     def test_containers_have_no_key(self):
         self.assertIsNone(provision_key("pt/lei/7/2009#frag-123"))

@@ -101,6 +101,8 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
         lean = (lean_manifest.get("instruments") or {}).get(row["slug"], {})
         instruments.append({
             "slug": row["slug"], "id": row["id"], "name": row["name"], "url": row["source_url"], "as_published_url": row["original_url"],
+            # How the act is cited: DRE's designation alone ("Estabelece o regime jurídico de...") does not say which act it is.
+            "act": f"{row['tipo_diploma']} n.º {row['numero']}" if row["numero"] else f"{row['tipo_diploma']} de {row['ano']}",
             "last_consolidated": row["last_consolidated"], "content_hash": row["content_hash"], "raw_sha256": row["raw_sha256"],
             "provisions": sum(prov.values()), "articles": prov.get("artigo", 0),
             "articles_in_force": conn.execute("SELECT count(*) FROM provision WHERE instrument_id = ? AND kind = 'artigo' AND status = 'in_force'", (row["id"],)).fetchone()[0],

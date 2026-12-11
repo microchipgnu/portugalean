@@ -127,6 +127,9 @@ CREATE TABLE IF NOT EXISTS reference (
 );
 CREATE INDEX IF NOT EXISTS reference_source ON reference(source_article_id);
 CREATE INDEX IF NOT EXISTS reference_target ON reference(target_id);
+-- `analyze` counts, for each reference, the references read from the same words; without
+-- this index that count scans the table once per reference.
+CREATE INDEX IF NOT EXISTS reference_span ON reference(source_id, start, "end");
 
 CREATE TABLE IF NOT EXISTS finding (
     id            TEXT PRIMARY KEY,      -- F-<reference uid>, or D-<hash> for a data anomaly

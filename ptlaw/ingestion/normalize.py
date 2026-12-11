@@ -106,14 +106,18 @@ def assign_bodies(fragments: list[dict]) -> tuple[dict[str, int], list[dict]]:
     """
     by_id = {f["frag"]["Id"]: f for f in fragments}
 
-    def top_level(fragment: dict) -> dict | None:
-        while fragment["level"] > 1:
-            fragment = by_id[fragment["frag"]["PaiId"]]
-        return fragment
+    def top_level(fragment: dict) -> dict:
+        # The parent chain decides, not Nivel: DRE gives Nivel 0 to some nested fragments
+        # (artigos 2.º to 7.º-D of Portaria n.º 287/2017, each inside a Secção).
+        while True:
+            parent = by_id.get(fragment["frag"].get("PaiId"))
+            if parent is None or by_id.get(parent["frag"].get("PaiId")) is None:
+                return fragment
+            fragment = parent
 
     groups: dict[str, dict] = {}
     for fragment in fragments:
-        if fragment["kind"] != "artigo" or fragment["level"] == 0:
+        if fragment["kind"] != "artigo":
             continue
         top = top_level(fragment)
         is_root_article = top is fragment
@@ -232,6 +236,8 @@ def normalize_instrument(conn: sqlite3.Connection, entry: CorpusEntry, as_of: st
             issues.append((None, "unknown_status", f"VersaoEstadoId {version['VersaoEstadoId']} on {frag['FullName']!r}"))
         body = body_of.get(frag["Id"])
         prov_id = f"{inst_id}#frag-{version['FragmentoId']}"
+        if fragment["level"] == 0 and frag.get("PaiId") in id_of_row:
+            issues.append((prov_id, "level_mismatch", f"DRE gives Nivel 0 to {frag['FullName']!r}, which has a parent; the parent is followed"[:300]))
         if kind == "artigo":
             if fragment["designation"] is None:
                 issues.append((prov_id, "unreadable_article_label", f"cannot read an article number from {frag['Name']!r}"))

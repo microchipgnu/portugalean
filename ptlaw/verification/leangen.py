@@ -100,18 +100,14 @@ def decode(key: tuple[int, ...]) -> str:
     return local
 
 
-def provision_key(provision_id: str, dup_index: dict[str, int] | None = None) -> tuple[int, ...] | None:
-    """Key of a provision id; ``None`` for structural containers (``#frag-``)."""
+def provision_key(provision_id: str, dup: int = 0) -> tuple[int, ...] | None:
+    """Key of a provision id; ``None`` for structural containers (``#frag-``). ``dup`` tells
+    apart provisions whose designations are the same (``~offset`` in an id); see ``generate``."""
     local = provision_id.split("#", 1)[1]
     if not local.startswith("b"):
         return None
     body, _, rest = local.partition("/")
-    fields: dict[str, str] = {}
-    dup = 0
-    for kind, value, offset in _SEGMENT.findall(rest):
-        fields[kind] = value
-        if offset:
-            dup = (dup_index or {}).get(provision_id, 1)
+    fields = {kind: value for kind, value, _offset in _SEGMENT.findall(rest)}
     sub_kind = "item" if "item" in fields else "subalinea" if "sub" in fields else None
     return encode(int(body[1:]), fields["art"], fields.get("n"), fields.get("al"), fields.get("sub") or fields.get("item"), sub_kind, dup)
 
@@ -155,8 +151,13 @@ def _wrap(items: list[str], per_line: int = 6) -> str:
     return "[\n  " + ",\n  ".join(rows) + "\n]" if rows else "[]"
 
 
-def _namespace(slug: str) -> str:
-    return slug.capitalize()
+def namespace(slug: str, instrument_id: str) -> str:
+    """The Lean module of an instrument: `Cc` for a code of the corpus, and for any other
+    diploma a name made from its id (`pt/dec-lei/32/2018` -> `Dec_lei_32_2018`), because
+    its slug is DRE's internal key, which says nothing to a reader and is not an identifier."""
+    if slug.isalpha():
+        return slug.capitalize()
+    return re.sub(r"[^a-z0-9]", "_", instrument_id.removeprefix("pt/")).capitalize()
 
 
 def generate(*, log=print) -> dict:
@@ -164,13 +165,12 @@ def generate(*, log=print) -> dict:
     instruments = [dict(row) for row in conn.execute("SELECT * FROM instrument ORDER BY slug")]
     by_id = {inst["id"]: inst for inst in instruments}
 
-    # Provisions -> keys. Repeated designations get an occurrence index, by document order.
-    dup_index: dict[str, int] = {}
-    seen: dict[str, int] = defaultdict(int)
-    for (pid,) in conn.execute("SELECT id FROM provision WHERE id LIKE '%~%' ORDER BY instrument_id, ord"):
-        base = pid.rsplit("~", 1)[0]
-        seen[base] += 1
-        dup_index[pid] = seen[base]
+    # Provisions -> keys. Where the text repeats a designation (a decree that prints the new
+    # wording of another act's "Artigo 5.º" inside its own article), the n-th provision with
+    # it, in document order, gets occurrence index n - 1. Counting on the key and not on the
+    # id keeps every key distinct however the repeats nest, and gives every key a parent:
+    # the first provision with the parent's designations has index 0.
+    seen: dict[tuple, int] = defaultdict(int)
 
     article_date = {row["id"]: row["version_date"] for row in conn.execute("SELECT id, version_date FROM provision WHERE kind = 'artigo'")}
     nodes: dict[str, dict[tuple, tuple]] = defaultdict(dict)  # instrument -> key -> (status, since, provision id)
@@ -178,14 +178,17 @@ def generate(*, log=print) -> dict:
     skipped = 0
     for row in conn.execute("SELECT id, instrument_id, article_id, status, version_date FROM provision ORDER BY instrument_id, ord"):
         try:
-            key = provision_key(row["id"], dup_index)
+            key = provision_key(row["id"])
         except (ValueError, KeyError):
             key = None
         if key is None:
             skipped += 1
             continue
-        if key in nodes[row["instrument_id"]]:
-            raise RuntimeError(f"two provisions encode to the same key {key}: {row['id']} and {nodes[row['instrument_id']][key][2]}")
+        occurrence = seen[(row["instrument_id"], key)]
+        seen[(row["instrument_id"], key)] += 1
+        key = key[:-1] + (occurrence,)
+        if occurrence >= BOUND:
+            raise RuntimeError(f"key out of bounds: {key} for {row['id']}")
         date = row["version_date"] or article_date.get(row["article_id"]) or ""
         nodes[row["instrument_id"]][key] = (_STATUS[row["status"]], int(date.replace("-", "") or 0), row["id"])
         key_of[row["id"]] = key
@@ -223,8 +226,11 @@ def generate(*, log=print) -> dict:
 
     manifest = {"toolchain": (paths.ROOT / "lean-toolchain").read_text().strip(), "instruments": {}, "findings": {}, "not_encoded": not_encoded, "provisions_not_encoded": skipped}
     audit: list[str] = []
+    modules: dict[str, str] = {}  # compared without case: the file system may not tell `Ab` from `AB`
     for inst in instruments:
-        ns = _namespace(inst["slug"])
+        ns = namespace(inst["slug"], inst["id"])
+        if modules.setdefault(ns.lower(), inst["id"]) != inst["id"]:
+            raise RuntimeError(f"two instruments would share the Lean module {ns}: {inst['id']} and {modules[ns.lower()]}")
         ordered = sorted(nodes[inst["id"]].items(), key=lambda item: item[0])
         tree_nodes = [(key, status, since) for key, (status, since, _pid) in ordered]
         inst_refs = refs[inst["id"]]
@@ -322,7 +328,7 @@ def generate(*, log=print) -> dict:
         }  # fmt: skip
         log(f"lean: {ns:5} {len(tree_nodes):6} provisions {len(inst_refs):6} references {len(expected):4} exceptions")
 
-    namespaces = [_namespace(inst["slug"]) for inst in instruments]
+    namespaces = [namespace(inst["slug"], inst["id"]) for inst in instruments]
     (paths.LEAN_DIR.parent / "PtLaw.lean").write_text(
         "-- Generated by `python -m ptlaw lean`. Building this file checks every theorem.\n"
         "import PtLaw.Basic\n" + "".join(f"import PtLaw.Data.{ns}\n" for ns in namespaces),
