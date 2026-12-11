@@ -1,0 +1,17 @@
+{
+ "finding": "F-3fc3a157a8",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 270/2003, artigo 82.º, n.º 1, under 'SECÇÃO II Disposições transitórias': undertakings already running rail services when the decree-law came into force 'gozam da presunção de cumprimento dos requisitos a que se referem os artigos 10.º e 11.º', and n.º 2 limits this to 'apenas ao primeiro processo de licenciamento'. Decreto-Lei n.º 217/2015, artigo 65.º, alínea a), repealed 'os artigos 5.º a 63.º' of Decreto-Lei n.º 270/2003: artigos 10.º and 11.º and all of capítulo III on licences, which runs from artigo 5.º to artigo 19.º. Artigo 82.º was left standing. The citation is as printed and its target is repealed, but it sits in a transitional rule for the first licensing of the 2003 incumbents, under a licensing chapter that no longer exists.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/270-2003-466832",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/217-2015-70476205",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/231-2007-639146"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-8a73813081",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Regulamentar Regional n.º 27/2020/A, artigo 3.º, n.º 3, in the wording of Decreto Regulamentar Regional n.º 26/2021/A, artigo 1.º, begins 'Sem prejuízo do disposto nas alíneas d) e e) do número anterior'. The número anterior is n.º 2, a single sentence with no alíneas: 'Para verificação das condições previstas no número anterior o requerimento deve ser instruído com o projeto de arquitetura das obras a realizar'. The alíneas d) and e) that set the limits of 1 % and 200 m2, 'aqueles limites', are in n.º 1. The same words were already in n.º 3 as published in 2020, and the 2021 act, which left n.os 1 and 2 as they were ('1 - [...]. 2 - [...].'), reprinted them. DRE records no later amendment of artigo 3.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/26-2021-173452294",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/27-2020-149948203"
+ ]
+}

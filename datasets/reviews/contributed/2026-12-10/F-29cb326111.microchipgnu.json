@@ -1,0 +1,16 @@
+{
+ "finding": "F-29cb326111",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código do Registo Civil (approved by Decreto-Lei n.º 131/95), artigo 47.º, n.º 3, in the wording of Decreto-Lei n.º 324/2007: a conservador who practises as a lawyer may not take a mandate 'nos processos previstos nos artigos 253.º, 255.º, 266.º e 271.º'. Artigo 255.º opened the process of 'suprimento de autorização para casamento de menor'. Lei n.º 39/2025, which forbids the marriage of minors, repealed 'os artigos 255.º, 256.º e 257.º do Código do Registo Civil' in its artigo 7.º, alínea b), and amended nine other articles of the code, not artigo 47.º. Its transitional artigo 6.º keeps the repealed rules for marriages 'legalmente realizados até à entrada em vigor da presente lei'; the process of artigo 255.º came before a marriage. The list in artigo 47.º still names an article that is gone.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/324-2007-642527",
+  "https://diariodarepublica.pt/dr/detalhe/lei/39-2025-913223399"
+ ]
+}

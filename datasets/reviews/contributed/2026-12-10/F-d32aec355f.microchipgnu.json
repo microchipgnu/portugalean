@@ -1,0 +1,16 @@
+{
+ "finding": "F-d32aec355f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing article is artigo 35.º of the Estatuto da Ordem dos Farmacêuticos as printed in anexo II of Lei n.º 131/2015, which is the republication of Decreto-Lei n.º 288/2001 (artigo 5.º: 'É republicado no anexo ii'). The citation is judged in the Estatuto, and there the sentence is no longer law: Lei n.º 74/2023, artigo 6.º, repealed together 'os n.os 2 a 5 do artigo 34.º, os n.os 1 a 4 do artigo 35.º', so the citing n.º 1 went with the n.º 2 it cites. Lei n.º 74/2023 does not reprint artigo 35.º, and DRE's consolidated text of Lei n.º 131/2015 still shows its n.os 1 to 4 in force in the 2015 wording: an error of the consolidation. DRE's consolidated text of Decreto-Lei n.º 288/2001 has the 2001 wording and not this sentence.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/131-2015-70186240",
+  "https://diariodarepublica.pt/dr/detalhe/lei/74-2023-378285210"
+ ]
+}

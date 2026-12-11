@@ -1,0 +1,17 @@
+{
+ "finding": "F-ce18deba09",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 311/2018, artigo 7.º, n.º 3, as published and again in the wording of artigo 2.º of Portaria n.º 291/2020: 'Para os beneficiários referidos nas alíneas c) a e) do n.º 1 do artigo 5.º'. Artigo 5.º as published is one unnumbered paragraph with alíneas a) to e); Portaria n.º 291/2020 does not amend it and writes 'alíneas c), d) e e) do artigo 5.º' in artigo 16.º, n.º 4. The n.º 1 cited never existed; the alíneas do. Artigo 1.º makes the portaria the rules 'para o período 2019-2023', but it is still applied: Portaria n.º 384/2026/1, artigo 8.º, alínea d), repeals 'Os n.os 1 e 2 do artigo 18.º' and, by artigo 9.º, n.º 4, that repeal 'aplica-se aos processos no âmbito do programa nacional de apoio ao setor vitivinícola, para o período 2019-2023, em curso'. It does not touch artigos 5.º or 7.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/311-2018-117222795",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/291-2020-151323165",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/384-2026-1161801441"
+ ]
+}

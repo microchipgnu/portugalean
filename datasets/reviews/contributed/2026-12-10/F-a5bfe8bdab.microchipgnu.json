@@ -1,0 +1,16 @@
+{
+ "finding": "F-a5bfe8bdab",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 121/98, artigo 7.º, n.º 3, added by Decreto-Lei n.º 33/2005, artigo 2.º: 'No que respeita aos aditivos a que se refere a alínea b) do número anterior'. The número before it, n.º 2, is one sentence with no alíneas ('O número anterior não se aplica aos preparados para lactentes'). The alínea b) on additives carried over by an aroma, which the same 2005 decree wrote, is in n.º 1: 'b) Nos géneros alimentícios a que tenha sido adicionado um aroma'. Decreto-Lei n.º 33/2008, artigo 2.º, the last act DRE notes on the article, rewords n.º 2, still without alíneas, and prints '3 - ...' unchanged. The slip is in the act as published. DRE shows the decree in force; whether a later act repealed it as a whole was not read.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/33-2005-604193",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/33-2008-247718"
+ ]
+}

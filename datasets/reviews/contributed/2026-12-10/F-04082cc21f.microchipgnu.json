@@ -1,0 +1,17 @@
+{
+ "finding": "F-04082cc21f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 35/2018, anexo II (the regime of PRIIPs, which the law itself approves; not one of its republications), artigo 6.º, n.º 4: to reports within the Banco de Portugal's supervision 'aplica-se o disposto no artigo 116.º-AA do Regime Geral das Instituições de Crédito e Sociedades Financeiras'. Lei n.º 23-A/2022, artigo 15.º, repealed artigo 116.º-AA, and the same law added artigo 115.º-X, 'Comunicação interna de irregularidades', whose n.º 1 repeats the rule of the repealed article. Its artigo 14.º says: 'As referências legais e regulamentares aos artigos do RGICSF, com a redação anterior à conferida pela presente lei, consideram-se efetuadas para os correspondentes artigos alterados ou aditados pela presente lei'. The citation is read as made to artigo 115.º-X.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680",
+  "https://diariodarepublica.pt/dr/detalhe/lei/23-a-2022-204552612",
+  "https://diariodarepublica.pt/dr/detalhe/lei/23-a-2015-66868336"
+ ]
+}

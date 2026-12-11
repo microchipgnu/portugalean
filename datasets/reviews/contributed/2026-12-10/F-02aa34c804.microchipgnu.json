@@ -1,0 +1,16 @@
+{
+ "finding": "F-02aa34c804",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Código dos Valores Mobiliários, artigo 247.º, alínea b), in the wording of Decreto-Lei n.º 357-A/2007, has the CMVM regulate 'Os documentos a apresentar para cumprimento do disposto nos n.os 1 a 4 do artigo 245.º e no artigo 246.º'. Lei n.º 99-A/2021, artigo 21.º, alínea g), repealed 'os artigos 243.º a 248.º-B' of the Code: artigo 245.º, artigo 246.º and the citing artigo 247.º with them. Lei n.º 99-A/2021 does not reprint the Code. DRE's consolidated text carries on artigo 247.º the note 'Revogado' by that artigo 21.º, in force from 2022-01-01, and still shows the article with its old text and as in force. The citing provision is not law: an error of the consolidation, not a citation left behind.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}

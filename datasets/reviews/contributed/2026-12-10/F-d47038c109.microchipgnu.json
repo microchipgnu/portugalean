@@ -1,0 +1,17 @@
+{
+ "finding": "F-d47038c109",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 24/2014, artigo 5.º, n.º 5, in the wording of Decreto-Lei n.º 109-G/2021: the information 'referidas nas alíneas a), d), e), f), g), h), i), m) e r) do n.º 1 do artigo anterior'. The 2014 text said 'artigo anterior' when artigo 4.º came before artigo 5.º. Decreto-Lei n.º 109-G/2021, artigo 12.º, added 'os artigos 4.º-A e 4.º-B' and kept those words in the n.º 5 it rewrote. The republication annexed to Lei n.º 10/2023 prints artigo 4.º-B, 'Sistemas de avaliação', right before artigo 5.º, with the same sentence; n.º 1 of artigo 4.º-B ends at alínea d). The alíneas listed are those of n.º 1 of artigo 4.º, which the same número names at its start ('constantes do n.º 1 do artigo 4.º'): the meaning is recoverable, the words point at the wrong article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/24-2014-572450",
+  "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552"
+ ]
+}

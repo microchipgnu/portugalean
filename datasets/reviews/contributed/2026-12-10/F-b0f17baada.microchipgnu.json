@@ -1,0 +1,16 @@
+{
+ "finding": "F-b0f17baada",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 265/72, artigo 244.º, n.º 1, in its 1972 wording, speaks of the licences 'da alínea ss) do n.º 1 do artigo 10.º', among them n.º 8), 'Encalhar ou varar embarcações'. Decreto-Lei n.º 44/2002, artigo 23.º, n.º 1, repealed artigos 10.º and 11.º of Decreto-Lei n.º 265/72, so the list of licences the sentence relies on is gone. But n.º 2 of the same article keeps 'todas as disposições legais correspondentes' in force until the regulation the decree provides for (artigo 8.º, n.º 5, a decreto regulamentar on the capitanias) enters into force. The acts opened do not show whether that regulation exists, nor whether the saving reaches artigo 10.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/265-1972-408513",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2002-251979"
+ ]
+}

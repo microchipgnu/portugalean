@@ -1,0 +1,17 @@
+{
+ "finding": "F-4cf558c61e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 102/2010, artigo 34.º, n.º 6 (n.º 5 until Decreto-Lei n.º 43/2015 renumbered it: '6 - [Anterior n.º 5]'): when decisions to extend deadlines or exempt from limit values are taken 'nos termos do artigo 30.º', the APA publishes them. Decreto-Lei n.º 47/2017, artigo 4.º, repealed artigo 30.º, with no transitional rule. Its annex II republishes Decreto-Lei n.º 102/2010 itself and prints artigo 30.º as '(Revogado.)' and, unchanged, artigo 34.º, n.º 6 with the citation.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2010-342123",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/43-2015-66863795",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47-2017-106982550"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-d7a85d6ab8",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 145/2009, artigo 66.º, n.º 1, alínea i), as corrected by Declaração de Rectificação n.º 60-A/2009, applies to in vitro diagnostic devices 'O artigo 70.º, relativo aos estabelecimentos onde são exercidas as actividades referidas no n.º 1 do artigo 30.º'. Artigo 70.º ('Norma transitória') gave establishments already working when the decree came into force, on 21 March 2010, 180 days to start the notification: the alínea did its work in 2010. Decreto-Lei n.º 29/2024, artigo 53.º, repealed the decree, artigo 30.º included, 'Sem prejuízo do disposto no artigo anterior', whose n.º 6 keeps artigos 66.º, 67.º and 68.º in force until the act on in vitro devices is published.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/145-2009-494558",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/60-a-2009-293320",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2024-859517101"
+ ]
+}

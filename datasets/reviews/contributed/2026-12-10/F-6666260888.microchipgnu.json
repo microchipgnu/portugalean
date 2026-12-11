@@ -1,0 +1,15 @@
+{
+ "finding": "F-6666260888",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 152/2009, artigo 53.º, n.º 2: targeted surveillance is kept 'em conformidade com os métodos previstos no n.º 3 do artigo 50.º ou no n.º 4 do artigo 51.º'. Artigo 51.º as published has three números. The one on surveillance, sampling and diagnostic methods is n.º 3, and artigo 52.º follows it. Another article of the same decree cites the same pair correctly: 'do n.º 3 do artigo 50.º, do n.º 3 do artigo 51.º e do artigo 53.º'. DRE records no amendment of artigo 51.º or of artigo 53.º, so the número cited has never existed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/152-2009-491908"
+ ]
+}

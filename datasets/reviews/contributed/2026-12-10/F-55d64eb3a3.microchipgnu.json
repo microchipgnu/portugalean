@@ -1,0 +1,16 @@
+{
+ "finding": "F-55d64eb3a3",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 34/2009, artigo 60.º, headed 'Entrada em vigor do artigo 159.º da Lei de Organização e Funcionamento dos Tribunais Judiciais', only fixes a date: that artigo 159.º 'entra em vigor, para todo o território nacional, no dia seguinte ao da publicação da presente lei'. It did that once, in July 2009. Lei n.º 62/2013, artigo 187.º, alínea a), repealed 'Os artigos 1.º a 159.º da Lei n.º 52/2008' four years later. A clause that brought an article into force is not made defective by the later repeal of that article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/34-2009-492407",
+  "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514"
+ ]
+}

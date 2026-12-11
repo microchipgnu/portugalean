@@ -1,0 +1,16 @@
+{
+ "finding": "F-4a1c494ec9",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 159/2012, artigo 20.º, n.º 1: the offence is punished 'nos termos do disposto no artigo 104.º do Decreto-Lei n.º 380/99, de 22 de setembro'. Decreto-Lei n.º 80/2015, artigo 205.º, alínea a), repealed Decreto-Lei n.º 380/99, but its artigo 202.º, n.º 4, says that the offences of artigos 104.º and 113.º 'mantêm-se em vigor até à publicação do diploma previsto no n.º 5 do artigo 131.º'. The acts opened do not show whether that act on contraordenações was ever published: if it was not, the citation is alive by express saving; if it was, the citation is dead.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/159-2012-179368",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/80-2015-67212743"
+ ]
+}

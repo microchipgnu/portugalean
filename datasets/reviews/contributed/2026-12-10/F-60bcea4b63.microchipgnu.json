@@ -1,0 +1,15 @@
+{
+ "finding": "F-60bcea4b63",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento n.º 47/2025 (Município da Moita), artigo 27.º, n.º 11: the maximum rent applies until the declarations are presented 'ou até à resolução do contrato nos termos da alínea o) do n.º 1 do artigo 64.º do presente Regulamento'. Artigo 64.º as published is one unnumbered paragraph, 'Constituem causas de resolução do contrato de arrendamento apoiado', with alíneas a) to r), followed directly by artigo 65.º; it has no n.º 1. Its alínea o) exists and is on the subject: 'A não comunicação ou não prestação de informações relativas à composição e aos rendimentos do agregado familiar'. DRE records no amendment of the regulation. The defect is the número; the alínea cited can be found.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/47-2025-902793537"
+ ]
+}

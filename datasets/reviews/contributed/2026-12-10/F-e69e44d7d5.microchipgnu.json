@@ -1,0 +1,16 @@
+{
+ "finding": "F-e69e44d7d5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence is in annex I of Decreto-Lei n.º 270/2009, which by its artigo 10.º, n.º 1, republishes the Estatuto da Carreira Docente approved by Decreto-Lei n.º 139-A/90; it is not the amending act's own text. There artigo 100.º, n.º 2, reads 'prevista no n.º 3 do artigo 35.º do Código do Trabalho'. Decreto-Lei n.º 41/2012, artigo 2.º, later gave artigo 100.º of the Estatuto a new wording, in which n.º 2 says only 'prevista no Código do Trabalho', and republished the Estatuto so. The article number is gone from the act republished; DRE's consolidated text of Decreto-Lei n.º 41/2012 has the same corrected sentence.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/270-2009-491219",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2012-542994"
+ ]
+}

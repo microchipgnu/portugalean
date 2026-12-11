@@ -7,7 +7,7 @@ What the results do not show, and what a reader should check before relying on t
 - **The consolidated text has no legal value.** Decreto-Lei n.º 83/2016, art. 2.º, describes
   it as "texto consolidado, sem valor legal". It is an editorial product of INCM. An error
   in the consolidation appears here as an error in the law. The acts as published were read
-  for the 33 candidates of the nine codes and for two samples, 250 in all, of the whole
+  for the 33 candidates of the nine codes and for three samples, 450 in all, of the whole
   corpus; for the other candidates the evidence was gathered and nobody has read it.
 - **DRE has no documented API.** The pipeline uses the internal endpoints of the website
   (docs/research.md, Part 2). They can change without notice; the client then stops with an
@@ -97,38 +97,52 @@ What the results do not show, and what a reader should check before relying on t
 `make full` runs the same pipeline on the 6,068 consolidated diplomas. What applies to the
 nine codes applies there, and more:
 
-- **Most of it was not read, and none of it by a lawyer.** Of 2,817 candidates, 33 have the
-  project's review and 225 a contributed reading by an AI agent. Of 200 drawn from the board
-  as it stood (PROGRESS.md), 89 were confirmed, 31 uncertain and 80 rejected: two candidates
-  in five were false alarms, and the rules written since remove 16 of those 80. Among the
-  readings on the board, 48 of 75 missing targets are confirmed, 41 of 92 repealed targets
-  and 26 of 58 targets in an act with no article in force. A confirmed reading says that the
-  acts as published show what the program says, not that a lawyer would call it a defect.
+- **Most of it was not read, and none of it by a lawyer.** Of 2,654 candidates, 33 have the
+  project's review and 402 a contributed reading by an AI agent. Twice, 200 were drawn from
+  the board as it stood (PROGRESS.md): of the first 200, 89 were confirmed, 31 uncertain and
+  80 rejected; of the second, 70, 32 and 98. Between two candidates in five and one in two
+  were false alarms, and the rules written since remove 39 of those 178. Among the readings
+  on the board, 76 of 130 missing targets are confirmed, 62 of 168 repealed targets and 46
+  of 104 targets in an act with no article in force. A confirmed reading says that the acts
+  as published show what the program says, not that a lawyer would call it a defect.
+- **A reading is only as good as the acts its reader opened.** Readings that called a
+  citation of Lei n.º 67/98 left behind were published before anyone had opened Lei
+  n.º 59/2019, whose art. 67.º, n.º 3, redirects such references where they concern data
+  processed by the authorities to prevent, investigate or punish crime. They were corrected
+  (PROGRESS.md). 112 candidates cite that law; which of them the clause reaches has to be
+  read one by one, and for some the text does not settle it.
 - **Classes of false alarm that are known and have no rule.** They are still on the board:
   - errors of DRE's consolidation, which only the act as published shows: an act repealed as
-    a whole with articles left in force (Decreto-Lei n.º 306/2007, Decreto-Lei n.º 381/98,
-    Decreto-Lei n.º 100/99, Decreto-Lei n.º 135/2004, Portaria n.º 68/2010, Portaria
-    n.º 550-E/2004), a número repealed in the act and not marked, an article whose
-    text stops halfway (Decreto-Lei n.º 165/2006, art. 36.º-A), and a cross-reference kept
-    in the numbering it had before the act was renumbered and republished (Estatuto dos
-    Militares das Forças Armadas of 1999, arts. 152.º and 154.º);
-  - a republication annexed to an amending act where the act has several annexes or several
-    republication clauses, or the clause names no act, or a later republication replaced
-    this one (Decreto-Lei n.º 270/2009). Where the act republished is in force and has the
-    same words, the candidate in the annex is a copy of one in that act (Decreto-Lei
-    n.º 11/2023, anexo XI, and Decreto-Lei n.º 226-A/2007, art. 13.º);
+    a whole with articles left in force and no note of the repeal on them (Decreto-Lei
+    n.º 306/2007, Decreto-Lei n.º 381/98, Decreto-Lei n.º 135/2004, Decreto-Lei n.º 102/2001,
+    Portaria n.º 550-E/2004, Portaria n.º 278-C/2014), an article repealed inside a range and
+    shown in force (Código dos Valores Mobiliários, arts. 247.º and 250.º; Decreto-Lei
+    n.º 91/2009, art. 53.º), a número repealed in the act and not marked, an amendment or a
+    rectification never entered (Lei n.º 102/2009, art. 85.º, which Declaração de Retificação
+    n.º 20/2014 corrected), an article whose text stops halfway (Decreto-Lei n.º 165/2006,
+    art. 36.º-A), and a cross-reference kept in the numbering it had before the act was
+    renumbered and republished (Estatuto dos Militares das Forças Armadas of 1999,
+    arts. 152.º and 154.º);
+  - a republication annexed to an amending act that names no act by number, or that a later
+    republication replaced (Decreto-Lei n.º 270/2009);
   - a repealing act that says how references are read by naming what it repeals instead of
-    calling it repealed, and repealed articles for which DRE names no repealing act;
+    calling it repealed, repealed articles for which DRE names no repealing act, and a
+    clause on references in an act other than the one that repeals (Lei n.º 59/2019,
+    art. 67.º, n.º 3, for Lei n.º 67/98, which Lei n.º 58/2019 repealed);
   - a provision that did its work once (`cessam com a entrada em vigor do presente diploma`;
-    `é prorrogado por mais dois anos`; `O Governo deve regular no prazo de um ano`), a rule of
+    `é prorrogado por mais dois anos`; `Até 30 de maio de 2021 é publicado`), a rule of
     transition that cites a repealed provision of its own act, and a sentence that keeps
     something alive on purpose (`Mantêm-se em vigor ...`);
   - an act made for one occasion that is neither a budget nor a decree on a state of
     emergency: the measures of the pandemic (Portaria n.º 82-C/2020, Portaria n.º 102-A/2021),
     a competition of one school year (Decreto-Lei n.º 57-A/2024), prices `a considerar em
-    2018` (Portaria n.º 359/2017);
-  - sentences the grammar misreads: números that follow their article in a list (`107.º
-    n.os 1, 4 e 5, 111.º, n.º 2`), `artigo n.º 14 do Decreto Legislativo Regional
+    2018` (Portaria n.º 359/2017), a programme of European funds whose period is over
+    (Decreto-Lei n.º 163-A/2000, for 2000 to 2006). Whether such an act is spent is often
+    what a reading cannot settle: Portaria n.º 311/2018, made `para o período 2019-2023`, was
+    still being amended for pending cases in 2026;
+  - sentences the grammar misreads: números that follow their article with no comma between (`107.º
+    n.os 1, 4 e 5, 111.º, n.º 2`), the números of a resolution of the Conselho de Ministros
+    read as articles, `artigo n.º 14 do Decreto Legislativo Regional
     n.º 3/2015/A`, `alínea b) do n.º 2 e no n.º 2 do artigo 30.º`, `alínea anterior` at the
     start of a número, `neste número` after a count, `n.º 1 da base XXIII`, an issue of a
     journal given after its abbreviation (`(BTE), n.º 41`), `deste regulamento` inside an
@@ -137,8 +151,12 @@ nine codes applies there, and more:
   - an act that applies another to an autonomous region and cites that act's articles
     without naming it in the sentence (Decreto Legislativo Regional n.º 37/2006/M, art. 1.º-B,
     whose `artigo 4.º` is that of Decreto-Lei n.º 555/99).
-- **The cross-check found the citing words in an act as published for 2,405 candidates.**
-  For the other 412 the acts named in DRE's amendment notes do not print the sentence as the
+- **The whole-act rule follows DRE's date.** Where DRE's notes show the citing act repealed
+  as a whole, the day is the one DRE gives the repeal. Decreto-Lei n.º 166/2026 and Portaria
+  n.º 394/2026/1 say their effects begin on 31 December 2026, after the snapshot, and DRE
+  dates their repeals in August. The references concerned are not candidates either way.
+- **The cross-check found the citing words in an act as published for 2,261 candidates.**
+  For the other 393 the acts named in DRE's amendment notes do not print the sentence as the
   consolidated text has it; nobody looked further.
 - **The reference sample is 60.** 59 resolved references of 60 point at the provision the
   sentence means. The one that does not is a citation of an EU regulation's article read as
@@ -151,7 +169,7 @@ nine codes applies there, and more:
 - **Data anomalies are counted (23,828) and were examined by class, not one by one.** Most
   are differences of form between DRE's fields (`identifier_format`, `malformed_eli`,
   `entry_into_force_before_version`). Three classes produced false candidates and now have a
-  rule (docs/methodology.md). 79 candidates rest on a repeal that DRE records in an
+  rule (docs/methodology.md). 67 candidates rest on a repeal that DRE records in an
   amendment note while its state field says in force (`status_note_conflict`).
 - **One state of DRE's is not understood.** 408 fragments, 250 of them articles in 60
   diplomas, carry `VersaoEstadoId` 5, which nothing DRE serves explains; many were added
@@ -173,8 +191,8 @@ nine codes applies there, and more:
   CPU time) on the laptop it was developed on. Kernel evaluation costs roughly
   0.3 ms per tree node per theorem, so the design of a few large theorems per instrument
   matters at scale. The whole consolidated corpus builds too (`make full`: 1,035,294
-  provisions, 51,245 theorems, a few minutes); there 67 provisions have a designation the
-  key cannot hold and 135 candidate references have no theorem.
+  provisions, 51,084 theorems, a few minutes); there 67 provisions have a designation the
+  key cannot hold and 133 candidate references have no theorem.
 
 ## The tooling
 

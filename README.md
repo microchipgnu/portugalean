@@ -56,7 +56,7 @@ the project needs most. Pode escrever em português.
 ## Every consolidated act, not reviewed
 
 The same pipeline was then run on every consolidated diploma DRE lists. No person has read
-this output; an AI agent read two samples of it. It is published so that it can be checked, not as a result.
+this output; an AI agent read three samples of it. It is published so that it can be checked, not as a result.
 
 | | |
 |---|---:|
@@ -64,28 +64,29 @@ this output; an AI agent read two samples of it. It is published so that it can 
 | Provisions | 1,094,953 |
 | References extracted | 404,730 |
 | Resolved to a provision in force | 224,918 |
-| Theorems checked by the Lean kernel | 51,245 |
-| Defect candidates | 2,817 |
-| of which the citing words were found in an act as published | 2,405 |
-| of which read by anyone | the 33 above, and 225 by an AI agent |
+| Theorems checked by the Lean kernel | 51,084 |
+| Defect candidates | 2,654 |
+| of which the citing words were found in an act as published | 2,261 |
+| of which read by anyone | the 33 above, and 402 by an AI agent |
 
-**Expect false alarms among them.** An AI agent read two samples drawn by hash, 250
-candidates in all, against the acts as published: it confirmed 115, found 37 uncertain and
-rejected 98. In the larger sample, 200 drawn from the whole board, 80 were rejected: two
-candidates in five. The readings of the 225 that are still on the board:
+**Expect false alarms among them.** An AI agent read three samples drawn by hash, 450
+candidates in all, against the acts as published: it confirmed 184, found 70 uncertain and
+rejected 196. In the two larger samples, each 200 drawn from the whole board as it stood,
+80 and then 98 were rejected: between two candidates in five and one in two. The readings
+of the 402 that are still on the board:
 
 | Kind of candidate | On the board | Read | Confirmed | Uncertain | Rejected |
 |---|---:|---:|---:|---:|---:|
-| Cites a provision that does not exist | 814 | 75 | 48 | 1 | 26 |
-| Cites a repealed provision | 1,235 | 92 | 41 | 23 | 28 |
-| Cites an act with no article left in force | 768 | 58 | 26 | 13 | 19 |
+| Cites a provision that does not exist | 792 | 130 | 76 | 3 | 51 |
+| Cites a repealed provision | 1,156 | 168 | 62 | 46 | 60 |
+| Cites an act with no article left in force | 706 | 104 | 46 | 21 | 37 |
 
-The other 25 rejected were false alarms of kinds the program now recognises, and are no
+The other 48 rejected were false alarms of kinds the program now recognises, and are no
 longer on the board. Those that remain are mostly provisions that did their work once or
-were made for one occasion, sentences the program misreads, copies of a citation in a
-republication, and errors of DRE's consolidated text (an act repealed as a whole with
-articles left in force, an article cut short), which are not errors of the law. The reader
-was not a lawyer.
+were made for one occasion, errors of DRE's consolidated text (an act repealed as a whole
+with articles left in force, an amendment or a rectification never entered), which are not
+errors of the law, citations that another act says how to read, and sentences the program
+misreads. The reader was not a lawyer.
 
 The candidates are on the [board](https://microchipgnu.github.io/portugalean/quadro.html) and, with their evidence, in
 `reports/2026-12-10-all/report.json.gz`. A reading by a person or by an AI agent is recorded

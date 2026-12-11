@@ -1,0 +1,16 @@
+{
+ "finding": "F-5411f6b24f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The sentence is not the current text. Lei n.º 124/2015, artigo 2.º, replaced the whole statute approved by Lei n.º 110/91: it 'passa a ter a redação constante do anexo i à presente lei'. In that text artigo 73.º is 'Independência da responsabilidade disciplinar dos membros da Ordem dos Médicos Dentistas', and the words 'resposta referida' are nowhere in Lei n.º 124/2015. DRE's consolidated text of Lei n.º 110/91 still shows the statute as Lei n.º 44/2003 left it: there artigo 72.º had become a single paragraph with no números, and artigo 73.º, n.º 1, went on citing 'n.º 1 do artigo anterior'. DRE consolidates the 2015 statute under Lei n.º 124/2015 and left the old one marked in force under Lei n.º 110/91.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/124-2015-70171989",
+  "https://diariodarepublica.pt/dr/detalhe/lei/44-2003-656110"
+ ]
+}

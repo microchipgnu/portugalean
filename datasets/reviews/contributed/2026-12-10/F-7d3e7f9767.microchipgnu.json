@@ -1,0 +1,17 @@
+{
+ "finding": "F-7d3e7f9767",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 6/2015/A, artigo 22.º, n.º 3, in the wording of Decreto Legislativo Regional n.º 14/2025/A, begins 'Sem prejuízo do disposto no n.º 2 do artigo 34.º' and names no other act. Artigo 34.º of the regional decree ('Publicidade') is a single sentence with no números, in the 2015 text and in the republication annexed to the 2025 decree. The sentence follows n.º 3 of artigo 21.º of the national Decreto-Lei n.º 220/2008 (read in DRE's consolidated text), where artigo 34.º is the 'Norma transitória' and its n.º 2 sets the time limits for delivering the self-protection file. The regional decree, which the 2025 preamble calls 'um regime jurídico próprio', took the sentence with its cross-reference and has no such n.º 2.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/14-2025-912066251",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/6-2015-66674011",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2008-439866"
+ ]
+}

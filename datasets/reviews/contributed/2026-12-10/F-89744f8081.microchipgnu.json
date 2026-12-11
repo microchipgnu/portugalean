@@ -1,0 +1,16 @@
+{
+ "finding": "F-89744f8081",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 106/2002, artigo 35.º, headed 'Regime transitório de passagem à aposentação', phases in the age limits 'estabelecidos no n.º 2 do artigo 28.º' for municipal firefighters year by year, from '63 anos em 2002' to the last step, '50 anos em 2005', which is the limit artigo 28.º, n.º 2, alínea d), set for the lowest ranks. The transition ended in 2005. Decreto-Lei n.º 86/2019, artigo 12.º, repealed artigo 28.º fourteen years later ('os artigos 16.º e 28.º'), when the phases had run their course.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/106-2002-303237",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/86-2019-122857879"
+ ]
+}

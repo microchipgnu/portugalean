@@ -1,0 +1,15 @@
+{
+ "finding": "F-e16b873506",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Estatutos da Academia das Ciências de Lisboa (Decreto-Lei n.º 5/78), artigo 50.º, n.º 1, in the wording of Decreto-Lei n.º 18/2022, cites 'alíneas a), b) e c) do n.º 1 do artigo 48.º'. The same Decreto-Lei n.º 18/2022, artigo 2.º, turned the body of artigo 48.º into a n.º 1 ('1 - (Anterior corpo do artigo)'), with a new alínea b), and added a n.º 2; its republication of the statutes prints 'Artigo 48.º 1 - Compete ao plenário da Academia'. The provision cited exists in the acts as published. DRE's consolidated artigo 48.º still has the 1978 body with alíneas a) to e) and no números, although it notes the 2022 amendment: an error to report to DRE.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/18-2022-177847668"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-91eb8451e9",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 19/2010/A, artigo 3.º, n.º 1: the regional environment department draws up the reports that serve 'ao cumprimento das obrigações de comunicação contidas no artigo 49.º da Lei n.º 11/87'. Lei n.º 19/2014, artigo 24.º, repealed Lei n.º 11/87 as a whole. Its final provisions are artigos 23.º and 24.º only: artigo 23.º restates the Government's duty to report to the Assembleia da República on the state of the environment, and nothing says how references to the repealed law are read.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/19-2010-332688",
+  "https://diariodarepublica.pt/dr/detalhe/lei/19-2014-25344037",
+  "https://diariodarepublica.pt/dr/detalhe/lei/11-1987-666148"
+ ]
+}

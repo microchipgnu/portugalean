@@ -1,0 +1,17 @@
+{
+ "finding": "F-960c203dcc",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 247/2025/1, artigo 23.º, n.º 4, in the wording given by Portaria n.º 320-C/2026/1, artigo 17.º: the conditions 'nas alíneas a), b), c), e) e f) do n.º 2' must be met when the application is submitted. Portaria n.º 426/2026/1, artigo 24.º, alínea g), then repealed 'A alínea e) do n.º 2 do artigo 23.º', and its artigo 11.º reprints artigo 23.º with 'e) [Revogada.]' and n.º 4 unchanged ('4 - [...]'). Its artigo 25.º, on entry into force and effects, has no rule that keeps alínea e) applicable. DRE records no later amendment of artigo 23.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/247-2025-919989044",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/320-c-2026-1153698652",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/426-2026-1167945131"
+ ]
+}

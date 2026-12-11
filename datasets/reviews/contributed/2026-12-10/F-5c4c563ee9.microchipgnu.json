@@ -1,0 +1,16 @@
+{
+ "finding": "F-5c4c563ee9",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 214/2011, artigo 10.º, n.º 3, alínea c): certificates are issued after 'O pagamento dos encargos procedimentais previstos no artigo 11.º'. Decreto-Lei n.º 84/2019 (budget execution for 2019), artigo 207.º, alínea f), repealed 'O artigo 11.º da Portaria n.º 214/2011, de 30 de maio'; its artigo 196.º put the fee rule in a new artigo 20.º-A of Decreto-Lei n.º 396/2007, and it has no clause on references to the repealed article. DRE records no amendment of artigo 10.º. A point for a lawyer: artigo 210.º of the decree limits its effects 'até à entrada em vigor do decreto-lei de execução orçamental para 2020'; DRE's consolidated text treats the repeal as lasting and shows artigo 20.º-A in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/214-2011-673444",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/84-2019-122747583"
+ ]
+}

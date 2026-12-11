@@ -1,0 +1,16 @@
+{
+ "finding": "F-82db18400b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 294-A/2020 is a pandemic measure of four articles: it 'estabelece uma suspensão temporária e limitada da aplicação das normas previstas nos n.os 3 a 6 do artigo 7.º da Portaria n.º 128/2009'. Its artigo 3.º says 'A presente portaria produz efeitos desde o dia 9 de dezembro de 2020 e até ao dia 30 de junho de 2021', and DRE's consolidated text shows no later change to it. The suspension ended on 30 June 2021, years before Portaria n.º 118/2025/1, artigo 19.º, repealed Portaria n.º 128/2009. The citing act was spent when the act it cites was repealed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/294-a-2020-151658532",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/118-2025-911089451"
+ ]
+}

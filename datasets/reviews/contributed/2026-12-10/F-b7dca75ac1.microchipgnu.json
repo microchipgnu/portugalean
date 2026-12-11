@@ -1,0 +1,17 @@
+{
+ "finding": "F-b7dca75ac1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 194/2006, artigo 39.º, n.º 1, gives the regional directorate the cases 'pelas infrações referidas nas alíneas a) a d) do artigo 37.º'; the sentence was last printed in the republication annexed to Decreto-Lei n.º 78/2020. Decreto-Lei n.º 9/2021, artigo 68.º, then rewrote artigo 37.º, printing alíneas b), d) and f) of n.º 1 as '(Revogada.)' and placing their offences in a new n.º 2, and its artigo 181.º, alínea jj), repeals 'As alíneas b), d) e f) do n.º 1 e o n.º 4 do artigo 37.º'. It amended only artigos 37.º and 40.º of the 2006 decree, left artigo 39.º untouched and has no clause on references; its artigo 182.º deals only with pending cases. The range a) to d) now takes in two repealed alíneas, and artigo 39.º, which names alíneas without a número, no longer says who handles the offences moved to n.º 2.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/194-2006-541592",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2020-144010960",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/9-2021-155732595"
+ ]
+}

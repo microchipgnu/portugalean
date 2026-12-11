@@ -1,0 +1,16 @@
+{
+ "finding": "F-b8681f014c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulation approved by Portaria n.º 232-A/2008, artigo 59.º, n.º 3: 'Para efeitos das alíneas b) e d) do n.º 1 é obrigatória a candidatura de pelo menos 50 % das superfícies de bosquetes da unidade de produção'. N.º 1 of the article has only alíneas a) and b). The alíneas on bosquetes and on ecological corridors are b) and d) of n.º 2, and the parallel sentences of artigos 46.º and 52.º say 'alíneas c) e e) do n.º 2'. The sentence stands so in the act of 2008, and the republication annexed to Portaria n.º 1234/2010, the only act DRE records as amending the article, prints it again unchanged. DRE shows the regulation, a PRODER support scheme, as in force; no act in the cache repeals it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/232-a-2008-349146",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1234-2010-306889"
+ ]
+}

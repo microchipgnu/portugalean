@@ -1,0 +1,17 @@
+{
+ "finding": "F-8491be3bd5",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Legislativo Regional n.º 27/2015/A, artigo 76.º: partial consignment is limited 'sem prejuízo do disposto nas alíneas b) e c) do n.º 1 e no n.º 2 do artigo 358.º do Código dos Contratos Públicos'. Decreto-Lei n.º 111-B/2017, artigo 10.º, n.º 1, alínea b), repealed 'o n.º 2 do artigo 358.º' from 1 January 2018, with no clause on references, and the republication of the Code annexed to Decreto-Lei n.º 177/2026 still prints '2 - [Revogado.]'. DRE records no amendment of artigo 76.º. But artigo 12.º, n.º 1, of Decreto-Lei n.º 111-B/2017 applies it only to procedures begun after its entry into force and to the contracts that result from them, so the repealed n.º 2 still governs contracts from earlier procedures and the citation works for those; for every later contract it points at nothing.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/27-2015-72970526",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/111-b-2017-108086621",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/177-2026-1166969779"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "finding": "F-8aa2a9b05f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto Regulamentar n.º 84/2007, artigo 10.º, n.º 6, alínea b), as printed by Decreto Regulamentar n.º 4/2022 and left unchanged by Decreto Regulamentar n.º 1/2024, cites 'alínea c) do n.º 2 do artigo 60.º da Lei n.º 23/2007'. That alínea exists: Lei n.º 102/2017, artigo 2.º, added to n.º 2 of artigo 60.º 'c) Desenvolvam um projeto empreendedor', the republication annexed to Lei n.º 18/2022 prints it, and Decreto-Lei n.º 41/2023, artigo 28.º, reworded it. DRE's consolidated artigo 60.º stops at alínea b) of n.º 2, although its own notes list those three acts.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/4-2022-201699171",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/1-2024-837022979",
+  "https://diariodarepublica.pt/dr/detalhe/lei/102-2017-108063583",
+  "https://diariodarepublica.pt/dr/detalhe/lei/18-2022-200268064",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2023-213881448"
+ ]
+}

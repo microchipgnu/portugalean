@@ -1,0 +1,16 @@
+{
+ "finding": "F-164cc9a49d",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 1215/2002, Regulamento em anexo (the regulation the portaria approves), artigo 9.º, n.º 1, speaks of the 'outros beneficiários referidos no n.º 1 do artigo 3.º'. Artigo 3.º ('Beneficiários') as published is a single paragraph with no números, and DRE records no amendment of either article: the número cited has never existed, though the article it means is plain. The slip is real, but the regulation is spent: it applies the medida AGRIS under Decreto-Lei n.º 163-A/2000, whose artigo 1.º sets the rules of programmes 'aprovados no âmbito do III Quadro Comunitário de Apoio para o período de 2000 a 2006 (QCA III)'. That period is long over; no act read repeals the portaria, and DRE shows it in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1215-2002-626819",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/163-a-2000-220892"
+ ]
+}

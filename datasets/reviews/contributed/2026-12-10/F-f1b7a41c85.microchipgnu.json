@@ -1,0 +1,17 @@
+{
+ "finding": "F-f1b7a41c85",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 3/74, artigo 8.º, n.º 1, as published: foreign drinks 'importadas em recipientes com a capacidade referida no artigo 6.º deste diploma' may be sealed at once. Decreto-Lei n.º 376/97, artigo 8.º, alínea e), repeals 'O artigo 6.º do Decreto-Lei n.º 3/74' only 'no que concerne aos produtos vitivinícolas'. DRE's consolidated text marks the whole of artigo 6.º as repealed, which is more than the repealing clause says: for drinks that are not wine products artigo 6.º was not repealed by that act, and for wine products the citation points at a repealed rule. Decreto-Lei n.º 58/84, which amended artigo 6.º, does not touch artigo 8.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/3-1974-303114",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/376-1997-421633",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/58-1984-661498"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "finding": "F-b116929723",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation: the citing article is repealed. Decreto Legislativo Regional n.º 2/2005/A, artigo 11.º, n.º 1, as published in 2005: 'O seminário de alta direcção a que alude o artigo 35.º da Lei n.º 2/2004, de 15 de Janeiro'; Lei n.º 51/2005, artigo 4.º, repealed that artigo 35.º. The republication of the regional decree annexed to Decreto Legislativo Regional n.º 17/2009/A prints artigo 11.º as '(Revogado pelo artigo 4.º do Decreto Legislativo Regional n.º 2/2006/A, de 6 de Janeiro.)', and the republication annexed to Decreto Legislativo Regional n.º 20/2026/A prints it as '[Revogado.]'. DRE's consolidated text still shows the 2005 wording as in force. Decreto Legislativo Regional n.º 2/2006/A, artigo 4.º, has the clause: 'São revogados a alínea b) do artigo 4.º e o artigo 11.º'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/2-2005-534789",
+  "https://diariodarepublica.pt/dr/detalhe/lei/51-2005-245335",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/17-2009-491435",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/20-2026-1196863270",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/2-2006-168230"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-b8f373adc0",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Regulation of the measure INOV-Export, annexed to Portaria n.º 238/2010, artigo 10.º, n.º 1, alínea b): 'Para além da bolsa definida no número anterior'. The bolsa is defined in alínea a) of the same número, so 'número' stands for 'alínea' and n.º 1 has no número before it: the program read the words right. The portaria is no longer law by its own terms: its artigo 6.º, 'Período de vigência', says that it 'produz efeitos desde o dia 15 de Abril de 2010 e vigora durante um período de 36 meses'. Portaria n.º 148/2011 amended artigo 1.º of the portaria and articles of the regulation, and left artigo 6.º of the portaria as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/238-2010-614275",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/148-2011-276834"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-3561ba9426",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Legislativo Regional n.º 6/2008/M, artigo 8.º, n.º 2 (the decree's own transitional article, not the Estatuto it approves): artigo 75.º, n.º 3 of the Estatuto does not apply to teachers 'abrangidos pelo regime transitório de aposentação previsto nos n.os 7 a 9 do artigo 5.º do Decreto-Lei n.º 229/2005'. Lei n.º 66-B/2012, artigo 81.º, n.º 2, alínea h), repealed that artigo 5.º, but n.º 5 of the same article says the repeal 'aplica-se apenas aos pedidos de aposentação entrados após a data da entrada em vigor da presente lei', so the regime still governs earlier requests. The regime was itself open only 'Até 31 de Dezembro de 2021' (artigo 5.º, n.º 7, alínea a), as published).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/6-2008-247713",
+  "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/229-2005-469069"
+ ]
+}

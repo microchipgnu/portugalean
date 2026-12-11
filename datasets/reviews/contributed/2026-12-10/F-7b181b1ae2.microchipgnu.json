@@ -1,0 +1,15 @@
+{
+ "finding": "F-7b181b1ae2",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 200/2011, of 20 May 2011, artigo 5.º, is headed 'Regime transitório aplicável durante o ano de 2011' and applies 'a processos intentados após o 30.º dia a contar da publicação da presente portaria até 16 de Fevereiro de 2012'. Its steps are dated from the publication: a list by the 5th day, notices by the 15th, complaints within 10 days. Alínea c) speaks of companies 'notificadas nos termos do número anterior'; the article has no números, only alíneas, and the notice is the one of alínea b), so the words stand for 'alínea anterior': a slip in the act as published. The transitional regime ended on 16 February 2012 and the provision is spent.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/200-2011-287775"
+ ]
+}

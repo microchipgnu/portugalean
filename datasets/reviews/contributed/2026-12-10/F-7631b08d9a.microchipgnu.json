@@ -1,0 +1,16 @@
+{
+ "finding": "F-7631b08d9a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 184/2004, artigo 50.º, is a transitional rule: n.º 1 keeps the district staff lists 'Durante o período transitório a que se refere o artigo 46.º', and n.º 2 says that, for the transition of careers 'nos termos do artigo 47.º', those lists 'consideram-se automaticamente alterados'. Artigo 46.º, n.º 2, gives that period 'a duração máxima de três anos contados da data da entrada em vigor do presente diploma', and the decree is of 29 July 2004: the period is over and the conversion of the lists happened once, with that transition. Decreto-Lei n.º 121/2008, artigo 11.º and mapa VIII, repealed 'artigos 47.º, 48.º e 53.º a 56.º' afterwards. The citation names the rule under which a finished transition was made.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/184-2004-502396",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/121-2008-456561"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-9570179d38",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 6/2006 (NRAU), artigo 26.º, n.º 4, alínea b), as worded by Lei n.º 31/2012 and reprinted in the republication annexed to Lei n.º 79/2014: for the indemnities of the Código Civil the rent is calculated by the criteria 'previstos nas alíneas a) e b) do n.º 2 do artigo 35.º da presente lei'. In the 2012 wording alínea a) of that n.º 2 capped the rent at 1/15 of the value of the property and alínea b) defined that value. Lei n.º 56/2023, artigo 36.º, rewrote artigo 35.º: its n.º 2 is now the single sentence 'A renda pode ser atualizada nos termos do artigo 24.º', with no alíneas. Artigo 26.º is not among the articles that act amends, and its transitional articles 50.º to 52.º are on tax and local lodging.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/79-2014-65949851",
+  "https://diariodarepublica.pt/dr/detalhe/lei/31-2012-175305",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692"
+ ]
+}

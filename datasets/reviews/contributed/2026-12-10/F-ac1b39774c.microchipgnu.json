@@ -1,0 +1,18 @@
+{
+ "finding": "F-ac1b39774c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 157/2016, artigo 12.º, n.º 3: indirect costs take the flat-rate form 'de acordo com o previsto na subalínea ii) da alínea e) do n.º 2 do artigo 7.º do Decreto-Lei n.º 159/2014, de 27 de outubro'. As published in 2014, that alínea had two subalíneas, the second being 'ii) Taxa fixa de até 15 % dos custos diretos elegíveis com pessoal'. Decreto-Lei n.º 127/2019, artigo 3.º, reworded the alínea to 'e) Taxa fixa.', with no subalíneas, and has no clause on references; its artigo 4.º, n.º 1, applies the new wording to pending applications when more favourable. DRE's consolidated text shows artigo 12.º of the portaria unchanged since 2016, while other articles were amended in 2021, 2023 and 2025. Decreto-Lei n.º 215/2015, which the sentence names, amended only artigos 20.º, 21.º, 24.º, 25.º and 26.º of that decree.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/157-2016-74604809",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/159-2014-58605739",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/127-2019-124283151",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/215-2015-70462181"
+ ]
+}

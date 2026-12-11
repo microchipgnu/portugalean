@@ -1,0 +1,16 @@
+{
+ "finding": "F-e2d4737186",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 139/2004, artigo 10.º, n.º 2: 'Devem existir a bordo as condições de descanso previstas no artigo 17.º'. Decreto-Lei n.º 25/2022, artigo 33.º, alínea b), repealed the 2004 decree 'com exceção dos artigos 10.º, 11.º, 13.º e 18.º e dos quadros n.os 3, 4 e 5', which from then on apply only to the operations of its artigo 2.º, n.º 2. Artigo 10.º stays in force and artigo 17.º, which it cites, does not. The 2022 decree has no clause on references to what it repeals. It restates the rest conditions for those operations in its own artigo 10.º, n.º 2 ('No que respeita às operações a que se refere o n.º 2 do artigo 2.º, em matéria de condições de descanso'), which the surviving sentence does not cite.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2004-277850",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/25-2022-180474163"
+ ]
+}

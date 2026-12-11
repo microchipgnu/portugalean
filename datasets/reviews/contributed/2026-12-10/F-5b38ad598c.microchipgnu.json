@@ -1,0 +1,15 @@
+{
+ "finding": "F-5b38ad598c",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 200/2011, artigo 5.º, headed 'Regime transitório aplicável durante o ano de 2011', has no números, only alíneas a) to e). Alínea e) speaks of the companies 'constantes da lista referida no número anterior', meaning the list published under alínea d): the words are as printed and 'número' is a slip for 'alínea'. The article applied to proceedings brought 'até 16 de Fevereiro de 2012' and the duty in alínea e) ran until the same day, so the rule did its work and is spent.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/200-2011-287775"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-2858d9ea1f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 102/2001, artigo 36.º, n.º 2: 'Os formadores-coordenadores serão integrados no escalão 1 da escala salarial referida no número anterior'. N.º 1 set that scale ('integra os índices 710, 760 e 810'). Decreto-Lei n.º 27/2025, artigo 29.º, alínea c), repealed 'os n.os 1 e 4 do artigo 36.º' and left n.º 2 untouched; its artigo 11.º pays these trainers 'pelo nível remuneratório 48 da tabela remuneratória única', and its artigo 28.º on references covers only extinct careers and categories. Artigo 36.º is still law: Decreto-Lei n.º 165/2012, artigo 10.º, n.º 2, which replaced the organic law, says 'Mantém-se em vigor o disposto nos artigos 34.º, 35.º, 36.º, 41.º e 47.º'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2001-345147",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/27-2025-911648873",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/165-2012-179285"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-77654f7d1b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código da Publicidade (approved by Decreto-Lei n.º 330/90), artigo 41.º, n.º 3, last worded by Decreto-Lei n.º 275/98: the authority may demand proof 'nos termos do disposto nos n.os 4 e 5 do artigo 11.º'. In 1998 those números held the rule on proof and the presumption of inaccuracy. Decreto-Lei n.º 57/2008, artigo 23.º, rewrote artigo 11.º, moving both rules to n.os 2 and 3 and printing n.os 4 and 5 as '(Revogado.)', and its artigo 27.º, alínea a), repealed 'Os n.os 4 e 5 do artigo 11.º'. It does not touch artigo 41.º and has no clause on references.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/275-1998-243884",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/57-2008-246504"
+ ]
+}

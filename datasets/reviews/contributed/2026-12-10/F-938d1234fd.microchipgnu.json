@@ -1,0 +1,16 @@
+{
+ "finding": "F-938d1234fd",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 87/2024/1, artigo 13.º, n.º 6, as published: on permanent impediment 'do diretor clínico ou, no caso previsto no n.º 3, do diretor de serviço' a substitute is appointed within 30 days. Portaria n.º 325/2025/1, artigo 2.º, gave artigo 13.º a new wording: it moves the service director into n.º 2, prints '3 - [Revogado.] 4 - [...] 5 - [...]' and closes the article there. N.os 6 and 7 are neither marked '[...]' nor repealed. If n.º 6 stands, as in DRE's consolidated text, its 'n.º 3' is repealed and the case it means is now in n.º 2: a real defect. If the new wording ends the article at n.º 5, the citing sentence is gone. The amending act allows both readings.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/87-2024-854635717",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/325-2025-938108820"
+ ]
+}

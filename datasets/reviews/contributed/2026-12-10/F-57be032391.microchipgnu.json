@@ -1,0 +1,18 @@
+{
+ "finding": "F-57be032391",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Código Penal, artigo 118.º, n.º 1, alínea a), subalínea v), in the wording of Lei n.º 94/2021, artigo 7.º, gives a 15-year limitation period to the 'Crimes previstos nos artigos 8.º, 9.º, 10.º, 10.º-A, 11.º e 12.º da Lei n.º 50/2007, de 31 de agosto'. Lei n.º 14/2024, artigo 37.º, alínea b), repealed Lei n.º 50/2007 as a whole and put the crimes in its own artigos 14.º to 21.º; its only amendment of another act is to Lei n.º 5/2002 (artigo 35.º), and its final articles (36.º to 38.º) have no clause on references to the repealed law. Lei n.º 4/2024, the last act to amend artigo 118.º, published four days earlier, prints '1 - [...]' and changes only n.º 5. The subalínea still names the repealed law. DRE keeps the Código Penal under Decreto-Lei n.º 48/95, which revised and published it in annex.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/94-2021-176235804",
+  "https://diariodarepublica.pt/dr/detalhe/lei/14-2024-837135334",
+  "https://diariodarepublica.pt/dr/detalhe/lei/4-2024-836604893",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-1995-185720"
+ ]
+}

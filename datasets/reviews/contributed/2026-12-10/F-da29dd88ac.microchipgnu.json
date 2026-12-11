@@ -1,0 +1,17 @@
+{
+ "finding": "F-da29dd88ac",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation: a rectification not entered. Lei n.º 102/2009, artigo 85.º, n.º 1, alínea e), as rewritten by Lei n.º 3/2014, artigo 2.º, was published with 'Capacidade para o exercício das atividades previstas no n.º 1 do artigo 98.º', while artigo 6.º of the same law repealed 'os artigos 97.º, 98.º, 99.º e 113.º' and put the content of artigo 98.º in a new artigo 73.º-B. Declaração de Retificação n.º 20/2014 corrected the slip, in the amending article and in the republication: 'deve ler-se: «Capacidade para o exercício das atividades previstas no n.º 1 do artigo 73.º-B'. DRE's consolidated text records that declaration against artigos 1.º, 18.º and 19.º only and still prints 'artigo 98.º' in artigo 85.º. The law as rectified cites an article that exists.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/3-2014-571052",
+  "https://diariodarepublica.pt/dr/detalhe/lei/102-2009-490009",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/20-2014-571613"
+ ]
+}

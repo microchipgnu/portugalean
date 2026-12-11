@@ -1,0 +1,17 @@
+{
+ "finding": "F-48716e0fd1",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 86-C/2016, of 29 December 2016, artigo 5.º, n.º 3, authorises the Fundo Português de Carbono, 'no ano de 2016', to transfer 10 million euros 'do seu orçamento de 2016' to the new fund under 'alínea c) do n.º 2 do artigo 2.º do Decreto-Lei n.º 71/2006'. Decreto-Lei n.º 42-A/2016, artigo 22.º, n.º 1, alínea b), repealed Decreto-Lei n.º 71/2006 and entered into force on 1 January 2017 (artigo 23.º), after the year the authorisation was given for. The número was an authorisation for one transfer in 2016; Decreto-Lei n.º 46/2018 left it untouched ('3 - [...]').",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/86-c-2016-105658706",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/42-a-2016-75150234",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/46-2018-115552672"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-e7e5328b5a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Código dos Valores Mobiliários, approved by Decreto-Lei n.º 486/99, artigo 247.º, alínea b), in the wording of Decreto-Lei n.º 357-A/2007, cites 'artigo 246.º'. Lei n.º 99-A/2021, artigo 21.º, alínea g), repeals 'os artigos 243.º a 248.º-B' of the Code: the range takes artigo 246.º and artigo 247.º itself, and the act does not print artigo 247.º again. The citing article is repealed together with what it cites. DRE's consolidated text shows artigo 247.º in force, with a note that says it was repealed by artigo 21.º of Lei n.º 99-A/2021: an error of the consolidation to report to DRE.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222"
+ ]
+}

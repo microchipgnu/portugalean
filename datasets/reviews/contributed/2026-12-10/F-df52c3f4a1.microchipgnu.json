@@ -1,0 +1,19 @@
+{
+ "finding": "F-df52c3f4a1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 183/88, artigo 8.º, n.º 1, in the wording of Decreto-Lei n.º 214/99, reprinted unchanged in the republication annexed to Decreto-Lei n.º 31/2007: credit insurance contracts must state, besides what is required by 'o n.º 1 do artigo 178.º do Decreto-Lei n.º 94-B/98, de 17 de Abril', four items. Decreto-Lei n.º 72/2008, artigo 6.º, n.º 2, alínea d), repealed 'Os artigos 132.º a 142.º e 176.º a 193.º do Decreto-Lei n.º 94-B/98' from 1 January 2009 and has no clause on references to them. Lei n.º 147/2015, artigo 34.º, later repealed the rest of that act; its artigo 33.º reads references to it as made 'para as correspondentes normas do RJASR', and a search of the RJASR for the words of artigo 178.º found no such norm.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/214-1999-309002",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/31-2007-517996",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2008-249804",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/17-2009-604670",
+  "https://diariodarepublica.pt/dr/detalhe/lei/147-2015-70237675"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-de1e671968",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 384/2007, artigo 4.º, n.º 1: 'Sem prejuízo do disposto no artigo 10.º da Lei n.º 67/98, de 26 de Outubro, o segurador deve informar' the policyholder of the effects of not naming a beneficiary. Decreto-Lei n.º 112/2013 gave new wording to artigos 2.º, 3.º, 6.º and 9.º and, in artigo 4.º, repealed only n.os 3 and 4, so n.º 1 stands as printed in 2007. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 as a whole. That law has no clause on references to the repealed law; its artigo 62.º, n.º 1, keeps data-protection rules of special legislation in force and says nothing of what they cite. Lei n.º 59/2019, artigo 67.º, n.º 3, redirects references to Lei n.º 67/98 only for data processed by the authorities for criminal prevention, investigation or repression, which an insurer's duty to inform is not.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/384-2007-628369",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/112-2013-498479",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-03daa0d728",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 33/2018 'estabelece as disposições necessárias à execução do Orçamento do Estado para 2018': an act made for one year, which is over. Its artigo 135.º, n.º 3 gives the proceeds of one sale by the Universidade de Lisboa 'nos termos da alínea c) do n.º 9 do artigo 109.º da Lei n.º 62/2007'. In 2018 that alínea existed: Lei n.º 62/2007 as published has n.º 9, alínea c) ('Pode ser de até 100 %'). It is missing only since Lei n.º 32/2026 rewrote artigo 109.º, whose n.º 9 now deals with acquisition and leasing and has no alíneas.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/33-2018-115312061",
+  "https://diariodarepublica.pt/dr/detalhe/lei/62-2007-640339",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2026-1149265695"
+ ]
+}

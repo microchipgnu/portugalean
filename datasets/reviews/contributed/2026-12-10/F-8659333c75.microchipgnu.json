@@ -1,0 +1,16 @@
+{
+ "finding": "F-8659333c75",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 1059/2014, Regulamento, artigo 2.º, n.º 1, alínea h): the Direção-Geral de Energia e Geologia proposes the uses of the fund's money 'visando o cumprimento dos objetivos previsto no artigo 2.º do Decreto-Lei n.º 55/2014, de 9 de abril'. Decreto-Lei n.º 114/2021, artigo 8.º, n.º 1, alínea c), repealed Decreto-Lei n.º 55/2014 as a whole; artigo 7.º, n.º 4, says references to the fund 'têm-se por feitas ao Fundo Ambiental' and is silent on references to the decree's articles. The same act extinguishes the fund the Regulamento manages ('À extinção ... do Fundo para a Sustentabilidade Sistémica do Setor Energético') and does not name the Portaria in its repeal clause. If the Regulamento lapsed with the fund, the citation sits in a spent act; if it survives through artigo 7.º, n.º 4, the citation is left behind.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1059-2014-65921553",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/114-2021-175923959"
+ ]
+}

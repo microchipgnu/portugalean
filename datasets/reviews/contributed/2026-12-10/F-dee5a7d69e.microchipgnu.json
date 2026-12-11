@@ -1,0 +1,17 @@
+{
+ "finding": "F-dee5a7d69e",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 14/2015, artigo 17.º, n.º 2, alínea a), subalínea i), in the wording of Portaria n.º 60-E/2015, asks for a declaration that a socket in a charging point is installed 'nos termos do disposto no n.º 1 do artigo 6.º do Decreto-Lei n.º 39/2010'. Decreto-Lei n.º 93/2025, artigo 45.º, repealed Decreto-Lei n.º 39/2010 as a whole, with no clause on references. The portaria regulates Decreto-Lei n.º 153/2014, which Decreto-Lei n.º 162/2019, artigo 31.º, repealed 'sem prejuízo do disposto nos n.os 1 e 3 do artigo 29.º' (non-renewable units, and contracts until 31 December 2025 at most). No act read repeals the portaria or keeps it in force, and DRE shows it in force: whether the citation was left behind or sits in a spent regulation is not settled.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/60-e-2015-66646047",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/93-2025-928937303",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/162-2019-125692189"
+ ]
+}

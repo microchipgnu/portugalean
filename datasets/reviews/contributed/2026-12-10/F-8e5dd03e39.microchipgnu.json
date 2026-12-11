@@ -1,0 +1,17 @@
+{
+ "finding": "F-8e5dd03e39",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 90/92, artigo 19.º ('Património dos órgãos extintos'): 'O património das instituições referidas no artigo 16.º da Lei n.º 108/91, de 17 de Agosto, é transferido para o CES'. Artigo 16.º of Lei n.º 108/91 ('Organismos extintos') extinguished the Conselho Nacional do Plano, the Conselho de Rendimentos e Preços and the Conselho Permanente de Concertação Social thirty days after the regulating decree came into force and the president of the Conselho took office. The transfer of their assets happened once, then. Lei n.º 81/2017, artigo 5.º, repealed artigo 16.º twenty-five years later; nothing is left for artigo 19.º to do.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/90-1992-522994",
+  "https://diariodarepublica.pt/dr/detalhe/lei/108-1991-674430",
+  "https://diariodarepublica.pt/dr/detalhe/lei/81-2017-108021176"
+ ]
+}

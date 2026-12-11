@@ -1,0 +1,16 @@
+{
+ "finding": "F-2bc0b57e46",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 148/2008, artigo 128.º, n.º 8: the holder of a blood bank authorisation keeps a register 'com os elementos referidos nas alíneas a), b), c) e d) do n.º 4'. N.º 4 of that article has no alíneas: '4 - À decisão e prazos, notificação e suspensão, revogação ou caducidade aplica-se, com as necessárias adaptações, o disposto nos artigos 61.º, 62.º e 63.º'. The alíneas on the content, the donor animal, the blood group and the date of collection are in n.º 5, on labelling. Decreto-Lei n.º 314/2009, artigo 2.º, changed only alínea h) of n.º 2 ('8 - ...') and its republication of the 2008 decree in anexo II prints n.º 4 and n.º 8 with the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/148-2008-454810",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/314-2009-483106"
+ ]
+}

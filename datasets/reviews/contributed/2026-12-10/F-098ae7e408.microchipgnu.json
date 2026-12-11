@@ -1,0 +1,16 @@
+{
+ "finding": "F-098ae7e408",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 3-A/2014, artigo 3.º, n.º 3: the amount transferred is revenue deducted from the tariff 'de acordo com o disposto no n.º 4.º do artigo 17.º do Decreto-Lei n.º 38/2013'. Decreto-Lei n.º 12/2020, artigo 47.º, alínea a), repealed Decreto-Lei n.º 38/2013; artigo 17.º is not among the provisions its artigo 46.º keeps in force, and the same rule is now artigo 23.º, n.º 4 of the 2020 decree. There is no clause on references, but artigo 46.º, n.º 5 keeps the portarias made under the 2013 decree applicable 'Até à entrada em vigor das portarias previstas no presente decreto-lei'. The citation is dead as printed; whether the portaria itself still applies turns on a later portaria, and none is in the cache. DRE shows Portaria n.º 3-A/2014 in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/3-a-2014-401905",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/12-2020-131124444"
+ ]
+}

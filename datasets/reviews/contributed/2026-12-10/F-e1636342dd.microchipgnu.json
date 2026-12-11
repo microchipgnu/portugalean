@@ -1,0 +1,16 @@
+{
+ "finding": "F-e1636342dd",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 58/2005, artigo 99.º, alínea b), fixes a deadline, 'Até seis meses após a entrada em vigor desta lei', for the analyses 'previstos nas alíneas g), h) e i) do n.º 2 do artigo 8.º e na alínea c) do n.º 6 do artigo 9.º'. The law entered into force 'no dia seguinte ao da sua publicação' (artigo 107.º), at the end of 2005, so the deadline ran in 2006. Decreto-Lei n.º 130/2012, artigo 3.º, repealed 'o artigo 9.º' six years later, and its republication of the law reprints alínea b) unchanged, with artigo 9.º printed as '(Revogado.)'. The citation does point at a repealed alínea, but the alínea that carries it set a deadline for one occasion that was over before the repeal: it is spent.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2005-469068",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/130-2012-178512"
+ ]
+}

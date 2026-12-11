@@ -1,0 +1,16 @@
+{
+ "finding": "F-5535e9d75d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 23/2010, artigo 14.º, n.º 4: 'A informação referida na primeira parte da alínea b) do número anterior é prestada pelo operador da RNT'. As published in 2010 these words were n.º 3 and pointed at alínea b) of n.º 2, the list of what the application contains. Decreto-Lei n.º 68-A/2015, artigo 25.º, put a new n.º 3 before them ('Nos casos previstos na alínea j) do número anterior') and moved them unchanged: '4 - [Antigo n.º 3].'. The republication of Decreto-Lei n.º 23/2010 annexed to that decree prints n.º 4 with 'número anterior', and the número now before it, n.º 3, has no alíneas. Alínea b) of n.º 2, as reworded in 2015, still says 'nos termos do n.º 3'. DRE records no later amendment of artigo 14.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/23-2010-611330",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/68-a-2015-67123272"
+ ]
+}

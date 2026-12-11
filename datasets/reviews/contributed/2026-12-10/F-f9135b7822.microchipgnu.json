@@ -1,0 +1,17 @@
+{
+ "finding": "F-f9135b7822",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 68-A/2015, artigo 19.º, n.º 3, the decree's own article, which Decreto-Lei n.º 64/2020 does not touch, speaks of smart meters installed 'nos termos da portaria referida nos n.os 4 e 5 do artigo 78.º-A do Decreto-Lei n.º 29/2006'. Decreto-Lei n.º 15/2022, artigo 305.º, alínea b), repealed Decreto-Lei n.º 29/2006 as a whole and has no clause on references to it. Its artigo 306.º keeps in force 'A regulamentação vigente e relativa aos decretos-leis revogados'. The sentence names a portaria by way of the article that provided for it: the article is repealed, the regulation made under it is kept until it is updated, so the citation still identifies something in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/68-a-2015-67123272",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/64-2020-142487103"
+ ]
+}

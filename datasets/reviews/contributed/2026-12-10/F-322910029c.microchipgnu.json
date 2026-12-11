@@ -1,0 +1,16 @@
+{
+ "finding": "F-322910029c",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing article is itself repealed. Artigo 4.º-A was added to Decreto-Lei n.º 75/2012 by Decreto-Lei n.º 15/2015, artigo 7.º, and punishes indexing 'em derrogação do disposto nos n.os 5 e 6 do artigo anterior'. Decreto-Lei n.º 15/2022, artigo 305.º, alínea i), repealed 'O Decreto-Lei n.º 75/2012, de 26 de março, na sua redação atual': the whole act, artigo 4.º-A and artigo 4.º by the same clause. DRE's consolidated text marks every article repealed except artigo 4.º-A. Artigo 306.º of Decreto-Lei n.º 15/2022 keeps in force the regulations made under the repealed decree-laws, 'bem como as respetivas disposições sancionatórias', until they are updated; if that reaches artigo 4.º-A, it keeps it provisionally and as it stood at the repeal.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2015-66379753",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

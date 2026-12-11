@@ -1,0 +1,16 @@
+{
+ "finding": "F-c34e177fc5",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 209/2011, artigo 16.º, n.º 5, as published in 2011: the person designated takes the powers of the doctor 'a que se refere a alínea a) do n.º 2 do artigo anterior'. The article before it was then artigo 15.º, whose n.º 2, alínea a), is 'O superior hierárquico directo do avaliado, que preside'. Portaria n.º 130-B/2026/1, artigo 3.º, added an artigo 15.º-A between the two, whose n.º 2 has no alíneas; its artigo 2.º amends 'Os artigos 7.º, 11.º, 14.º, 15.º e 17.º', not artigo 16.º, and its artigo 4.º on references deals only with 'equipa de avaliação'. As the text stands, 'artigo anterior' is artigo 15.º-A and the alínea cited is not there; artigo 15.º, n.º 2, alínea a), which the sentence was written for, is still in the text.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/209-2011-673415",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/130-b-2026-1078836906"
+ ]
+}

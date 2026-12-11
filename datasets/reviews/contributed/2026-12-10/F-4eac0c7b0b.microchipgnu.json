@@ -1,0 +1,15 @@
+{
+ "finding": "F-4eac0c7b0b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 183/88, artigo 17.º, n.º 6, in the wording of Decreto-Lei n.º 31/2007 (printed in its amending article and again in the republication in its anexo I): 'O privilégio creditório referido no número anterior é graduado conjuntamente com os créditos do Estado'. The número before it is n.º 5, which the same decree repeals in its artigo 7.º and prints as '5 - (Revogado.)'. The privilege is created in n.º 4 ('gozam de privilégio mobiliário geral'), so the relative reference stops one número short of its object. What is meant can be told from the article, but as printed 'número anterior' is a repealed número.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/31-2007-517996"
+ ]
+}

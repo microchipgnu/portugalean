@@ -1,0 +1,18 @@
+{
+ "finding": "F-03417c8c9b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "The sentence the program quotes as n.º 6 of artigo 54.º of Decreto Regulamentar n.º 84/2007 is an old wording: Decreto Regulamentar n.º 4/2022 gave n.º 6 other content and moved the sentence to n.º 7, and Decreto Regulamentar n.º 1/2024 (17 January 2024) reprinted n.º 7 with the same citation: 'a lista das associações que relevam para os efeitos previstos na alínea a) do n.º 2 do artigo 88.º da Lei n.º 23/2007, de 4 de julho, na sua redação atual'. Decreto-Lei n.º 37-A/2024 (3 June 2024), artigo 2.º, then repealed 'os n.os 2 e 6 do artigo 88.º'. So the citation was left behind, but artigo 3.º, n.º 2, of the repealing act says it 'não se aplica aos procedimentos de autorização de residência iniciados até à sua entrada em vigor, os quais se continuam a reger pela Lei n.º 23/2007, de 4 de julho, na sua redação anterior': for those procedures n.º 2 still applies.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/84-2007-629434",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/4-2022-201699171",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/1-2024-837022979",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/37-a-2024-867842979"
+ ]
+}

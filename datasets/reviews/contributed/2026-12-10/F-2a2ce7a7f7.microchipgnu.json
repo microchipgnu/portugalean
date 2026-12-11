@@ -1,0 +1,16 @@
+{
+ "finding": "F-2a2ce7a7f7",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 27/2025, artigo 26.º, n.º 7: 'Para efeitos do n.º 1 do artigo 49.º do Estatuto dos Funcionários de Justiça, aprovado em anexo ao Decreto-Lei n.º 343/99', the director-general's authorisation depends on the needs of the service. The sentence entered as n.º 6 by Decreto-Lei n.º 85-A/2025. Decreto-Lei n.º 181/2026, artigo 13.º, inserted a new n.º 5 and kept the sentence as '7 - [Anterior n.º 6.]', while its artigo 16.º, alínea a), repealed 'os artigos 41.º a 46.º, 48.º e 49.º' of Decreto-Lei n.º 343/99. The decree has no clause on references and no transitional rule for artigo 49.º; substitution is now governed by its own artigo 9.º, which speaks of designation, not of an authorisation under artigo 49.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/85-a-2025-923131697",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/181-2026-1168451282"
+ ]
+}

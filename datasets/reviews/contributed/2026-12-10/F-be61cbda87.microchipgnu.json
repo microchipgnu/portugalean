@@ -1,0 +1,16 @@
+{
+ "finding": "F-be61cbda87",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 58/2005, artigo 99.º ('Prazos a observar na aplicação da presente lei'), alínea d), sets a time limit: 'Até 2006 os programas de monitorização referidos na alínea l) do n.º 6 do artigo 9.º e no artigo 54.º'. Decreto-Lei n.º 130/2012, artigo 3.º, repealed artigo 9.º, and its republication of the law reprints alínea d) unchanged. The citation is to a repealed provision, but the citing provision is spent: the limit it sets ran in 2006, six years before the repeal, and it names what was to be done by then under the law as it stood.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2005-469068",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/130-2012-178512"
+ ]
+}

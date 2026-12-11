@@ -1,0 +1,18 @@
+{
+ "finding": "F-3e493bafb8",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 114/2020 approves 'para 2020' a regulation of support for stoppages of the purse seine fleet 'no ano de 2020', counted 'entre 18 de março e 31 de dezembro de 2020': a regime for one year that is over. Inside it the slip is real. Portaria n.º 204-A/2020, artigo 4.º, as corrected by Declaração de Retificação n.º 40/2020, put a new n.º 1 in artigo 6.º of the regulation and moved the old one, with its alíneas, to n.º 2 ('2 - (Anterior n.º 1.) a) [...]; b) [...]'), and left artigo 9.º, n.º 4, as it was ('4 - [...]: a) [...]; b) [...]; c) [...]'), so its alínea b) still cites 'alínea b) do n.º 1 do artigo 6.º'. Portaria n.º 286-A/2020 reprinted that n.º 4 unchanged.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/114-2020-133459193",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/204-a-2020-141182903",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/40-2020-145440391",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/286-a-2020-151064804"
+ ]
+}

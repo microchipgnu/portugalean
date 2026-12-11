@@ -1,0 +1,16 @@
+{
+ "finding": "F-9b77321185",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 125/97, artigo 14.º, n.º 1, alínea b), unchanged since 1997, punishes the breach of 'n.os 3, 4 e 5 do artigo 12.º'. Decreto-Lei n.º 97/2017, artigo 36.º, alínea c), repeals 'Os artigos 12.º e 13.º do Decreto-Lei n.º 125/97', but 'sem prejuízo do disposto no artigo 33.º do presente decreto-lei'. Artigo 33.º as printed only gives twelve months for an electronic platform to be 'criada e operacional'; the transitional artigo 34.º, n.º 1, keeps old models of the termo de responsabilidade in use until the platform has new ones. N.os 3 and 4 of the repealed artigo 12.º are the duty to issue that termo on paper and send it on. The repeal is express, so the fine now points at repealed duties; the text does not say what the proviso keeps of artigo 12.º, or until when. Neither article speaks of n.º 5, the owners' duty of maintenance.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-1997-400399",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2017-107987278"
+ ]
+}

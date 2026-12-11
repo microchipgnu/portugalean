@@ -1,0 +1,17 @@
+{
+ "finding": "F-564042f7c5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the sentence. Estatuto dos Deputados (Lei n.º 7/93), artigo 26.º, n.º 8, in the wording of Lei n.º 58/2021, artigo 3.º: the consultation of the elements 'referidos na alínea e) do n.º 2 do artigo 13.º do regime do exercício de funções por titulares de cargos políticos e altos cargos públicos é feita nos termos previstos no n.º 5 do artigo 17.º desse regime'. 'Desse regime' is the regime approved by Lei n.º 52/2019, not the Estatuto, whose own artigo 17.º (postal services) Lei n.º 43/2007 repealed. Artigo 17.º, n.º 5, of Lei n.º 52/2019 exists: Lei n.º 58/2021, artigo 2.º, gave it new wording in the same act, and DRE's consolidated text has it in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2021-169780049",
+  "https://diariodarepublica.pt/dr/detalhe/lei/52-2019-123610180",
+  "https://diariodarepublica.pt/dr/detalhe/lei/43-2007-640917"
+ ]
+}

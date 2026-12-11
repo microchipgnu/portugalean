@@ -1,0 +1,15 @@
+{
+ "finding": "F-83685930e6",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 18/2003/A, artigo 48.º-I, n.º 6 (and n.º 1), added by Decreto Legislativo Regional n.º 39/2008/A, cites 'as alíneas a) e b) do n.º 1 do artigo 48.º-F'. Artigo 48.º-F, added by the same act, has one unnumbered body followed by alíneas a) to o); both printings in the 2008 act, the addition and the republication, are the same. The words repeat artigo 48.º-E, n.º 6, written for the regional roads, which cites 'n.º 1 do artigo 48.º-B', an article that does have a n.º 1. The n.º 1 cited does not exist; alíneas a) and b) of artigo 48.º-F do, so the reference can still be followed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/39-2008-455655"
+ ]
+}

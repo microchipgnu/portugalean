@@ -2,7 +2,7 @@
  "finding": "F-8f76d63837",
  "snapshot": "2026-12-10",
  "verdict": "confirmed",
- "note": "Decreto-Lei n.º 10/2015, annex (RJACSR), artigo 156.º, n.º 2: those who know the personal data in the cadastro comercial are bound to secrecy 'nos termos do n.º 1 do artigo 17.º da Lei n.º 67/98, de 26 de outubro'. Lei n.º 58/2019, artigo 66.º, n.º 1: 'É revogada a Lei n.º 67/98, de 26 de outubro'. That law has no clause on references to the repealed act; its artigo 62.º, n.º 1, keeps the data protection rules of special legislation in force and does not say what their references to Lei n.º 67/98 now point at. Decreto-Lei n.º 21/2023, which amended this chapter in 2023, gives new wording to artigos 148.º, 151.º and 152.º and leaves artigo 156.º as it was.",
+ "note": "Decreto-Lei n.º 10/2015, annex (RJACSR), artigo 156.º, n.º 2: those who know the personal data in the cadastro comercial are bound to secrecy 'nos termos do n.º 1 do artigo 17.º da Lei n.º 67/98, de 26 de outubro'. Lei n.º 58/2019, artigo 66.º, n.º 1: 'É revogada a Lei n.º 67/98, de 26 de outubro'. That law has no clause on references to the repealed act; its artigo 62.º, n.º 1, keeps the data protection rules of special legislation in force and does not say what their references to Lei n.º 67/98 now point at. Decreto-Lei n.º 21/2023, which amended this chapter in 2023, gives new wording to artigos 148.º, 151.º and 152.º and leaves artigo 156.º as it was. Lei n.º 59/2019, artigo 67.º, n.º 3, redirects references to Lei n.º 67/98 only for data processed by the authorities for criminal prevention, investigation or repression, which a register of traders is not.",
  "reviewer": {
   "github": "microchipgnu",
   "kind": "ai_agent",
@@ -12,6 +12,7 @@
  "checked_against": [
   "https://diariodarepublica.pt/dr/detalhe/decreto-lei/10-2015-66229856",
   "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
-  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/21-2023-210923317"
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/21-2023-210923317",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
  ]
 }

@@ -1,0 +1,15 @@
+{
+ "finding": "F-fcd99865df",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 91/2018 approves in annex the Regime Jurídico dos Serviços de Pagamento e da Moeda Eletrónica (the act's own text, not a republication). Artigo 144.º, n.º 7, of the regime exempts the providers 'indicados, respetivamente, nas alíneas i) e k) do n.º 1 do artigo 11.º e nas alíneas f) e g) do artigo 12.º'. Artigo 11.º, n.º 1, as published runs from alínea a) to alínea j) and has no alínea k): i) is the State and j) 'O Banco Central Europeu, o Banco de Portugal e os demais bancos centrais nacionais'. Alíneas f) and g) of artigo 12.º, n.º 1, are the State and the central banks, so 'k)' stands where 'j)' was meant. DRE's notes record no amendment of artigo 144.º or of artigo 11.º, and its consolidated artigo 11.º, n.º 1, also ends at alínea j).",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/91-2018-116936932"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "finding": "F-9a61dbbe6b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Lei n.º 5/2002, artigo 1.º, n.º 1, alínea a), as republished in 2017 (Lei n.º 30/2017, anexo I) and left as '[...]' by every later amendment down to Lei n.º 37/2026: 'Tráfico de estupefacientes, nos termos dos artigos 21.º a 23.º e 28.º do Decreto-Lei n.º 15/93'. Lei n.º 11/2004, artigo 55.º, n.º 1, alínea a), repealed artigo 23.º of that decree, and its n.º 2 says references to the repealed rules 'entendem-se feitas, doravante, para a presente lei'. That law added artigo 368.º-A (Branqueamento) to the Código Penal and was itself repealed by Lei n.º 25/2008, artigo 65.º, with a like clause; Lei n.º 83/2017, artigos 189.º and 190.º, did the same to Lei n.º 25/2008. The citation of artigo 23.º is stale in form, but a clause on references covers it and names no provision: what it now points at is not clear.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/30-2017-107094725",
+  "https://diariodarepublica.pt/dr/detalhe/lei/37-2026-1152696582",
+  "https://diariodarepublica.pt/dr/detalhe/lei/72-2025-992402106",
+  "https://diariodarepublica.pt/dr/detalhe/lei/14-2024-837135334",
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2023-206158533",
+  "https://diariodarepublica.pt/dr/detalhe/lei/13-2022-186869046",
+  "https://diariodarepublica.pt/dr/detalhe/lei/79-2021-174824631",
+  "https://diariodarepublica.pt/dr/detalhe/lei/11-2004-210422",
+  "https://diariodarepublica.pt/dr/detalhe/lei/25-2008-449407",
+  "https://diariodarepublica.pt/dr/detalhe/lei/83-2017-108021178"
+ ]
+}

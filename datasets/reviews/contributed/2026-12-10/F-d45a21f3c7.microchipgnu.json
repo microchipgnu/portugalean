@@ -1,0 +1,16 @@
+{
+ "finding": "F-d45a21f3c7",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Código dos Valores Mobiliários, artigo 247.º, alínea c), as printed in Decreto-Lei n.º 357-A/2007: 'As adaptações necessárias quando as exigências das alíneas a) e b) do n.º 1 do artigo 246.º se revelem desajustadas'. Lei n.º 99-A/2021, artigo 21.º, alínea g), repeals 'os artigos 243.º a 248.º-B' of the Code: the range takes artigo 246.º and the citing artigo 247.º together. DRE's consolidated text marks artigo 246.º as repealed and still shows artigo 247.º as in force, under its own note that artigo 21.º of Lei n.º 99-A/2021 repealed it. Lei n.º 99-A/2021 prints no new artigo 247.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}

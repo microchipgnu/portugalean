@@ -1,0 +1,17 @@
+{
+ "finding": "F-78f14be898",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulation approved by Portaria n.º 61/2016 (support for investments on board, programme Mar 2020), artigo 7.º, alínea c): beneficiaries must hold authorisation to modify the ship 'nos termos do artigo 70.º do Decreto Regulamentar n.º 43/87'. Decreto-Lei n.º 73/2020, artigo 52.º, alínea c), repealed Decreto Regulamentar n.º 43/87 as a whole from 1 January 2021. Its artigo 49.º, n.º 4 keeps in force only 'a regulamentação aprovada ao abrigo' of that decree, and its artigo 51.º on references deals only with 'porto de registo'. DRE records no amendment of artigo 7.º. Portaria n.º 114/2022, after the repeal, amended artigo 18.º of the regulation because 'muitos dos projetos apoiados pelo Programa Operacional Mar 2020 encontram-se ainda em execução'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/61-2016-73993601",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-2020-143527213",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/114-2022-180474165"
+ ]
+}

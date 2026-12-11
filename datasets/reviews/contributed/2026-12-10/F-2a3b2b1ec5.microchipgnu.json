@@ -1,0 +1,18 @@
+{
+ "finding": "F-2a3b2b1ec5",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 34/2009 (data of the judicial system), artigo 36.º, n.º 1: the right of access holds without prejudice to 'o disposto no n.º 2 do artigo 11.º da Lei da Protecção de Dados Pessoais, aprovada pela Lei n.º 67/98, de 26 de Outubro'. That n.º 2 was the rule on access to data 'relativos à segurança do Estado e à prevenção ou investigação criminal'. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 and has no clause on references to it. Lei n.º 59/2019, of the same day, has one: by its artigo 67.º, n.º 3, references to that law 'consideram-se feitas para o regime da presente lei' where they concern data processed by the authorities for the prevention, investigation or repression of criminal offences. The citation is of that kind, so it is read as made to the regime of Lei n.º 59/2019; the clause names no article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/34-2009-492407",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-1998-239857",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

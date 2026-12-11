@@ -1,0 +1,16 @@
+{
+ "finding": "F-8a1a0a796d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 154/2013, artigo 23.º, n.º 5, sets a minimum of 22 days for public consultation 'sem prejuízo do disposto no n.º 4 do artigo 77.º do Decreto-Lei n.º 380/99, de 22 de setembro'. Decreto-Lei n.º 80/2015, artigo 205.º, alínea a), repealed Decreto-Lei n.º 380/99 as a whole and has no clause on references to it. Its final articles keep of the old act only the contraordenações of artigos 104.º and 113.º (artigo 202.º, n.º 4) and, by artigo 197.º, n.º 2, the old rules for plans 'que se encontrem em fase de discussão pública, à data da entrada em vigor' of the 2015 act; that exception reaches only discussions open on that day. DRE records no amendment of artigo 23.º and shows Decreto-Lei n.º 154/2013 in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/154-2013-504978",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/80-2015-67212743"
+ ]
+}

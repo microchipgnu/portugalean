@@ -1,0 +1,16 @@
+{
+ "finding": "F-ff5fed3c97",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 148/2008, artigo 128.º, n.º 8: the holder of a veterinary blood bank keeps a register 'com os elementos referidos nas alíneas a), b), c) e d) do n.º 4'. N.º 4 of the same article has no alíneas ('À decisão e prazos, notificação e suspensão, revogação ou caducidade aplica-se ... o disposto nos artigos 61.º, 62.º e 63.º'). The four items a register of blood units would hold are alíneas a) to d) of n.º 5, on labelling: contents, donor animal, blood group, date of collection. The citation is one número short. Decreto-Lei n.º 314/2009, artigo 2.º, amended only alínea h) of n.º 2 of the article ('8 - ...'), and its annex II, a republication of Decreto-Lei n.º 148/2008 itself, prints n.º 8 with the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/148-2008-454810",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/314-2009-483106"
+ ]
+}

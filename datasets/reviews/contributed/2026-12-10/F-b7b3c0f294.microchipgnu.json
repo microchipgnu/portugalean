@@ -1,0 +1,19 @@
+{
+ "finding": "F-b7b3c0f294",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regime Jurídico das Sociedades Anónimas Europeias, approved in annex by Decreto-Lei n.º 2/2005 (the act's own regime, not a republication), artigo 14.º, n.º 2: for workers' credits the company gives a bank guarantee, 'aplicando-se com as necessárias adaptações o disposto nos n.os 4 a 7 do artigo 296.º da Lei n.º 35/2004'. Decreto-Lei n.º 76-A/2006, artigo 36.º, reprinted artigo 14.º with n.º 2 as '...', unchanged. Lei n.º 7/2009, artigo 12.º, n.º 1, b), repealed Lei n.º 35/2004; n.º 6 postpones the repeal for a list of articles in which artigo 296.º is not (it passes from 'Artigos 212.º a 280.º' to 'Artigos 306.º'). The preamble articles of Lei n.º 7/2009 have no clause on references to the repealed law.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/2-2005-457217",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/6-2005-605327",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/76-a-2006-620286",
+  "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2004-502399"
+ ]
+}

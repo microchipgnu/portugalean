@@ -1,0 +1,17 @@
+{
+ "finding": "F-085af371bc",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing act is not law. Portaria n.º 278-C/2014, artigo 2.º, n.º 6, cites 'o requisito estabelecido no n.º 2 do artigo 5.º do Decreto-Lei n.º 138-A/2010, de 28 de dezembro', and Decreto-Lei n.º 15/2022, artigo 305.º, alínea h), repealed that decree in 2022. But Portaria n.º 178-B/2016, artigo 12.º, had already repealed the citing portaria: 'A presente portaria revoga a Portaria n.º 278-C/2014, de 29 de dezembro', in force on 1 July 2016. DRE's consolidated text still shows the nine articles of Portaria n.º 278-C/2014 as in force: an error to report to DRE.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/178-b-2016-74848641",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/278-c-2014-66006094",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ ]
+}

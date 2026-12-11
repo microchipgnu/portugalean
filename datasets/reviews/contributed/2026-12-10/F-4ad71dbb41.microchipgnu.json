@@ -1,0 +1,16 @@
+{
+ "finding": "F-4ad71dbb41",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 154/2013, artigo 28.º, n.º 3: for comunicação prévia in PIN projects 'o prazo de decisão é de 20 dias, nos termos previstos no n.º 2 do artigo 36.º do Decreto-Lei n.º 555/99'. Decreto-Lei n.º 136/2014, artigo 9.º, n.º 1, repealed 'o artigo 36.º' of Decreto-Lei n.º 555/99, and its republication prints 'Artigo 36.º [Revogado]'. Its artigo 7.º says that references to Decreto-Lei n.º 555/99, 'nomeadamente no que respeita ao procedimento de comunicação prévia, consideram-se feitas às correspondentes disposições legais decorrentes das alterações introduzidas pelo presente decreto-lei'. Artigo 7.º names no provision that takes the place of the repealed artigo 36.º, so the text does not settle what the 20-day period of artigo 28.º, n.º 3 now refers to.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/154-2013-504978",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/136-2014-56501680"
+ ]
+}

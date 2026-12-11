@@ -1,0 +1,16 @@
+{
+ "finding": "F-4bb8192259",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 21/2019, artigo 52.º, n.º 3, as published: 'O financiamento referido na alínea anterior é atualizado anualmente'. Artigo 52.º has three números and no alínea. The financing spoken of is that of n.º 2 ('O financiamento anual das despesas em que os municípios incorram'), so the words stand for 'número anterior' and what they name does not exist. DRE's consolidated text prints the same words and records no amendment of the article. Declaração de Retificação n.º 10/2019 corrects only n.º 2 of artigo 76.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/21-2019-118748848",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/10-2019-121403441"
+ ]
+}

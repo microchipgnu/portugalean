@@ -1,0 +1,17 @@
+{
+ "finding": "F-1843f3fa25",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 345/2023, artigo 3.º ('Transição entre quadros de zona pedagógica'): the teachers of the zone lists it extinguishes 'transitam por concurso, nos termos previstos no n.º 9 do artigo 54.º do Decreto-Lei n.º 32-A/2023'. Artigo 54.º is that decree's transitional article; its n.º 5, a), speaks of 'vagas de QZP a extinguir aquando do concurso interno a realizar em 2024'. Decreto-Lei n.º 209/2026, artigo 28.º, repealed Decreto-Lei n.º 32-A/2023 on 4 November 2026, and artigo 27.º, n.º 2, keeps it applicable to the competitions for 2026/2027. The citing rule governs one transition, which the decree places in 2024, before the repeal. No act in the cache records the competition itself.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/345-2023-224080874",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/32-a-2023-212770101",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/209-2026-1190370816"
+ ]
+}

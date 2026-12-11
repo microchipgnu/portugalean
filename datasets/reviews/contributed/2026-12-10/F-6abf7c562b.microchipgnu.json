@@ -1,0 +1,19 @@
+{
+ "finding": "F-6abf7c562b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Código das Expropriações (Lei n.º 168/99), artigo 49.º, n.º 3, as published in 1999, requires the laudos to justify the criteria of calculation 'e a sua conformidade com o disposto no n.º 4 do artigo 23.º'. Lei n.º 56/2008, artigo 3.º, repealed that n.º 4. No article of Lei n.º 56/2008 amends artigo 49.º, nor did Lei n.º 13/2002 (artigos 74.º and 77.º) or Lei n.º 67-A/2007 (artigos 20.º and 23.º), but the republication of the Code annexed to Lei n.º 56/2008 prints n.º 3 ending at 'bem como a justificação dos critérios de cálculo adoptados.', without the citation. DRE's consolidated text keeps the 1999 wording. The citation is a defect only if the unamended 1999 wording prevails over the republication. Decreto-Lei n.º 160/2026, the latest act to amend the Code, changes artigo 14.º only and does not republish it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/168-1999-569885",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2008-453988",
+  "https://diariodarepublica.pt/dr/detalhe/lei/13-2002-278029",
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-a-2007-529450",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/160-2026-1154275217"
+ ]
+}

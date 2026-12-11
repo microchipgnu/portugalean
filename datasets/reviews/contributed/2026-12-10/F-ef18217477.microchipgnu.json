@@ -1,0 +1,16 @@
+{
+ "finding": "F-ef18217477",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 99/2001, artigo 11.º, n.º 2: the State property used by the schools 'passa, no caso daquelas a que se referem os artigos 2.º e 3.º, a estar afecto aos institutos politécnicos e à universidade respectivos'. Artigo 2.º created three institutos politécnicos da saúde and placed twelve schools in them. Decreto-Lei n.º 175/2004, artigo 13.º, n.º 2, repealed 'os artigos 2.º, 4.º e 5.º e o n.º 1 do artigo 6.º' of the 2001 act and left artigo 11.º as it was, so the citation of artigo 2.º is a leftover. The número is a single transfer of property made in 2001, and the 2004 act gives the property of the same schools a new destination in its own artigos 3.º and 9.º ('passa a estar afecto a cada uma das escolas delas resultantes'): whether the sentence has any work left to do is open.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/99-2001-344966",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/175-2004-505637"
+ ]
+}

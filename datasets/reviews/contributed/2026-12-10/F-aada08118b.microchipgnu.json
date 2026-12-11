@@ -1,0 +1,16 @@
+{
+ "finding": "F-aada08118b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulation annexed to Portaria n.º 190-B/2015, artigo 26.º, n.º 4: the coordinating entity repays in full 'com exceção das situações previstas nos artigos 59.º-A e 73.º-A'. Portaria n.º 217/2019, artigo 3.º, repealed artigos 59.º-A and 73.º-A, left artigo 26.º, n.º 4 as it was ('4 - [...]'), and has no rule keeping them applicable: its artigo 4.º, n.º 2 takes the repeal back to the date of effect of Regulation (UE, Euratom) 2018/1046. The republication of the regulation annexed to Portaria n.º 42/2022 prints the same n.º 4 and both articles as '(Revogado.)'. The regulation serves a programme whose eligible expenses end on 31 December 2023 (artigo 33.º, n.º 2); no act opened repeals it.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/42-2022-177847670",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/217-2019-123025742"
+ ]
+}

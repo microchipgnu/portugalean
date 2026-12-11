@@ -1,0 +1,16 @@
+{
+ "finding": "F-3601cdf43d",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 49/2013 created a tax credit for one occasion: artigo 3.º, n.º 1, covers investment 'efetuadas entre 1 de junho de 2013 e 31 de dezembro de 2013', deducted in the tax period 'que se inicie em 2013' and, for what is left, 'nos cinco períodos de tributação subsequentes'. Artigo 6.º, n.º 2, the citing provision, is an accounting duty for the year in which the deduction 'a que se refere o artigo 3.º' is made. Lei n.º 2/2020, of 31 March 2020, artigo 386.º, alínea c), repealed 'O artigo 3.º da Lei n.º 49/2013, de 16 de julho'. A yearly period beginning in 2013 and the five that follow end in 2019 at the latest, so the citing provision had done its work before the repeal.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/49-2013-497799",
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-5498bba7dd",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Legislativo Regional n.º 18/2003/A, artigo 48.º-I, n.º 1, added by Decreto Legislativo Regional n.º 39/2008/A, artigo 2.º, speaks of 'as alíneas a) e b) do n.º 1 do artigo 48.º-F'; n.º 6 repeats the words. Artigo 48.º-F, added by the same act, has no números: it is one sentence ('Nos terrenos limítrofes às vias da rede municipal é proibido realizar quaisquer dos seguintes trabalhos ou actividades:') followed by alíneas a) to o). The n.º 1 cited does not exist; alíneas a) (buildings) and b) (industrial units) do, in the article's single body, so the slip is one of form. The republication of the 2003 act annexed to the 2008 act prints both articles the same way, and DRE records no later change to either.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/39-2008-455655"
+ ]
+}

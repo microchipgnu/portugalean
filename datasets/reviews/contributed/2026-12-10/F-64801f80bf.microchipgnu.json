@@ -1,0 +1,15 @@
+{
+ "finding": "F-64801f80bf",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento de Disciplina Militar, approved by and annexed to Lei Orgânica n.º 2/2009, artigo 111.º (Relatório): a single paragraph that begins 'Decorrido o prazo referido no número anterior'. The article has no números, so no número comes before the sentence in it. The time limit meant is the one in the article before, artigo 110.º, n.º 2: 'O prazo de conclusão do processo é de 15 dias'. The words are those of the law as published in 2009; DRE's consolidated text prints them unchanged and notes no amendment of the article. The slip does not hide the meaning; the reference as written still has no object.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/2-2009-493238"
+ ]
+}

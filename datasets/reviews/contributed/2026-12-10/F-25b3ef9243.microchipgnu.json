@@ -1,0 +1,18 @@
+{
+ "finding": "F-25b3ef9243",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 176/2003, artigo 11.º, n.º 1, gives the allowance also to children 'considerados pessoas isoladas, nos termos do n.º 5 do artigo 8.º'. Decreto-Lei n.º 70/2010, artigo 24.º, alínea b), repealed 'O artigo 8.º' of Decreto-Lei n.º 176/2003; Lei n.º 114/2017, artigo 68.º, amended artigo 11.º and left n.º 1 as it was ('1 - ...'). The rule on children in institutions is now artigo 4.º, n.º 5, of Decreto-Lei n.º 70/2010, in the same words, and its artigo 23.º says that provisions 'que façam referência a agregado familiar' in means-tested benefits 'devem ser entendidas de acordo com o disposto no presente decreto-lei'. That clause speaks of references to the household, not of references to the repealed article: the número cited is repealed, and whether artigo 23.º carries this citation over to artigo 4.º, n.º 5, is a matter of reading.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/176-2003-652702",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/70-2010-335683",
+  "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/11-g-2003-647727"
+ ]
+}

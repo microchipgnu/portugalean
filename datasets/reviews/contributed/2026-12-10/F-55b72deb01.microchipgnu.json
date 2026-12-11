@@ -1,0 +1,17 @@
+{
+ "finding": "F-55b72deb01",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 83/2000 (passports), artigo 44.º, n.º 1, in the wording given by Decreto-Lei n.º 138/2006: the breach of the rules on the passport files 'é punida nos termos dos artigos 44.º a 49.º da Lei n.º 67/98'. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 as a whole. Its artigo 62.º, n.º 1, keeps in force the data protection rules of special legislation, which covers the citing article and not what it cites; the act has no clause on how references to Lei n.º 67/98 are read. Lei n.º 59/2019, artigo 67.º, n.º 3, redirects references to Lei n.º 67/98 only for data processed by the authorities for criminal prevention, investigation or repression, which the issuing of passports is not.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/138-2006-539241",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

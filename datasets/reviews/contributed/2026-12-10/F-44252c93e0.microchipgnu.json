@@ -1,0 +1,15 @@
+{
+ "finding": "F-44252c93e0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 116/97, artigo 10.º, n.º 2, in the wording of Decreto-Lei n.º 101-F/2020, artigo 9.º, makes it a contraordenação grave to breach 'do artigo 9.º e dos n.os 1, 2 e 5 do artigo 9.º-A'. The decree has no artigo 9.º-A. The 2020 act amends its artigos 2.º, 4.º to 12.º and adds to it only an annex (artigo 10.º); the full text of the decree printed in its anexo IX, under the heading 'Republicação da Lei n.º 146/2015', goes from artigo 9.º ('Regulamentação') straight to artigo 10.º. The one artigo 9.º-A the 2020 act creates is added to Lei n.º 15/97 (artigo 3.º) and has two números, so it has no n.º 5. DRE's consolidated text has no artigo 9.º-A either.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/101-f-2020-150570706"
+ ]
+}

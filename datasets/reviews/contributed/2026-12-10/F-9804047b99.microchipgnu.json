@@ -1,0 +1,23 @@
+{
+ "finding": "F-9804047b99",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 269/2012, artigo 2.º, n.º 1: the Diretor Nacional sets 'o número de elementos que, nos termos do n.º 1 do artigo 6.º da Lei n.º 45/2011, de 24 de junho, compõem o GRA'. Artigo 6.º of Lei n.º 45/2011, 'Funcionamento', is one unnumbered sentence, as published and in DRE's consolidated text. The composition is in artigo 5.º, n.º 1: 'O GRA é composto por elementos que integram as seguintes entidades'. The six laws that amended Lei n.º 45/2011 (Leis n.os 60/2013, 30/2017, 114/2017, 71/2018, 2/2020 and 37/2026) leave artigo 6.º alone, and Portaria n.º 221/2019 keeps the n.º 1 of the citing article as '1 - [...].'. The n.º 1 cited does not exist in any version; the words fit artigo 5.º, n.º 1.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/269-2012-174832",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/221-2019-123234420",
+  "https://diariodarepublica.pt/dr/detalhe/lei/45-2011-670367",
+  "https://diariodarepublica.pt/dr/detalhe/lei/60-2013-499058",
+  "https://diariodarepublica.pt/dr/detalhe/lei/30-2017-107094725",
+  "https://diariodarepublica.pt/dr/detalhe/lei/114-2017-114425586",
+  "https://diariodarepublica.pt/dr/detalhe/lei/71-2018-117537583",
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2020-130893436",
+  "https://diariodarepublica.pt/dr/detalhe/lei/37-2026-1152696582"
+ ]
+}

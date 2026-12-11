@@ -1,0 +1,16 @@
+{
+ "finding": "F-a2a756b7b0",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 228/2007, artigo 1.º, gave artigo 61.º of the Estatuto da Câmara dos Despachantes Oficiais (approved by Decreto-Lei n.º 173/98) a new wording in which alínea g) of n.º 1 ends 'nos termos do disposto nas alíneas d) e f) do artigo 23.º'; its artigo 4.º repealed artigo 35.º, and the republication annexed under artigo 6.º prints alínea g) without the citation. DRE's consolidated artigo 61.º still has the wording before 2007, 'e da alínea h) do artigo 35.º', and notes only the amendment by Decreto-Lei n.º 73/2001.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/228-2007-639101",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/173-1998-479415"
+ ]
+}

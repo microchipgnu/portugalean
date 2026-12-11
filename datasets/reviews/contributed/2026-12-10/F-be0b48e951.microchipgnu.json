@@ -1,0 +1,17 @@
+{
+ "finding": "F-be0b48e951",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Regulamentar Regional n.º 9/92/M, artigo 6.º, n.º 1, as published: 'A faculdade atribuída no n.º 3 do artigo 35.º do Decreto-Lei n.º 414/91' covers, in Madeira, holders whose processes began before the regional decree. Decreto-Lei n.º 9/98, artigo 3.º, 'revoga os n.os 2 e 3 do artigo 35.º', with effect from 27 September 1996, and says nothing of references: the structural fact holds. But artigo 35.º ('Salvaguarda de situações especiais') gave that faculty for 'um período transitório de três anos', and Decreto-Lei n.º 9/98, artigos 1.º and 2.º, put in its place a faculty 'a todo o tempo', with no condition on when the process began. Whether the regional rule is spent or has lost its object depends on whether that new rule reaches Madeira, which these acts do not say.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/9-1992-189350",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/9-1998-239580",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/414-1991-344424"
+ ]
+}

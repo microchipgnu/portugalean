@@ -1,0 +1,19 @@
+{
+ "finding": "F-acbf82af30",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "The citing text is the Código do IRC (Decreto-Lei n.º 442-B/88), which DRE consolidates on the republication annexed to Lei n.º 2/2014. Lei n.º 20/2023, artigo 4.º, amends 'Os artigos 50.º-A e 92.º do Código do IRC' and prints 'd) [...]', so artigo 92.º, n.º 2, alínea d), still excludes from the 90 % floor the benefits 'previstos nos artigos 19.º e 32.º-A do Estatuto dos Benefícios Fiscais'. Lei n.º 43/2018, artigo 4.º, repealed artigo 19.º of the Estatuto with effect from 1 July 2018 and has no saving clause. Artigo 11.º, n.º 1, of the Estatuto says rules that change temporary benefits 'não são aplicáveis aos contribuintes que já aproveitem do direito ao benefício fiscal respectivo', and artigo 19.º, n.º 5, gave the benefit for five years from the start of each contract. Whether that kept artigo 19.º alive for jobs created before the repeal is a matter of interpretation.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/2-2014-571007",
+  "https://diariodarepublica.pt/dr/detalhe/lei/20-2023-213132930",
+  "https://diariodarepublica.pt/dr/detalhe/lei/24-d-2022-205557192",
+  "https://diariodarepublica.pt/dr/detalhe/lei/43-2018-115946548",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/108-2008-456221"
+ ]
+}

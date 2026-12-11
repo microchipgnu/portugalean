@@ -1,0 +1,15 @@
+{
+ "finding": "F-d9810f378c",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "An error of DRE's consolidation. Decreto-Lei n.º 277/99, artigo 12.º, n.º 2, alínea a), in the wording of Decreto-Lei n.º 72/2007, punishes the failure to submit equipment to chemical analyses 'prevista no n.º 3 do artigo 4.º-A'. The same Decreto-Lei n.º 72/2007, artigo 2.º, n.º 1, says 'É aditado o artigo 4.º-A ao Decreto-Lei n.º 277/99' and prints it with a n.º 3 on exactly that duty. DRE's consolidated text of Decreto-Lei n.º 277/99 goes from artigo 4.º to artigo 5.º and does not have the added article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2007-520260"
+ ]
+}

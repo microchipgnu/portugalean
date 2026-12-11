@@ -1,0 +1,15 @@
+{
+ "finding": "F-26e32fe5ef",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 66/98, artigo 8.º, n.º 1, as published in 1998 and not amended since: recognition follows 'análise dos documentos mencionados no número anterior'. It is the first número of its article, and artigo 7.º, which lists what registration includes ('a) Actos constitutivos; b) Estatutos'), is a single paragraph with no números: no version has a número anterior. N.º 3 of the same artigo 8.º speaks of 'todos os documentos referidos no artigo anterior', which shows what n.º 1 meant to cite. The cache holds no rectification of the law, and DRE's consolidated text has the same words with no amendment note.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/66-1998-234902"
+ ]
+}

@@ -6,7 +6,7 @@ programa tem razão. Cada cartão tem um botão «Rever»; pode escrever em port
 
 The program has run over every consolidated act of the Diário da República and listed the
 references it believes point at a provision that does not exist or is repealed. Nine codes
-were checked by hand, and an AI agent read two samples, 250 in all, of the rest; most of
+were checked by hand, and an AI agent read three samples, 450 in all, of the rest; most of
 the output is still unread. **What the project needs most is readers.** Code comes second.
 
 | You are | Do this |
@@ -63,12 +63,16 @@ is in `reports/2026-12-10-all/report.json.gz`, under `defects`.
 - A number that belongs to a name: "O Regimento de Infantaria n.º 14", "do Regulamento UNECE
   n.º 48", "nos termos das normas JAR-OPS 1.340, alínea d)".
 - An error of DRE's consolidation: an act repealed as a whole with a few articles left in
-  force, an article cut short, a número repealed in the act and not in the consolidated text.
+  force, an article cut short, a número repealed in the act and not in the consolidated text,
+  a rectification never entered (look for a Declaração de Retificação of the amending act).
   The act as published decides.
 - A repealing act that says what becomes of references to what it repeals ("Todas as
   referências aos diplomas ora revogados entendem-se feitas para as correspondentes normas da
   presente lei"). The program knows the clauses that call the act repealed, not those that
-  name it.
+  name it. The clause may be in another act: Lei n.º 58/2019, which repealed Lei n.º 67/98,
+  has none, and Lei n.º 59/2019, artigo 67.º, n.º 3, redirects references to Lei n.º 67/98
+  where they concern data processed by the authorities to prevent, investigate or punish
+  crime, and only those.
 - A provision that did its work once ("cessam com a entrada em vigor do presente diploma", a
   mandate to regulate within a period that has run), or a sentence that keeps something alive
   on purpose ("Mantêm-se em vigor ...").

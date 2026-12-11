@@ -1,0 +1,16 @@
+{
+ "finding": "F-cae8e0d74f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Código dos Valores Mobiliários, artigo 317.º-E. The words 'número anterior' are not in alínea b) of n.º 1: they belong to n.º 2 as added by Lei n.º 35/2018 ('de modo a garantir o cumprimento do disposto no número anterior'), where they point at n.º 1, which exists. Lei n.º 73/2025, artigo 15.º, gave n.º 2 a new wording ('adota planos de contingência e de continuidade de negócio'), which has no 'número anterior'. DRE's consolidated text prints the new n.º 2 and keeps the old one glued to the end of alínea b) of n.º 1 ('negociação.2 - O intermediário financeiro adota planos de continuidade das atividades'), so the article shows two números 2.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680",
+  "https://diariodarepublica.pt/dr/detalhe/lei/73-2025-992402107"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "finding": "F-94988d369e",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Act of Accession of Spain and Portugal, approved by Resolução da Assembleia da República n.º 22/85, artigo 161.º, n.º 2: a supplement to 'a quota-parte dos TACs da pescada referida na alínea a) do n.º 1'. N.º 1 fixes Spain's share 'por espécie e por zona, do seguinte modo: (ver documento original)': the list of n.º 1 is a table that DRE's text of the act does not transcribe, so the absence of an alínea a) in the electronic text says nothing about the act. Artigo 160.º has the same gap and its n.º 2 likewise cites 'alínea c) do n.º 1'. The citing número is also spent: the supplement was granted 'durante um período de 3 anos a partir de 1 de Janeiro de 1986'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/22-1985-570523"
+ ]
+}

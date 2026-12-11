@@ -1,0 +1,17 @@
+{
+ "finding": "F-1ec2c0f9b8",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Legislativo Regional n.º 2/2005/A, artigo 9.º, reads the entities of 'alíneas a) e b) do n.º 3 do artigo 16.º da Lei n.º 2/2004' as regional ones; Lei n.º 64/2011, artigo 3.º, repealed that n.º 3 and has no clause on references to it. The citing article is on its way out: Decreto Legislativo Regional n.º 20/2026/A, of 20 November 2026, artigo 7.º, repeals 'o artigo 9.º' of the 2005 decree, and its republication prints 'Artigo 9.º Exclusividade de funções [Revogado.]'. DRE's consolidated text has the 2026 wording of artigos 3.º, 4.º, 5.º and 10.º and still shows artigo 9.º as in force. The 2026 decree 'entra em vigor com o Orçamento da Região Autónoma dos Açores subsequente à sua aprovação', and no act read gives that day: if it is after the snapshot, the citation was left behind in an article still in force; if not, the article is repealed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/2-2005-534789",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-2011-145045",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/20-2026-1196863270"
+ ]
+}

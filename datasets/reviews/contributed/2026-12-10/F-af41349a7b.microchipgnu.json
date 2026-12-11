@@ -1,0 +1,16 @@
+{
+ "finding": "F-af41349a7b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 180/2009, artigo 18.º, n.º 1: public authorities must offer free of charge 'os serviços referidos nas alíneas a) e b) do n.º 1 do artigo 15.º'. N.º 1 of artigo 15.º has no alíneas: it sets up the network of services. The services are listed in n.º 2 ('a) Serviços de pesquisa', 'b) Serviços de visualização'), so the citation names the wrong número; n.os 2, 3 and 4 of artigo 18.º and n.º 4 of artigo 15.º make the same slip. Decreto-Lei n.º 29/2017, artigo 6.º, republished the act in its annex II, and the republication prints artigo 15.º and artigo 18.º, n.º 1, with the same words.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/180-2009-494010",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2017-106616122"
+ ]
+}

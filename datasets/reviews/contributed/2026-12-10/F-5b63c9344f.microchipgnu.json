@@ -1,0 +1,17 @@
+{
+ "finding": "F-5b63c9344f",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 118/83, artigo 64.º, in the wording of Decreto-Lei n.º 234/2005 (Decreto-Lei n.º 4/2021, which DRE lists as amending it, does not mention the article): ADSE may take over payments owed by local authorities and others 'tendo em conta o previsto nos artigos 4.º, 5.º e 6.º, n.º 2, do presente diploma'. Lei n.º 82/2023, artigo 317.º, alínea a), repealed 'O artigo 5.º do Decreto-Lei n.º 118/83, de 25 de fevereiro, sem prejuízo do disposto no n.º 5 do artigo 288.º'. That n.º 5 keeps local employers financially responsible 'nos termos do disposto no artigo 5.º' until they have updated their workers' data, and artigo 288.º, n.º 1, adds an artigo 4.º-A on local authorities. Artigo 5.º is repealed and the citation was not adjusted, but the repealing law still applies the article to some employers.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-2005-473499",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/4-2021-153341277"
+ ]
+}

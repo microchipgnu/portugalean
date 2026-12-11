@@ -1,0 +1,18 @@
+{
+ "finding": "F-a26bbca802",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 309/2002, artigo 22.º, n.º 2, as published in 2002, ends 'ou da licença de instalação e funcionamento, nos termos dos artigos 18.º e 19.º'. Decreto-Lei n.º 268/2009, artigo 28.º, n.º 1, repealed artigos 18.º and 19.º; its artigo 24.º amends only artigos 2.º, 8.º and 21.º, yet the republication of Decreto-Lei n.º 309/2002 in its annex II prints artigo 22.º, n.º 2, ending 'nos termos dos artigos 10.º a 14.º', without those words. Decreto-Lei n.º 48/2011 and Decreto-Lei n.º 204/2012 do not touch artigo 22.º. No clause removed the citation, and the last official printing of the article does not have it; DRE's consolidated text keeps the 2002 words. Which text is the law depends on the force given to the republication.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/309-2002-405759",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/268-2009-490708",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/204-2012-174799",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-2011-277581"
+ ]
+}

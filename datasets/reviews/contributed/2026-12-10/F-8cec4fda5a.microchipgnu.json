@@ -1,0 +1,15 @@
+{
+ "finding": "F-8cec4fda5a",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Resolução do Conselho de Ministros n.º 35/2017 has no articles: after 'o Conselho de Ministros resolve:' it has seven numbered points, which DRE's consolidated text presents as artigos 1.º to 7.º. Its n.º 2 orders a public tender for 'a concessão de serviços aéreos referidos no número anterior', and the n.º 1 before it authorises the expense of the 'prestação de serviços aéreos regulares, em regime de concessão, na rota Porto Santo/Funchal/Porto Santo'. The 'número anterior' is n.º 1 of the resolution, which exists.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/35-2017-106549658"
+ ]
+}

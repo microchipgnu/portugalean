@@ -1,0 +1,16 @@
+{
+ "finding": "F-10ac6c630b",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 180/2009, artigo 18.º, n.º 3: 'Os dados disponibilizados através dos serviços de visualização referidos na alínea b) do n.º 1 do artigo 15.º'. Artigo 15.º, n.º 1, has no alíneas: it sets up the network of services. The services are listed in n.º 2, whose alínea b) is 'Serviços de visualização'. Decreto-Lei n.º 29/2017 amends artigos 2.º, 3.º, 5.º, 8.º, 10.º, 17.º and 19.º and, by its artigo 6.º, republishes Decreto-Lei n.º 180/2009; the republication prints artigo 15.º and artigo 18.º, n.º 3, in the same words. The alínea b) of n.º 1 does not exist in either printing; the words fit alínea b) of n.º 2.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/180-2009-494010",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2017-106616122"
+ ]
+}

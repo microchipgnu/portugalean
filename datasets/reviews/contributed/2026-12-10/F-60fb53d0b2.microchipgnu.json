@@ -1,0 +1,16 @@
+{
+ "finding": "F-60fb53d0b2",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Portaria n.º 57/2019, anexo A (the regulation of the PROF, which the portaria approves; not a republication), artigo 13.º, n.º 1, speaks of the sensitive forest areas 'a que se refere o artigo 6.º do Decreto-Lei n.º 124/2006, de 28 de junho'. Decreto-Lei n.º 82/2021, artigo 80.º, alínea c), repealed Decreto-Lei n.º 124/2006. Two clauses bear on the reference. Artigo 47.º of the regulation itself: 'as remissões expressas que para elas forem feitas consideram-se automaticamente remetidas para a nova legislação que resultar daquelas alterações'. Artigo 79.º, n.º 8, of Decreto-Lei n.º 82/2021 reads references to «zonas críticas», the subject of the old artigo 6.º, as made to the APPS, but speaks of those 'constantes do Decreto-Lei n.º 124/2006'. The text does not settle whether a repeal is one of the 'alterações' of artigo 47.º, nor which provision the reference now reaches.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/57-2019-119386290",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/82-2021-172745163"
+ ]
+}

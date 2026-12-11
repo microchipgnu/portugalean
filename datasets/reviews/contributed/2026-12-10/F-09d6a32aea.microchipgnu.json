@@ -1,0 +1,18 @@
+{
+ "finding": "F-09d6a32aea",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 102/2001 (the 2001 organic law of the Direcção-Geral da Administração da Justiça), artigo 33.º, alínea a), cites 'o artigo 8.º do Estatuto dos Funcionários de Justiça (EFJ)', which Decreto-Lei n.º 181/2026, artigo 16.º, alínea a), repealed ('Os artigos 7.º a 12.º'). The citing article is not among those still in force: Decreto-Lei n.º 165/2012, the present organic law of that service, artigo 10.º, repeals Decreto-Lei n.º 124/2007 and says 'Mantém-se em vigor o disposto nos artigos 34.º, 35.º, 36.º, 41.º e 47.º do Decreto-Lei n.º 102/2001'. DRE shows all 50 articles of the 2001 act as in force. Decreto-Lei n.º 124/2007, artigo 10.º, had the clause: 'É revogado o Decreto-Lei n.º 102/2001, de 29 de Março, com excepção do disposto nos artigos 34.º, 35.º, 36.º, 41.º, 47.º e 48.º'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-2001-345147",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/165-2012-179285",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/181-2026-1168451282",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/124-2007-521001"
+ ]
+}

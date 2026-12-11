@@ -1,0 +1,17 @@
+{
+ "finding": "F-14f6ad4fcb",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 3/74, artigo 22.º, in the wording of artigo 1.º of Decreto-Lei n.º 58/84: the competence of the organismos vinícolas and of the AGA is exercised 'conforme os casos, nos termos do n.º 1 do artigo 3.º'. That n.º 1 divides the registers between them 'conforme se trate, respectivamente, de produtos vínicos ou não vínicos'. Decreto-Lei n.º 178/99, artigo 9.º, alínea h), repeals the n.º 1 only 'para os produtos do sector vitivinícola'; no act opened repeals it for the other products. DRE's consolidated text prints '1 - (Revogado).' without that limit. The citation has lost its object for wine products and keeps it for the rest.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/58-1984-661498",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/178-1999-321573",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/3-1974-303114"
+ ]
+}

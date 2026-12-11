@@ -39,7 +39,7 @@ in one status:
 | `not_ingested` | a numbered national act that is not in the corpus |
 | `external_named` | an instrument cited by a name that is not in the corpus |
 | `eu` | a European Union act |
-| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, the clause amends or repeals what it cites, it cites a wording in time, the budget of one year or a decree for one period of emergency cites what was in force then, the sentence revives what it cites or belongs to the act that repeals it, or the citing text is a republication annexed to an amending act |
+| `historical` | the citing article is itself repealed, an approving law speaks of the code as it then stood, the clause amends or repeals what it cites, it cites a wording in time, the budget of one year or a decree for one period of emergency cites what was in force then, the sentence revives what it cites or belongs to the act that repeals it, the sentence sets a time limit counted from the act's own publication, DRE's notes show the citing act repealed as a whole, or the citing text is a republication annexed to an amending act |
 | `unsupported` | a pattern recognised and deliberately not resolved |
 | `unverifiable_structure` | the target article could not be split reliably, or its number falls in a gap of DRE's data for that act |
 | `parser_error` | the resolver failed on the article (none in the current run) |
@@ -95,7 +95,27 @@ Rules that keep false positives out, each found by reading real cases:
   state of emergency (`Regulamenta o estado de emergência decretado pelo Presidente da
   República`), which lasts as long as that period, at most fifteen days (Lei n.º 44/86,
   art. 5.º, n.º 1): what it cites and was repealed more than thirty days after the decree
-  is `historical`.
+  is `historical`. DRE gives a número or an alínea no date of repeal. Where the article has
+  one, that is the day; where it has none, the unit stood at least until the first act that
+  changed the article took effect: n.º 2 of artigo 34.º of Lei n.º 73/2013, cited by the
+  budgets of 2015 to 2018, has one note, of Lei n.º 51/2018, in force from 2019.
+- **A time limit counted from the act itself orders something once.** `As portarias referidas
+  no artigo 16.º, no n.º 4 do artigo 47.º [...] são publicadas no prazo de 60 dias após a
+  publicação da presente lei` (Lei n.º 52/2008, art. 184.º, n.º 3; Lei n.º 62/2013 repealed
+  those articles five years later). Where the sentence has such a limit, counted from the
+  publication or entry into force of `a presente lei` or `o presente decreto-lei`, and what
+  it cites was repealed more than the limit and a year after the citing act was published,
+  the reference is `historical`. A limit counted from another act (`a partir da data da
+  publicação da portaria referida no número anterior`, Decreto-Lei n.º 111/91, art. 5.º), a
+  fixed day (`Até 30 de maio de 2021 é publicado`) and a missing target are not covered.
+- **DRE's notes may show the whole citing act repealed.** `É revogada a Portaria n.º 207/2017,
+  de 11 de julho` (Portaria n.º 281/2026/1, art. 16.º), and DRE marks every article of that
+  portaria repealed but one, on which it records the same repeal in a note. Where every
+  article that DRE shows in force carries, as its newest note, a repeal by one and the same
+  act, with effect by the day of the snapshot, a repealed or missing target cited from the
+  act is `historical`. An act of which only some articles were repealed (Decreto-Lei
+  n.º 91/2009) and an act repealed with no note on the article left (Decreto-Lei n.º 306/2007,
+  art. 31.º) are not covered.
 - **A sentence may know that what it cites is repealed.** It revives it: `são repristinados,
   durante o ano de 2014, o n.º 2 do artigo 65.º da Lei n.º 16/2001` (Lei n.º 83-C/2013,
   art. 225.º). It says when the act's own articles begin to apply: `O disposto nos artigos
@@ -129,8 +149,17 @@ Rules that keep false positives out, each found by reading real cases:
   (Decreto-Lei n.º 136/2014, art. 10.º). Where an act has one such clause and one annex, the
   clause names an act that is in the corpus, and the annex has that act's articles, a
   repealed or missing target cited from the annex is `historical`: today's text is in the act
-  itself, where the same citation is judged. Acts with several republications or annexes are
-  not covered.
+  itself, where the same citation is judged. Where there are several annexes or clauses, or
+  the clause names the act before the verb (`O Decreto-Lei n.º 168/97, de 4 de Julho, [...] é
+  republicado em anexo`, Decreto-Lei n.º 57/2002, art. 5.º), the text decides: an annex is
+  the reprint of an act numbered in a sentence that says what is republished when nine in
+  ten of its articles have their number in that act, at least three and two in five begin
+  with the same words there, no other act so named comes to half of that, and the act has a
+  wording as late as the annex's or no article in force. An annex that the act adds to
+  another and reprints with it counts too (anexo II of Decreto-Lei n.º 64/2016, added to
+  Decreto-Lei n.º 61/2013 and printed again in anexo III). The last condition leaves out an
+  act that an earlier reprint named: Lei n.º 72/2013 reprints the Código da Estrada and names
+  Decreto-Lei n.º 44/2005, and it is under the law of 2013 that DRE keeps the code.
 - **The owner may come after the citation.** `n.º 5 do artigo 3.º da Orgânica da AIMA, I. P.`,
   `artigo 53.º, n.º 1, da Lei Postal`, `e no artigo 386.º, ambos do CCP`: the provision
   belongs to what is named after it. If that is not a recognised instrument the reference is `external_named`.
@@ -144,6 +173,12 @@ Rules that keep false positives out, each found by reading real cases:
   termos das normas JAR-OPS 1.340, alínea d), e 3.340, alíneas b) e d)`). A número that the
   sentence gives to the act, not to the article, is `ambiguous`: `o despacho a que se refere
   o n.º 2 da presente portaria`.
+- **In a list of articles each followed by its números, a número belongs to the article
+  before it.** `nos artigos 10.º, 12.º, n.º 2, 14.º, n.º 1, 20.º, 21.º, 22.º, 24.º, 25.º,
+  n.os 4, 6 e 8, 33.º, n.º 2, e 36.º, n.º 2` (Decreto-Lei n.º 106/98, art. 32.º): the grammar
+  gives `n.os 4, 6 e 8` to artigo 33.º, which has two números; they are of artigo 25.º. A
+  missing número that stands between two articles of such a list, with commas on both
+  sides, is `ambiguous`.
 - **An article number outside the act's numbering is not a missing article.** Past the last
   article of an act that the sentence does not name, the number belongs to something else:
   `ambiguous`. Inside a gap of DRE's data for the act: `unverifiable_structure`. A sentence
@@ -234,8 +269,8 @@ an AI agent, not a lawyer**, and each record says so. The verdict table is in
 
 For the whole corpus the same evidence was gathered for every candidate (2,529 requests to
 DRE at one per second). The report names, for each candidate, the act in which its words
-were found: 2,405 of the 2,817 on the board. Nobody has read that evidence, except for two
-samples, 250 candidates in all, whose readings are in `datasets/reviews/contributed/`
+were found: 2,261 of the 2,654 on the board. Nobody has read that evidence, except for three
+samples, 450 candidates in all, whose readings are in `datasets/reviews/contributed/`
 (PROGRESS.md has the result). Those readings are shown on the board and are not an input to `analyze`.
 
 Two patterns were removed during the review because reading them showed they were not

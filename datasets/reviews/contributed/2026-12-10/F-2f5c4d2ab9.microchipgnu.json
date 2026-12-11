@@ -1,0 +1,16 @@
+{
+ "finding": "F-2f5c4d2ab9",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto Regulamentar Regional n.º 20/2023/A, artigo 3.º, n.º 2, as published: the requirements for 'o princípio a que se refere a alínea anterior' are set in the calls for applications. The article has two números and no alíneas, so no alínea comes before n.º 2. One reading is a slip for 'número anterior': n.º 1 defines the principle. The other is that the words point back at the alínea named in n.º 1, where the principle is 'previsto na alínea d) do artigo 4.º do Decreto-Lei n.º 20-A/2023'; that alínea, as published, does speak of 'o princípio «não prejudicar significativamente»'. On the first reading the reference is wrong in form; on the second the program misread it. Both give the same principle, and the text does not settle which was meant.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/20-2023-216512878",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-a-2023-210543862"
+ ]
+}

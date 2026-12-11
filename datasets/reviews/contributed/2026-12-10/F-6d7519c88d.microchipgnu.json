@@ -1,0 +1,16 @@
+{
+ "finding": "F-6d7519c88d",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 195-B/2015, artigo 2.º, n.º 3, as reprinted in the republication annexed to Portaria n.º 271/2017: the notice of the start of marketing 'é feita nos termos do artigo 17.º do Decreto-Lei n.º 97/2015, de 1 de junho'. Decreto-Lei n.º 118/2026, artigo 61.º, repealed Decreto-Lei n.º 97/2015 except its artigo 38.º, and artigo 62.º says that references 'feitas na legislação' to the repealed act are read as made to the corresponding provisions of the new one. The corresponding provision is its artigo 43.º (Comercialização), n.º 2, which has the same rule on notice between day 1 and day 15 of the month before. The citing act is a portaria; the clause speaks of 'legislação'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/271-2017-108132047",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/118-2026-1133485780"
+ ]
+}

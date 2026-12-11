@@ -140,7 +140,34 @@ _REDIRECTS = re.compile(
 # redação atual" (Decreto-Lei n.º 136/2014, art. 10.º). The act named first is the one reprinted:
 # "a Lei Tutelar Educativa, aprovada em anexo à Lei n.º 166/99, de 14 de setembro" (Lei n.º 4/2015,
 # art. 5.º). "São republicados" prints several, and which annex is which was not read.
+# A time limit counted from the act's own publication or entry into force orders something once:
+# "As portarias referidas no artigo 16.º, no n.º 4 do artigo 47.º [...] são publicadas no prazo
+# de 60 dias após a publicação da presente lei" (Lei n.º 52/2008, art. 184.º, n.º 3, whose
+# artigos 1.º a 159.º Lei n.º 62/2013 repealed five years later). Not a limit counted from another
+# act: "no prazo máximo de um ano contado a partir da data da publicação da portaria referida no
+# número anterior" (Decreto-Lei n.º 111/91, art. 5.º).
+_OWN_DEADLINE = re.compile(
+    r"\bno\s+prazo\s+(?:máximo\s+)?de\s+(\d+|uma?|dois|duas|três|seis)\s+(dias|m[eê]s(?:es)?|anos?)(?:\s+(?:úteis|corridos))?,?\s+"
+    r"(?:após|a\s+contar\s+d[ao]|a\s+partir\s+d[ao]|contad[oa]s?\s+(?:a\s+partir\s+)?d[ao])\s*(?:a\s+)?(?:data\s+d[ae]\s+)?"
+    r"(?:publicação|entrada\s+em\s+vigor)\s+d(?:a\s+presente|o\s+presente|est[ae])\s+\w",
+    re.IGNORECASE,
+)
+_SMALL_NUMBER = {"um": 1, "uma": 1, "dois": 2, "duas": 2, "três": 3, "seis": 6}
+# In a list of articles each followed by its números, a número between two articles belongs to
+# the one before it: "nos artigos 10.º, 12.º, n.º 2, 14.º, n.º 1, 20.º, 21.º, 22.º, 24.º, 25.º,
+# n.os 4, 6 e 8, 33.º, n.º 2, e 36.º, n.º 2" (Decreto-Lei n.º 106/98, art. 32.º), where artigo
+# 25.º has those números and artigo 33.º has two.
+_ARTICLE_THEN = re.compile(r"\d\.º(?:-[A-Z]{1,3})?,\s*$")
+_THEN_ARTICLE = re.compile(r"\s*,\s*\d+\.º")
 _REPUBLISHES = re.compile(r"\bÉ\s+republicad[oa]\b[^\n]{0,500}")
+# Where the clause prints several acts, or names the act before the verb, it does not say which
+# annex is which in a form to follow: "[os Decretos Legislativos Regionais n.os 50/2006/A, ...,
+# 12/2008/A, de 19 de Maio, e 41/2008/A] com as alterações agora introduzidas, são republicados,
+# respectivamente, como anexos I, II, III, IV, V, VI e VII" (Decreto Legislativo Regional
+# n.º 17/2009/A, art. 23.º); "O Decreto-Lei n.º 168/97, de 4 de Julho, é republicado em anexo com
+# as devidas alterações" (Decreto-Lei n.º 57/2002, art. 5.º). There the text of the annex decides.
+_REPUBLISHED = re.compile(r"\b(?:é|são)\s+republicad[oa]s?\b", re.IGNORECASE)
+_ACT_NUMBER = re.compile(r"(?<![\d/])(\d{1,4}(?:-[A-Z]{1,2})?)/(\d{4}|\d{2})(?:/([AM]))?(?![\d/])")
 _READ_AS = re.compile(r"\b(?:consideram|entendem|têm|reportam)-se\b|\bdevem\s+(?:considerar|entender|ter)-se\b|\bpassam\s+a\s+(?:considerar|entender)-se\b", re.IGNORECASE)
 
 
@@ -303,6 +330,7 @@ class Corpus:
             homes = _acts_numbered(self, _act_info(act)) if act else []
             if len(homes) == 1 and homes[0]["id"] != inst_id:
                 self.reprints[(inst_id, 1)] = homes[0]["id"]
+        self._reprints_by_text()
         self._designations: dict[str, set[str]] = {}
         # Acts that say how references to what they repeal are to be read, by the address under
         # which DRE's notes name them, and the articles each of them repealed last.
@@ -316,9 +344,86 @@ class Corpus:
                     redirecting.setdefault(inst["original_url"], f"{self.prov[art]['label']} of {inst['name']}")
         self.redirected: dict[str, str] = {}
         self.repealed_by: dict[str, str] = {}  # provision -> the address of the act that repealed it
+        # DRE's newest note on each article, and the day the first act that changed it took effect.
+        self.newest_note = {row["provision_id"]: row for row in conn.execute("SELECT provision_id, action, amending_url, amending_title, effective_date FROM amendment WHERE seq = 0")}
+        self.first_changed = {row[0]: row[1] for row in conn.execute("SELECT provision_id, min(effective_date) FROM amendment GROUP BY provision_id HAVING count(*) = count(effective_date)")}
+        self._repealed_whole: dict[str, str] = {}
         for row in conn.execute("SELECT provision_id, amending_url FROM amendment WHERE action = 'revogado' ORDER BY provision_id, seq DESC"):
             self.redirected[row["provision_id"]] = redirecting.get(row["amending_url"], "")  # the newest note is the first
             self.repealed_by[row["provision_id"]] = row["amending_url"]
+
+    def _reprints_by_text(self) -> None:
+        """Annexes that reprint an act named, by its number, in a sentence of the citing act that
+        says what is republished. An annex is that act's when nine in ten of its articles have
+        their number there and two in five begin with the same words, no other act named comes
+        near, and the act has a wording as late as the annex's or no article left in force: Lei
+        n.º 72/2013 reprints the Código da Estrada and names Decreto-Lei n.º 44/2005, which had
+        reprinted it before, and it is under the law of 2013 that DRE keeps the code up to date."""
+        numbered: dict[tuple[str, int, str], list[str]] = defaultdict(list)
+        for inst in self.instruments.values():
+            if inst["numero"] and inst["ano"]:
+                number, region = _act_number(inst["numero"])
+                numbered[(number, inst["ano"], region)].append(inst["id"])
+        opening = lambda art: re.sub(r"\W+", "", (self.prov[art]["text"] or "").lower())[:60]
+        latest = lambda arts: max((self.prov[art]["version_date"] or "" for art in arts), default="")
+        for inst_id, bodies in list(self.bodies.items()):
+            annexes = [body for body in bodies if body > 0 and (inst_id, body) not in self.reprints]
+            if inst_id in self.checked or not annexes or 0 not in bodies:
+                continue
+            named: set[str] = set()
+            for art in self.articles[(inst_id, 0)]:
+                for sentence in _SENTENCE_END.split(self.prov[art]["text"] or ""):
+                    if _REPUBLISHED.search(sentence):
+                        for number, year, region in _ACT_NUMBER.findall(sentence):
+                            year = int(year) + 1900 if len(year) == 2 else int(year)
+                            named.update(numbered.get((number.lower(), year, (region or "").lower()), []))
+            named.discard(inst_id)
+            homes = {home: [art for body in self.bodies[home] for art in self.articles[(home, body)]] for home in named}
+            for body in annexes:
+                mine = self.articles[(inst_id, body)]
+                scores = []
+                for home, theirs in homes.items():
+                    begins: dict[str, set[str]] = defaultdict(set)
+                    for art in theirs:
+                        begins[self.prov[art]["designation"]].add(opening(art))
+                    same_number = sum(1 for art in mine if self.prov[art]["designation"] in begins)
+                    same_words = sum(1 for art in mine if opening(art) and opening(art) in begins.get(self.prov[art]["designation"], ()))
+                    scores.append((same_words, same_number, home))
+                scores.sort(reverse=True)
+                if not scores or scores[0][0] < 3 or scores[0][0] * 5 < len(mine) * 2 or scores[0][1] * 10 < len(mine) * 9:
+                    continue
+                if len(scores) > 1 and scores[1][0] * 2 > scores[0][0]:
+                    continue
+                theirs = homes[scores[0][2]]
+                if any(self.prov[art]["status"] != "revoked" for art in theirs) and latest(theirs) < latest(mine):
+                    continue
+                self.reprints[(inst_id, body)] = scores[0][2]
+
+    def in_force_until(self, provision_id: str) -> tuple[str, bool]:
+        """The day the provision was repealed, or failing that a day before which it was not, and
+        whether the day is DRE's own. DRE dates the repeal of an article; a número it shows as
+        "(Revogado)" inside an article that stands has no date, and can only have been repealed
+        by an act that changed the article: n.º 2 of artigo 34.º of Lei n.º 73/2013, whose only
+        note is of Lei n.º 51/2018, with effect from 2019-01-01."""
+        prov = self.prov[provision_id]
+        if prov["repealed_on"]:
+            return prov["repealed_on"], True
+        return self.first_changed.get(prov["article_id"] or provision_id) or "", False
+
+    def repealed_as_a_whole_by(self, inst: dict) -> str:
+        """The act that, by DRE's notes, repealed the instrument as a whole: every article that
+        DRE does not show as repealed carries, as its newest note, the repeal by that act, in
+        effect on the day of the snapshot. DRE leaves such an article in force when it had a
+        repealed número before: "É revogada a Portaria n.º 207/2017, de 11 de julho" (Portaria
+        n.º 281/2026/1, art. 16.º), whose artigo 2.º DRE still shows in force. An article whose
+        note may be of one número alone, in an act that otherwise stands, is left as it is. The day
+        is the one DRE gives the repeal, which may be before the day it says its effects begin."""
+        if inst["id"] not in self._repealed_whole:
+            standing = [self.newest_note.get(art) for body in self.bodies[inst["id"]] for art in self.articles[(inst["id"], body)] if self.prov[art]["status"] != "revoked"]
+            note = standing[0] if standing and None not in standing and len({n["amending_url"] for n in standing}) == 1 else None
+            whole = note is not None and all(n["action"] == "revogado" and (n["effective_date"] or "9") <= inst["as_of"] for n in standing)
+            self._repealed_whole[inst["id"]] = re.sub(r"\s+-\s+Diário da República.*", "", note["amending_title"] or "") if whole else ""
+        return self._repealed_whole[inst["id"]]
 
     def reprint_of(self, article: sqlite3.Row) -> str | None:
         """The act whose text this article reprints, if that act has an article so numbered."""
@@ -598,6 +703,11 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             # right, or wrong, when it was in force; it is not a defect of today's law.
             target.note = f"citing article is itself repealed; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.HISTORICAL
+        if ctx.article["status"] != "revoked" and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
+            repealer = ctx.corpus.repealed_as_a_whole_by(ctx.inst)
+            if repealer:
+                target.note = f"by DRE's notes {repealer} repealed the citing act as a whole, and DRE still shows this article in force; was: {target.status} ({target.note})".replace(" ()", "")
+                target.status = M.HISTORICAL
         home = ctx.corpus.reprint_of(ctx.article)
         if home and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
             # The annex is the other act as it stood when this one was published. What that act
@@ -605,6 +715,10 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             # n.º 172/2006, which Decreto-Lei n.º 15/2022 repealed, and the reprint was left as it was.
             target.note = f"a reprint of {ctx.corpus.instruments[home]['name']} ({home}), where today's text is; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.HISTORICAL
+        if (target.status == M.TARGET_MISSING and ctx.text[citation.start : citation.start + 2].lower() == "n."
+                and _ARTICLE_THEN.search(ctx.text[max(0, citation.start - 16) : citation.start]) and _THEN_ARTICLE.match(ctx.text, citation.end)):
+            target.note = f"in a list of articles each followed by its números, these belong to the article before them; was: {target.status} ({target.note})".replace(" ()", "")
+            target.status = M.AMBIGUOUS
         if target.approved_by and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
             target.note = f"the text says the thing named was approved by {target.approved_by}, which is not the instrument found; was: {target.status} ({target.note})".replace(" ()", "")
             target.status = M.AMBIGUOUS
@@ -655,15 +769,24 @@ def _speaks_of_the_past(ctx: ArticleContext, citation: Citation, unit: Unit | No
         # Only what outlived the year. "O disposto nos n.os 8 a 10 do artigo 32.º da Lei
         # n.º 53/2006" (Lei n.º 83-C/2013, art. 38.º, the budget for 2014) cites what was
         # repealed on 1 December 2013, and stays a candidate.
-        repealed_on = ctx.corpus.prov[target.target_id]["repealed_on"]
-        if repealed_on and repealed_on > f"{budget.group(1)}-12-31":
-            return f"the budget of {budget.group(1)}, citing what stayed in force until {repealed_on}"
+        until, dated = ctx.corpus.in_force_until(target.target_id)
+        if until > f"{budget.group(1)}-12-31":
+            return f"the budget of {budget.group(1)}, citing what " + (f"stayed in force until {until}" if dated else f"no act changed before {until}")
     if target.status == M.RESOLVED_REVOKED and target.instrument != ctx.inst["id"]:
-        repealed_on = ctx.corpus.prov[target.target_id]["repealed_on"]
-        if _EMERGENCY_DECREE.search(ctx.inst["sumario"] or "") and repealed_on and ctx.inst["publication_date"]:
+        until, dated = ctx.corpus.in_force_until(target.target_id)
+        if _EMERGENCY_DECREE.search(ctx.inst["sumario"] or "") and until and ctx.inst["publication_date"]:
             # Thirty days, not fifteen: the decree may come out before the period it regulates begins.
-            if repealed_on > (date.fromisoformat(ctx.inst["publication_date"]) + timedelta(days=30)).isoformat():
-                return f"a decree for one period of state of emergency, citing what stayed in force until {repealed_on}"
+            if until > (date.fromisoformat(ctx.inst["publication_date"]) + timedelta(days=30)).isoformat():
+                return "a decree for one period of state of emergency, citing what " + (f"stayed in force until {until}" if dated else f"no act changed before {until}")
+    if target.status == M.RESOLVED_REVOKED and ctx.inst["publication_date"]:
+        limit = _OWN_DEADLINE.search(ctx.text, lo, hi)
+        until, dated = ctx.corpus.in_force_until(target.target_id)
+        if limit and until:
+            # A year more than the limit: an act may enter into force long after it is published.
+            number = _SMALL_NUMBER.get(limit.group(1).lower()) or int(limit.group(1))
+            days = number * {"d": 1, "m": 31, "a": 366}[limit.group(2)[0].lower()] + 366
+            if until > (date.fromisoformat(ctx.inst["publication_date"]) + timedelta(days=days)).isoformat():
+                return "a time limit counted from this act's own publication, which ran before what it cites was " + (f"repealed on {until}" if dated else f"changed by any act ({until})")
         # The act that repeals a provision and cites it in another of its articles does so
         # knowingly: "mantêm-se as previstas nos artigos 18.º e 20.º do Decreto-Lei n.º 73/2013"
         # (Decreto-Lei n.º 45/2019, art. 38.º, n.º 2, whose art. 41.º repeals that decree "sem

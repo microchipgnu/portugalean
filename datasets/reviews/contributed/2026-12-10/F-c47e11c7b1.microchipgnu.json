@@ -1,0 +1,17 @@
+{
+ "finding": "F-c47e11c7b1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regime Jurídico dos Serviços de Pagamento e da Moeda Eletrónica, approved in annex to Decreto-Lei n.º 91/2018, artigo 150.º, n.º 2: the breach of the duties on the centralisation of credit liabilities 'é punível nos termos do artigo 9.º do Decreto-Lei n.º 204/2008'. Decreto-Lei n.º 103/2025, artigo 13.º, alínea a), repealed the regime of Decreto-Lei n.º 204/2008 as a whole, in force 90 days after 11 September 2025; its artigo 12.º keeps only the regulations made under it, and the act has no clause on references to what it repeals and does not amend Decreto-Lei n.º 91/2018. Lei n.º 68/2025, of 19 December 2025, amended artigo 150.º and printed '2 - [...]', leaving the citation as it was.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/91-2018-116936932",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232",
+  "https://diariodarepublica.pt/dr/detalhe/lei/68-2025-989749707"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-d54c28aab4",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citing provision is spent. Portaria n.º 102-A/2021 regulates two COVID-19 supports of 2021, one of them 'previsto no Decreto-Lei n.º 46-A/2020'. Its artigo 15.º, n.º 3, pays the additional support of artigo 12.º, n.º 4, on verification of 'deveres estabelecidos no n.º 4 do artigo 14.º-A do Decreto-Lei n.º 46-A/2020'; that support could be requested only 'entre os meses de julho e setembro de 2021' and is paid at once within 10 working days of approval. Decreto-Lei n.º 66-A/2022, artigo 2.º, n.º 1, alínea ll), repealed Decreto-Lei n.º 46-A/2020 as a whole, with other pandemic decrees, and its artigo 5.º, n.º 2, says the repeal 'não prejudica a produção de efeitos no futuro de factos ocorridos durante o período de vigência'.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/102-a-2021-163332280",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/66-a-2022-201773286"
+ ]
+}

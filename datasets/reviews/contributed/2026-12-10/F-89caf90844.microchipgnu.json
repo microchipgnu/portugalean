@@ -1,0 +1,16 @@
+{
+ "finding": "F-89caf90844",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 250-B/2020 regulates one support of the 2020 budget, 'previsto no artigo 325.º-G da Lei n.º 2 /2020', which by its artigo 3.º, n.º 1, is 'devido entre julho e dezembro de 2020'. Artigo 8.º, n.º 2, deals with that support granted in place of the one 'previsto nos artigos 26.º e 28.º-A do Decreto-Lei n.º 10-A/2020', both in force in October 2020. Decreto-Lei n.º 66-A/2022, artigo 2.º, n.º 1, alínea a), counted those articles as repealed two years later, and its artigo 5.º, n.º 2, adds that the repeal 'não prejudica a produção de efeitos no futuro de factos ocorridos durante o período de vigência'. The citing rule was spent before the repeal.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/250-b-2020-146241054",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/66-a-2022-201773286"
+ ]
+}

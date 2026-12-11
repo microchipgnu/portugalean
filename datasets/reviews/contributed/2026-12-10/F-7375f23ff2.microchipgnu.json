@@ -1,0 +1,18 @@
+{
+ "finding": "F-7375f23ff2",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 111/2005, artigo 25.º, n.º 4, alínea b): the registry desks placed at the centros de formalidades das empresas do the commercial registry acts 'relativos aos processos previstos no artigo 1.º do Decreto-Lei n.º 78-A/98, de 31 de Março'. That artigo 1.º said the centres exist to ease 'os processos de constituição, alteração ou extinção de empresas e actos afins'. Decreto-Lei n.º 76-A/2006, artigo 37.º, reworded artigo 25.º and left alínea b) as it was ('b) ...'). Decreto-Lei n.º 116/2007, artigo 21.º, alínea b), then repealed 'Os artigos 1.º, 2.º, 13.º, 14.º, 15.º, 19.º, n.º 2, e 20.º do Decreto-Lei n.º 78-A/98'; it has no clause on references or transition, and its artigo 19.º only passes the centres to another institute.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/111-2005-235906",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/76-a-2006-620286",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/116-2007-521024",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-a-1998-276058"
+ ]
+}

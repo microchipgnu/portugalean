@@ -1,0 +1,17 @@
+{
+ "finding": "F-e1aab53176",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Regime de bens em circulação annexed to Decreto-Lei n.º 147/2003, artigo 3.º, n.º 1, alínea j), in the wording of Lei n.º 83-C/2013 (Lei n.º 82-B/2014 reprints it as 'j) ...'): excluded are hospital waste 'sujeitos a guia de acompanhamento nos termos do artigo 21.º do Decreto-Lei n.º 178/2006'. Decreto-Lei n.º 102-D/2020, artigo 17.º, alínea a), repealed Decreto-Lei n.º 178/2006 as a whole, and its artigo 16.º says that references to the acts it repeals 'consideram-se feitas para o presente decreto-lei'. The new regime it approves has the rule on the transport guide in artigo 38.º, n.º 2 (the e-GAR). The citation names a dead article number, but the law says where it now points.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/83-c-2013-164404",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-b-2014-66016527",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012"
+ ]
+}

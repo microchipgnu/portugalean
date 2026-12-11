@@ -1,0 +1,16 @@
+{
+ "finding": "F-64285a0886",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 202/2004, artigo 120.º, n.º 4, in the wording given by Decreto-Lei n.º 201/2005, artigo 1.º: 'Os editais previstos na alínea b) do n.º 5 do artigo 94.º' need a favourable opinion of the ICN. The same artigo 1.º renumbers n.º 5 of artigo 94.º, printing '4 - (Anterior n.º 5.)', so artigo 94.º now ends at n.º 4; the republication of the decree annexed to that act shows it so and still has 'n.º 5 do artigo 94.º' in artigo 120.º. In the list of offences the same act did update the citation: 'nos termos da alínea b) do n.º 4 do artigo 94.º'. The edital is in alínea b) of the present n.º 4. DRE records no amendment of artigo 94.º or artigo 120.º after Decreto-Lei n.º 201/2005.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/201-2005-481498",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/202-2004-480704"
+ ]
+}

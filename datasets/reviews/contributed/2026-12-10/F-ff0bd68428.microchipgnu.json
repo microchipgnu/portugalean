@@ -1,0 +1,19 @@
+{
+ "finding": "F-ff0bd68428",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 74-A/2017, artigo 29.º, alínea al), as published in 2017, makes it an offence not to inform the consumer 'sobre os impactos previstos nas alíneas a) e b) do n.º 3 do artigo 20.º'. Artigo 20.º, n.º 3, as published, is one sentence with no alíneas: it names two impacts in running text, 'do impacto de uma forte flutuação da moeda nacional nas prestações do empréstimo' and of the same with a rise in the interest rate. Only n.º 2 of artigo 20.º has alíneas a) and b), and they are proposals to the consumer, not impacts. Lei n.º 32/2018, Lei n.º 57/2020, Lei n.º 24/2023 and Decreto-Lei n.º 103/2025 each reprint artigo 29.º with alínea al) left as it was ('al) ...', 'al) [...]'), and DRE records no amendment of artigo 20.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/74-a-2017-107561581",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232",
+  "https://diariodarepublica.pt/dr/detalhe/lei/24-2023-213650800",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2018-115712241"
+ ]
+}

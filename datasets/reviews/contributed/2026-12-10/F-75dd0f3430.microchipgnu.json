@@ -1,0 +1,16 @@
+{
+ "finding": "F-75dd0f3430",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Regulamento Geral das Capitanias (Decreto-Lei n.º 265/72), artigo 244.º, n.º 4: 'As licenças indicadas sob o n.º 23) da alínea ss) do n.º 1 do artigo 10.º são anuais'; DRE records no amendment of the article. Decreto-Lei n.º 44/2002, artigo 23.º, n.º 1, repealed 'os artigos 1.º, n.º 2, 7.º, 10.º e 11.º do Decreto-Lei n.º 265/72', and with artigo 10.º the list of licences. Its n.º 2 adds: 'Até à entrada em vigor da regulamentação prevista no presente diploma, mantêm-se em vigor todas as disposições legais correspondentes'. Its artigo 13.º lets the capitão do porto grant licences under the table of services or special legislation. The acts read do not show whether that regulation was made, nor whether the list of alínea ss) is among the provisions kept.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/265-1972-408513",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2002-251979"
+ ]
+}

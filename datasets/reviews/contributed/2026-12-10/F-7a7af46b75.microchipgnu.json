@@ -1,0 +1,15 @@
+{
+ "finding": "F-7a7af46b75",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Resolução do Conselho de Ministros n.º 173/2008 (Plano de Ordenamento da Albufeira de Vale de Gaio), artigo 19.º, n.º 9, as published: in the RTb nucleus may be placed what is 'previstos nas alíneas a) a d) do n.os 6 e 7 deste artigo'. N.º 6 has alíneas a) to g); n.º 7 is one sentence with no alíneas (a model-boat zone and a raft). Read word for word, the citation includes alíneas a) to d) of n.º 7, which do not exist. Read as 'alíneas a) a d) do n.º 6' and n.º 7 as a whole, nothing is missing and the program misread it. The text does not settle which; DRE records no amendment of the article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/173-2008-439810"
+ ]
+}

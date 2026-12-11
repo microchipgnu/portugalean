@@ -1,0 +1,16 @@
+{
+ "finding": "F-7cd817dc21",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 54-E/2023, artigo 57.º (Disposição transitória), n.º 1: 'No PU 2023 a notificação relativa à agricultura biológica junto da DGADR, prevista na alínea a) do artigo 12.º, pode ser efetuada até à data de submissão de candidatura do PU'. The rule extends a deadline for the 2023 application only and did its work in that year. Artigo 12.º sits in capítulo II, which Portaria n.º 361/2024/1, artigo 4.º, repealed with effect from 1 January 2025 ('São revogados os capítulos ii e iii'); the same portaria reprints artigo 57.º with '1 - [...]'. A spent transitional rule that names the provision as it stood in 2023 is not a defect.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/54-e-2023-207942899",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/361-2024-901536093"
+ ]
+}

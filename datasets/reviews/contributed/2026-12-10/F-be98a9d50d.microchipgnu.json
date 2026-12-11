@@ -1,0 +1,17 @@
+{
+ "finding": "F-be98a9d50d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 140/99, artigo 10.º, n.º 2, alínea b), in the wording given by Decreto-Lei n.º 49/2005: the assessment follows the environmental impact procedure when that procedure 'seja aplicável nos termos do n.º 3 do artigo 1.º do Decreto-Lei n.º 69/2000, de 3 de Maio'. Decreto-Lei n.º 151-B/2013, artigo 51.º, repealed that decree as a whole: 'É revogado o Decreto-Lei n.º 69/2000, de 3 de maio'. It has no clause on references to the repealed decree; its artigo 50.º, n.º 1, only keeps the new decree away from procedures 'que se encontrem em curso à data da sua entrada em vigor', the day after 31 October 2013. DRE's consolidated text records no amendment of artigo 10.º after Decreto-Lei n.º 49/2005.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49-2005-608175",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/151-b-2013-513863",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/69-2000-281589"
+ ]
+}

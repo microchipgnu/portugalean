@@ -1,0 +1,16 @@
+{
+ "finding": "F-3484a853a1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Portaria n.º 79/2022, artigo 1.º, n.º 4 (published 3 February 2022): 'Nos termos do disposto na alínea c) do n.º 2 do artigo 2.º do Decreto-Lei n.º 103/2015, de 15 de junho', that decree-law does not apply to the activities the portaria regulates. Decreto-Lei n.º 30/2022, artigo 38.º, alínea a), repealed Decreto-Lei n.º 103/2015 as a whole two months later. Its artigo 37.º redirects only 'As referências aos anexos' of the repealed decree-law, and this citation is of an article, so the sentence now declares the non-application of a repealed act.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/79-2022-178602023",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/30-2022-181886178"
+ ]
+}

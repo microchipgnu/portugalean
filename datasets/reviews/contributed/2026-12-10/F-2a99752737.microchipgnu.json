@@ -1,0 +1,17 @@
+{
+ "finding": "F-2a99752737",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 128/2006, artigo 30.º, n.º 1, in the wording given by artigo 2.º of Decreto-Lei n.º 152-A/2017: the IMT, I. P. is responsible for the database 'nos termos e para os efeitos do disposto na alínea d) do artigo 3.º da Lei n.º 67/98, de 26 de outubro'. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 as a whole. Its artigo 62.º, n.º 1, keeps data protection rules of special legislation in force, but no article says how references to Lei n.º 67/98 are read. DRE lists no change to artigo 30.º after Decreto-Lei n.º 152-A/2017. Lei n.º 59/2019, artigo 67.º, n.º 3, redirects references to Lei n.º 67/98 only for data processed by the authorities for criminal prevention, investigation or repression, which a register of vehicle plates is not.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/152-a-2017-114337012",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

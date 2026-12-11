@@ -1,0 +1,16 @@
+{
+ "finding": "F-8ff326b3ff",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 11/2014, artigo 32.º, n.º 3, sits in the chapter 'Disposições transitórias e finais' and orders one event: 'A entidade referida na alínea d) do número anterior é objeto de reestruturação, sucedendo-lhe a Autoridade da Mobilidade e dos Transportes'. Decreto-Lei n.º 78/2014 carried it out (artigo 3.º: 'A AMT sucede ao IMT, I.P., que é reestruturado nos termos do Decreto-Lei n.º 77/2014') and its artigo 9.º repealed 'a alínea d) do n.º 1 do art.º 32.º'. The provision did its work in 2014 and is spent. The slip the program found is in the act as published: the list of entities is in n.º 1 and n.º 2 has no alíneas, so 'número anterior' in n.º 3 stands for n.º 1; it was not corrected by Decreto-Lei n.º 78/2014, which then repealed the alínea meant.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/11-2014-571030",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2014-25344768"
+ ]
+}

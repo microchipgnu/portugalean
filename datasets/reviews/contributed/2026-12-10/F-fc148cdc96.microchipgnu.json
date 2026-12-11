@@ -1,0 +1,17 @@
+{
+ "finding": "F-fc148cdc96",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 42-A/2016 (Fundo Ambiental), artigo 4.º, n.º 5, in the wording of Decreto-Lei n.º 114/2021: 'O disposto no n.º 2 não prejudica as subalíneas i) e ii) da alínea k) do n.º 1 do artigo 8.º do Decreto-Lei n.º 16/2016, de 9 de março'. Decreto-Lei n.º 123/2021, artigo 5.º, alínea a), then repealed 'as subalíneas ii) e iv) da alínea k) do n.º 1' of that artigo 8.º. Decreto-Lei n.º 122/2024 republishes Decreto-Lei n.º 42-A/2016 in its anexo I with the sentence unchanged, and its artigo 29.º prints alínea k) as '[...]'. Subalínea i) stands; subalínea ii) is repealed. This reading was first recorded against the copy of the sentence in that republication (F-77baff19b4), which the program now sets aside as a reprint.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/114-2021-175923959",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/123-2021-176800372",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/122-2024-901661921"
+ ]
+}

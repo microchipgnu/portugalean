@@ -1,0 +1,17 @@
+{
+ "finding": "F-24444bd91b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program took 'artigo 10.º' for the portaria's own artigo 10.º, which Portaria n.º 394/2026/1, artigo 33.º, alínea a), repealed. Portaria n.º 8-B/2007, artigo 1.º, n.º 2, says otherwise: 'As referências aos artigos constantes da presente portaria respeitam ao Decreto-Lei n.º 220/2006, de 3 de Novembro'. Artigo 4.º, n.º 1, 'Para efeitos do disposto nos n.os 4 e 5 do artigo 10.º', therefore cites artigo 10.º ('Cessação por acordo') of that decree-law, whose n.os 4 and 5 set and measure the limits on terminations by agreement; the portaria's own artigo 10.º is one paragraph with no números. DRE's consolidated text shows n.os 4 and 5 of artigo 10.º of Decreto-Lei n.º 220/2006 in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/8-b-2007-236922",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/394-2026-1162304245"
+ ]
+}

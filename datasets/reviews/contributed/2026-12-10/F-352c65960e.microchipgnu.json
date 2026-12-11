@@ -1,0 +1,17 @@
+{
+ "finding": "F-352c65960e",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Lei n.º 2110, artigo 101.º: unpaid costs and indemnities 'serão cobradas nos termos dos artigos 689.º e seguintes do Código Administrativo'. DRE marks artigo 689.º as repealed by artigo 27.º of Lei n.º 1/79, but that clause repeals Part III of the Code 'com excepção dos artigos 689.º e 691.º': artigo 689.º, the one the program tested, is not repealed by it, and DRE's consolidated text is wrong there (and for artigo 691.º). The articles that follow in Part III, artigo 690.º on coercive collection and artigo 692.º on executions, are within the repeal, and Lei n.º 1/79 has no clause on references. The citation of the range is alive in its first article and dead in most of the rest.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/2110-1961-172974",
+  "https://diariodarepublica.pt/dr/detalhe/lei/1-1979-476532",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/31095-1940-158453"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "finding": "F-0f8bd12aa1",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 72/2023, artigo 68.º, n.º 4, classes as serious the offences 'nas alíneas j), k) e n) do n.º 1 do artigo anterior'. N.º 1 of artigo 67.º, as published in the same decree, runs from alínea a) to alínea m), the last being 'm) A violação do dever de sigilo profissional'; there is no alínea n). Decreto-Lei n.º 16/2025, artigo 2.º, reworded only alínea f) of that n.º 1 and prints the list as ending at 'm) [...]'; it amends artigos 12.º, 27.º, 30.º, 31.º, 32.º, 37.º, 52.º, 64.º, 65.º, 67.º and 74.º, not artigo 68.º. The slip is in the act as published. Decreto-Lei n.º 36/2024, the first amendment of the decree, changes artigo 90.º only; DRE records no amendment of artigo 68.º.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2023-220219335",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/16-2025-911303058",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/36-2024-865433934"
+ ]
+}

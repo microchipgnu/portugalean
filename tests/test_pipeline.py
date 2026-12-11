@@ -14,7 +14,9 @@ from ptlaw.analysis import graph
 from ptlaw.analysis import model as M
 from ptlaw.analysis.findings import analyze
 from ptlaw.analysis.pipeline import (
+    _ACT_NUMBER,
     _AMENDING_HEADING,
+    _ARTICLE_THEN,
     _BARE_ARTICLE_LABEL,
     _BUDGET_YEAR,
     _CALLED_REPEALED,
@@ -24,14 +26,18 @@ from ptlaw.analysis.pipeline import (
     approving_act,
     _EMBEDDED_HEADING,
     _OF_THE_ACT,
+    _OWN_DEADLINE,
     _OPERATIVE,
     _PINNED_WORDING,
     _READ_AS,
     _REDIRECTS,
     _REFERENCES_TO,
+    _REPUBLISHED,
     _REPUBLISHES,
     _TEMPORAL_HEADING,
+    _THEN_ARTICLE,
     ArticleContext,
+    Corpus,
     _Stop,
     _approved_names,
     _kept_apart,
@@ -426,6 +432,106 @@ class NotTodaysText(unittest.TestCase):
             self.assertTrue(_EMERGENCY_DECREE.search(summary), summary)
         # Portaria n.º 91/2020 lasts longer than any one period.
         self.assertFalse(_EMERGENCY_DECREE.search("Define, em execução do disposto no n.º 2 do artigo 3.º da Lei n.º 4-C/2020, de 6 de abril, que estabelece um regime excecional"))
+
+    def test_annex_that_reprints_an_act_named_before_the_verb(self):
+        from collections import defaultdict
+        from types import SimpleNamespace
+
+        # Decreto-Lei n.º 57/2002, artigo 5.º, the first articles of its annex and those of Decreto-Lei n.º 168/97.
+        clause = "O Decreto-Lei n.º 168/97, de 4 de Julho, é republicado em anexo com as devidas alterações."
+        self.assertTrue(_REPUBLISHED.search(clause))
+        self.assertEqual(_ACT_NUMBER.findall(clause), [("168", "97", "")])
+        # Decreto Legislativo Regional n.º 17/2009/A, artigo 23.º
+        self.assertEqual(_ACT_NUMBER.findall("n.os 50/2006/A, de 12 de Dezembro, 12/2008/A, de 19 de Maio, e 41/2008/A"), [("50", "2006", "A"), ("12", "2008", "A"), ("41", "2008", "A")])
+        openings = (
+            "1 - São estabelecimentos de restauração, qualquer que seja a sua denominação, os estabelecimentos destinados a",
+            "Para efeitos do presente diploma, considera-se instalação de estabelecimentos de restauração ou de bebidas o p",
+            "1 - Os processos respeitantes à instalação de estabelecimentos de restauração ou de bebidas são organizados pe",
+        )
+
+        def reprints(home_status: str, home_date: str) -> dict:
+            new, home = "pt/dec-lei/57/2002", "pt/dec-lei/168/1997"
+            prov = {f"{new}#b0/art-5": {"text": clause, "designation": "5", "status": "in_force", "version_date": "2002-03-11"}}
+            articles = defaultdict(list, {(new, 0): [f"{new}#b0/art-5"]})
+            for number, text in enumerate(openings, 1):
+                prov[f"{new}#b1/art-{number}"] = {"text": text, "designation": str(number), "status": "in_force", "version_date": "2002-03-11"}
+                prov[f"{home}#b0/art-{number}"] = {"text": text, "designation": str(number), "status": home_status, "version_date": home_date}
+                articles[(new, 1)].append(f"{new}#b1/art-{number}")
+                articles[(home, 0)].append(f"{home}#b0/art-{number}")
+            corpus = SimpleNamespace(
+                instruments={new: {"id": new, "numero": "57/2002", "ano": 2002}, home: {"id": home, "numero": "168/97", "ano": 1997}},
+                prov=prov, articles=articles, bodies={new: [0, 1], home: [0]}, checked=set(), reprints={},
+            )
+            Corpus._reprints_by_text(corpus)
+            return corpus.reprints
+
+        # Decreto-Lei n.º 168/97 was repealed as a whole in 2007: its last text is its own.
+        self.assertEqual(reprints("revoked", "2007-06-19"), {("pt/dec-lei/57/2002", 1): "pt/dec-lei/168/1997"})
+        self.assertEqual(reprints("in_force", "2005-01-01"), {("pt/dec-lei/57/2002", 1): "pt/dec-lei/168/1997"})
+        # Lei n.º 72/2013 and Decreto-Lei n.º 44/2005: where the act named stopped earlier than the
+        # annex, it is the annex that DRE keeps up to date.
+        self.assertEqual(reprints("in_force", "2001-01-01"), {})
+
+    def test_unit_with_no_date_of_repeal(self):
+        from types import SimpleNamespace
+
+        # Lei n.º 73/2013, artigo 34.º: n.º 2 is "(Revogado.)" with no date, and the article's
+        # only note is of Lei n.º 51/2018, with effect from 2019-01-01.
+        corpus = SimpleNamespace(
+            prov={"art-34/n-2": {"repealed_on": None, "article_id": "art-34"}, "art-35": {"repealed_on": "2019-01-01", "article_id": None}, "art-36/n-7": {"repealed_on": None, "article_id": "art-36"}},
+            first_changed={"art-34": "2019-01-01"},
+        )
+        self.assertEqual(Corpus.in_force_until(corpus, "art-34/n-2"), ("2019-01-01", False))
+        self.assertEqual(Corpus.in_force_until(corpus, "art-35"), ("2019-01-01", True))
+        # An article with a note that has no date says nothing.
+        self.assertEqual(Corpus.in_force_until(corpus, "art-36/n-7"), ("", False))
+
+    def test_act_repealed_as_a_whole_with_an_article_left_in_force(self):
+        from types import SimpleNamespace
+
+        # Portaria n.º 207/2017: DRE shows artigo 2.º in force under the note of Portaria
+        # n.º 281/2026/1, artigo 16.º, "É revogada a Portaria n.º 207/2017, de 11 de julho".
+        repeal = {"action": "revogado", "amending_url": "portaria/281-2026-1", "amending_title": "Portaria n.º 281/2026/1 - Diário da República n.º 124/2026, Série I de 2026-06-30", "effective_date": "2026-07-01"}
+        inst = {"id": "p", "as_of": "2026-12-10"}
+
+        def repealer(notes: dict, statuses: dict) -> str:
+            corpus = SimpleNamespace(bodies={"p": [0]}, articles={("p", 0): list(statuses)}, prov={art: {"status": status} for art, status in statuses.items()}, newest_note=notes, _repealed_whole={})
+            return Corpus.repealed_as_a_whole_by(corpus, inst)
+
+        self.assertEqual(repealer({"a1": repeal, "a2": repeal}, {"a1": "revoked", "a2": "in_force"}), "Portaria n.º 281/2026/1")
+        # Decreto-Lei n.º 91/2009: Decreto-Lei n.º 166/2026 repealed some of its articles, and the others stand.
+        self.assertEqual(repealer({"a1": repeal, "a2": repeal}, {"a1": "revoked", "a2": "in_force", "a3": "in_force"}), "")
+        self.assertEqual(repealer({"a2": repeal, "a3": {**repeal, "action": "alterado"}}, {"a2": "in_force", "a3": "in_force"}), "")
+        # Decreto-Lei n.º 165/2006 on the day of the snapshot: repealed with effect from the day after.
+        self.assertEqual(repealer({"a2": {**repeal, "effective_date": "2026-12-11"}}, {"a2": "in_force"}), "")
+
+    def test_time_limit_counted_from_the_act_itself(self):
+        for sentence, number, unit in (
+            # Lei n.º 52/2008, artigo 184.º, n.º 3
+            ("e nos n.os 2 e 3 do artigo 159.º são publicadas no prazo de 60 dias após a publicação da presente lei.", "60", "dias"),
+            # Lei n.º 58/2005, artigo 102.º, n.º 3
+            ("O Governo deve regular no prazo de um ano após a entrada em vigor da presente lei as matérias versadas no n.º 3 do artigo 6.º", "um", "ano"),
+            # Decreto-Lei n.º 95/2019, artigo 17.º, n.º 1
+            ("No prazo de 60 dias a contar da data de publicação do presente decreto-lei, são aprovados os seguintes diplomas regulamentares:", "60", "dias"),
+            # Decreto-Lei n.º 55/2020, artigo 16.º, n.º 1
+            ("No prazo de 30 dias corridos após a entrada em vigor do presente decreto-lei, e no que reporta às competências previstas nos artigos 10.º e 11.º", "30", "dias"),
+            # Decreto-Lei n.º 252-A/82, artigo 138.º, n.º 2
+            ("a abrir no prazo de 30 dias após a entrada em vigor deste decreto-lei, para verificadores superiores estagiários", "30", "dias"),
+        ):
+            self.assertEqual(_OWN_DEADLINE.search(sentence).groups(), (number, unit), sentence)
+        # Decreto-Lei n.º 111/91, artigo 5.º, n.º 3: counted from the publication of another act.
+        self.assertIsNone(_OWN_DEADLINE.search("no prazo máximo de um ano contado a partir da data da publicação da portaria referida no número anterior, sob pena de"))
+        # Código do Trabalho, artigo 387.º: a time limit for a person, counted from something else.
+        self.assertIsNone(_OWN_DEADLINE.search("no prazo de 60 dias, contados a partir da receção da comunicação de despedimento"))
+
+    def test_numeros_listed_after_their_article(self):
+        # Decreto-Lei n.º 106/98, artigo 32.º
+        text = "competências que nos artigos 10.º, 12.º, n.º 2, 14.º, n.º 1, 20.º, 21.º, 22.º, 24.º, 25.º, n.os 4, 6 e 8, 33.º, n.º 2, e 36.º, n.º 2, são cometidas a membros do Governo"
+        start, end = text.index("n.os 4, 6 e 8"), text.index(", 33.º")
+        self.assertTrue(_ARTICLE_THEN.search(text[:start]) and _THEN_ARTICLE.match(text, end))
+        # Código do Trabalho, artigo 3.º: the números come before their article.
+        text = "nos termos dos n.os 1 e 2 do artigo 10.º, sem prejuízo"
+        self.assertFalse(_ARTICLE_THEN.search(text[: text.index("n.os")]))
 
     def test_numero_of_the_act_itself(self):
         # Portaria n.º 4/2019, artigo 5.º-A: "... no despacho a que se refere o n.º 2 da presente portaria."

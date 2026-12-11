@@ -1,0 +1,16 @@
+{
+ "finding": "F-6423dabf8f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lei n.º 173/99, artigo 42.º, n.º 2 (wording of 1999, never amended): preference goes to the associations closest to 'modelo territorial proposto nos artigos 43.º e 44.º'. Decreto-Lei n.º 159/2008, artigo 15.º, alínea b), repealed 'O artigo 43.º da Lei n.º 173/99', the article that created the Conselho Nacional da Caça e da Conservação da Fauna. That decree-law has no clause on references to what it repeals; its artigo 14.º deals only with the succession of the AFN to the Direcção-Geral dos Recursos Florestais. Artigo 44.º is in force, so half of the citation still has a target and the half that names artigo 43.º does not.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/173-1999-558207",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/159-2008-455127"
+ ]
+}

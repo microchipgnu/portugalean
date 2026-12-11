@@ -1,0 +1,15 @@
+{
+ "finding": "F-5a6710346b",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 5/78, artigo 37.º, n.º 1, in the wording of Decreto-Lei n.º 18/2022, artigo 2.º, names the duties 'referidos nas alíneas c), d) e e) e na primeira parte da alínea f) do n.º 1 do artigo 36.º'. The same artigo 2.º divides artigo 36.º into two números, '1 - São deveres dos sócios eméritos e dos sócios efetivos:' with alíneas a) to h), and a n.º 2, and the republication annexed to Decreto-Lei n.º 18/2022 prints it so. The n.º 1 cited exists, with its alíneas c) to f). DRE's consolidated artigo 36.º, dated 2022-01-19, still has the text of 1978, 'São deveres dos sócios efectivos:', with no números and seven alíneas: an error of the consolidation, which is why the program found no n.º 1.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/18-2022-177847668"
+ ]
+}

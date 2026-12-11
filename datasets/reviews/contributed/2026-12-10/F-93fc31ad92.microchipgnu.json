@@ -1,0 +1,16 @@
+{
+ "finding": "F-93fc31ad92",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 25/2018, artigo 8.º, n.º 3, alínea a): for the automatic support of artigo 27.º, 'aplicando-se neste caso o limite do n.º 2 do artigo anterior'. Artigo 7.º, n.º 2 set the ceiling of accumulated support for film production. Decreto-Lei n.º 74/2021, artigo 42.º, repealed 'os artigos 7.º, 9.º, 10.º e 41.º a 47.º do Decreto-Lei n.º 25/2018' from 1 January 2022 and amended only artigo 1.º of that decree. The limits of accumulated public support are now in artigo 5.º, n.º 2 of Decreto-Lei n.º 74/2021, which has no clause on references to what it repeals; its only transitional rule concerns the levy of December 2021. DRE records no amendment of artigo 8.º, which still sends the reader to the repealed artigo 7.º",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/25-2018-115172414",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/74-2021-170175411"
+ ]
+}

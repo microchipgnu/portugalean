@@ -1,0 +1,17 @@
+{
+ "finding": "F-d22989d58d",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 40/2015, artigo 6.º, n.º 2 (the decree's own article, not the statutes annexed): for the emergency planning tasks taken over from the Comissão de Planeamento de Emergência do Transporte Aéreo, 'São aplicáveis à ANAC' the 'disposições constantes dos artigos 4.º a 8.º do Decreto-Lei n.º 73/2012, de 26 de março'. Decreto-Lei n.º 43/2020, artigo 21.º, alínea a), repealed 'Os artigos 4.º a 8.º do Decreto-Lei n.º 73/2012', all five. Artigo 21.º is its last article and the decree has no clause on references to what it repeals. The wording of artigo 6.º is that of 2015.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/40-2015-66761450",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/43-2020-138461839",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-2012-553925"
+ ]
+}

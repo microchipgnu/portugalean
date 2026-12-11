@@ -1,0 +1,16 @@
+{
+ "finding": "F-9f69d2860c",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The program misread the structure. Portaria n.º 334/84 has no artigos: its provisions are headed '1.º', '2.º' ... '15.º', '16.º', and Portaria n.º 900/85, which gave the present wording, calls them 'os n.os 1.º, 4.º, 12.º e 15.º da Portaria n.º 334/84'. In n.º 15.º, alínea e), 'nas circunstâncias da alínea a) deste número' therefore cites alínea a) of n.º 15.º itself, which is printed four alíneas above and sets the exam that replaces the courses. The same words were already in alínea e) of n.º 15.º of the 1984 text.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/900-1985-170495",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/334-1984-384258"
+ ]
+}

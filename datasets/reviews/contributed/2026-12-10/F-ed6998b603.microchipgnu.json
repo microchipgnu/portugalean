@@ -1,0 +1,15 @@
+{
+ "finding": "F-ed6998b603",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Lei n.º 53-A/2006 is the State Budget for 2007: 'É aprovado pela presente lei o Orçamento do Estado para o ano de 2007'. Its artigo 41.º, n.º 1, exempts employers from social security contributions 'Até 31 de Dezembro de 2010' in the areas of the regime 'previsto no artigo 39.º-B do Estatuto dos Benefícios Fiscais'. That artigo 39.º-B existed when the sentence was written: artigo 83.º of the same law adds it to the Estatuto, headed 'Benefícios relativos à interioridade'. The provision cites the law of its year and its own term ended on 31 December 2010. DRE's consolidated Estatuto has no artigo 39.º-B today; it has an artigo 43.º, 'Benefícios fiscais relativos à interioridade', marked repealed.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2006-197511"
+ ]
+}

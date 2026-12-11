@@ -1,0 +1,17 @@
+{
+ "finding": "F-595988130b",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 20/96, artigo 9.º, n.º 1, in the wording of Decreto-Lei n.º 23/2000: the compensação de sinistralidade follows the terms 'definidos pela portaria a que alude o artigo 18.º'. Decreto-Lei n.º 162/2015, artigo 12.º, alínea a), repeals Decreto-Lei n.º 20/96 'com exceção dos artigos 6.º a 11.º, e sem prejuízo da sua aplicação às campanhas executadas até dezembro de 2013 para efeitos do respetivo encerramento'. Artigo 9.º stays in force and artigo 18.º, whose alínea e) provided for that portaria, is repealed; the saving clause keeps the whole decree, artigo 18.º included, for closing the campaigns up to 2013. Outside those campaigns the citation points at a repealed article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/23-2000-408475",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/162-2015-70014794",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-1996-535012"
+ ]
+}

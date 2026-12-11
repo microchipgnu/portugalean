@@ -1,0 +1,18 @@
+{
+ "finding": "F-30e27b2753",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 299/99 regulates the database of the Procuradoria-Geral da República on the provisional suspension of criminal proceedings. Artigo 2.º, n.º 1: the Procuradoria-Geral is responsible for it 'nos termos do artigo 3.º, alínea d), da Lei n.º 67/98, de 26 de Outubro', which defined 'Responsável pelo tratamento'; the article keeps its wording of 1999. Lei n.º 58/2019, artigo 66.º, n.º 1, repealed Lei n.º 67/98 and has no clause on references to it. Lei n.º 59/2019, of the same day, has one: by its artigo 67.º, n.º 3, references to that law 'consideram-se feitas para o regime da presente lei' where they concern data processed by the authorities for the prevention, investigation or repression of criminal offences. This database is of that kind, and artigo 3.º of Lei n.º 59/2019 defines «Responsável pelo tratamento».",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/299-1999-426746",
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-1998-239857",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

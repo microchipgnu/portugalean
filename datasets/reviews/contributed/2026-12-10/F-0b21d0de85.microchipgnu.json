@@ -1,0 +1,17 @@
+{
+ "finding": "F-0b21d0de85",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The citation is in artigo 110.º-A, n.º 1, of the Código dos Valores Mobiliários, added by Decreto-Lei n.º 52/2006, artigo 3.º: 'Para efeitos do disposto na alínea c) do n.º 3 do artigo 109.º'. Decreto-Lei n.º 18/2013, artigo 15.º, repealed that article: 'São revogados os n.º 2 e 3 do artigo 30.º, o artigo 110.º-A'. DRE's consolidated text still shows artigo 110.º-A in force and records only its addition in 2006. The número it cites, n.º 3 of artigo 109.º, was repealed later, by Lei n.º 99-A/2021 ('os n.os 2 e 3 do artigo 109.º'), when the citing article was already gone.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/52-2006-667337",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/18-2013-258114",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-f3da28acfa",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Decreto-Lei n.º 287/2003, artigo 27.º, n.º 1, alínea a), in the decree's chapter 'Regime transitório', applies 'enquanto não for efectuada a avaliação geral': IMT on urban buildings is assessed provisionally and corrected when the valuation made 'nos termos previstos no n.º 1 do artigo 15.º do presente diploma' becomes final. Lei n.º 60-A/2011, artigo 9.º, repealed n.os 1 a 3 e 6 a 8 of that artigo 15.º with effect from 1 January 2012 and did not touch artigo 27.º. Its artigo 10.º, n.º 4, keeps the repealed números applicable to urban buildings transferred until 31 December 2011, so the citation still works for those transfers; for later ones the valuation it names no longer exists and the general valuation of artigos 15.º-A to 15.º-P takes its place.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/287-2003-447325",
+  "https://diariodarepublica.pt/dr/detalhe/lei/60-a-2011-304719"
+ ]
+}

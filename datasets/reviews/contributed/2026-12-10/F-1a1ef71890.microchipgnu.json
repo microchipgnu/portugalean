@@ -1,0 +1,22 @@
+{
+ "finding": "F-1a1ef71890",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Regulamento Específico do Domínio do Capital Humano, annexed to Portaria n.º 60-C/2015, artigo 15.º, n.º 1, a): schools are beneficiaries 'nas ações previstas nas alíneas a), b), c), e), f) e g) do n.º 1 do artigo 14.º'. Portaria n.º 159/2019, artigo 4.º, b), repealed 'A alínea f) do n.º 1 e o n.º 10 do artigo 14.º', with no transitional rule; its own republication of the regulation prints the list with f) unchanged. Portaria n.º 130/2021 dropped f) from the same list in artigo 7.º, n.º 3, and did not amend artigo 15.º; Portarias n.os 279/2021 and 445-A/2023 amend other articles. The regulation is for the 2014-2020 programming period and was still amended on 19 December 2023. Portarias n.os 140/2020 and 266/2022 amend artigo 3.º and artigos 10.º-A and 41.º only.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/60-c-2015-66646042",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/148-2016-74498467",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/159-2019-122376531",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/130-2021-165797128",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/279-2021-175264443",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/445-a-2023-808130617",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/140-2020-135711318",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/266-2022-202899921"
+ ]
+}

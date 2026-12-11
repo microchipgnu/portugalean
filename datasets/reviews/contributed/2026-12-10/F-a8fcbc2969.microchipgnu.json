@@ -1,0 +1,16 @@
+{
+ "finding": "F-a8fcbc2969",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 275-B/2011, artigo 5.º, n.º 1, has the ERSE regulations take account of 'o estabelecido nos artigos 7.º e 8.º do Decreto-Lei n.º 102/2011'. The portaria was made 'ao abrigo do disposto no n.º 3 do artigo 5.º do Decreto-Lei n.º 102/2011' and its only object is the procedure for the apoio social extraordinário ao consumidor de energia (ASECE) 'estabelecido no Decreto-Lei n.º 102/2011'. Lei n.º 7-A/2016, artigo 215.º, n.º 1, alínea l), repealed Decreto-Lei n.º 102/2011 as a whole, and its artigo 201.º, n.º 2 finances in 2016 only 'os apoios atribuídos até à revogação'. The support the portaria regulates ended with that repeal: the portaria has nothing left to apply to, although no act in the cache repeals it by name and DRE shows it in force.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/275-b-2011-149199",
+  "https://diariodarepublica.pt/dr/detalhe/lei/7-a-2016-73958532"
+ ]
+}

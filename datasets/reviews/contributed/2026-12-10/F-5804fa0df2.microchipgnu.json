@@ -1,0 +1,16 @@
+{
+ "finding": "F-5804fa0df2",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 151/2016, artigo 8.º, n.º 1, alínea a), lets the authority recognise 'confederações de cooperativas, constituídas ao abrigo do artigo 86.º da Lei n.º 51/96, de 7 de setembro, ou da Lei n.º 119/2015, de 31 de agosto, que aprova o Código Cooperativo'. Lei n.º 119/2015, artigo 122.º, repealed the 1996 code and entered into force thirty days after 31 August 2015, months before the portaria of 25 May 2016. The sentence names the old code and its replacement side by side to identify confederations by the law under which they were formed: those formed under artigo 86.º of the 1996 code while it was in force, or under the new code. It applies nothing from the repealed article.",
+ "reviewer": {
+  "github": "microchipgnu",
+  "kind": "ai_agent",
+  "model": "Claude Fable 5.2"
+ },
+ "date": "2026-12-11",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/151-2016-74539107",
+  "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+ ]
+}
