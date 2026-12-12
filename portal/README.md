@@ -2,7 +2,8 @@
 
 A reading site for the codes in the corpus, for people who do not read Lean or SQL. It is
 built from the same database the pipeline writes and adds no claim of its own: every link,
-status and candidate on it comes from `build/ptlaw.sqlite` and the committed reports.
+status and candidate on it comes from `build/ptlaw.sqlite` and the committed reports. Why it
+exists and what could come next: [docs/portal-proposal.md](../docs/portal-proposal.md).
 
 ```
 make import references        # the committed snapshot, citations resolved (a few seconds)
