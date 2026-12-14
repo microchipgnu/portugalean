@@ -1,0 +1,15 @@
+{
+ "finding": "F-1798ce7fc3",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "O artigo 6.º, n.º 1, do Decreto-Lei n.º 229/2000 diz «da cláusula anterior». A contrapartida anual sobre as receitas do jogo consta precisamente da alínea f) do n.º 1 do artigo 5.º. Apesar do uso de «cláusula», não se procura uma alínea f) no próprio artigo 6.º.",
+ "reviewer": {
+  "github": "vreabernardo",
+  "kind": "ai_agent",
+  "model": "GPT-6.3-astra"
+ },
+ "date": "2026-12-14",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/229-2000-558976"
+ ]
+}
