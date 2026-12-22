@@ -295,6 +295,30 @@ class Citations(unittest.TestCase):
         self.assertEqual([text[i.start:i.end] for i in middle.alinea.items], ["a)", "j)", "m)", "n)"])
         self.assertEqual(shape(last), {"alinea": ["a", "g"], "artigo": ["214"]})
 
+    def test_numeros_of_successive_articles_under_one_head(self):
+        # Código do IVA, art. 82.º n.º 1.
+        text = "nos n.os 1 do artigo 28.º, 4 e 6 do artigo 35.º, 7 do artigo 41.º, no artigo 91.º e no n.º 3 do artigo 94.º"
+        citations = build_citations(text, tokenize(text))
+        self.assertEqual([shape(c) for c in citations], [
+            {"numero": ["1"], "artigo": ["28"]},
+            {"numero": ["4", "6"], "artigo": ["35"]},
+            {"numero": ["7"], "artigo": ["41"]},
+            {"artigo": ["91"]},
+            {"numero": ["3"], "artigo": ["94"]},
+        ])
+        self.assertEqual(text[citations[1].start:citations[1].end], "4 e 6 do artigo 35.º")
+        # Código do IVA, art. 31.º (Decreto-Lei n.º 102/2008, anexo V).
+        self.assertEqual(cite("nos termos dos n.os 1 do artigo 9.º e 1, 2 e 3 do artigo 10.º"), [
+            {"numero": ["1"], "artigo": ["9"]}, {"numero": ["1", "2", "3"], "artigo": ["10"]},
+        ])
+        # The head of the alíneas is not lost when their parents are números.
+        self.assertEqual(cite("alíneas a) dos n.os 1 e 2 do artigo 5.º e b) do n.º 1 do artigo 6.º"), [
+            {"alinea": ["a"], "numero": ["1", "2"], "artigo": ["5"]}, {"alinea": ["b"], "numero": ["1"], "artigo": ["6"]},
+        ])
+        # A singular head introduces one number, and a number that no article owns is not a número.
+        self.assertEqual(cite("o n.º 1 do artigo 5.º e 2 do artigo 6.º"), [{"numero": ["1"], "artigo": ["5"]}, {"artigo": ["6"]}])
+        self.assertEqual(cite("os n.os 1 e 2 do artigo 5.º e 30 dias do artigo 6.º"), [{"numero": ["1", "2"], "artigo": ["5"]}, {"artigo": ["6"]}])
+
     def test_subalineas_with_separate_alineas(self):
         # Decreto Regulamentar Regional n.º 4/2015/A, art. 2.º.
         text = "subalíneas iii) e iv) da alínea a), iv) e v) da alínea b) e i) da alínea d), do artigo 4.º"

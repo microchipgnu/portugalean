@@ -9,7 +9,7 @@ Last updated 2026-12-17. The repository was made public on 2026-12-10.
 | 1 | Research of sources, with tested endpoints | done: docs/research.md |
 | 2 | Data model with stable identifiers and temporal fields | done: `ptlaw/db.py`, `schemas/`, docs/architecture.md |
 | 3 | Ingestion pipeline for the initial corpus | done for the nine codes; every consolidated diploma DRE lists is now in the raw cache (6,069 of 6,120; the other 51 have no consolidated text at DRE). The committed snapshot carries the complete catalog (6,065 headers) |
-| 4 | Reference parser and resolver, dependency graph | done: 12,809 references, incoming and outgoing queries |
+| 4 | Reference parser and resolver, dependency graph | done: 12,816 references, incoming and outgoing queries |
 | 5 | Static analysis with the eight classifications | done |
 | 6 | Lean 4 verification | done: 27,205 provisions, 128 theorems, axiom audit clean |
 | 7 | Reports (JSON and Markdown) and manual cross-check | Evidence gathered for all 34 candidates, all reviewed. Samples cover 40 resolved references in the codes and 60 across the whole corpus. The full run gathered evidence for all candidates and sampled 902 for review. |
@@ -24,10 +24,10 @@ From `reports/2026-12-10/report.json`.
 | | |
 |---|---:|
 | Instruments / provisions / articles | 9 / 28,467 / 6,065 |
-| References | 12,809 |
-| resolved | 9,402 |
+| References | 12,816 |
+| resolved | 9,406 |
 | unsupported | 2,138 |
-| ambiguous | 807 |
+| ambiguous | 810 |
 | external_named / not_ingested / eu | 234 / 88 / 19 |
 | historical | 86 |
 | resolved_revoked | 26 |
@@ -702,7 +702,9 @@ the neighbouring-reference query.
    AI agent; none has been read by a lawyer (CONTRIBUTING.md). Each class of false alarm found becomes a resolver rule. The classes
    already known and not handled are in docs/limitations.md.
 3. **DRE is told of the errors of consolidation** that the samples found. The owner decides.
-4. **Measure recall** of the reference grammar on a hand-annotated sample of articles.
+4. **A person checks the recall sample.** Two AI agents marked it (datasets/recall/): the grammar
+   found 718 of 722 citations, and the four it missed are read now. The acts outside the nine
+   codes have no sample yet.
 5. **Resolve references to chapters, sections and annexes**, and citations made from
    articles kept under a fragment id.
 6. **A snapshot every day**, compared with the one before: the rest of the monitoring design.

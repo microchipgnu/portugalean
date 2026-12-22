@@ -38,6 +38,7 @@ DRE ──fetch──▶ data/raw ──normalize──▶ build/ptlaw.sqlite �
 | `datasets/manifests/` | per snapshot: hashes, counts, bodies, issues | yes |
 | `datasets/reviews/` | verdicts of the manual cross-check | yes |
 | `datasets/fixtures/` | twenty real articles for the end-to-end tests | yes |
+| `datasets/recall/` | 400 articles with every citation marked by two AI readers, to measure what the grammar misses | yes |
 | `datasets/snapshots/` | the normalized dataset with full text, and the catalog of the diplomas DRE lists (4 MB) | yes, see docs/limitations.md |
 | `datasets/crosscheck/` | what the acts as published print for each defect candidate: the evidence behind the verdicts | yes |
 | `reports/<as-of>/` | `report.md`, `report.json`, `findings.jsonl.gz` | yes |

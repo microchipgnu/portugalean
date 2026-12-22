@@ -60,15 +60,20 @@ What the results do not show, and what a reader should check before relying on t
 
 ## The reference parser and resolver
 
-- **Overall recall is unmeasured.** The source checks cover the citations in CIRC 75.º-A
-  and look for printed article numbers and range ends in the nine codes. They can catch
-  an omitted number even when the remaining references all pass the Lean check. They
-  cannot count every citation that the grammar missed. A bare label in a later group
-  requires an explicit plural head and its own parent. References to chapters, sections
-  and annexes remain unresolved.
+- **Recall is measured by AI readers only.** In 400 articles of the nine codes drawn by hash,
+  two AI agents marked 722 citations (datasets/recall/). The grammar as it was found 718 of
+  them, 99.4% (95% interval 98.5% to 100.0%), and gave the right target to 604 of the 609 it
+  resolved. All nine errors were one pattern, a list of números that goes on past its article,
+  and the rule for it was written from this sample: the 722 of 722 it reaches now
+  (`python scripts/measure_recall.py`) says nothing about new text. No person has checked the
+  marks, and the acts outside the nine codes are not covered. The source checks cover the
+  citations in CIRC 75.º-A and look for printed article numbers and range ends in the nine
+  codes; they can catch an omitted number even when the other references pass the Lean check.
+  A bare label in a later group requires an explicit plural head and its own parent.
+  References to chapters, sections and annexes remain unresolved.
 - **2,138 references are `unsupported`**: 1,566 sit inside quoted amending text and 572 are
   open sets or plural relative forms. They are not analysed.
-- **807 are `ambiguous`.** The policy prefers this to a wrong answer; some of them hide real
+- **810 are `ambiguous`.** The policy prefers this to a wrong answer; some of them hide real
   defects.
 - **Long article labels can be ambiguous.** The snapshot indexes article suffixes of up
   to three letters. A failed lookup for a longer label cannot establish a missing article.
