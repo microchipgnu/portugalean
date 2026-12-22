@@ -1,0 +1,21 @@
+{
+ "finding": "F-f3a75d8f65",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Estatuto dos Benefícios Fiscais (Decreto-Lei n.º 215/89) artigo 33.º, n.º 15, in the wording of Decreto-Lei n.º 108/2008, dispenses \"As entidades referidas nas alíneas g) e h) do n.º 1\" from proving non-resident status. Lei n.º 64-B/2011, in force on 1 January 2012 (artigo 215.º), repealed \"os n.os 1, 2 e 3 do artigo 33.º\" (artigo 146.º, n.º 1) and reprinted n.º 15 unchanged as \"15 - ...\" (artigo 144.º); Lei n.º 20/2012, artigo 15.º, n.º 2, repealed only n.os 6 and 19. The two readings differ on whether the prolongation of n.os 4 to 20 keeps the old alíneas readable; artigo 146.º, n.º 4, of Lei n.º 64-B/2011 settles it, because it fixes the 31 December 2011 wording only for \"A remissão para o n.º 1 do artigo 33.º do EBF constante do n.º 1 do artigo 36.º\". Lei n.º 21/2021, artigo 2.º, n.º 2, now in the wording of artigo 74.º of Lei n.º 73-A/2025, prolongs \"A vigência dos n.os 4 a 20 do artigo 33.º do EBF, para efeitos da remissão do n.º 13 do artigo 36.º-A\" until 31 December 2033, and artigo 36.º-A, added by Lei n.º 64/2015, does not refer to artigo 33.º, n.º 1. So n.º 15 is in force and no provision gives its reference to alíneas g) and h) of n.º 1 a target.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/108-2008-456221",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-b-2011-243769",
+  "https://diariodarepublica.pt/dr/detalhe/lei/20-2012-552023",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-2015-67647961",
+  "https://diariodarepublica.pt/dr/detalhe/lei/21-2021-161766414",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+  "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096"
+ ]
+}

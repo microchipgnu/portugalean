@@ -1,0 +1,16 @@
+{
+ "finding": "F-8cc25a8e91",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 99/2001, artigo 11.º, n.º 2, as published, says the State property used by the schools 'passa, no caso daquelas a que se referem os artigos 2.º e 3.º, a estar afecto aos institutos politécnicos e à universidade respectivos e, no caso daquelas a que se refere o artigo 4.º, às mesmas'; it is a single transfer, with effects from 1 de Janeiro de 2001 (artigo 13.º) and the property to be identified by despacho conjunto 'até 31 de Dezembro de 2000' (n.º 5). Decreto-Lei n.º 175/2004, artigo 13.º, n.º 2, repeals 'os artigos 2.º, 4.º e 5.º e o n.º 1 do artigo 6.º do Decreto-Lei n.º 99/2001', and its artigo 1.º, n.º 2, integrates all six schools listed in that artigo 4.º into universities. The two readings differ on whether artigo 11.º, n.º 2, still has work to do for those schools; artigo 3.º, n.os 2 and 3, of Decreto-Lei n.º 175/2004 settles it, because the State property assigned to the same schools 'passa a integrar o património das universidades e dos institutos politécnicos respectivos' and the Ministry of Health property is assigned to those universities, so the 2001 assignment 'às mesmas' has been replaced. The citation names the schools a spent transfer applied to, and no transitional rule keeps artigo 4.º applicable.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/99-2001-344966",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/175-2004-505637"
+ ]
+}

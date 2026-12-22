@@ -1,0 +1,19 @@
+{
+ "finding": "F-7d62c8d9c1",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 43/98, artigo 2.º, as published, is a single paragraph that speaks of the \"Regulamento referido no número anterior\"; the Regulamento is approved by artigo 1.º, also an unnumbered paragraph, so the slip has a plain meaning (the artigo anterior). The two readings differ on whether the decree is spent, and its artigo 4.º, n.º 1, settles it: \"A contribuição especial criada nos termos do presente diploma constitui receita do Estado e tem uma duração de 20 anos\", a term that ran out in 2018 for a decree of 3 March 1998. The later acts touch only the annexed Regulamento and none extends the term: Decreto-Lei n.º 472/99, artigo 6.º, amends its artigos 12.º, 14.º, 23.º, 26.º and 27.º, Lei n.º 64-B/2011, artigo 167.º, its artigos 2.º, 3.º and 7.º, Lei n.º 66-B/2012, artigo 235.º, repeals its artigo 27.º, and Declaração de Rectificação n.º 4-C/2000 corrects only its artigo 26.º, n.º 3. The forms mandate in artigo 2.º has no contribution left to serve, so this is a slip in a spent provision, although DRE still lists the decree in force.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/43-1998-218486",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/472-1999-682986",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/4-c-2000-596725",
+  "https://diariodarepublica.pt/dr/detalhe/lei/64-b-2011-243769",
+  "https://diariodarepublica.pt/dr/detalhe/lei/66-b-2012-632448"
+ ]
+}

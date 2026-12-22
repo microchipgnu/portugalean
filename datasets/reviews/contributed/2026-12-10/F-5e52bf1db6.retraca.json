@@ -1,0 +1,21 @@
+{
+ "finding": "F-5e52bf1db6",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 97/2015, artigo 1.º, n.º 2, is its object clause: 'A presente portaria procede ainda à aprovação das datas previstas' in Decreto-Lei n.º 74/2012 'e no n.º 1 do artigo 4.º do Decreto-Lei n.º 75/2012, de 26 de março, alterado pelo Decreto-Lei n.º 15/2015, de 30 de janeiro'; that date is the BTN date of its artigo 5.º, set at 31 de dezembro de 2017, moved to 31 de dezembro de 2020 by Portaria n.º 39/2017 and to 31 de dezembro de 2025 by Portaria n.º 83/2020. Decreto-Lei n.º 15/2022, artigo 305.º, alínea i), repeals Decreto-Lei n.º 75/2012 as a whole, and its artigo 289.º, n.º 1, alínea b), fixes the BTN date in the decree-law itself (31 de dezembro de 2025, changed to 31 de dezembro de 2027 by Decreto-Lei n.º 69/2025). The two readings differ on whether artigo 306.º, which keeps the regulation of the repealed decree-laws in force 'em tudo o que não contrarie o disposto no presente decreto-lei', keeps this limb of the portaria live; artigo 289.º, n.º 1, alínea b), settles it, because the date now comes from the decree-law and the portaria's own date of 2025 contradicts it. The clause records an approval made in 2015 under the law of its time, in a part of the portaria that is spent.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/97-2015-66868374",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/75-2012-553927",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2015-66379753",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/39-2017-105808929",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/83-2020-130954976",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/69-2025-915820784"
+ ]
+}
