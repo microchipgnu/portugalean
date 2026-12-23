@@ -392,6 +392,32 @@ def _whole_act_repeals(text: str) -> list[tuple[dict, frozenset[str], tuple[int,
     return out
 
 
+def _own_end(text: str) -> tuple[str, frozenset[str]] | None:
+    """The day by which an article says its own act ends, and the designations of every article it
+    names, any of which it may be keeping; None if it says no such thing or keeps more."""
+    clause = _OWN_END.search(text)
+    if not clause or _KEEPS_IN_FORCE.search(text) or any(lo <= clause.start() < hi for lo, hi in _quoted_spans(text)):
+        return None
+    if clause["school"]:
+        end = f"{clause['school']}-08-31"
+    else:
+        end = f"{clause['year']}-{_MONTHS.split('|').index(clause['month'].lower()) + 1:02}-{int(clause['day']):02}"
+    return end, frozenset(number + (f"-{suffix}" if suffix else "") for number, suffix in _ARTICLE_NUMBER.findall(text))
+
+
+def _added_articles(text: str) -> list[tuple[dict, list[str]]]:
+    """What clauses in ``text`` add to an act named by number: (act info, designations of the articles)."""
+    out = []
+    for clause in _ADDS.finditer(text):
+        act = _ACT.search(clause[1])
+        if act and re.search(r"\b(?:ao|à)\s+\Z", clause[1][: act.start()]):
+            # A number with no suffix may be a label not read whole: "7.º- B" (Lei n.º 64/2007, art. 2.º).
+            named = [f"{number}-{suffix}" for articles in _ADDED_ARTICLES.findall(_ACT.sub(" ", clause[1])) for number, suffix in _ARTICLE_NUMBER.findall(articles) if suffix]
+            if named:
+                out.append((_act_info(act), named))
+    return out
+
+
 def _act_number(numero: str | None) -> tuple[str, str]:
     """DRE's number field as (number, region or series): "519-F2/79" -> ("519-f2", ""),
     "12/2014/M" -> ("12", "m"), "328/2024/1" -> ("328", "1")."""
@@ -457,6 +483,51 @@ class Unit:
     end: int
     parent: "Unit | None"
     children: list["Unit"]
+
+# An act may say on which day it ends, and DRE goes on showing it in force: "A presente lei cessa a
+# sua vigência no dia 1 de janeiro de 2022" (Lei n.º 9/2016, art. 10.º); "A presente portaria produz
+# efeitos desde o dia 9 de dezembro de 2020 e até ao dia 30 de junho de 2021" (Portaria n.º 294-A/2020,
+# art. 3.º); "O regime constante da presente lei vigora até ao dia 31 de dezembro de 2015" (Lei
+# n.º 58/2012, art. 38.º). Or the school year of the contest it was made for: "Sem prejuízo do disposto
+# nos n.os 1 e 2 do artigo 9.º, o presente diploma vigora até à data da publicação das listas
+# definitivas dos concursos, para o ano escolar de 2013-2014" (Decreto-Lei n.º 7/2013, art. 10.º).
+# Read only where the sentence begins with the act and says no more after the day than which provisions
+# go on. Not "sem prejuízo da sua eventual prorrogação" (Portaria n.º 255-A/2021, art. 9.º), which
+# another act may have used, nor "sem prejuízo dos compromissos assumidos pelo Estado que excedam
+# aquele período" (Decreto-Lei n.º 54/2022, art. 12.º).
+_OWN_END = re.compile(
+    r"(?:^|[\r\n])[ \t]*(?:\d+[ \t]*-[ \t]*)?(?:Sem\s+prejuízo\s+do\s+disposto\s+n[^,;\r\n]{1,60}\d\.º(?:-[A-Z])?,\s+)?"
+    r"[OA]\s+(?:regime\s+constante\s+d[ao]\s+)?presente\s+(?:lei|decreto-lei|decreto(?:\s+(?:legislativo|regulamentar))?(?:\s+regional)?|diploma|portaria)\s+"
+    r"(?:entra\s+em\s+vigor\s+[^;\r\n]{1,80}?\s+e\s+)?"
+    r"(?:(?:vigora|produz\s+efeitos)\s+(?:desde\s+[^;\r\n]{1,60}?\s+e\s+)?até\s+|cessa\s+a\s+sua\s+vigência\s+)(?:(?:ao|no|em|a)\s+)?(?:dia\s+)?"
+    rf"(?:(?P<day>\d{{1,2}})(?:\.?º)?\s+de\s+(?P<month>{_MONTHS})\s+de\s+(?P<year>\d{{4}})"
+    r"(?:,\s+inclusive|,\s+sem\s+prejuízo\s+do\s+disposto\s+nos\s+números\s+seguintes|,\s+com\s+exce(?:p)?ção\s+do\s+disposto\s+n[^;\r\n]{1,120})?\s*(?:\.|;|$|[\r\n])"
+    r"|à\s+data\s+da\s+publicação\s+[^;\r\n]{1,80}?\bpara\s+o\s+ano\s+(?:escolar|le(?:c)?tivo)\s+de\s+\d{4}[-/](?P<school>\d{4})\b)",
+    re.IGNORECASE,
+)
+# Where the printed act has a table or a formula, DRE's text may have only these words: "3 - Para efeitos
+# de apuramento da energia do sobre-equipamento [...], é utilizada a seguinte expressão: (ver documento
+# original)" (Portaria n.º 102/2015, art. 13.º), whose n.º 7 cites "alíneas e) do n.º 3".
+_LEFT_OUT = re.compile(r"\(ver\b[^()]{0,60}\bdocumento\s+original\)", re.IGNORECASE)
+# "São aditados ao Decreto-Lei n.º 555/99, de 16 de dezembro, os artigos 100.º-A, 102.º-A e 102.º-B, com
+# a seguinte redação" (Decreto-Lei n.º 136/2014, art. 3.º); "É aditado o artigo 4.º-A ao Decreto-Lei
+# n.º 277/99, de 23 de Julho, com a seguinte redacção" (Decreto-Lei n.º 72/2007, art. 2.º). DRE shows
+# neither artigo 102.º-B nor artigo 4.º-A in the acts they were added to.
+_ADDS = re.compile(r"\b(?:É|São)\s+aditad[oa]s?\b([^«:;]{1,600}?)(?:,?\s+(?:com|que\s+têm|que\s+tem)\s+a\s+seguinte\s+reda|[:«])", re.IGNORECASE)
+_ADDED_ARTICLES = re.compile(r"(?:^|[\s,])os?\s+(?:novos?\s+)?artigos?\s+((?:\d{1,4}\.\s?º(?:-[A-Z]{1,4})?(?:\s*,\s*|\s+e\s+)?)+)", re.IGNORECASE)
+# "número" is also a quantity: "até um número limite previamente fixado no aviso de abertura, desde que
+# este número se verifique" (Decreto-Lei n.º 564/99, art. 35.º); "Para um número igual ou inferior a 30
+# crianças, um assistente operacional; b) A este número acresce mais um" (Portaria n.º 272-A/2017,
+# art. 10.º); "10 ou mais militares que tenham presenciado o crime, não se compreendendo neste número os
+# agentes do crime" (Código de Justiça Militar, art. 22.º). It is an issue of a newspaper: "reproduzidas
+# no primeiro número subsequente à sua ratificação" (Lei n.º 2/99, art. 17.º). And with no article before
+# it, it is any número: "sem prejuízo da referência a número anterior ou número seguinte" (Decreto
+# Regulamentar Regional n.º 13/2022/A, art. 23.º); "a descodificação dos termos [...] em número seguinte
+# àquele em que a fórmula foi empregue" (Decreto-Lei n.º 169-B/2019, art. 24.º).
+_A_COUNT = re.compile(r"\bum\s+número\b", re.IGNORECASE)
+_COUNTED_IN = re.compile(r"\b(?:compreend|inclu)\w+\s+\Z", re.IGNORECASE)
+_NO_ARTICLE_BEFORE = re.compile(r"\b(?:em|ou|primeiro)\s+\Z", re.IGNORECASE)
+_ARTICLE_NUMBER = re.compile(r"(?<![\w.])(\d{1,4})\.\s?º(?:-([A-Z]{1,4}))?(?!\w)")
 
 
 class Corpus:
@@ -610,6 +681,41 @@ class Corpus:
         # the act -> (the clause, the designations of the articles it keeps).
         self.repeal_clause: dict[str, tuple[str, frozenset[str]]] = {}
         self._read_repeal_clauses(repealers)
+        # Acts that ended on a day they name themselves: the act -> (the clause, the day, the
+        # designations of the articles the clause names).
+        self.ended: dict[str, tuple[str, str, frozenset[str]]] = {}
+        self._read_own_ends()
+        # Articles that a clause adds to an act and that DRE does not show there: (act, designation)
+        # -> [(the act that adds it, the clause)].
+        self.added: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
+        for ids in self.articles.values():
+            for art in ids:
+                row = self.prov[art]
+                for info, designations in _added_articles(row["text"] or "") if "aditad" in (row["text"] or "") else ():
+                    named = _acts_numbered(self, info)
+                    for designation in designations if len(named) == 1 else ():
+                        adding = self.instruments[row["instrument_id"]]
+                        self.added[(named[0]["id"], designation)].append((adding["id"], f"{row['label']} of {adding['tipo_diploma']} n.º {adding['numero']}"))
+
+    def _read_own_ends(self) -> None:
+        """Fill ``ended``. An act changed after the day it names did not end on it, or was put back:
+        Decreto-Lei n.º 80-A/2022 (art. 11.º) ends on 31 December 2023 and was changed in 2025."""
+        for (inst_id, body), ids in self.articles.items():
+            if (inst_id, body) in self.reprints:
+                continue
+            for art in ids:
+                row = self.prov[art]
+                found = _own_end(row["text"] or "") if row["status"] == "in_force" else None
+                if found is None or found[0] < self.ended.get(inst_id, ("", ""))[1]:
+                    continue
+                last = max(self.prov[own]["version_date"] or "" for b in self.bodies[inst_id] for own in self.articles[(inst_id, b)])
+                if last <= found[0] < self.instruments[inst_id]["as_of"]:
+                    self.ended[inst_id] = (row["label"], *found)
+
+    def ended_by_itself(self, article: sqlite3.Row | dict) -> str:
+        """The clause by which the article's own act ended before the snapshot ("" if none)."""
+        label, end, named = self.ended.get(article["instrument_id"], ("", "", ()))
+        return f"{label} of the citing act ended it by {end}" if label and article["designation"] not in named else ""
 
     def _read_repeal_clauses(self, repealers: dict[str, set[str]]) -> None:
         """Fill ``repeal_clause`` from the clauses ``_whole_act_repeals`` reads, in articles in force.
@@ -1130,6 +1236,9 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             elif clause := ctx.corpus.repealed_by_clause(ctx.article):
                 target.note = f"{clause} repeals the citing act as a whole, which DRE does not record; was: {target.status} ({target.note})".replace(" ()", "")
                 target.status = M.HISTORICAL
+            elif ended := ctx.corpus.ended_by_itself(ctx.article):
+                target.note = f"{ended}, and DRE still shows it in force; was: {target.status} ({target.note})".replace(" ()", "")
+                target.status = M.HISTORICAL
         home = ctx.corpus.reprint_of(ctx.article)
         if home and target.status in (M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED):
             # The annex is the other act as it stood when this one was published. What that act
@@ -1165,6 +1274,9 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
                 and target.method == "same_article" and citation.numero and citation.numero.kind == "numero"
                 and (form := _not_a_numero_of_the_article(ctx, citation, target))):
             target = Target(M.AMBIGUOUS, "explicit", ref_type="relative", note=form)
+        if target.status == M.TARGET_MISSING and (why := _why_not_missing(ctx, citation, target)):
+            target.note = f"{why[1]}; was: {target.status} ({target.note})".replace(" ()", "")
+            target.status = why[0]
         if target.status == M.RESOLVED_REVOKED:
             cited = ctx.corpus.prov[target.target_id]
             clause = ctx.corpus.redirected.get(cited["article_id"] or cited["id"])
@@ -1259,6 +1371,30 @@ def _not_a_numero_of_the_article(ctx: ArticleContext, citation: Citation, target
         if int(number.group()) > last:
             return f"no article named, and the citing article {f'ends at n.º {last}' if last else 'has no números'}: the number may count something else"
     return ""
+
+
+def _why_not_missing(ctx: ArticleContext, citation: Citation, target: Target) -> tuple[str, str] | None:
+    """Why what was not found is no missing target after all: (status, reason), or None."""
+    corpus, numero = ctx.corpus, citation.numero
+    if target.target_id is None:
+        # The act that adds an article and cites it is not read this way: there the number may be its slip.
+        clauses = [clause for adding, clause in corpus.added.get((target.instrument, target.article), ()) if adding != ctx.inst["id"]]
+        return (M.UNVERIFIABLE, f"{clauses[0]} adds the article, and DRE's data does not have it") if clauses else None
+    if numero and numero.kind == "rel":
+        before = ctx.text[: numero.start]
+        if numero.which == "presente" and (_A_COUNT.search(before) or _COUNTED_IN.search(before)):
+            return M.AMBIGUOUS, "the word may mean a quantity named before"
+        if numero.which != "presente" and _NO_ARTICLE_BEFORE.search(before):
+            return M.AMBIGUOUS, "the words before it do not point at a número of this article"
+        return None
+    # The hole may be printed after the unit it belongs to: n.º 1 of artigo 160.º of the act approved
+    # by Resolução da Assembleia da República n.º 22/85 ("São autorizadas as seguintes actividades de
+    # pesca especializada.") has its list at the end of the article.
+    unit = f"{target.target_id}/n-{target.numero}"
+    unit = unit if unit in corpus.prov else target.target_id
+    if _LEFT_OUT.search(corpus.prov[unit]["text"] or "") or (not corpus.children.get(unit) and _LEFT_OUT.search(corpus.prov[target.target_id]["text"] or "")):
+        return M.UNVERIFIABLE, "DRE's text leaves part of it to the printed act ('ver documento original')"
+    return None
 
 
 def _amending_clause(ctx: ArticleContext, citation: Citation, unit: Unit | None) -> bool:

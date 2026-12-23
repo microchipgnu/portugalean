@@ -1064,6 +1064,156 @@ class NotTodaysText(unittest.TestCase):
         self.assertEqual(reading(corpus(dre_note=True), "36")[0], M.RESOLVED_REVOKED)
         self.assertEqual(reading(corpus(amended_on="2016-01-01"), "36")[0], M.RESOLVED_REVOKED)
 
+    def _corpus_of(self, *acts: tuple) -> Corpus:
+        """(id, tipo, número, publication date, {designation: (text, status, version date, {número: text})}) -> Corpus."""
+        from ptlaw.db import SCHEMA
+
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.executescript(SCHEMA)
+        ord_ = 0
+        for inst, kind, numero, published, articles in acts:
+            acronimo = inst.split("/")[1]
+            conn.execute(
+                "INSERT INTO instrument (id, slug, name, tipo_diploma, acronimo, numero, ano, publication_date, dre_tipo, dre_key, source_url, original_url, as_of, principal_body, bodies)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, '2026-12-10', 0, '[]')",
+                (inst, inst, f"{kind} n.º {numero}", kind, acronimo, numero, int(published[:4]), published, acronimo, inst, f"https://dre.example/{inst}"),
+            )
+            for designation, (text, status, version, numeros) in articles.items():
+                art = f"{inst}#b0/art-{designation}"
+                for id_, parent, kind_, label, unit, unit_text, provenance in (
+                    (art, None, "artigo", f"Artigo {designation}.º", designation, text, "dre:fragment"),
+                    *((f"{art}/n-{n}", art, "numero", n, n, unit_text, "derived:text") for n, unit_text in numeros.items()),
+                ):
+                    ord_ += 1
+                    conn.execute(
+                        "INSERT INTO provision (id, instrument_id, article_id, parent_id, kind, body, label, designation, text, ord, level, text_start, text_end, status, version_date, provenance, content_hash)"
+                        " VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, 3, ?, ?, ?, ?, ?, '')",
+                        (id_, inst, art, parent, kind_, label, unit, unit_text, ord_, text.index(unit_text), text.index(unit_text) + len(unit_text), status, version, provenance),
+                    )
+        return Corpus(conn)
+
+    def _read(self, corpus: Corpus, article: str, text: str | None = None) -> list[tuple[str, str]]:
+        row = dict(corpus.prov[article])
+        ctx = ArticleContext(corpus, dict(row, text=text or row["text"]))
+        return [(ref.status, ref.note) for i in range(len(ctx.citations)) for ref, _ in resolve_citation(ctx, i)]
+
+    def test_act_that_says_on_which_day_it_ends(self):
+        from ptlaw.analysis.pipeline import _own_end
+
+        for clause, end, named in (
+            ("A presente lei cessa a sua vigência no dia 1 de janeiro de 2022.", "2022-01-01", []),  # Lei n.º 9/2016, artigo 10.º
+            ("A presente portaria produz efeitos desde o dia 9 de dezembro de 2020 e até ao dia 30 de junho de 2021. ", "2021-06-30", []),  # Portaria n.º 294-A/2020, artigo 3.º
+            ("1 - O regime constante da presente lei vigora até ao dia 31 de dezembro de 2015.\n2 - No final do período inicial de vigência deve proceder-se à avaliação do impacto global", "2015-12-31", []),  # Lei n.º 58/2012, artigo 38.º
+            ("O presente decreto-lei entra em vigor no dia seguinte ao da sua publicação e vigora até 31 de dezembro de 2023.", "2023-12-31", []),  # Decreto-Lei n.º 33/2022, artigo 15.º
+            # Decreto-Lei n.º 7/2013, artigo 10.º: by the end of the school year of the contest.
+            ("Sem prejuízo do disposto nos n.os 1 e 2 do artigo 9.º, o presente diploma vigora até à data da publicação das listas definitivas dos concursos, para o ano escolar de 2013-2014, realizados ao abrigo do artigo 5.º do Decreto-Lei n.º 132/2012, de 27 de junho.", "2014-08-31", ["5", "9"]),
+            # The portaria that Portaria n.º 218/2020 changed, artigo 10.º: what goes on is in the números that follow.
+            ("1 - A presente portaria entra em vigor no dia seguinte ao da sua publicação e produz efeitos até 31 de março de 2022, sem prejuízo do disposto nos números seguintes.\n2 - Após a data referida no número anterior, a entidade pode ainda apresentar pedidos ao abrigo do artigo 5.º-A, no prazo de 30 dias úteis após a data de fim do projeto.", "2022-03-31", ["5-A"]),
+        ):
+            found = _own_end(clause)
+            self.assertIsNotNone(found, clause)
+            self.assertEqual((found[0], sorted(found[1])), (end, named), clause)
+        for clause in (
+            # Portaria n.º 255-A/2021, artigo 9.º: another act may have put the end off.
+            "A presente portaria entra em vigor no dia 19 de novembro e vigora até ao dia 30 de abril de 2022, sem prejuízo da sua eventual prorrogação.",
+            # Decreto-Lei n.º 54/2022, artigo 12.º: commitments go on.
+            "O presente decreto-lei vigora até 31 de dezembro de 2026, sem prejuízo dos compromissos assumidos pelo Estado que excedam aquele período, e para os quais é assegurado o financiamento necessário à sua execução.",
+            # Not from a statute: the wording given to another act, and one provision, not the act.
+            "O artigo 10.º passa a ter a seguinte redação:\n«Artigo 10.º\n[...]\nA presente lei cessa a sua vigência no dia 1 de janeiro de 2022.»",
+            "O disposto no artigo 3.º da presente lei vigora até 31 de dezembro de 2015.",
+        ):
+            self.assertIsNone(_own_end(clause), clause)
+
+        cites = "2 - No âmbito da presente lei não é aplicada a redução prevista no n.º 2 do artigo 28.º do Decreto-Lei n.º 220/2006, de 3 de novembro, na sua redação atual."
+
+        def status(clause: str, changed: str = "2020-12-31") -> str:
+            corpus = self._corpus_of(
+                ("pt/dec-lei/220/2006", "Decreto-Lei", "220/2006", "2006-11-03", {"28": ("(Revogado.)", "revoked", "2006-11-03", {"2": "(Revogado.)"})}),
+                ("pt/lei/9/2016", "Lei", "9/2016", "2016-04-04", {"4": (cites, "in_force", changed, {}), "10": (clause, "in_force", "2020-12-31", {})}),
+            )
+            (read, note), = self._read(corpus, "pt/lei/9/2016#b0/art-4")
+            if read == M.HISTORICAL:
+                self.assertIn("Artigo 10.º of the citing act ended it by 2022-01-01", note)
+            return read
+
+        ends = "A presente lei cessa a sua vigência no dia 1 de janeiro de 2022."
+        self.assertEqual(status(ends), M.HISTORICAL)
+        # Changed after that day, not over on the day of the snapshot, or naming the article.
+        self.assertEqual(status(ends, changed="2023-01-06"), M.RESOLVED_REVOKED)
+        self.assertEqual(status(ends.replace("2022", "2027")), M.RESOLVED_REVOKED)
+        self.assertEqual(status(f"1 - {ends}\n2 - O artigo 4.º aplica-se aos pedidos pendentes."), M.RESOLVED_REVOKED)
+
+    def test_article_that_another_act_adds_and_dre_does_not_show(self):
+        from ptlaw.analysis.pipeline import _added_articles
+
+        for clause, act, designations in (
+            # Decreto-Lei n.º 136/2014, artigo 3.º; Decreto-Lei n.º 72/2007, artigo 2.º; Lei n.º 64/2007, artigo 2.º (one label not read whole).
+            ("São aditados ao Decreto-Lei n.º 555/99, de 16 de dezembro, os artigos 100.º-A, 102.º-A e 102.º-B, com a seguinte redação:\n«Artigo 100.º-A", "555/1999", ["100-A", "102-A", "102-B"]),
+            ("1 - É aditado o artigo 4.º-A ao Decreto-Lei n.º 277/99, de 23 de Julho, com a seguinte redacção:   \n«Artigo 4.º-A", "277/1999", ["4-A"]),
+            ("São aditados à Lei n.º 1/99, de 13 de Janeiro, os artigos 7.º-A, 7.º- B e 7.º-C, o capítulo iii-A, integrando os artigos 18.º-A e 18.º-B, e o artigo 22.º, com a seguinte redacção:", "1/1999", ["7-A", "18-A", "18-B"]),
+        ):
+            (info, found), = _added_articles(clause)
+            self.assertEqual((f"{info['number']}/{info['year']}", found), (act, designations), clause)
+        # Not from a statute: a número added to an article that is there.
+        self.assertEqual(_added_articles("É aditado ao artigo 4.º-A do Decreto-Lei n.º 277/99, de 23 de julho, o n.º 5, com a seguinte redação:"), [])
+
+        adds = "São aditados ao Decreto-Lei n.º 555/99, de 16 de dezembro, os artigos 100.º-A, 102.º-A e 102.º-B, com a seguinte redação:\n«Artigo 100.º-A\n[...]»"
+        # Decreto-Lei n.º 555/99, artigo 95.º
+        cites = "ou de quem se arrogue de outros direitos sobre o imóvel, ainda que por intermédio de alguma das demais pessoas mencionadas no n.º 2 do artigo 102.º-B, ou de ser comprovadamente inviabilizado o contacto pessoal"
+        corpus = self._corpus_of(
+            ("pt/dec-lei/555/1999", "Decreto-Lei", "555/99", "1999-12-16", {"95": (cites, "in_force", "2014-09-09", {}), "102": ("Texto.", "in_force", "2014-09-09", {})}),
+            ("pt/dec-lei/136/2014", "Decreto-Lei", "136/2014", "2014-09-09", {"3": (adds, "in_force", "2014-09-09", {}), "9": ("Texto.", "in_force", "2014-09-09", {})}),
+        )
+        (status, note), = self._read(corpus, "pt/dec-lei/555/1999#b0/art-95")
+        self.assertEqual(status, M.UNVERIFIABLE)
+        self.assertIn("Artigo 3.º of Decreto-Lei n.º 136/2014 adds the article", note)
+        # Not from statutes: an article no clause adds, and the act that adds it citing it.
+        self.assertEqual(self._read(corpus, "pt/dec-lei/555/1999#b0/art-95", cites.replace("102.º-B", "102.º-C"))[0][0], M.TARGET_MISSING)
+        self.assertEqual(self._read(corpus, "pt/dec-lei/136/2014#b0/art-9", "nos termos do artigo 102.º-B do Decreto-Lei n.º 555/99, de 16 de dezembro.")[0][0], M.TARGET_MISSING)
+
+    def test_unit_whose_text_dre_leaves_to_the_printed_act(self):
+        # Portaria n.º 102/2015, artigo 13.º, n.os 3 and 7: the alíneas explain a formula that is not in DRE's text.
+        formula = "3 - Para efeitos de apuramento da energia do sobre-equipamento referida na alínea a) do n.º 1 do presente artigo, é utilizada a seguinte expressão:\n(ver documento original)"
+        factor = "7 - O Fator «(alfa)», referido nas alíneas e) do n.º 3 do presente artigo, assume os valores constantes na tabela de referência do anexo II à presente portaria."
+
+        def status(three: str, seven: str = factor) -> str:
+            corpus = self._corpus_of(("pt/port/102/2015", "Portaria", "102/2015", "2015-04-07", {"13": (f"{three}\n{seven}", "in_force", "2015-04-07", {"3": three, "7": seven})}))
+            return self._read(corpus, "pt/port/102/2015#b0/art-13")[-1][0]
+
+        self.assertEqual(status(formula), M.UNVERIFIABLE)
+        self.assertEqual(status(formula.replace("(ver documento original)", "E = P x h")), M.TARGET_MISSING)
+        # Resolução da Assembleia da República n.º 22/85, artigo 160.º: the list of n.º 1 is printed after n.º 2.
+        listed = "1 - São autorizadas as seguintes actividades de pesca especializada."
+        fishing = "2 - Contudo, as actividades piscatórias referidas na alínea c) do n.º 1 poderão ser exercidas na divisão CIEM em causa em todos os locais para além do limite de 12 milhas marítimas calculado a partir das linhas de base.\n(ver documento original)"
+        corpus = self._corpus_of(("pt/resolassrep/22/1985", "Resolução da Assembleia da República", "22/85", "1985-09-18", {"160": (f"{listed}\n{fishing}", "in_force", "1985-09-18", {"1": listed, "2": fishing})}))
+        self.assertEqual(self._read(corpus, "pt/resolassrep/22/1985#b0/art-160")[0][0], M.UNVERIFIABLE)
+
+    def test_the_word_numero_when_it_is_not_a_provision(self):
+        def status(text: str) -> str:
+            corpus = self._corpus_of(("pt/lei/2/1999", "Lei", "2/99", "1999-01-13", {"17": (text, "in_force", "1999-01-13", {"4": text} if text.startswith("4 - ") else {})}))
+            (read, _), = self._read(corpus, "pt/lei/2/1999#b0/art-17")
+            return read
+
+        for text in (
+            # Lei n.º 2/99, artigo 17.º, n.º 4: the next issue of the newspaper.
+            "4 - As alterações introduzidas no estatuto editorial estão sujeitas a parecer prévio do conselho de redacção, devendo ser reproduzidas no primeiro número subsequente à sua ratificação pela entidade proprietária",
+            # Decreto-Lei n.º 169-B/2019, artigo 24.º
+            "4 - descodificação dos termos empregues na fórmula científica em número seguinte àquele em que a fórmula foi empregue.",
+            # Decreto-Lei n.º 564/99, artigo 35.º; Portaria n.º 272-A/2017, artigo 10.º; Código de Justiça Militar, artigo 22.º
+            "c) Ao preenchimento dos lugares vagos existentes e dos que vierem a vagar até um número limite previamente fixado no aviso de abertura, desde que este número se verifique até ao termo do prazo de validade;",
+            "a) Para um número igual ou inferior a 30 crianças, um assistente operacional;\nb) A este número acresce mais um assistente operacional por cada conjunto adicional de 1 a 30 crianças.",
+            "e) Ser o crime cometido em formatura ou em outro local de serviço onde se encontrem 10 ou mais militares que tenham presenciado o crime, não se compreendendo neste número os agentes do crime;",
+        ):
+            self.assertEqual(status(text), M.AMBIGUOUS, text)
+        for text in (
+            # Lei n.º 73/2009, artigo 6.º, which has no números.
+            "l) Controlar a eficácia das medidas de segurança referidas no presente número e tomar as medidas organizativas necessárias",
+            # Not from a statute.
+            "4 - Sem prejuízo do disposto no número seguinte, o prazo é de 10 dias.",
+        ):
+            self.assertEqual(status(text), M.TARGET_MISSING, text)
+
     def test_clause_that_reprints_another_act(self):
         # Decreto-Lei n.º 136/2014, artigo 10.º
         self.assertTrue(_REPUBLISHES.search("1 - É republicado, em anexo ao presente decreto-lei, do qual faz parte integrante, o Decreto-Lei n.º 555/99, de 16 de dezembro, com a redação atual."))

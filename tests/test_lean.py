@@ -159,7 +159,9 @@ class Kernel(unittest.TestCase):
     def test_possible_misreadings_stay_out_of_the_proofs(self):
         self.assertIsNone(self.proof("b1/art-285/n-11/al-a", "alínea anterior"))
         self.assertIsNone(self.proof("b1/art-462/n-1", "número anterior"))
-        self.assertIsNone(self.proof("b1/art-1531/n-2", "número subsequente"))
+        issue = self.ws.reference("b1/art-1531/n-2", "número subsequente")
+        self.assertEqual(issue["status"], "ambiguous")
+        self.assertNotIn(issue["uid"], self.manifest["findings"])
         self.assertIsNone(self.proof("b1/art-2194", "número anterior"))
         self.assertIsNone(self.proof("b1/art-498/n-1", "número anterior"))
         self.assertIsNone(self.proof("b1/art-730", "número anterior"))
