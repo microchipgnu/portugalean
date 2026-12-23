@@ -202,8 +202,10 @@ _SUB = re.compile(rf"\b(?P<head>subalíneas?)\s+(?P<list>{_SUBVAL}(?:{_LIST_SEP}
 
 # Between two explicit parents, the second list need not repeat "alíneas"
 # (CIVA art. 87.º n.º 4: "alíneas a) do n.º 2 do artigo 65.º e c) do n.º 1 do artigo 67.º").
+# The same for "n.os" (CIVA art. 82.º n.º 1: "n.os 1 do artigo 28.º, 4 e 6 do artigo 35.º").
 _NEXT_GROUP = r"(?:\s*,\s*(?:(?:e|ou)\s+)?|\s+(?:e|ou)\s+)"
 _CONTINUATION = {
+    "numero": re.compile(rf"{_NEXT_GROUP}(?P<list>{_NUMVAL}(?:{_LIST_SEP}{_NUMVAL})*)\s+dos?\s+", re.IGNORECASE),
     "alinea": re.compile(rf"{_NEXT_GROUP}(?P<list>{_ALVAL}(?:{_LIST_SEP}{_ALVAL})*)\s+dos?\s+", re.IGNORECASE),
     "sub": re.compile(rf"{_NEXT_GROUP}(?P<list>{_SUBVAL}(?:{_LIST_SEP}{_SUBVAL})*)\s+das?\s+", re.IGNORECASE),
 }
@@ -530,7 +532,7 @@ def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
             items[-1].range_role = ""
         end = items[-1].end
         whole = end == match.start("list") + len(listing)
-        found.append(Token("numero", match.start(), match.end() if whole else end, items, open_ended=whole and bool(match.group("open"))))
+        found.append(Token("numero", match.start(), match.end() if whole else end, items, plural=plural, open_ended=whole and bool(match.group("open"))))
     for match in _AL.finditer(text):
         if _NORM_NUMBER.search(text, max(0, match.start() - 12), match.start()):
             continue
@@ -643,6 +645,8 @@ def _continue_lists(text: str, tokens: list[Token]) -> list[Token]:
             match = None
             if head == "alinea" and left in ("numero", "artigo") and right in ("numero", "artigo"):
                 match = _CONTINUATION[head].fullmatch(text, previous.end, token.start)
+            elif head == "numero" and left == right == "artigo":
+                match = _CONTINUATION[head].fullmatch(text, previous.end, token.start)
             elif head == "sub" and previous.kind == "alinea" and previous.items and not previous.plural and right == "alinea":
                 # "subalíneas iii) da alínea a) e vi) da alínea b)" (Decreto Regulamentar
                 # Regional n.º 18/2015/A, art. 2.º). The first alínea token may include
@@ -652,13 +656,13 @@ def _continue_lists(text: str, tokens: list[Token]) -> list[Token]:
                     previous.items = previous.items[:1]
                     previous.end = previous.items[0].end
             if match:
-                pattern = _ALVAL if head == "alinea" else _SUBVAL
-                items = _items(match["list"].lower(), match.start("list"), pattern, lambda raw: raw[:-1])
+                pattern = {"alinea": _ALVAL, "sub": _SUBVAL, "numero": _NUMVAL}[head]
+                items = _items(match["list"].lower(), match.start("list"), pattern, lambda raw: re.match(r"\w+", raw).group(0))
                 # The omitted head is still plural, including on the third group.
                 out.append(Token(head, match.start("list"), match.end("list"), items, plural=True))
             elif right == "inst" or LEVELS[right] <= LEVELS[left] or not _glue_is_of(text[previous.end:token.start], token):
                 head = ""
-        if token.kind in _CONTINUATION and token.plural and token.items and not token.open_ended:
+        if token.kind in _CONTINUATION and token.plural and token.items and not token.open_ended and not (token.kind == "numero" and head):
             head = token.kind
         out.append(token)
     return out
