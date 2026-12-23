@@ -225,6 +225,12 @@ Rules that keep false positives out, each found by reading real cases:
   introduzidas pelo presente decreto-lei`). The resolver leaves clauses that describe
   a regime through its approving act to the cross-check below. Without a repeal note
   it cannot connect a cited article to a repealing act.
+- **An act may say how its article references are read.** `As remissões para o artigo 8.º do
+  presente decreto-lei consideram-se efetuadas para o artigo 4.º do Decreto-Lei n.º 70/2010`
+  (Decreto-Lei n.º 176/2003, art. 61.º-A): a citation of that repealed article is
+  `ambiguous`, as above. `As referências aos artigos constantes da presente portaria
+  respeitam ao Decreto-Lei n.º 220/2006` (Portaria n.º 8-B/2007, art. 1.º, n.º 2): an article
+  cited with no act named is looked for in the decreto-lei, not in the portaria.
 - **A republication is the other act at that date.** `É republicado, em anexo ao presente
   decreto-lei, ..., o Decreto-Lei n.º 555/99, de 16 de dezembro, com a redação atual`
   (Decreto-Lei n.º 136/2014, art. 10.º). Where an act has one such clause and one annex, the
