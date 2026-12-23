@@ -1,0 +1,17 @@
+{
+ "finding": "F-67c39abfb6",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 483-D/88, artigo 3.º, n.º 5, refers to 'projectos previstos nas alíneas a), b) e c) do n.º 5 do artigo 1.º deste diploma'. The artigo único of Decreto-Lei n.º 179/91 rewrote artigo 1.º: the list of projects, with its alínea c), moved from n.º 5 to n.º 4, and n.º 5 became the rule on preferential treatment, which has no alíneas; the same act changed artigo 3.º, n.º 4, to 'n.º 5 do artigo 1.º' but printed artigo 3.º, n.º 5, as '5 - ...', so the old citation stayed. The two readings agree on this and differ on whether the end of the PEDIP programme makes the rule spent. The reference went wrong in 1991 while the scheme was in use (Decreto-Lei n.º 439/91 amended artigo 33.º of the same act six months later, to admit more projects), and neither the act of 1988 nor the two that amend it sets an end date for the scheme. DRE's summary of Decreto-Lei n.º 179/91 says it repeals Decreto-Lei n.º 483-D/88, but its text has no repeal clause and only gives new wording to articles.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/483-d-1988-274274",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/179-1991-640950",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/439-1991-316730"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-43102a3c5f",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "Código dos Valores Mobiliários, artigo 44.º, n.º 3, as published in Decreto-Lei n.º 486/99 and again in the republication annexed to Decreto-Lei n.º 357-A/2007, reads 'alíneas a), b) e c) do número anterior'; the número anterior is n.º 2, which has no alíneas, and the list with alínea b) is in n.º 1. The two readings differ on whether Lei n.º 35/2018 cured this: its anexo IV republishes the Código and prints the same sentence as 'alíneas a), b) e c) do n.º 1 e suas alterações'. For a cure, artigo 30.º, n.º 1, makes that annex part of the law ('da qual faz parte integrante'). Against it, the same número republishes the Código 'com a redação introduzida pela presente lei', artigo 3.º does not list artigo 44.º among the articles it amends, and the replacements that artigo 30.º, n.os 5 to 7, orders for the republication do not include this one. Lei n.º 99-A/2021 amends artigos 43.º and 45.º, not artigo 44.º, and does not republish the Código, so no later act settles which wording is the law; DRE's consolidated text keeps the wording of 1999.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/486-1999-682983",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222",
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}

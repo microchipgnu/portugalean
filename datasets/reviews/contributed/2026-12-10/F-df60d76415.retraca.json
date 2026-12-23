@@ -1,0 +1,17 @@
+{
+ "finding": "F-df60d76415",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto-Lei n.º 176/2006, artigo 179.º, n.º 1, alínea g), allows an authorisation to be suspended or revoked for changes 'em desconformidade com o disposto nas normas constantes dos artigos 31.º a 39.º'. The two readings differ on whether the range is sound because artigos 31.º and 37.º remain and later acts left the alínea as it was. Decreto-Lei n.º 128/2013, artigo 11.º, settles it: it repeals 'o n.º 2 do artigo 31.º, os artigos 32.º a 36.º, 38.º, 39.º', so seven of the nine articles, including the one named as the end of the range, are repealed, and its transitional provisions (artigo 10.º) neither keep them applicable nor redirect references to them. The republication annexed to that act prints artigo 39.º as '[Revogado]' and the alínea unchanged, and Decreto-Lei n.º 112/2019 prints 'g) [...]'. Leaving the words as they were does not bring the repealed articles back; the reference works only for artigos 31.º and 37.º.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/176-2006-540387",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/128-2013-499269",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/112-2019-123962150"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "finding": "F-c4a72e3194",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Despacho Normativo n.º 61-A/95, artigo 7.º, n.º 1, says that applications are continuous except in the regimes 'referidos nas alíneas e) e g) do n.º 1 do artigo 2.º'. Artigo 2.º as published has no números, only one sentence with alíneas a) to g), so the 'n.º 1' is a slip that dates from publication; alíneas e) and g) exist. The two readings agree on that and differ on whether the rule still has work to do. Despacho Normativo n.º 63/99, artigo 1.º, n.º 2, settles it: 'A data limite para recepção de candidaturas aos regimes de apoio do SIMIT, previstos no artigo 2.º do Despacho Normativo n.º 61-A/95, de 17 de Outubro, é fixada em 30 de Novembro de 1999'. Artigo 7.º, n.º 1, governs only when applications may be submitted, so it has been spent since that date, and the reading is rejected for that reason, not because the citation was right.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/despacho-normativo/61-a-1995-392853",
+  "https://diariodarepublica.pt/dr/detalhe/despacho-normativo/63-1999-642740"
+ ]
+}
