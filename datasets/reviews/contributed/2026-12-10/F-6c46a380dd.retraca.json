@@ -1,0 +1,18 @@
+{
+ "finding": "F-6c46a380dd",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Artigo 15.º of the regulation annexed to Portaria n.º 224/2011 lets Turismo de Portugal give the financial management of the travel guarantee fund (FGVT) to a financial company 'nos termos previstos no n.º 5 do artigo 31.º do Decreto-Lei n.º 61/2011, de 6 de Maio'. Decreto-Lei n.º 17/2018, artigo 54.º, repealed that decree-law, and has no clause on references to it. The two readings differ on whether anything redirects the reference. Portaria n.º 322/2019, artigo 3.º, does: 'As remissões constantes da Portaria n.º 224/2011, de 3 de junho, para o Decreto-Lei n.º 61/2011, de 6 de maio, consideram-se feitas para as disposições correspondentes do Decreto-Lei n.º 17/2018, de 8 de março.' The corresponding provision exists: artigo 37.º, n.º 8, of Decreto-Lei n.º 17/2018 says the management of the fund 'pode ser atribuída pelo Turismo de Portugal, I. P., ouvido o conselho geral do FGVT, a uma sociedade financeira'.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/224-2011-673400",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/61-2011-286770",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/17-2018-114832293",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/322-2019-124831332"
+ ]
+}

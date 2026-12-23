@@ -1,0 +1,20 @@
+{
+ "finding": "F-543f2e0481",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "The regulation approved by Portaria n.º 424-F/2008, artigo 9.º, n.º 3, reads 'Nos casos previstos nas alíneas c) e d) do número anterior'; the número anterior is n.º 2, which has no alíneas, and the cases c) and d) are in n.º 1. Portarias n.os 4/2010, 106/2010, 225/2010, 312/2013 and 109/2014 do not amend artigo 9.º, and the republication annexed to Portaria n.º 312/2013 prints the same words. The two readings agree on the slip and differ on whether the rule is spent because applications to PROMAR have closed. The published acts do not close them for good: the date of 31 October 2013 in artigo 14.º, n.º 3, became '31 de dezembro de 2013, se outra data não for fixada pelo Gestor' in Portaria n.º 312/2013, and Portaria n.º 109/2014 added a n.º 4 for a new application period. Artigo 9.º, n.º 3, is also not a rule on applications: it limits gear replacements 'durante o período de vigência do PROMAR', and none of these acts repeals it or sets the date on which that period ends.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-23",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/424-f-2008-551631",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/4-2010-459942",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/106-2010-609337",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/225-2010-613231",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/312-2013-503051",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/109-2014-25345880"
+ ]
+}
