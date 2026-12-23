@@ -1,0 +1,19 @@
+{
+ "finding": "F-2f7d8834be",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Decreto Regulamentar n.º 3/2009, artigo 10.º, as published, gives the data subject's rights 'nos termos do artigo 11.º da Lei n.º 67/98, de 26 de Outubro', and Decreto-Lei n.º 209/2012, artigos 11.º and 12.º, amended only artigo 4.º and added artigos 4.º-A and 4.º-B. Lei n.º 58/2019, artigo 66.º, n.º 1, provides 'É revogada a Lei n.º 67/98, de 26 de outubro' with no rule on references to it, and its artigo 62.º, n.º 1, keeps special data-protection rules in force without keeping the repealed article alive. The two readings differ on whether Lei n.º 59/2019, artigo 67.º, n.º 3, carries the reference: it does so only for references about processing 'pelas autoridades competentes para efeitos de prevenção, deteção, investigação ou repressão de infrações penais', while artigo 7.º, n.º 1, of the decreto regulamentar makes 'O Instituto dos Registos e do Notariado, I. P.' the controller of the database and artigo 1.º, n.º 2, alínea b), also gives the database the purpose of checking representatives' powers. The access right in artigo 10.º runs against that registry, so the redirect does not reach it, as the readings of artigos 6.º and 12.º of the same act (F-444e51f2e3, F-488b2c8e37) also found.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar/3-2009-601699",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/209-2012-176071",
+  "https://diariodarepublica.pt/dr/detalhe/lei/67-1998-239857",
+  "https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982",
+  "https://diariodarepublica.pt/dr/detalhe/lei/59-2019-123815983"
+ ]
+}

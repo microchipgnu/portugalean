@@ -1,0 +1,20 @@
+{
+ "finding": "F-088553e20e",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 10/2010, artigo 3.º, alínea z), as published, reads '«Resíduo perigoso» a definição constante da alínea cc) do artigo 3.º do Decreto-Lei n.º 178/2006, de 5 de Setembro'; alínea cc) held that definition in 2006, and Decreto-Lei n.º 73/2011 re-lettered artigo 3.º so that alínea cc) became 'Recolha' and 'Resíduo perigoso' moved to alínea ll), as Decreto-Lei n.º 71/2016 still prints it. Decreto-Lei n.º 102-D/2020, artigo 17.º, alínea a), repeals Decreto-Lei n.º 178/2006 save n.º 2 of artigo 5.º, artigo 58.º (both until 31 December 2021, as rectified by Declaração de Retificação n.º 3/2021) and artigo 78.º, and its artigo 16.º provides that 'As remissões legais e regulamentares para os diplomas identificados no artigo seguinte consideram-se feitas para o presente decreto-lei'. The two readings differ on whether that general clause carries a reference whose letter stopped matching in 2011. Artigo 16.º redirects references to the repealed act as a whole, not letter by letter, the citing words name the concept ('Resíduo perigoso'), and the regime in anexo I to Decreto-Lei n.º 102-D/2020 defines it in artigo 3.º, n.º 1, alínea dd), so the reference keeps its object.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/10-2010-617112",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/178-2006-540016",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-2011-670034",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/71-2016-75662181",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/3-2021-154820684"
+ ]
+}

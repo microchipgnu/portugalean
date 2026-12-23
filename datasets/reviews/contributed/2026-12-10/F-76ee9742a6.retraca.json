@@ -1,0 +1,17 @@
+{
+ "finding": "F-76ee9742a6",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto-Lei n.º 109/94, artigo 46.º, n.º 2, as published: 'Ocorrendo a integração prevista na alínea anterior, o Governo resgatará, total ou parcialmente, as concessões afectadas pela integração, nos termos do disposto no artigo 64.º'. N.º 2 has no alíneas of its own, but it follows directly on n.º 1, alínea d), where the Conselho de Ministros 'poderá integrar o campo de petróleo', and artigo 64.º, n.º 2, of the same act allows the resgate 'quando ocorra a situação prevista na alínea d) do n.º 1 do artigo 46.º'. The two readings differ on whether 'alínea anterior', written in a número, names a provision that exists; artigo 64.º, n.º 2, settles that it points at one alínea, which exists and is in force, so the wording is loose ('alínea anterior' for 'alínea d) do número anterior') and the target is there. Declaração de Rectificação n.º 64/94 corrects only alínea a) of artigo 46.º, and Lei n.º 82/2017 amends only artigo 5.º.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-1994-265543",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/64-1994-468804",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-2017-108021177"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "finding": "F-fa6005872f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Portaria n.º 170-A/2020, artigo 9.º, n.º 3, alínea c), as published and untouched by Portarias n.os 294-B/2020 and 205/2022, orders full restitution for 'O incumprimento do disposto no n.º 5 do artigo 5.º do Decreto-Lei n.º 27-B/2020, de 19 de junho, na sua redação atual, relativamente à situação contributiva e tributária', and that n.º 5 binds the employer only 'Durante o período de concessão do incentivo'. Decreto-Lei n.º 27-B/2020 'produz efeitos até 31 de dezembro de 2020, sem prejuízo do disposto na alínea b) do n.º 2 do artigo 4.º e do reconhecimento do direito previsto no n.º 8 do artigo 4.º' (artigo 11.º); Decreto-Lei n.º 66-A/2022, artigo 2.º, n.º 1, alínea ff), lists it among the pandemic decrees that 'consideram-se revogados', and its artigo 5.º, n.º 2, says that revocation 'não prejudica a produção de efeitos no futuro de factos ocorridos durante o período de vigência dos respetivos atos legislativos'. The two readings differ on whether that saving rule leaves the reference open for residual cases or makes it the reference the law intends. Artigo 11.º settles it: every breach this alínea can still reach happened in the concession period of an incentive of the 2020 regime, a fact the saving rule covers, so no case is left in which the citation points at nothing. It is a regulation of one occasion citing the law of its time.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/170-a-2020-137809012",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/27-b-2020-136260572",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/66-a-2022-201773286",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/294-b-2020-151658533",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/205-2022-187351211"
+ ]
+}

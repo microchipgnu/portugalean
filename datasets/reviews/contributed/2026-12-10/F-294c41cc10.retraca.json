@@ -1,0 +1,19 @@
+{
+ "finding": "F-294c41cc10",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "The Regulamento Interno do Hospital de Sobral Cid approved by Portaria n.º 261/95, artigo 33.º, n.º 4, allows private practice in the hospital 'Nos termos do disposto no n.º 2 do artigo 32.º do Decreto-Lei n.º 73/90, de 6 de Outubro' (the decree is of 6 de Março), and Decreto-Lei n.º 177/2009, artigo 36.º, alínea a), later repealed Decreto-Lei n.º 73/90 save números of artigos 24.º and 31.º. The two readings differ on whether the 1995 regulation still had an object when that repeal came. Portaria n.º 1580/2007, artigo 5.º, had already provided 'São extintos os Hospitais Psiquiátricos de Sobral Cid e do Lorvão e o Centro Psiquiátrico de Recuperação de Arnes, enquanto pessoas colectivas de direito público', and its artigo 2.º called for a regulamento interno of the new Centro Hospitalar Psiquiátrico de Coimbra, itself merged into the CHUC and declared extinct by Decreto-Lei n.º 30/2011, artigo 1.º, n.º 1, alínea b), and n.º 4. The regulation's own artigo 42.º also provides that its 'remissões para os diplomas legais e regulamentares referidos no presente Regulamento considerar-se-ão efectuadas para todos aqueles que venham a regular, no todo ou em parte, as matérias neles contidas', and the matter is now governed by Decreto-Lei n.º 177/2009, artigo 35.º, n.º 3, on 'exercício de medicina liberal'; the saving of 'regime de trabalho, remunerações e direitos inerentes' in its artigo 32.º, n.º 3, concerns the doctors' working regimes, not this regulation.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/261-1995-174131",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-1990-332425",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/177-2009-493010",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/1580-2007-628819",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/30-2011-278890"
+ ]
+}

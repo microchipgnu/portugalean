@@ -1,0 +1,18 @@
+{
+ "finding": "F-d40542c3da",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Decreto Regulamentar Regional n.º 4/2001/M, anexo, artigo 13.º, governs the conselho científico of the Centro de Estudos de História do Atlântico by 'artigo 69.º do Decreto-Lei n.º 124/99', and Lei n.º 55/2025, artigo 4.º, repealed the statute approved by that decree-law, keeping by artigo 3.º, n.º 1, only its artigos 7.º, 8.º, 39.º and 40.º for running procedures and contracts. The two readings differ on whether the citing statute was still in force then. Decreto Regulamentar Regional n.º 4/2015/M settles it: artigo 21.º, n.º 2, alínea d), lists the Centro among the services that 'São extintos, sendo objeto de fusão', and artigo 22.º, n.º 5, keeps the 'diplomas orgânicos dos serviços extintos' only 'até à entrada em vigor da orgânica do serviço integrador', the Direção Regional da Cultura. That orgânica is Decreto Regulamentar Regional n.º 21/2015/M, published on 30 November 2015 and in force the next day (artigo 12.º). The citing statute therefore ended in 2015, before its target was repealed in 2025, although DRE still lists it in force.",
+ "reviewer": {
+  "github": "retraca",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)"
+ },
+ "date": "2026-12-22",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/4-2001-348307",
+  "https://files.diariodarepublica.pt/1s/2015/06/11700/0413304138.pdf",
+  "https://files.diariodarepublica.pt/1s/2015/11/23400/0963309635.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/lei/55-2025-916177977"
+ ]
+}
