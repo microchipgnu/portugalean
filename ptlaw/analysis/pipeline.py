@@ -319,7 +319,13 @@ _READ_AS = re.compile(r"\b(?:consideram|entendem|têm|reportam)-se\b|\bdevem\s+(
 # article; "com efeitos a partir de 31 de julho de 2017" (Portaria n.º 181/2017, art. 8.º) and "de
 # acordo com a calendarização de produção de efeitos fixada no artigo seguinte" (Decreto-Lei
 # n.º 55/2018, art. 37.º) put the repeal off.
-_REPEAL_VERB = re.compile(r"(?:^|[\r\n])[ \t]*(?:\d+[ \t]*-[ \t]*)?(?:É[ \t]+revogad[oa]|São[ \t]+revogad[oa]s|Revogam?-se)\b[ \t]*:?", re.IGNORECASE)
+# The verb may be active: "A presente portaria revoga a Portaria n.º 278-C/2014, de 29 de dezembro"
+# (Portaria n.º 178-B/2016, art. 12.º).
+_REPEAL_VERB = re.compile(
+    r"(?:^|[\r\n])[ \t]*(?:\d+[ \t]*-[ \t]*)?(?:É[ \t]+revogad[oa]|São[ \t]+revogad[oa]s|Revogam?-se"
+    r"|[OA][ \t]+presente[ \t]+(?:decreto-lei|decreto|diploma|lei|portaria)[ \t]+revoga)\b[ \t]*:?",
+    re.IGNORECASE,
+)
 _REPEAL_END = re.compile(r"\.(?=\s*(?:$|[\r\n]))|[\r\n]+\s*\d+\s*-\s")
 # What comes before each act of the list: the verb, "; b) O", ", e a".
 _REPEALED_ITEM = re.compile(r"(?:\A\s*|[:;,]\s*|[\r\n]\s*|\s+e\s+)(?:[a-z]{1,2}\)\s*)?[oa]s?\s+\Z", re.IGNORECASE)
@@ -390,6 +396,23 @@ def _whole_act_repeals(text: str) -> list[tuple[dict, frozenset[str], tuple[int,
             if kept is not None and all(_REPEALED_TAIL_WORD.fullmatch(word) for word in words):
                 out.append((_act_info(act), frozenset(kept), span))
     return out
+
+
+# An act may say what the references to one of its own articles became when it was repealed: "As
+# remissões para o artigo 8.º do presente decreto-lei consideram-se efetuadas para o artigo 4.º do
+# Decreto-Lei n.º 70/2010" (Decreto-Lei n.º 176/2003, art. 61.º-A). Whole articles only.
+_OWN_ARTICLES_BECOME = re.compile(
+    r"\b(?:refer[êe]ncias|remiss[õo]es)\s+(?:(?:feitas|efe(?:c)?tuadas)\s+)?(?:para|ao|aos)\s+(?:[oa]s?\s+)?"
+    r"(artigos?\s+\d[^;:()\r\n]{0,80}?)\s+do\s+presente\s+(?:decreto-lei|diploma)\s+(?:consideram|entendem)-se\s+(?:feit|efe(?:c)?tuad)as\b",
+    re.IGNORECASE,
+)
+# An act may say that the articles it cites are another's: "As referências aos artigos constantes da
+# presente portaria respeitam ao Decreto-Lei n.º 220/2006, de 3 de Novembro" (Portaria n.º 8-B/2007,
+# art. 1.º, n.º 2), whose "n.º 6 do artigo 9.º" is then a número of the decreto-lei.
+_ARTICLES_ARE_OF = re.compile(
+    r"\b(?:refer[êe]ncias|remiss[õo]es)\s+(?:aos|para\s+os)\s+artigos,?\s+constantes\s+(?:do\s+articulado\s+)?da\s+presente\s+portaria,?\s+(?:respeitam|reportam-se|referem-se)\s+(?:ao|à)\s+",
+    re.IGNORECASE,
+)
 
 
 def _act_number(numero: str | None) -> tuple[str, str]:
@@ -575,6 +598,24 @@ class Corpus:
                     named = _acts_numbered(self, info)
                     if len(named) == 1 and named[0]["id"] != inst_id:
                         redirecting_acts.setdefault(inst["original_url"], {}).setdefault(named[0]["id"], f"{self.prov[art]['label']} of {inst['name']}")
+        # What an act says of references to its own repealed articles, and whose articles it cites.
+        self.own_redirected: dict[str, str] = {}
+        self.articles_are_of: dict[tuple[str, int], tuple[dict, str]] = {}
+        for (inst_id, body), ids in self.articles.items():
+            if (inst_id, body) in self.reprints or body != self.instruments[inst_id]["principal_body"]:
+                continue
+            for art in ids:
+                text = self.prov[art]["text"] or ""
+                if self.prov[art]["status"] != "in_force" or "presente" not in text:
+                    continue
+                label = self.prov[art]["label"]
+                for clause in _OWN_ARTICLES_BECOME.finditer(text):
+                    for designation in _kept_articles(clause.group(1)) or ():
+                        self.own_redirected[f"{inst_id}#b{body}/art-{designation}"] = label
+                clause = _ARTICLES_ARE_OF.search(text)
+                act = _ACT.match(text, clause.end()) if clause else None
+                if act:
+                    self.articles_are_of[(inst_id, body)] = _act_info(act), label
         self.redirected: dict[str, str] = {}
         self.repealed_by: dict[str, str] = {}  # provision -> the address of the act that repealed it
         # DRE's newest note on each article, and the day the first act that changed it took effect.
@@ -1167,7 +1208,11 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
             target = Target(M.AMBIGUOUS, "explicit", ref_type="relative", note=form)
         if target.status == M.RESOLVED_REVOKED:
             cited = ctx.corpus.prov[target.target_id]
-            clause = ctx.corpus.redirected.get(cited["article_id"] or cited["id"])
+            own = ctx.corpus.own_redirected.get(cited["article_id"] or cited["id"])
+            if own and ctx.corpus.prov[cited["article_id"] or cited["id"]]["status"] == "revoked":
+                target.note = f"{own} of the act cited says how references to this article are to be read; was: {target.status} ({target.note})".replace(" ()", "")
+                target.status = M.AMBIGUOUS
+            clause = None if own else ctx.corpus.redirected.get(cited["article_id"] or cited["id"])
             if clause and ctx.corpus.prov[cited["article_id"] or cited["id"]]["status"] == "revoked":
                 # Which provision takes its place, and whether one does, the clause leaves to the reader.
                 target.note = f"repealed by an act that says how references to what it repeals are to be read ({clause}); was: {target.status} ({target.note})".replace(" ()", "")
@@ -1526,6 +1571,11 @@ def _resolve(ctx: ArticleContext, index: int, citation: Citation, unit: Unit | N
                 target.approved_by = re.sub(r"\s+", " ", approver["text"])
     elif not recalled and any(token.which in ("presente", "anterior", "seguinte") for token in rel.values()):
         target.method = "relative"
+    elif citation.artigo is not None and (source_inst["id"], article["body"]) in corpus.articles_are_of and not owner.tail and not _OF_THE_ACT.match(ctx.text, citation.end):
+        info, label = corpus.articles_are_of[(source_inst["id"], article["body"])]
+        target_inst, body = _instrument_by_number(corpus, info), 0
+        target.method = "numbered_act"
+        target.note = f"{label} says that the articles this act cites are those of {info['text']}"
     elif citation.artigo is not None or (inherited is not None and inherited.artigo is not None and inherited.artigo.kind != "rel"):
         if owner.tail:
             raise _Stop(M.EXTERNAL_NAMED, f"the article belongs to '{owner.tail}', which is not a recognised instrument", ref_type="external", confidence="medium")

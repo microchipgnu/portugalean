@@ -1064,6 +1064,62 @@ class NotTodaysText(unittest.TestCase):
         self.assertEqual(reading(corpus(dre_note=True), "36")[0], M.RESOLVED_REVOKED)
         self.assertEqual(reading(corpus(amended_on="2016-01-01"), "36")[0], M.RESOLVED_REVOKED)
 
+    def test_repeal_in_the_active_voice(self):
+        from ptlaw.analysis.pipeline import _whole_act_repeals
+
+        for text, numbers in (
+            ("A presente portaria revoga a Portaria n.º 278-C/2014, de 29 de dezembro.", ["278-c"]),  # Portaria n.º 178-B/2016, art. 12.º
+            # Portaria n.º 288/2019, art. 23.º, puts the repeal off.
+            ("A presente portaria revoga as Portarias n.os 417/2002, de 19 de abril, 8/2013, de 10 de janeiro, e 60/2014, de 10 de março, com efeitos a partir do início do ano letivo 2020/2021.", []),
+            # Lei n.º 34/2016, art. 4.º: provisions of the act, not the act.
+            ("A presente lei revoga a alínea f) do n.º 1 do artigo 41.º, a alínea j) do n.º 1 do artigo 49.º e o n.º 2 do artigo 82.º do Decreto-Lei n.º 220/2006, de 3 de novembro.", []),
+        ):
+            self.assertEqual([info["number"] for info, _, _ in _whole_act_repeals(text)], numbers, text)
+
+    def test_act_that_says_how_article_references_are_read(self):
+        """Portaria n.º 8-B/2007 cites the articles of Decreto-Lei n.º 220/2006 with no act named, and
+        Decreto-Lei n.º 176/2003 says what references to two of its own repealed articles became."""
+        from ptlaw.db import SCHEMA
+
+        def read(citing: str, clause: str, *, own: str = "in_force") -> tuple[str, str]:
+            conn = sqlite3.connect(":memory:")
+            conn.row_factory = sqlite3.Row
+            conn.executescript(SCHEMA)
+            for inst, kind, numero, articles in (
+                ("pt/dec-lei/220/2006", "Decreto-Lei", "220/2006", [("8", "Texto.", "in_force"), ("9", "(Revogado.)", "revoked")]),
+                ("pt/port/8-b/2007", "Portaria", "8-B/2007", [("1", clause, "in_force"), ("2", citing, "in_force"), ("9", "Texto.", own)]),
+            ):
+                acronimo = inst.split("/")[1]
+                conn.execute(
+                    "INSERT INTO instrument (id, slug, name, tipo_diploma, acronimo, numero, ano, publication_date, dre_tipo, dre_key, source_url, original_url, as_of, principal_body, bodies)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?, '2007-01-03', ?, ?, '', ?, '2026-12-10', 0, '[]')",
+                    (inst, inst, f"{kind} n.º {numero}", kind, acronimo, numero, int(numero[-4:]), acronimo, inst, f"https://dre.example/{inst}"),
+                )
+                for designation, text, state in articles:
+                    art = f"{inst}#b0/art-{designation}"
+                    conn.execute(
+                        "INSERT INTO provision (id, instrument_id, article_id, kind, body, label, designation, text, ord, level, status, version_date, provenance, content_hash)"
+                        " VALUES (?, ?, ?, 'artigo', 0, ?, ?, ?, ?, 3, ?, '2007-01-03', 'dre:fragment', '')",
+                        (art, inst, art, f"Artigo {designation}.º", designation, text, int(designation), state),
+                    )
+            corpus = Corpus(conn)
+            ctx = ArticleContext(corpus, corpus.prov["pt/port/8-b/2007#b0/art-2"])
+            ref, = [r for i in range(len(ctx.citations)) for r, _ in resolve_citation(ctx, i)]
+            return ref.status, ref.target_id
+
+        theirs = "As referências aos artigos constantes da presente portaria respeitam ao Decreto-Lei n.º 220/2006, de 3 de Novembro."
+        self.assertEqual(read("Nos termos do artigo 9.º", "Texto."), (M.RESOLVED, "pt/port/8-b/2007#b0/art-9"))
+        self.assertEqual(read("Nos termos do artigo 9.º", theirs), (M.RESOLVED_REVOKED, "pt/dec-lei/220/2006#b0/art-9"))
+        self.assertEqual(read("Nos termos do artigo 8.º", theirs), (M.RESOLVED, "pt/dec-lei/220/2006#b0/art-8"))
+        self.assertEqual(read("Nos termos do artigo 9.º da presente portaria", theirs), (M.RESOLVED, "pt/port/8-b/2007#b0/art-9"))
+        # "do presente decreto-lei" in Decreto-Lei n.º 176/2003, art. 61.º-A.
+        become = "1 - As remissões para o artigo {} do presente decreto-lei consideram-se efetuadas para o artigo 4.º do Decreto-Lei n.º 70/2010, de 16 de junho."
+        self.assertEqual(read("Nos termos do artigo 9.º", become.format("9.º"), own="revoked")[0], M.AMBIGUOUS)
+        self.assertEqual(read("Nos termos do artigo 9.º", become.format("8.º"), own="revoked")[0], M.RESOLVED_REVOKED)
+        # Art. 61.º-A, n.º 3: references to a minister.
+        minister = "As referências ao Ministro da Segurança Social e do Trabalho previstas no presente decreto-lei consideram-se efetuadas relativamente ao Ministro da Solidariedade e da Segurança Social."
+        self.assertEqual(read("Nos termos do artigo 9.º", minister, own="revoked")[0], M.RESOLVED_REVOKED)
+
     def test_clause_that_reprints_another_act(self):
         # Decreto-Lei n.º 136/2014, artigo 10.º
         self.assertTrue(_REPUBLISHES.search("1 - É republicado, em anexo ao presente decreto-lei, do qual faz parte integrante, o Decreto-Lei n.º 555/99, de 16 de dezembro, com a redação atual."))
