@@ -1,0 +1,16 @@
+{
+ "finding": "F-e5952345a5",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Na redação original do anexo à Lei n.º 35/2014 (LTFP), artigo 31.º, n.º 6, a proibição de usar certas verbas para cobrir outras despesas remete para as alíneas b), c) e d) do número precedente. O n.º 5 é um parágrafo sem alíneas próprias e remete expressamente para as do n.º 1. Em particular, os encargos com alterações do posicionamento remuneratório figuram na alínea c) do n.º 1, não do n.º 5. A Declaração de Retificação n.º 37-A/2014 apenas corrige a numeração do artigo relativo à multa; o artigo 31.º conserva a redação original na consolidação consultada. Confirma-se a desconformidade estrutural do alvo literal, embora o tipo de despesa seja identificável por leitura conjunta dos n.os 1 e 5.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2014-25676932",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/37-a-2014-56303285"
+ ]
+}
