@@ -1,0 +1,21 @@
+{
+ "finding": "F-19786e7229",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O n.º 3 do artigo 15.º do Decreto-Lei n.º 133/2009 previa que as alterações da taxa nominal pudessem ser comunicadas pelo extrato mensal quando se verificassem as condições do n.º 3 do artigo anterior. Em 2009, o antecedente era o artigo 14.º, n.º 3 (variação da taxa de referência). O artigo 3.º da Lei n.º 57/2020 inseriu entre ambos o artigo 14.º-A, uma disposição sobre comissões de renegociação sem números. O artigo 7.º do Decreto-Lei n.º 103/2025 manteve o n.º 3 do artigo 14.º, inseriu um novo n.º 4 e renumerou apenas os anteriores n.os 4 e 5. A disposição do artigo 15.º conserva a remissão relativa; literal e estruturalmente o artigo 14.º-A não tem n.º 3, embora o sentido original continue identificável. A retificação de 2009 não alterou esta passagem.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/133-2009-494264",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/55-2009-493054",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-a-2010-569757",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/42-a-2013-276440",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/06/12001.pdf#page=15",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232"
+ ]
+}

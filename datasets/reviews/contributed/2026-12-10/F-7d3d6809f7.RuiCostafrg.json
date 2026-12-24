@@ -1,0 +1,21 @@
+{
+ "finding": "F-7d3d6809f7",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 3.º do Decreto-Lei n.º 133/2009, na enumeração das disposições aplicáveis aos contratos de regularização de dívidas, remete para a alínea d) do n.º 2 do artigo 12.º. No original, o n.º 2 apenas impõe a entrega do exemplar do contrato; não tem alíneas. A indicação dos juros de mora e encargos por incumprimento consta da alínea d) do n.º 3. O artigo 2.º do Decreto-Lei n.º 42-A/2013 reformulou a entrega do exemplar no n.º 2, mantendo o n.º 3. A Declaração de Rectificação n.º 55/2009 chegou a corrigir o artigo 13.º, n.º 3, preservando a indicação do n.º 3 do artigo 12.º como sede dos requisitos contratuais, mas não retificou esta remissão do artigo 3.º. Os restantes diplomas alteradores identificados no artigo 1.º do Decreto-Lei n.º 103/2025 não alteraram estes números. Confirma-se o erro estrutural, não uma conclusão sobre a validade de qualquer contrato.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/133-2009-494264",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/55-2009-493054",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-a-2010-569757",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/42-a-2013-276440",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/06/12001.pdf#page=15",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232"
+ ]
+}

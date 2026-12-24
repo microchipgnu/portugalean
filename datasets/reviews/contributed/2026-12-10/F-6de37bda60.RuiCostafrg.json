@@ -1,0 +1,21 @@
+{
+ "finding": "F-6de37bda60",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "A mesma enumeração do artigo 3.º do Decreto-Lei n.º 133/2009 inclui a alínea j) do n.º 2 do artigo 12.º. O n.º 2, tanto no original como na redação do artigo 2.º do Decreto-Lei n.º 42-A/2013, regula a entrega do exemplar e não tem alíneas. A alínea j) sobre o reembolso antecipado situa-se no n.º 3; o artigo 3.º também inclui o artigo 19.º, que disciplina o direito ao reembolso antecipado. A Declaração de Rectificação n.º 55/2009 retificou outras remissões mas não esta, e os restantes diplomas alteradores enumerados pelo Decreto-Lei n.º 103/2025 não mudaram a numeração relevante. Confirma-se a falta do alvo literal, apesar de o conteúdo permitir recuperar uma interpretação plausível.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/133-2009-494264",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/55-2009-493054",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-a-2010-569757",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/42-a-2013-276440",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/06/12001.pdf#page=15",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232"
+ ]
+}
