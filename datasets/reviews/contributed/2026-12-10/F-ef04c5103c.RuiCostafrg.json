@@ -1,0 +1,18 @@
+{
+ "finding": "F-ef04c5103c",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "A regra de pagamento faseado das propinas, aditada pelo artigo 2.º da Lei n.º 68/2017 ao artigo 16.º, n.º 9, da Lei n.º 37/2003, cita o artigo 13.º-A, n.º 7, da Lei de Bases do Sistema Educativo. Já em 2005, o artigo 4.º da Lei n.º 49/2005 republicou essa lei com renumeração integral: a disposição sobre mestrado integrado que o artigo 2.º chamava 13.º-A, n.º 7, figura no anexo como artigo 14.º, n.º 7. O artigo 2.º da Lei n.º 16/2023 preserva esse número e os artigos 2.º a 4.º da Lei n.º 32/2026 deixam intacta a remissão de 2017. O erro é de numeração, não uma afirmação de que o regime de pagamento não se aplique.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/49-2005-245336",
+  "https://diariodarepublica.pt/dr/detalhe/lei/68-2017-107981651",
+  "https://diariodarepublica.pt/dr/detalhe/lei/16-2023-211573083",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2026-1149265695"
+ ]
+}

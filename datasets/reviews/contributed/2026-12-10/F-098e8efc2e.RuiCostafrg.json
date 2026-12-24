@@ -1,0 +1,18 @@
+{
+ "finding": "F-098e8efc2e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 3.º da Lei n.º 49/2005 atribuiu ao artigo 16.º, n.º 6, da Lei n.º 37/2003 uma remissão para o artigo 17.º sobre os órgãos competentes para a fixação das propinas. A Lei n.º 62/2007 revogou expressamente esse artigo no artigo 182.º, n.º 1, alínea d); a ressalva transitória do artigo 184.º respeita à instalação dos novos órgãos. O artigo 2.º da Lei n.º 68/2017 mantém o n.º 6 sem alteração. A Lei n.º 32/2026 altera a Lei n.º 37/2003 apenas quanto aos artigos 16.º-A, 22.º e 32.º; o anexo que republica a Lei n.º 62/2007 mantém a revogação expressa no artigo 182.º, n.º 1, alínea d). Confirma-se a remissão a um artigo revogado, sem concluir que falte competência material para fixar propinas.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/49-2005-245336",
+  "https://diariodarepublica.pt/dr/detalhe/lei/62-2007-640339",
+  "https://diariodarepublica.pt/dr/detalhe/lei/68-2017-107981651",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2026-1149265695"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-2c263482ad",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 3.º da Lei n.º 49/2005 introduziu no artigo 16.º, n.º 3, da Lei n.º 37/2003 uma remissão para o artigo 13.º-A, n.º 7, da Lei de Bases do Sistema Educativo, relativo ao mestrado integrado. No mesmo diploma, o artigo 2.º introduziu esse artigo 13.º-A, mas o artigo 4.º ordenou a renumeração integral: o anexo publicado reproduz a norma como artigo 14.º, n.º 7. A Lei n.º 68/2017 mantém o n.º 3 sem alteração. A Lei n.º 16/2023, artigo 2.º, conserva expressamente o n.º 7 do artigo 14.º; a Lei n.º 32/2026, artigos 2.º a 4.º, não altera nem esse artigo nem o artigo 16.º da lei do financiamento. O destinatário material é identificável, mas não existe o artigo 13.º-A na numeração vigente.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/49-2005-245336",
+  "https://diariodarepublica.pt/dr/detalhe/lei/68-2017-107981651",
+  "https://diariodarepublica.pt/dr/detalhe/lei/16-2023-211573083",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2026-1149265695"
+ ]
+}
