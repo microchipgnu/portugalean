@@ -1,0 +1,19 @@
+{
+ "finding": "F-66b229c750",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "O n.º 4 do artigo 46.º do Código dos Regimes Contributivos (Lei n.º 110/2009), na redação dada pelo artigo 69.º da Lei n.º 55-A/2010, remetia efetivamente para alíneas do número anterior (n.º 3, sem alíneas). Porém, a Declaração de Retificação n.º 11/2014 substituiu as reticências do n.º 4, no artigo 171.º da Lei n.º 83-C/2013, por redação que identifica expressamente o n.º 2. A alínea q) desse n.º 2 existe e identifica a prestação em causa: os abonos para falhas. O artigo 175.º da Lei n.º 82-B/2014 mantém as alíneas p), q), v) e z) do n.º 2 e deixa o n.º 4 inalterado; a consolidação indica essa alteração como a última do artigo, mas conserva a redação de 2010. A remissão para o n.º 3 resulta assim de uma retificação omitida na consolidação, não de uma lacuna estrutural do texto legal corrigido.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/110-2009-490249",
+  "https://diariodarepublica.pt/dr/detalhe/lei/55-a-2010-344942",
+  "https://diariodarepublica.pt/dr/detalhe/lei/83-c-2013-164404",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/11-2014-572633",
+  "https://diariodarepublica.pt/dr/detalhe/lei/82-b-2014-66016527"
+ ]
+}
