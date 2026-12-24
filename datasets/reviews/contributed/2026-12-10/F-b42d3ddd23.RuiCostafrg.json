@@ -1,0 +1,18 @@
+{
+  "finding": "F-b42d3ddd23",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "No Decreto-Lei n.º 75/2015 publicado, a alínea f) do artigo 18.º remete para as subalíneas ii) e iii) do número anterior. A leitura completa do artigo mostra que, na alínea e), a subalínea ii) estabelece as medidas de reposição do cumprimento do TUA e a iii) as medidas complementares exigidas pelas autoridades; não há qualquer número anterior à alínea f). O artigo 21.º, n.º 1, identifica expressamente e) e f) como alíneas cujos deveres podem ser objeto de contraordenação. O artigo 23.º, n.os 1 e 2, ressalva processos e licenças anteriores, mas não altera a estrutura do artigo 18.º. A Declaração de Retificação n.º 30/2015 só corrige o anexo, e as alterações dos Decretos-Leis n.os 39/2018 (artigos 35.º e 36.º) e 119/2019 (artigo 31.º) não modificam o artigo 18.º. O lapso é estrutural; não se conclui que o dever de interrupção seja inaplicável.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-24",
+  "checked_against": [
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/75-2015-67185043",
+    "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/30-2015-67522986",
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/39-2018-115487878",
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/119-2019-124097549"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "finding": "F-62743401a9",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "O artigo 18.º, alínea f), do Decreto-Lei n.º 75/2015 condiciona a retoma da instalação às medidas previstas nas subalíneas ii) e iii) do número anterior. No texto publicado, o artigo não contém números: enumera diretamente as alíneas a) a m), e as duas subalíneas pertencem à alínea e), sobre a reposição das condições do TUA e as medidas complementares ordenadas pelas autoridades. O artigo 20.º, n.º 2, e o artigo 21.º, n.º 1, confirmam a relevância dos deveres e a natureza das unidades e) e f). A Declaração de Retificação n.º 30/2015 corrige apenas o anexo; os artigos 35.º e 36.º do Decreto-Lei n.º 39/2018 alteram os artigos 2.º, 3.º e o anexo, e o artigo 31.º do Decreto-Lei n.º 119/2019 altera apenas os artigos 2.º e 3.º. Confirma-se o lapso na estrutura da remissão, não a inexistência material das medidas.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-24",
+  "checked_against": [
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/75-2015-67185043",
+    "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/30-2015-67522986",
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/39-2018-115487878",
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/119-2019-124097549"
+  ]
+}
