@@ -1,0 +1,21 @@
+{
+ "finding": "F-3015a71a20",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 13.º, n.º 3, do Decreto-Lei n.º 103/2023 publicado permite converter horas normais e suplementares em prevenção com acordo do médico. Remete para as alíneas a) e b) do número anterior, mas o n.º 2 estipula cumulatividade e acordo, sem alíneas. As 18 horas normais constam da alínea a) do n.º 1. O art. 2.º do DL 118/2023 altera os arts. 1.º, 4.º, 11.º e 17.º; o art. 154.º do DL 17/2024 e o art. 166.º do DL 13-A/2025 alteram o art. 20.º; o DL 81/2024 incide sobre normas do anexo I, o DL 46/2025 revoga o anexo III, e o DL 65/2025 altera o art. 2.º e adita os arts. 18.º-A e 18.º-B. Nenhum modifica a passagem em causa. A versão consolidada consultada mantém o diploma em vigor, com última alteração de 10-04-2025. O destinatário semântico é identificável, sem prejuízo do erro estrutural do alvo literal.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-24",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2023-223906279",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/118-2023-808125339",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/17-2024-839477381",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/81-2024-894487441",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/13-a-2025-910323298",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/46-2025-912653923",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/65-2025-914597187"
+ ]
+}
