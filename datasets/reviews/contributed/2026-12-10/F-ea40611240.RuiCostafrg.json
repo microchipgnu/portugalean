@@ -1,0 +1,16 @@
+{
+  "finding": "F-ea40611240",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "Confirmado o erro do alvo literal da alínea h) no artigo 5.º, n.º 5, do Decreto-Lei n.º 24/2014. O artigo 6.º do DL n.º 109-G/2021 publica o n.º 5 referindo expressamente o artigo 4.º, n.º 1, quanto às restantes informações, mas usa uma remissão relativa para as alíneas das informações essenciais; o artigo 12.º do mesmo diploma adita o 4.º-A e o 4.º-B. O artigo 9.º e o anexo II da Lei n.º 10/2023 republicam o n.º 5 sem corrigir essa remissão: o artigo imediatamente anterior é o 4.º-B, n.º 1, que só contém alíneas a) a d), ao passo que a alínea h) da informação pré-contratual pertence ao artigo 4.º, n.º 1. A leitura é estrutural, não uma conclusão de invalidade da norma.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-25",
+  "checked_against": [
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207",
+    "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552"
+  ]
+}

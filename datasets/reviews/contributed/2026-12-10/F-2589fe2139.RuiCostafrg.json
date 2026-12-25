@@ -1,0 +1,17 @@
+{
+  "finding": "F-2589fe2139",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "Confirmado o erro do alvo literal da alínea h) no artigo 5.º, n.º 2, do Decreto-Lei n.º 24/2014: o artigo 2.º do DL n.º 78/2018 publicou a remissão para o artigo anterior (então o 4.º); o artigo 6.º do DL n.º 109-G/2021 mantém o n.º 2 e o artigo 12.º adita os artigos 4.º-A e 4.º-B. O anexo II da Lei n.º 10/2023, republicação ao abrigo do artigo 9.º, conserva a remissão e confirma que o artigo 4.º-B, n.º 1, trata das avaliações e só contém as alíneas a) a d). A informação pré-contratual está no artigo 4.º, n.º 1. A leitura é estrutural, não uma conclusão de invalidade da norma.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-25",
+  "checked_against": [
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-2018-116673878",
+    "https://diariodarepublica.pt/dr/detalhe/decreto-lei/109-g-2021-175744207",
+    "https://diariodarepublica.pt/dr/detalhe/lei/10-2023-208124552"
+  ]
+}
