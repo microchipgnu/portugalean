@@ -1,0 +1,24 @@
+{
+ "finding": "F-c0c0e154f0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "A alínea al) do artigo 29.º do Decreto-Lei n.º 74-A/2017 remete para as alíneas a) e b) do n.º 3 do artigo 20.º. Na publicação original, o n.º 3 é um único parágrafo, sem alíneas, que enuncia dois impactos em texto corrido (o impacto dessa flutuação conjugada com o aumento da taxa de juro nas prestações). A alínea b) do n.º 2 trata de uma proposta diferente, não do impacto na FINE. A Lei n.º 32/2018 (artigo 2.º), a Lei n.º 57/2020 (artigo 5.º), a Lei n.º 24/2023 (artigo 4.º) e o Decreto-Lei n.º 103/2025 (artigo 8.º) mantêm a alínea al) por reticências; nenhum dos sete atos alteradores altera o artigo 20.º. O alvo literal não existe, embora os dois impactos estejam identificados no próprio n.º 3; não se conclui pela invalidade ou inaplicabilidade da norma. A Declaração de Retificação n.º 11/2019 não altera o artigo 11.º da Lei n.º 13/2019; a Declaração de Retificação n.º 38/2020 corrige apenas a entrada em vigor da Lei n.º 57/2020.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-25",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/74-a-2017-107561581",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2018-115712241",
+  "https://diariodarepublica.pt/dr/detalhe/lei/13-2019-119397715",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-b-2023-210543863",
+  "https://diariodarepublica.pt/dr/detalhe/lei/24-2023-213650800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232",
+  "https://diariodarepublica.pt/dr/detalhe/lei/14-2026-1092323202",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/11-2019-121987030",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/38-2020-144730227"
+ ]
+}

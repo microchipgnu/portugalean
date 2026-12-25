@@ -1,0 +1,24 @@
+{
+ "finding": "F-89d69a5220",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 2.º, n.º 2, do Decreto-Lei n.º 74-A/2017 remete para os n.os 6 e 7 do artigo 25.º. Na publicação original, o artigo 25.º termina no n.º 5; o n.º 6 não existe desde a origem. O artigo 11.º da Lei n.º 13/2019 altera apenas a alínea a) do n.º 2; mantém os n.os 1 a 5, sem acrescentar outros. Conferidos os restantes seis diplomas de alteração publicados: nenhum altera o artigo 2.º ou acrescenta números ao artigo 25.º. A disposição transitória do artigo 14.º da Lei n.º 13/2019 não abrange esta remissão. Confirma-se a falta do alvo literal; não se presume o preceito pretendido nem se conclui pela inaplicabilidade do regime. A Declaração de Retificação n.º 11/2019 não altera o artigo 11.º da Lei n.º 13/2019; a Declaração de Retificação n.º 38/2020 corrige apenas a entrada em vigor da Lei n.º 57/2020.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-25",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/74-a-2017-107561581",
+  "https://diariodarepublica.pt/dr/detalhe/lei/32-2018-115712241",
+  "https://diariodarepublica.pt/dr/detalhe/lei/13-2019-119397715",
+  "https://diariodarepublica.pt/dr/detalhe/lei/57-2020-141377977",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/20-b-2023-210543863",
+  "https://diariodarepublica.pt/dr/detalhe/lei/24-2023-213650800",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/103-2025-935004232",
+  "https://diariodarepublica.pt/dr/detalhe/lei/14-2026-1092323202",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/11-2019-121987030",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/38-2020-144730227"
+ ]
+}
