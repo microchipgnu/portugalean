@@ -1,0 +1,20 @@
+{
+ "finding": "F-8c8a0aed0f",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O artigo 54.º, n.º 6, alínea c), na redação do artigo 1.º da Lei n.º 43/2017, remete para as alíneas a) e b) do artigo 35.º, n.º 2, para a atualização da renda no período de cinco anos. O artigo 54.º do NRAU não consta da lista de alterações do artigo 36.º da Lei n.º 56/2023. Na redação de 2012, a alínea a) limitava a renda anual a 1/15 do valor do locado e a alínea b) definia a avaliação nos termos do CIMI. O artigo 36.º da Lei n.º 56/2023 altera o n.º 2 do artigo 35.º para uma única regra de atualização da renda nos termos do artigo 24.º, sem alíneas; esta alteração produz efeitos sem a dilação de 120 dias (artigo 54.º, n.º 1, alínea a)). O Decreto-Lei n.º 132/2023, artigos 1.º a 3.º, prevê a atualização nos termos do artigo 24.º e a compensação aos senhorios no âmbito próprio dos contratos habitacionais abrangidos, não reconstitui as alíneas do artigo 35.º. Confirma-se apenas a ausência estrutural do alvo literal, não a inaplicabilidade do critério a situações anteriores. O artigo 54.º trata especificamente de contratos não habitacionais e de períodos de transição próprios de cinco ou dez anos, que podem ainda decorrer na data do snapshot; o Decreto-Lei n.º 132/2023 só abrange contratos habitacionais. Não identifiquei regra expressa que resolva a remissão para esses períodos em curso, pelo que a leitura jurídica permanece incerta.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-25",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2012/08/15700/0441104452.pdf",
+  "https://files.diariodarepublica.pt/1s/2017/06/11400/0299603007.pdf",
+  "https://files.diariodarepublica.pt/1s/2023/10/19400/0000200050.pdf",
+  "https://files.diariodarepublica.pt/1s/2023/12/24800/0000800013.pdf",
+  "https://files.diariodarepublica.pt/1s/2012/10/19801/0000200002.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692"
+ ]
+}

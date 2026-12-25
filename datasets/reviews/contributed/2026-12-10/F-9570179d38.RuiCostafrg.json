@@ -1,0 +1,20 @@
+{
+ "finding": "F-9570179d38",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 26.º, n.º 4, alínea b), introduzido pela Lei n.º 31/2012 e conservado na republicação anexa à Lei n.º 79/2014, remete para as alíneas a) e b) do artigo 35.º, n.º 2, para calcular as indemnizações do Código Civil. O artigo 26.º não consta da lista de artigos alterados pelo artigo 36.º da Lei n.º 56/2023. Na redação de 2012, a alínea a) limitava a renda anual a 1/15 do valor do locado e a alínea b) definia a avaliação nos termos do CIMI. O artigo 36.º da Lei n.º 56/2023 altera o n.º 2 do artigo 35.º para uma única regra de atualização da renda nos termos do artigo 24.º, sem alíneas; esta alteração produz efeitos sem a dilação de 120 dias (artigo 54.º, n.º 1, alínea a)). O Decreto-Lei n.º 132/2023, artigos 1.º a 3.º, prevê a atualização nos termos do artigo 24.º e a compensação aos senhorios no âmbito próprio dos contratos habitacionais abrangidos, não reconstitui as alíneas do artigo 35.º. Confirma-se apenas a ausência estrutural do alvo literal, não a inaplicabilidade do critério a situações anteriores. A Lei n.º 79/2014, artigo 6.º, n.º 1, remete expressamente para a redação de 2012 no regime de resposta social, não na generalidade dos cálculos indemnizatórios do artigo 26.º.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-25",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2012/08/15700/0441104452.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/lei/79-2014-65949851",
+  "https://files.diariodarepublica.pt/1s/2023/10/19400/0000200050.pdf",
+  "https://files.diariodarepublica.pt/1s/2023/12/24800/0000800013.pdf",
+  "https://files.diariodarepublica.pt/1s/2012/10/19801/0000200002.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692"
+ ]
+}
