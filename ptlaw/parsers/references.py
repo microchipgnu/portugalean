@@ -178,8 +178,10 @@ _SHORT_NUM = rf"nº(?=\s+\d{{1,3}}\s+do\s+(?:mesmo|referido)\s+artigo[^\S\r\n]+{
 # DRE places the space inside the superscript (Decreto-Lei n.º 108/2026, annex,
 # art. 6.º), after it or in a second tag (Lei n.º 41/2024, annex, art. 7.º).
 # Match the abbreviation in place so offsets still refer to the original text.
+# The space can also be left out: "previstas nos n.os1 e 2 do artigo 37.º do Decreto-Lei
+# n.º 498/72" (Decreto-Lei n.º 51/2024, art. 6.º).
 _NUM = re.compile(
-    rf"(?<![A-Za-zÀ-ÿ])(?:(?P<head>n\.\s?[ºo°]s?|números?|{_SHORT_NUM})\s+"
+    rf"(?<![A-Za-zÀ-ÿ])(?:(?P<head>n\.\s?[ºo°]s?(?=\s*\d)|(?:números?|{_SHORT_NUM})(?=\s))\s*"
     r"|(?P<sup>n\.\s?<sup>\s*[ºo°]s\s*</sup>(?:\s*<sup>\s+</sup>)?)\s*)"
     rf"(?:(?P<qualified>{_QUALIFIED_NUM}(?:{_LIST_SEP}{_QUALIFIED_NUM})*)(?={_SAME_PROVISION.pattern})|"
     rf"(?P<list>{_NUMVAL}(?:{_LIST_SEP}{_NUMVAL})*))(?P<open>\s+e\s+seguintes)?",
@@ -197,8 +199,18 @@ _ALVAL = r"[a-z]{1,2}\)"
 _AL = re.compile(
     rf"\b(?P<head>alíneas?)\s+(?P<list>{_ALVAL}(?:{_LIST_SEP}{_ALVAL})*)(?P<open>\s+e\s+seguintes)?", re.IGNORECASE
 )
+# "na alínea 34) do artigo 9.º" (Código do IVA, art. 12.º, n.º 1, alínea b)): the article numbers
+# its points "1)", "2)", which are its números. Only with the article named right after:
+# "tabela constante da alínea 2)" (Portaria n.º 385-A/2003, art. 40.º) does not say of what.
+_NUMBERED_AL = re.compile(
+    rf"\b(?P<head>alíneas?)\s+(?P<list>\d{{1,2}}\)(?:{_LIST_SEP}\d{{1,2}}\))*)(?=\s+do\s+artigo\s+\d)", re.IGNORECASE
+)
 _SUBVAL = r"(?:[ivxl]{1,6}|\d{1,2})\)"
-_SUB = re.compile(rf"\b(?P<head>subalíneas?)\s+(?P<list>{_SUBVAL}(?:{_LIST_SEP}{_SUBVAL})*)", re.IGNORECASE)
+# "nos n.os i) a iv) da alínea b) do n.º 1 do artigo 15.º" (Código do IVA, art. 5.º, n.º 2): the
+# roman items of an alínea, called números. Not in capitals, "nos n.os I) e II) da alínea
+# anterior" (Decreto-Lei n.º 374/89, art. 10.º): the structure parser does not set those apart.
+_ROMAN_NUMBERS = r"n\.\s?[ºo°]s?(?=\s+(?-i:[ivxl]{1,6})\)[^.;]{0,40}?\sda\s+alínea\s)"
+_SUB = re.compile(rf"\b(?P<head>subalíneas?|{_ROMAN_NUMBERS})\s+(?P<list>{_SUBVAL}(?:{_LIST_SEP}{_SUBVAL})*)", re.IGNORECASE)
 
 # Between two explicit parents, the second list need not repeat "alíneas"
 # (CIVA art. 87.º n.º 4: "alíneas a) do n.º 2 do artigo 65.º e c) do n.º 1 do artigo 67.º").
@@ -539,6 +551,9 @@ def tokenize(text: str, known: re.Pattern | None = None) -> list[Token]:
         items = _items(match.group("list"), match.start("list"), _ALVAL, lambda raw: raw[:-1].lower())
         plural = match["head"].lower().endswith("s")
         found.append(Token("alinea", match.start(), match.end(), items, plural=plural, open_ended=bool(match.group("open"))))
+    for match in _NUMBERED_AL.finditer(text):
+        items = _items(match.group("list"), match.start("list"), _NUMVAL, lambda raw: re.match(r"\d+", raw).group(0))
+        found.append(Token("numero", match.start(), match.end(), items, plural=match["head"].lower().endswith("s")))
     for match in _SUB.finditer(text):
         items = _items(match.group("list"), match.start("list"), _SUBVAL, lambda raw: raw[:-1].lower())
         found.append(Token("sub", match.start(), match.end(), items, plural=match["head"].lower().endswith("s")))

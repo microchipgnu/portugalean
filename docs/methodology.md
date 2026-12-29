@@ -28,6 +28,8 @@ The grammar reads:
   `subalíneas ii) da alínea a) e v) e vi) da alínea c)`, both `v)` and `vi)` belong to
   `c)`. A new group needs a comma, `e` or `ou` and an explicit parent of its own. The same
   holds for números: `n.os 1 do artigo 28.º, 4 e 6 do artigo 35.º` (CIVA, art. 82.º, n.º 1).
+- **Units called by another name.** `alínea 34) do artigo 9.º` (CIVA, art. 12.º, n.º 1) is read
+  as número 34, and `n.os i) a iv) da alínea b)` (CIVA, art. 5.º, n.º 2) as subalíneas.
 - An alínea does not contain alíneas. In `alínea i) da alínea a) do artigo 54.º` and
   `alíneas i) das alíneas a) e b)`, the first label, when it is a roman numeral, is read as
   a subalínea of the second (Portaria n.º 196/98, art. 55.º).
@@ -325,7 +327,7 @@ Other analyses in the report:
 - **Circular references**: strongly connected components of the article graph. Reported as
   measurements; mutual citation is ordinary drafting.
 - **References affected by amendments**: resolved references whose target article has a
-  newer wording than the citing article (1,561 in the current run). A review queue, not a
+  newer wording than the citing article (1,562 in the current run). A review queue, not a
   list of defects.
 
 ## 4. Cross-check against the acts as published

@@ -30,8 +30,8 @@ reasons and the published acts they checked. [Contribute a reading](CONTRIBUTING
 |---|---:|
 | Instruments | 9 (Constituição, Código Civil, Código Penal, Código do Trabalho, CPC, CPP, CIRS, CIRC, CIVA) |
 | Provisions | 28,467 |
-| References extracted | 12,816 |
-| Resolved to a provision in force | 9,406 |
+| References extracted | 12,821 |
+| Resolved to a provision in force | 9,411 |
 | Ambiguous | 810 |
 | Outside the corpus or not analysed | 2,480 |
 | Historical | 86 |

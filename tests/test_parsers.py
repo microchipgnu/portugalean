@@ -346,6 +346,33 @@ class Citations(unittest.TestCase):
         # Another alínea after "e" is not a parent.
         self.assertEqual(cite("alínea i) e alínea a) do artigo 3.º"), [{"alinea": ["i"]}, {"alinea": ["a"], "artigo": ["3"]}])
 
+    def test_numbered_points_called_alineas_are_numeros(self):
+        # Código do IVA, art. 12.º, n.º 1, alínea b), and art. 29.º: art. 9.º numbers its points "1)", "2)".
+        self.assertEqual(cite("prestações de serviços referidas na alínea 34) do artigo 9.º"), [{"numero": ["34"], "artigo": ["9"]}])
+        self.assertEqual(cite("isentas ao abrigo das alíneas 27) e 28) do artigo 9.º, quando"), [{"numero": ["27", "28"], "artigo": ["9"]}])
+        # Portaria n.º 385-A/2003, art. 40.º: a point of a list, with no article named.
+        self.assertEqual(cite("até ao limite estabelecido na tabela constante da alínea 2);"), [])
+        # Decreto-Lei n.º 50/2019, art. 3.º: a point inside a número is left as it was.
+        self.assertEqual(cite("definidas nas alíneas 7) e 8) do n.º 1 do artigo 4.º"), [{"numero": ["1"], "artigo": ["4"]}])
+
+    def test_roman_items_called_numeros_are_subalineas(self):
+        # Código do IVA, art. 5.º, n.º 2, and art. 15.º, n.º 3.
+        self.assertEqual(cite("um dos regimes previstos nos n.os i) a iv) da alínea b) do n.º 1 do artigo 15.º"),
+                         [{"sub": ["i", "iv"], "alinea": ["b"], "numero": ["1"], "artigo": ["15"]}])
+        self.assertEqual(cite("Para efeitos do disposto no n.º v) da alínea b) do n.º 1, consideram-se"),
+                         [{"sub": ["v"], "alinea": ["b"], "numero": ["1"]}])
+        # Decreto-Lei n.º 374/89, art. 10.º: items in capitals are not units of the corpus.
+        self.assertEqual(cite("as restrições estabelecidas nos n.os I), II) e III) da alínea a) são reduzidas"), [{"alinea": ["a"]}])
+        self.assertEqual(cite("[Anterior n.º VI).]"), [])
+
+    def test_numero_without_a_space(self):
+        # Decreto-Lei n.º 51/2024, art. 6.º, and Decreto-Lei n.º 79/2017, art. 6.º.
+        self.assertEqual(cite("previstas nos n.os1 e 2 do artigo 37.º"), [{"numero": ["1", "2"], "artigo": ["37"]}])
+        self.assertEqual(cite("e no n.º1 do artigo 17.º-D"), [{"numero": ["1"], "artigo": ["17-D"]}])
+        # Decreto Legislativo Regional n.º 1/2015/A, art. 35.º, and Portaria n.º 298/2020, art. 1.º.
+        self.assertEqual([t.kind for t in tokenize("pelos Decretos Legislativos Regionais n.os2/2009/A, de 2 de março")], [])
+        self.assertEqual(cite("nas ações n.os7.1, «Agricultura biológica»"), [])
+
     def test_subalineas_can_share_the_article_but_have_different_alineas(self):
         # Portaria n.º 238/2016, art. 99.º. "vii)" cannot be part of the preceding alínea list.
         text = "subalíneas vi) da alínea a) e vii) da alínea b) do artigo 95.º"
