@@ -1,0 +1,19 @@
+{
+ "finding": "F-3cad4a9d23",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O artigo 44.º, n.º 3, do Código dos Valores Mobiliários, publicado pelo Decreto-Lei n.º 486/99, fala das «alíneas a), b) e c) do número anterior», mas o n.º 2 é uma frase sem alíneas: as alíneas estão no n.º 1. As Declarações de Rectificação n.os 23-F/99 e 1-A/2000 não corrigem o artigo 44.º, e a republicação anexa ao Decreto-Lei n.º 357-A/2007 repete a frase. A republicação no anexo IV da Lei n.º 35/2018 já imprime «alíneas a), b) e c) do n.º 1», embora o artigo 3.º dessa lei, que lista os artigos alterados do Código, não inclua o 44.º. O anexo faz parte integrante da lei (artigo 30.º, n.º 1), pelo que o lapso se pode ler como corrigido desde 2018 ou como ainda presente, porque nenhum ato consultado deu ao n.º 3 nova redação.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/486-1999-682983",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/23-f-1999-249989",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/1-a-2000-431253",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222",
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680"
+ ]
+}

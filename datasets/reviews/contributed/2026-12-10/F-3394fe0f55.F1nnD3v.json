@@ -1,0 +1,18 @@
+{
+ "finding": "F-3394fe0f55",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O Decreto-Lei n.º 38/2001 aditou, no mesmo artigo 1.º, o n.º 3 do artigo 3.º (competências, direitos e obrigações do município conferidos à Porto 2001, S. A.) e o artigo 7.º-A, que o cita. O Decreto-Lei n.º 147/2002, artigo 1.º, deu ao artigo 3.º uma redação só com os n.os 1 e 2, sem tocar no artigo 7.º-A, pelo que o n.º 3 citado deixou de existir. A frase pode, no entanto, continuar a servir: trata dos investimentos feitos ao abrigo dos poderes que aquele número conferiu, a transferir para a Câmara Municipal do Porto quando a sociedade se extinguir. Os estatutos de 2002 mandam dissolver a sociedade quando for criada a entidade que irá gerir a Casa da Música (artigo 23.º), e o Decreto-Lei n.º 18/2006 criou essa fundação e prevê a partilha do ativo (artigo 8.º, n.º 2). A norma pode por isso já estar esgotada, mas os atos consultados não dão a data da extinção.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/418-b-1998-570507",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/38-2001-319899",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/147-2002-158620",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/18-2006-541194"
+ ]
+}

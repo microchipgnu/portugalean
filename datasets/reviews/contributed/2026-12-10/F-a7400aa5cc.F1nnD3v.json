@@ -1,0 +1,17 @@
+{
+ "finding": "F-a7400aa5cc",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 54.º, n.º 2, do NRAU, na redação da Lei n.º 43/2017, determina a renda das microentidades e associações durante o período de 10 anos «de acordo com os critérios previstos nas alíneas a) e b) do n.º 2 do artigo 35.º». Essas alíneas (limite de 1/15 do valor do locado e avaliação nos termos do CIMI) vinham da Lei n.º 31/2012. A Lei n.º 56/2023, artigo 36.º, deu ao n.º 2 do artigo 35.º a redação «A renda pode ser atualizada nos termos do artigo 24.º», sem alíneas, e não alterou o artigo 54.º do NRAU. A regra de produção de efeitos da Lei n.º 56/2023 (artigo 54.º) não mantém os critérios anteriores.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/31-2012-175305",
+  "https://diariodarepublica.pt/dr/detalhe/lei/43-2017-107514240",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692"
+ ]
+}

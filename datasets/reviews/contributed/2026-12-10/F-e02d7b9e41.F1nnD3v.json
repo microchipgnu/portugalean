@@ -1,0 +1,16 @@
+{
+ "finding": "F-e02d7b9e41",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "Lapso de origem na unidade citada. No artigo 136.º, n.º 4, alínea b), subalínea iii), da Lei das Comunicações Eletrónicas, tal como publicada pela Lei n.º 16/2022, aplicam-se «os limites estabelecidos na alínea i)». O artigo 136.º não tem alínea i): os limites de 50 % e 30 % estão na subalínea i) da mesma alínea b), único alvo possível. A própria lei usa «subalínea ii) da alínea b) do artigo 136.º» quando cita este artigo noutro lugar. A Declaração de Retificação n.º 25/2022 não corrige a frase.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/16-2022-187481298",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/25-2022-202127496"
+ ]
+}

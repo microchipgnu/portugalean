@@ -1,0 +1,18 @@
+{
+ "finding": "F-4d755e209e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "A Portaria n.º 8-B/2007, artigo 1.º, n.º 2, diz que os artigos que cita são os do Decreto-Lei n.º 220/2006. O artigo 2.º, n.º 1, define rendimentos «Para efeitos do n.º 2 do artigo 2.º», que aceitava o desemprego de quem mantinha uma atividade independente com rendimentos até 50 % da retribuição mínima. O Decreto-Lei n.º 72/2010, artigo 6.º, revogou esse número, e o regime transitório do artigo 5.º não o mantém: o n.º 1 aplica o novo diploma também às relações já constituídas. A atividade independente passou para o subsídio de desemprego parcial (artigo 27.º). A Portaria n.º 394/2026/1 alterou os artigos 7.º e 15.º e revogou o artigo 10.º da Portaria n.º 8-B/2007, sem tocar no artigo 2.º",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/8-b-2007-236922",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2010-335467",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/394-2026-1162304245"
+ ]
+}

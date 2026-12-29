@@ -1,0 +1,19 @@
+{
+ "finding": "F-8fcae4bcb0",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "A Portaria n.º 8-B/2007, artigo 3.º, n.º 1, obriga a declarar rendimentos quem exerça uma atividade independente «nos termos do n.º 2 do artigo 2.º», que pelo artigo 1.º, n.º 2, é o do Decreto-Lei n.º 220/2006. O Decreto-Lei n.º 72/2010, artigo 6.º, revogou esse n.º 2 e republicou o artigo com «2 - (Revogado.)». O artigo 5.º, n.º 1, manda aplicar o novo diploma às relações já constituídas, sem ressalvar o número revogado. A Portaria n.º 282/2016 revogou os artigos 5.º e 6.º da Portaria n.º 8-B/2007 e a Portaria n.º 394/2026/1 alterou os artigos 7.º e 15.º e revogou o 10.º: o artigo 3.º ficou como em 2007.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/8-b-2007-236922",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2010-335467",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/282-2016-75607854",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/394-2026-1162304245"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "finding": "F-8c8a0aed0f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 54.º, n.º 6, alínea c), do NRAU, na redação da Lei n.º 43/2017, manda atualizar a renda «de acordo com os critérios previstos nas alíneas a) e b) do n.º 2 do artigo 35.º», que eram o limite de 1/15 do valor do locado e a avaliação nos termos do CIMI (Lei n.º 31/2012). A Lei n.º 56/2023, artigo 36.º, reduziu o n.º 2 do artigo 35.º a «A renda pode ser atualizada nos termos do artigo 24.º», sem alíneas. A mesma lei deu nova redação ao artigo 37.º do NRAU, que também cita o n.º 2 do artigo 35.º, mas não ao artigo 54.º do NRAU. O artigo 54.º da própria Lei n.º 56/2023, sobre a produção de efeitos, não ressalva os critérios antigos.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei/31-2012-175305",
+  "https://diariodarepublica.pt/dr/detalhe/lei/79-2014-65949851",
+  "https://diariodarepublica.pt/dr/detalhe/lei/43-2017-107514240",
+  "https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692"
+ ]
+}

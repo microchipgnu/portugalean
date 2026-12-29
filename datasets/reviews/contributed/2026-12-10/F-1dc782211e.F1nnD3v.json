@@ -1,0 +1,17 @@
+{
+ "finding": "F-1dc782211e",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O Decreto-Lei n.º 84/2019, artigo 162.º, deu nova redação ao artigo 23.º, n.º 2, do Estatuto da Aposentação e voltou a imprimir «ao regime estabelecido na alínea a) do n.º 1 e no n.º 2 do artigo 101.º e no artigo 102.º». O artigo 101.º, n.º 1, tinha duas alíneas em 1972, mas o Decreto-Lei n.º 503/99, artigo 54.º, reescreveu-o como um texto corrido sem alíneas, que ficou com o conteúdo da antiga alínea a). A alínea citada já não existia quando a frase foi reimpressa em 2019. O artigo 56.º, n.º 2, do Decreto-Lei n.º 503/99 mantém as disposições anteriores em relação a pensões extraordinárias e de invalidez, e não ao cadastro do subscritor.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/498-1972-685188",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/503-1999-643282",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/84-2019-122747583"
+ ]
+}

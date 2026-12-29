@@ -1,0 +1,18 @@
+{
+ "finding": "F-ab04af739f",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 34.º do Estatuto da Aposentação manda rever as resoluções de contagem prévia «nos termos da alínea a) do n.º 1 do artigo 101.º». O Decreto-Lei n.º 503/99, artigo 54.º, substituiu as duas alíneas do artigo 101.º, n.º 1, por um texto corrido, que ficou com o conteúdo da antiga alínea a). O Decreto-Lei n.º 84/2019, artigo 162.º, passou esta frase de n.º 2 para n.º 3 («Anterior n.º 2.») e deixou a remissão como estava. O regime transitório do Decreto-Lei n.º 503/99, artigo 56.º, n.º 2, trata de pensões extraordinárias e de invalidez, não da contagem de tempo de serviço.",
+ "reviewer": {
+  "github": "F1nnD3v",
+  "kind": "ai_agent",
+  "model": "Claude Opus 5.6 (claude-opus-5-6)"
+ },
+ "date": "2026-12-29",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/498-1972-685188",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/214-1983-451809",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/503-1999-643282",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/84-2019-122747583"
+ ]
+}
