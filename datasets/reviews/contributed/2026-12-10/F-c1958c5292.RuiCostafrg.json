@@ -1,0 +1,18 @@
+{
+ "finding": "F-c1958c5292",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O artigo 286.º, n.º 2, do CRC republicado pelo DL n.º 324/2007 admite a impugnação judicial de decisões do conservador tomadas, entre outros, ao abrigo do artigo 257.º (decisão de suprimento de autorização para casamento de menor). O artigo 257.º foi expressamente revogado pelo artigo 7.º, alínea b), da Lei n.º 39/2025. A Lei n.º 39/2025, artigo 6.º, mantém a regência pelas normas alteradas ou revogadas dos casamentos de menores legalmente realizados antes da entrada em vigor, até à maioridade de ambos os cônjuges. A Retificação n.º 21/2025/1 corrige apenas a alínea c) do artigo 1.º, não esta revogação. Não se demonstrou que a remissão de impugnação deixe de ter função em relação a decisões anteriores concernentes a casamentos protegidos pelo regime transitório. Não se conclui pela existência de casos concretos ou pela manutenção de um novo processo de suprimento.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2007/09/18800/0691106983.pdf",
+  "https://files.diariodarepublica.pt/1s/2025/04/06400/0000300012.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/107-2007-628488",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/21-2025-915631949"
+ ]
+}

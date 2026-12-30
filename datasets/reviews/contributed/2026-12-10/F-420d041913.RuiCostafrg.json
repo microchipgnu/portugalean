@@ -1,0 +1,18 @@
+{
+ "finding": "F-420d041913",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O artigo 140.º, n.º 1, do CRC republicado pelo DL n.º 324/2007, na redação expressamente corrigida pelo ponto 3 da Declaração de Rectificação n.º 107/2007, inclui a alínea b) do n.º 2 do artigo 136.º entre os elementos públicos do processo preliminar de casamento. Essa alínea previa a identificação dos pais e menção de falecimento quando o nubente fosse menor. Foi revogada pelo artigo 7.º, alínea b), da Lei n.º 39/2025. A Lei n.º 39/2025, artigo 6.º, mantém a regência pelas normas alteradas ou revogadas dos casamentos de menores legalmente realizados antes da entrada em vigor, até à maioridade de ambos os cônjuges. A Retificação n.º 21/2025/1 corrige apenas a alínea c) do artigo 1.º, não esta revogação. Não fica excluída a relevância da regra de publicidade para elementos de processos relativos a casamentos abrangidos pela transição; a extensão dessa regra aos processos anteriores não foi decidida nesta leitura.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2007/09/18800/0691106983.pdf",
+  "https://files.diariodarepublica.pt/1s/2025/04/06400/0000300012.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-rectificacao/107-2007-628488",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/21-2025-915631949"
+ ]
+}
