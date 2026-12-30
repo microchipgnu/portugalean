@@ -1,0 +1,16 @@
+{
+  "finding": "F-e16b873506",
+  "snapshot": "2026-12-10",
+  "verdict": "rejected",
+  "note": "Falso positivo de consolidação. O artigo 2.º do DL n.º 18/2022, pp. 7–8, introduz expressamente o n.º 1 do artigo 48.º, incluindo as alíneas a), b) e c), e a remissão para essas alíneas no artigo 50.º, n.º 1. A republicação oficial, pp. 18–19, apresenta essas alíneas no n.º 1: eleição do presidente e vice-presidente, eleição dos membros do conselho científico e apreciação da atividade geral. O alvo já existia na redação que introduziu a remissão; a consolidação mantém a estrutura anterior sem números. O artigo 2.º do DL n.º 67/2023 modifica apenas os artigos 23.º e 24.º; a norma transitória do seu artigo 3.º respeita aos serviços da Academia.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2022/01/01300/0000200023.pdf",
+    "https://files.diariodarepublica.pt/1s/2023/08/15300/0003000031.pdf"
+  ]
+}

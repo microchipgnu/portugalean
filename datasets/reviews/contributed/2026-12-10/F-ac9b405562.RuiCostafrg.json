@@ -1,0 +1,16 @@
+{
+  "finding": "F-ac9b405562",
+  "snapshot": "2026-12-10",
+  "verdict": "rejected",
+  "note": "Falso positivo de consolidação. O artigo 2.º do DL n.º 18/2022, p. 6, introduz expressamente os n.os 1 e 2 do artigo 36.º dos Estatutos e subordina as alíneas c), d), e) e f) ao n.º 1. O artigo 37.º, n.º 1, remete para essas alíneas; na republicação oficial, p. 17, omite-se a menção a «n.º 1» mas mantêm-se as quatro alíneas no n.º 1 do artigo 36.º. Tanto na norma de alteração como na republicação os alvos existem. A consolidação mantém no artigo 36.º o antigo corpo não numerado. O artigo 2.º do DL n.º 67/2023 modifica apenas os artigos 23.º e 24.º; a norma transitória do seu artigo 3.º respeita aos serviços da Academia.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2022/01/01300/0000200023.pdf",
+    "https://files.diariodarepublica.pt/1s/2023/08/15300/0003000031.pdf"
+  ]
+}

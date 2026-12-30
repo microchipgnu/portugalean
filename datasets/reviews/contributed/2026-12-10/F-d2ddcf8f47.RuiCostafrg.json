@@ -1,0 +1,18 @@
+{
+  "finding": "F-d2ddcf8f47",
+  "snapshot": "2026-12-10",
+  "verdict": "rejected",
+  "note": "Falso positivo de consolidação. O artigo 1.º do DL n.º 179/96, p. 3323, substitui a antiga alínea e) do artigo 12.º dos Estatutos pela então alínea f), passando a então alínea g) a f); o artigo 4.º, p. 3324, revoga simultaneamente o artigo 18.º. A remissão antiga para o artigo 18.º deixou, portanto, de constar do artigo 12.º. Os Estatutos republicados pelo DL n.º 157/2015, p. 5689, e pelo DL n.º 18/2022, p. 13, confirmam que a alínea e) respeita à convocação das sessões da classe, sem essa remissão. A consolidação conserva a redação ultrapassada. O artigo 2.º do DL n.º 67/2023 modifica apenas os artigos 23.º e 24.º; a norma transitória do seu artigo 3.º respeita aos serviços da Academia.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/1996/09/222a00/33233324.pdf",
+    "https://files.diariodarepublica.pt/1s/2015/08/15400/0568705694.pdf",
+    "https://files.diariodarepublica.pt/1s/2022/01/01300/0000200023.pdf",
+    "https://files.diariodarepublica.pt/1s/2023/08/15300/0003000031.pdf"
+  ]
+}
