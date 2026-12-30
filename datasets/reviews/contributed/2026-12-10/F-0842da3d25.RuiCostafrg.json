@@ -1,0 +1,15 @@
+{
+ "finding": "F-0842da3d25",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 74.º-D, n.º 2, alínea b), do Código do Direito de Autor e dos Direitos Conexos, aditado pelo artigo 5.º do DL n.º 47/2023 (p. 23), remete para o n.º 4 do artigo 36.º-B da Lei n.º 26/2015. O artigo 6.º do mesmo DL (p. 29) adita o artigo 36.º-B, que contém apenas um proémio não numerado e as alíneas a) e b), seguido do artigo 7.º do diploma modificativo. A norma transitória do seu artigo 12.º, n.º 3, refere as alíneas a) e b) do artigo 36.º-B a propósito de outras autorizações, mas não cria o n.º 4. A incongruência estrutural consta do ato publicado e não se encontrou alteração ou retificação posterior; não se infere qual o alvo pretendido ou o alcance jurídico da remissão.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/gratuitos/1s/2023/06/11700.pdf"
+ ]
+}

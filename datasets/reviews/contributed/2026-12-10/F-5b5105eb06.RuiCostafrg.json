@@ -1,0 +1,20 @@
+{
+ "finding": "F-5b5105eb06",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 48.º-C, n.º 3, da Lei n.º 26/2015, aditado pelo artigo 3.º do Decreto-Lei n.º 100/2017 (p. 4947) e reproduzido na republicação anexa (p. 4966), remete para o n.º 3 do artigo 9.º da mesma lei. O artigo 9.º (Legitimidade) contém um único texto sem numeração, tanto na versão original de 2015 (p. 1826) como na redação dada pelo artigo 2.º do DL n.º 100/2017 (p. 4938; republicação nas pp. 4953-4954). As alterações de 2019, 2021 e 2023 não incidem nestas disposições, e a retificação n.º 22/2021 não lhes diz respeito. O alvo numerado não existe no texto publicado; não se presume qual a disposição pretendida nem se conclui sobre a validade do regime.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2015/04/07200/0182501838.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/08/16200.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2019/07/12600.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/06/11300/0000300025.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/07/13200/0003600036.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2023/06/11700.pdf"
+ ]
+}

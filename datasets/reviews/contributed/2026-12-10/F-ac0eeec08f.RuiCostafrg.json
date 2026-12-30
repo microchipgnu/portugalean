@@ -1,0 +1,20 @@
+{
+ "finding": "F-ac0eeec08f",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Erro de consolidação do Diário da República. A remissão do artigo 29.º, n.º 3, alínea a), introduzida pelo artigo 2.º do DL n.º 89/2019 (p. 3335), inclui a alínea b) do n.º 1, que dispõe sobre ações de formação. A alteração e republicação aprovadas pelo DL n.º 100/2017 (pp. 4941 e 4959) imprimem o elenco a) a g), incluindo expressamente a alínea b). O ato de 2019 não altera o n.º 1; as alterações posteriores de 2021 e 2023 também não. O texto consolidado mantém incorretamente o n.º 1 sem alíneas da versão de 2015 (p. 1830), mas o alvo existe na lei publicada.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2015/04/07200/0182501838.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/08/16200.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2019/07/12600.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/06/11300/0000300025.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/07/13200/0003600036.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2023/06/11700.pdf"
+ ]
+}

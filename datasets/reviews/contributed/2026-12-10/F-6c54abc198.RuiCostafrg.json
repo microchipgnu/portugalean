@@ -1,0 +1,20 @@
+{
+ "finding": "F-6c54abc198",
+ "snapshot": "2026-12-10",
+ "verdict": "rejected",
+ "note": "Erro de consolidação do Diário da República. O artigo 29.º, n.º 3, alínea b), na redação do artigo 2.º do DL n.º 89/2019 (p. 3335), cita a alínea a) do n.º 1, que trata de atividades sociais e de assistência. O artigo 2.º do DL n.º 100/2017 e a sua republicação (pp. 4941 e 4959) introduziram precisamente essa alínea no n.º 1, que passou a ter as alíneas a) a g). O DL n.º 89/2019 imprime o n.º 1 como inalterado; as alterações de 2021 e 2023 também não o alteraram. O texto consolidado conserva incorretamente o n.º 1 corrido da versão original de 2015 (p. 1830). No texto publicado o alvo existe.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2015/04/07200/0182501838.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2017/08/16200.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2019/07/12600.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/06/11300/0000300025.pdf",
+  "https://files.diariodarepublica.pt/1s/2021/07/13200/0003600036.pdf",
+  "https://files.diariodarepublica.pt/gratuitos/1s/2023/06/11700.pdf"
+ ]
+}
