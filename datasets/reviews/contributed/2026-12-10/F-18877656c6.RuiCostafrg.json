@@ -1,0 +1,16 @@
+{
+  "finding": "F-18877656c6",
+  "snapshot": "2026-12-10",
+  "verdict": "uncertain",
+  "note": "O artigo 209.º, n.º 2, alínea a), subalínea iii), p. 2642-(43) do Regulamento anexo ao DL n.º 86-A/2010, remete para o n.º 3 do artigo 207.º ao exigir a marcação da categoria. As definições do artigo 207.º (pp. 2642-(42)-(43)) são alíneas sem números, incluindo a alínea c), que identifica as categorias A a D. O n.º 3 não existe, mas a definição correspondente é identificável no mesmo artigo; leitura contextual plausível, não ausência inequívoca de referente. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

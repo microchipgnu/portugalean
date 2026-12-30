@@ -1,0 +1,16 @@
+{
+  "finding": "F-0cc793871a",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "No Regulamento anexo ao DL n.º 86-A/2010, p. 2642-(61), artigo 283.º, n.º 3, alínea a), consta uma remissão para o número seguinte. O artigo termina no n.º 3, alínea f), antes do artigo 284.º: não há n.º 4. A velocidade de aproximação é tratada na alínea d) do mesmo n.º 3, não no número seguinte. Confirma-se o lapso na estrutura publicada. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

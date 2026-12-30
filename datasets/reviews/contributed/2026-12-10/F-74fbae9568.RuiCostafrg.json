@@ -1,0 +1,16 @@
+{
+  "finding": "F-74fbae9568",
+  "snapshot": "2026-12-10",
+  "verdict": "uncertain",
+  "note": "Na p. 2642-(64) do Regulamento anexo ao DL n.º 86-A/2010, o artigo 296.º, n.º 2, alínea a), exige características referidas no n.º 1 do artigo 280.º. Este artigo (p. 2642-(60)) contém definições organizadas diretamente em alíneas, não números; a alínea a) enumera as características essenciais do modelo de ciclomotor. O n.º 1 não existe, mas o referente material é identificável pela redação, pelo que não trato a remissão como inequivocamente sem destino. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

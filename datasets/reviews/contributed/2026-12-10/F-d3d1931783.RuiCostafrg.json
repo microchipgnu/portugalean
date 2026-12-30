@@ -1,0 +1,16 @@
+{
+  "finding": "F-d3d1931783",
+  "snapshot": "2026-12-10",
+  "verdict": "uncertain",
+  "note": "Na p. 2642-(37) do Regulamento anexo ao DL n.º 86-A/2010, o artigo 181.º, n.º 3, alínea a), cita o n.º 1 do artigo 143.º. O artigo 143.º (p. 2642-(30)) apresenta uma lista diretamente por alíneas, sem n.º 1, mas a alínea a) define o modelo de veículo e especifica as características do motor e ciclomotor referidas no pedido. O lapso de nível é comprovado; a disposição material correspondente permanece identificável. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

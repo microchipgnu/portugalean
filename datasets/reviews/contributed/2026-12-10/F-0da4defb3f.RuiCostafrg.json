@@ -1,0 +1,16 @@
+{
+  "finding": "F-0da4defb3f",
+  "snapshot": "2026-12-10",
+  "verdict": "confirmed",
+  "note": "A alínea c) do n.º 1 do artigo 248.º do Regulamento anexo ao DL n.º 86-A/2010, p. 2642-(52), remete expressamente para a alínea c) do n.º 1 do artigo 267.º. Este último, p. 2642-(56), tem apenas dois números de texto corrido; o n.º 1 não tem alíneas e trata das condições da aparelhagem, não enumera modos de polarização. Confirma-se que o alvo literal não existe. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

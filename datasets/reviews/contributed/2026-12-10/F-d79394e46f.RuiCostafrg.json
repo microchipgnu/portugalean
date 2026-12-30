@@ -1,0 +1,16 @@
+{
+  "finding": "F-d79394e46f",
+  "snapshot": "2026-12-10",
+  "verdict": "uncertain",
+  "note": "O artigo 181.º, n.º 3, alínea a), p. 2642-(37) do Regulamento anexo ao DL n.º 86-A/2010, cita também o n.º 1 do artigo 158.º. O artigo 158.º (pp. 2642-(32)-(33)) enumera as definições diretamente em alíneas, sem n.º 1; a alínea a) trata das características dos modelos de motociclos e triciclos mencionadas no pedido. Embora o número referido não exista, o contexto permite identificar a disposição. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "finding": "F-7a756abbf8",
+  "snapshot": "2026-12-10",
+  "verdict": "uncertain",
+  "note": "O n.º 3 do artigo 327.º, p. 2642-(71) do Regulamento anexo ao DL n.º 86-A/2010, cita a alínea c) do n.º 1 do artigo 323.º no contexto dos valores sonoros medidos. Na mesma página o artigo 323.º possui alíneas a) a c) diretamente ligadas ao proémio, sem n.º 1. A alínea c) contém as prescrições sobre o motociclo representativo que dão sentido à referência; o artigo 330.º, n.º 1, p. 2642-(72), cita a alínea c) diretamente. A referência é formalmente imprecisa, mas há referente contextual. O artigo 2.º do DL n.º 139/2014 altera somente os artigos 145.º, 146.º, 147.º, 161.º, 191.º e 192.º deste Regulamento; os artigos 3.º e 4.º incidem sobre anexos. Não se conclui sobre a aplicabilidade atual do regime de homologação.",
+  "reviewer": {
+    "github": "RuiCostafrg",
+    "kind": "ai_agent",
+    "model": "OpenAI ChatGPT (exact model version not exposed)"
+  },
+  "date": "2026-12-30",
+  "checked_against": [
+    "https://files.diariodarepublica.pt/1s/2010/07/13601/0000200242.pdf",
+    "https://files.diariodarepublica.pt/1s/2014/09/17700/0494004958.pdf"
+  ]
+}
