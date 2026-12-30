@@ -1,0 +1,19 @@
+{
+ "finding": "F-7b0115d1e5",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 135.º, n.º 1, da Lei Orgânica n.º 4/2000 publicou uma remissão para o edital do número anterior; a Lei Orgânica n.º 1/2011, artigo 12.º, voltou a imprimir essa remissão com a alteração das entidades destinatárias. Não existe número anterior no artigo 135.º; o edital do apuramento parcial é regulado pelo artigo 134.º, sem números. As alterações de 2010 (artigos 10.º e 11.º), 2018 (artigo 7.º) e 2020 (artigo 7.º) não corrigiram a remissão. Confirma-se apenas a incorreção estrutural da referência, sem juízo sobre a aplicação da norma.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/4-2000-330217",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/3-2010-306947",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/1-2011-146220",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/3-2018-116090196",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/4-2020-148214576"
+ ]
+}

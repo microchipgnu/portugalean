@@ -1,0 +1,19 @@
+{
+ "finding": "F-62258e9b45",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O artigo 77.º, n.º 1, da Lei Orgânica n.º 4/2000, na publicação original, refere-se aos processos previstos no número anterior. Não existe número anterior dentro desse artigo: os dois processos (acordo e sorteio) constam do artigo 76.º, n.os 1 e 2, imediatamente precedente. As alterações de 2010 (artigos 10.º e 11.º), 2011 (artigo 12.º), 2018 (artigo 7.º) e 2020 (artigo 7.º) não modificaram os artigos 76.º ou 77.º deste regime local. Confirma-se a incorreção literal de nível estrutural, embora o destino contextual seja identificável.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/4-2000-330217",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/3-2010-306947",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/1-2011-146220",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/3-2018-116090196",
+  "https://diariodarepublica.pt/dr/detalhe/lei-organica/4-2020-148214576"
+ ]
+}
