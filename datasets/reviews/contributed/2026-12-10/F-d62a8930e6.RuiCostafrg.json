@@ -1,0 +1,17 @@
+{
+ "finding": "F-d62a8930e6",
+ "snapshot": "2026-12-10",
+ "verdict": "confirmed",
+ "note": "O n.º 4 do artigo 21.º do DLR n.º 19/2008/A (Ponta do Escalvado), sobre atos e atividades condicionados, remete para as alíneas c), e), g) e h) do n.º 3 do artigo 17.º no original publicado (p. 4252) e na republicação anexa ao DLR n.º 7/2025/A (p. 18/40). Em ambas as versões, o n.º 3 do artigo 17.º termina na alínea g), relativa a viveiros e à recolha de sementes e estacas, e segue-se o n.º 4 (p. 4250 e p. 16/40); falta apenas a alínea h) entre os alvos desta remissão. A primeira alteração de 2025 incidiu nos artigos 15.º, 30.º e 46.º; não corrigiu esta remissão. O DLR n.º 6/2026/A, relativo à rede de áreas marinhas protegidas, não introduziu a alínea em falta nem alterou a remissão. Trata-se de uma divergência estrutural no texto publicado, sem concluir sobre a aplicabilidade do regime de proteção.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2026-12-30",
+ "checked_against": [
+  "https://files.diariodarepublica.pt/1s/2008/07/13000/0424204264.pdf",
+  "https://files.diariodarepublica.pt/1s/2025/01/02200/0002600065.pdf",
+  "https://files.diariodarepublica.pt/1s/2026/03/04300/0000800263.pdf"
+ ]
+}
