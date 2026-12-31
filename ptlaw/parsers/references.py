@@ -378,6 +378,17 @@ def name_at(text: str, position: int) -> str | None:
     return match.group("name") if match else None
 
 
+# DRE prints some names of acts as links: 'artigo 7.º do <a href="https://diariodarepublica.pt/...">
+# <u>Decreto Legislativo Regional n.º 44/2008/A</u></a>' (Decreto Legislativo Regional
+# n.º 28/2011/A, art. 31.º). A link on a bare number is part of the EU format above.
+_LINKED_NAME = re.compile(r"(?P<open><a\s[^<>]*>\s*(?:<u>\s*|(?=[A-ZÀ-Ý])))(?P<name>[^<>]+)(?P<close>(?:</u>\s*)?</a>)")
+
+
+def unlink_names(text: str) -> str:
+    """Blank the tags around a linked name, so that every offset stays the same."""
+    return _LINKED_NAME.sub(lambda m: " " * len(m["open"]) + m["name"] + " " * len(m["close"]), text)
+
+
 def known_names_pattern(names: dict[str, str]) -> re.Pattern | None:
     """Compile the names the caller knows (name -> its key), longest first.
 

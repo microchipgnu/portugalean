@@ -65,8 +65,12 @@ What the results do not show, and what a reader should check before relying on t
   them, 99.4% (95% interval 98.5% to 100.0%), and gave the right target to 604 of the 609 it
   resolved. All nine errors were one pattern, a list of números that goes on past its article,
   and the rule for it was written from this sample: the 722 of 722 it reaches now
-  (`python scripts/measure_recall.py`) says nothing about new text. No person has checked the
-  marks, and the acts outside the nine codes are not covered. The source checks cover the
+  (`python scripts/measure_recall.py`) says nothing about new text. In 400 articles of the
+  other acts, marked the same way, it found 811 of the 874 citations outside quoted wording;
+  55 of the 63 it missed are one misprinted list, and without that article it found 99.0%
+  (98.0% to 99.8%). It gave the right target to 515 of the 571 it resolved, 90.2% (76.0% to
+  99.0%), and to 531 of 540 with the rules written from that sample. No person has checked the
+  marks of either. The source checks cover the
   citations in CIRC 75.º-A and look for printed article numbers and range ends in the nine
   codes; they can catch an omitted number even when the other references pass the Lean check.
   A bare label in a later group requires an explicit plural head and its own parent.

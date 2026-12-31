@@ -31,7 +31,7 @@ from ptlaw.corpus import BY_SLUG, CORPUS, NUMBERING_SINCE
 from ptlaw.db import connect
 from ptlaw.parsers.references import (
     _ACT, _ACT_SUFFIX, _MONTHS, _ORDINAL_NUMBER, _UNREAD_SUFFIX, ACT_TYPES, LEVELS, Citation, Token, _act_info, build_citations,
-    complete_article_numbers, fold, known_names_pattern, name_at, tokenize,
+    complete_article_numbers, fold, known_names_pattern, name_at, tokenize, unlink_names,
 )
 
 _SENTENCE_END = re.compile(r"(?<=[\wÀ-ÿ\)»º])[.;]\s+(?=[A-ZÀ-Ý«])")
@@ -50,6 +50,37 @@ _TABLE = re.compile(r"\b(?:tabelas?|anexos?|quadros?|listas?|mapas?|colunas?)\b"
 # "n.º 1 da base xiii da concessão" (DL 394-A/98, annex III, art. 10.º)
 # and "n.º 4 das bases XI" (DL 94/2015, art. 25.º) use the bases' own numbering.
 _OF_BASE = re.compile(r"\s+(?:da\s+base|das\s+bases)\s+[ivxlcdm]+\b", re.IGNORECASE)
+# So do the parts of an annex: "no n.º 2 da parte I do anexo I" (Decreto-Lei n.º 225/2003,
+# art. 4.º), "n.os 1 a 3 e 9 a 11 da secção 1 do anexo v" (Decreto-Lei n.º 27/2023, annex,
+# art. 176.º), "nos n.os 3, 4 e 5 da tabela" (Portaria n.º 298/2017, annex, art. 1.º), "na
+# alínea c) da parte 2 do referido anexo" (Decreto-Lei n.º 150/2015, art. 30.º), "nos n.os 5 e 6
+# da referida secção" (Decreto-Lei n.º 27/2023, annex, art. 179.º). The words that also mean other
+# things need their label: "da parte B", not "da parte interessada". With an article named only a
+# table counts: "artigos 6.º, 7.º, 8.º, 9.º, 10.º e 13.º da tabela anexa à Reforma Aduaneira"
+# (Decreto-Lei n.º 335/97, art. 5.º).
+_DIVISION_LABEL = r"\s+(?P<label>\d+(?:\.\d+)*|(?=[ivxlcdm])m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|v?i{0,3})(?!\w)|(?-i:[A-Z])\b)"
+_OF_A_DIVISION = re.compile(
+    r"(?P<comma>\s*,)?\s+d(?:[ao]|est[ae])s?\s+(?P<said>(?:mesm|referid|citad)[oa]s?\s+)?"
+    r"(?:(?P<annex>anexos?|tabelas?|quadros?(?!\s+(?:legal|jurídico|normativo|regulamentar)))\b|(?P<part>partes?|(?:sub)?sec[cç]{1,2}(?:ão|ões)|capítulos?|(?P<point>pontos?))\b)"
+    rf"(?:{_DIVISION_LABEL})?",
+    re.IGNORECASE,
+)
+# "a publicação, nos termos do n.º 2, do anexo": the comma closes an aside, and the annex is not the number's.
+_ASIDE = re.compile(r",[^,;.\n]*\w[^,;.\n]*\Z")
+
+
+def _of_a_division(text: str, citation: Citation) -> bool:
+    """Is the number or letter one of a numbered point, of a part of an annex or of a table?"""
+    division = _OF_A_DIVISION.match(text, citation.end)
+    if not division or not (division["label"] or division["annex"] or division["said"] and not division["point"]):
+        return False
+    if division["comma"] and not division["label"] and _ASIDE.search(text, max(0, citation.start - 200), citation.start):
+        return False
+    if division["point"] and re.search(rf"^[ \t]*{re.escape(division['label'])}\)", text, re.MULTILINE):
+        return False  # "alínea b) do ponto 3)" in the article that prints "3) «Grupo»: a) ... b) ..." (Lei n.º 41/2024, annex, art. 3.º)
+    return citation.artigo is None or (division["annex"] or "").lower().startswith("tabela")
+
+
 # "nos termos fixados no despacho a que se refere o n.º 2 da presente portaria" (Portaria
 # n.º 4/2019, art. 5.º-A); "na alínea d) do n.º 2.º desta portaria": older portarias number their
 # provisions 1.º, 2.º with no "artigo", and the wording survives in acts that have articles.
@@ -863,7 +894,7 @@ class ArticleContext:
     def __init__(self, corpus: Corpus, article: sqlite3.Row) -> None:
         self.corpus = corpus
         self.article = article
-        self.text = article["text"] or ""
+        self.text = unlink_names(article["text"] or "")
         self.inst = corpus.instruments[article["instrument_id"]]
         self.units = corpus.units_of(article["id"])
         self.tokens = tokenize(self.text, corpus.known_pattern)
@@ -1193,6 +1224,9 @@ def resolve_citation(ctx: ArticleContext, index: int) -> list[tuple[Target, bool
                 and citation.numero and citation.artigo is None and citation.inst is None
                 and _OF_BASE.match(ctx.text, citation.end)):
             target = Target(M.AMBIGUOUS, "explicit", note="the número belongs to a numbered base, whose provisions are not indexed")
+        if (target.status in (M.RESOLVED, M.TARGET_MISSING, M.RESOLVED_REVOKED, M.RESOLVED_SUSPENDED) and citation.inst is None
+                and _of_a_division(ctx.text, citation)):
+            target = Target(M.AMBIGUOUS, "explicit", note="it belongs to a numbered point, a part of an annex or a table, whose provisions are not indexed")
         # With no article named, a número is looked for in the citing article. Two printed
         # forms say it may not be one of its números. A list closed by parentheses names items:
         # "substâncias identificadas com os n.os 2), 5), 15), 20), 22), 23) e 28)" (Decreto-Lei
@@ -2071,7 +2105,7 @@ def extract_and_resolve(*, db_path: Path | None = None, log=print) -> dict:
             quoted = _quoted_spans(ctx.text)
             for _index, citation, targets in resolved:
                 unit = ctx.unit_at(citation.start)
-                quote = ctx.text[citation.start : citation.end]
+                quote = article["text"][citation.start : citation.end]
                 if any(lo <= citation.start < hi for lo, hi in quoted):
                     # Inside «...» the article quotes the wording of another provision
                     # (typically the new text of an amended article). Those citations
@@ -2120,15 +2154,28 @@ def reference_uid(source_id: str, start: int, end: int, ordinal: int, target: tu
 # do cargo de diretor adjunto de estabelecimento prisional" (Decreto-Lei n.º 215/2012, art. 21.º-B).
 # Older acts print the heading in capitals: "ARTIGO 10.º\n(Casos especiais de retroacção e contagem)"
 # (Decreto-Lei n.º 191-B/79, art. 1.º).
+# The first quoted article may open with a straight or curly quotation mark: "passam a ter a
+# seguinte redação:\n\"Artigo 2.º\n[...]" (Decreto-Lei n.º 24/2024, art. 7.º). The quotation then ends
+# where a line closes with a mark and the citing article goes on with its own next número:
+# "7 - [...]\"\n2 - O disposto no artigo 4.º ..." (Decreto Legislativo Regional n.º 6/2024/M, art. 102.º).
+# An article that goes on without a number is read as quoted to its end, and a quoted número that
+# closes with a quoted term just before that next number would end the quotation: no act does either.
 _EMBEDDED_HEADING = re.compile(
-    r"(?:^|(?<=<br/>)|(?<=<br>))[ \t]*(?:Artigo|ARTIGO)\s+\d{1,4}\s?\.?\s?[ºo°](?:\s*-\s*[A-Z]{1,3})?[ \t]*\.?[ \t]*(?:$|(?=<br\s*/?>))", re.MULTILINE
+    r"(?:^|(?<=<br/>)|(?<=<br>))[ \t]*(?P<mark>[\"“])?(?:Artigo|ARTIGO)\s+\d{1,4}\s?\.?\s?[ºo°](?:\s*-\s*[A-Z]{1,3})?[ \t]*\.?[ \t]*(?:$|(?=<br\s*/?>))", re.MULTILINE
 )
+
+
+_OWN_NUMBER = re.compile(r"(?:^|(?<=<br/>)|(?<=<br>))[ \t]*(\d{1,2})[ \t]*[-–][ \t]", re.MULTILINE)
 
 
 def _quoted_spans(text: str) -> list[tuple[int, int]]:
     embedded = _EMBEDDED_HEADING.search(text)
     if embedded:
-        return [*_quoted_spans(text[: embedded.start()]), (embedded.start(), len(text))]
+        start, end = embedded.start(), len(text)
+        own = _OWN_NUMBER.findall(text, 0, start) if embedded["mark"] else []
+        if own and (closing := re.compile(rf"[\"”][ \t]*[.;]?\s*(?:\n|<br\s*/?>)(?=\s*{int(own[-1]) + 1}[ \t]*[-–][ \t])").search(text, embedded.end())):
+            end = closing.end()
+        return [*_quoted_spans(text[:start]), (start, end), *((lo + end, hi + end) for lo, hi in _quoted_spans(text[end:]))]
     spans, depth, opened = [], 0, 0
     for match in re.finditer("[«»]", text):
         if match.group(0) == "«":

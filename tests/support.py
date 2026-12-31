@@ -55,6 +55,16 @@ class Workspace:
         conn.row_factory = sqlite3.Row
         return conn
 
+    def link_a_name(self) -> str:
+        """Print the act cited by Código Civil, art. 1937.º, al. d), as a link, the way DRE does in
+        Decreto Legislativo Regional n.º 28/2011/A, art. 31.º, and return the words of the citation."""
+        words = 'artigo 2192.º do <a href="https://diariodarepublica.pt/dr/detalhe/lei/1"><u>Código Civil'
+        conn = self.db()
+        conn.execute("UPDATE provision SET text = replace(text, 'artigo 2192.º', ?) WHERE id LIKE '%#b1/art-1937%'", (words + "</u></a>",))
+        conn.commit()
+        conn.close()
+        return "n.º 3 do " + words
+
     def reference(self, source_local: str, quote: str) -> sqlite3.Row:
         """The reference made by provision `...#<source_local>` with exactly this quote."""
         conn = self.db()

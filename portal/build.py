@@ -653,7 +653,7 @@ def breadcrumb(c: Corpus, article: dict) -> list[dict]:
 
 
 def defect_note(c: Corpus, defect: dict, base: str) -> str:
-    rule = RULE_PT.get(defect["rule"], "Remete para «{q}».").format(q=e(defect["quote"]))
+    rule = RULE_PT.get(defect["rule"], "Remete para «{q}».").format(q=e(plain(defect["quote"])))
     verdict = ai_verdict(defect)
     lawyers = lawyer_readings(defect)
     ai = f"IA: {VERDICT_PT.get(verdict, verdict)}" if verdict else "IA: por ler"
@@ -948,7 +948,7 @@ def review_page(c: Corpus) -> str:
         slug = c.inst(article)["slug"]
         context = e(d.get("context") or d["quote"])
         context = context.replace("⟦", "<mark>").replace("⟧", "</mark>")
-        rule = RULE_PT.get(d["rule"], "Remete para «{q}».").format(q=e(d["quote"]))
+        rule = RULE_PT.get(d["rule"], "Remete para «{q}».").format(q=e(plain(d["quote"])))
         lawyers = lawyer_readings(d)
         published = web((d.get("as_published") or {}).get("url") or d["source"]["url"])
 

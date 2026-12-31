@@ -141,6 +141,15 @@ class Portal(unittest.TestCase):
         self.assertEqual(len(portal.issue_options("verdict")), 3)
         self.assertTrue(portal.issue_options("verdict")[0].startswith("Confirmed"))
 
+    def test_a_linked_name_is_shown_without_its_tags(self):
+        with Workspace() as ws:
+            quote = ws.link_a_name()
+            extract_and_resolve(log=quiet)
+            law = mcp_server.Law(paths.DB_PATH, AS_OF)
+            self.assertIn("n.º 3 do artigo 2192.º do Código Civil", [c["quote"] for c in law.get_article("cc", "1937")["cites"]])
+        defect = self.corpus.all_defects()[0] | {"quote": quote}
+        self.assertIn("«n.º 3 do artigo 2192.º do Código Civil»", portal.defect_note(self.corpus, defect, ""))
+
     def test_local_mcp_server(self):
         law = mcp_server.Law(paths.DB_PATH, AS_OF)
         tools = mcp_server.handle(law, {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})

@@ -219,7 +219,7 @@ def _named(ref: sqlite3.Row) -> bool:
 
 def _explain(ref: sqlite3.Row, rule: str, instruments: dict) -> str:
     where = f"{ref['source_article_label']}" + (f", {ref['source_label']}" if ref["source_label"] != ref["source_article_label"] else "")
-    quote = " ".join(ref["quote"].split())
+    quote = " ".join(re.sub(r"<[^<>]*>", " ", ref["quote"]).split())  # the name of the act may be a link
     if rule == "nonexistent_target":
         return f'{where} cites "{quote}", but {ref["note"]}.'
     state = "suspended" if rule == "suspended_target" else "repealed"
