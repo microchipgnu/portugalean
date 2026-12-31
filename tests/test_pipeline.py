@@ -84,8 +84,8 @@ class Pipeline(unittest.TestCase):
         self.addCleanup(conn.close)
         corpus = Corpus(conn)
 
-        def targets(text):
-            article = dict(corpus.prov[f"{CT}#b1/art-285"], text=text)
+        def targets(text, article="285"):
+            article = dict(corpus.prov[f"{CT}#b1/art-{article}"], text=text)
             ctx = ArticleContext(corpus, article)
             return [r for i in range(len(ctx.citations)) for r, _ in resolve_citation(ctx, i)]
 
@@ -93,6 +93,45 @@ class Pipeline(unittest.TestCase):
                      "Sem prejuízo do disposto no n.º 4 das bases XI aprovadas pelos Decretos-Leis"):
             ref, = targets(text)
             self.assertEqual((ref.status, ref.target_id), (M.AMBIGUOUS, None), text)
+
+        # A part of an annex or a table numbers its own items (Decreto-Lei n.º 225/2003, art. 4.º;
+        # Decreto-Lei n.º 27/2023, annex, art. 179.º; Portaria n.º 298/2017, annex, art. 1.º;
+        # Decreto-Lei n.º 23/2010, art. 14.º; Decreto-Lei n.º 133/2009, art. 6.º; Lei n.º 41/2024,
+        # annex, art. 14.º; Decreto-Lei n.º 20/99, art. 4.º).
+        for text in ("definido no n.º 2 da parte I do anexo I, não destinado ao consumidor final",
+                     "os critérios estabelecidos no n.º 2 da secção 2 do anexo v ao presente regime",
+                     "procedimento de renovação previsto no n.º 2 da tabela, a taxa é liquidada",
+                     "realizada nos termos do n.º 2, do anexo V;",
+                     "o procedimento de renovação previsto no n.º 2 desta tabela, a taxa é liquidada",
+                     "todos os critérios estabelecidos no n.º 2 da referida secção, e contenham",
+                     "abrangida pelos limiares inferiores referidos no n.º 2 do quadro n.º 53 constante da parte 2 do anexo VII",
+                     "É dispensado o pagamento da taxa prevista no n.º 2, da tabela.",
+                     "a taxa prevista no artigo 285.º da tabela II anexa à Reforma Aduaneira"):
+            ref, = targets(text)
+            self.assertEqual((ref.status, ref.target_id), (M.AMBIGUOUS, None), text)
+        self.assertEqual(targets("previsto na alínea e).", "463")[0].target_id, f"{CT}#b1/art-463/n-1/al-e")
+        for text in ("dos pressupostos enunciados na alínea e) da parte ii do anexo i ao presente decreto-lei",
+                     "um estabelecimento estável na aceção da alínea e) do ponto 13) do n.º 1 do artigo 3.º"):
+            ref = targets(text, "463")[0]
+            self.assertEqual((ref.status, ref.target_id), (M.AMBIGUOUS, None), text)
+        for text in ("a notificação prevista no n.º 2 da parte interessada.", "o prazo do n.º 2 do capítulo anterior.",
+                     "os danos do n.º 2 da parte civil.", "nos termos do n.º 2 do quadro legal aplicável.",
+                     "a publicação, nos termos do n.º 2, do anexo ao presente diploma."):
+            self.assertEqual(targets(text)[0].target_id, f"{CT}#b1/art-285/n-2", text)
+        self.assertEqual(targets("previsto no artigo 285.º do capítulo VI.")[0].target_id, f"{CT}#b1/art-285")
+        # The article's own point: "definidos nos termos da alínea b) do ponto 3)" (Lei n.º 41/2024, annex, art. 3.º).
+        ref, = targets("3) «Grupo»:\na) Um conjunto de entidades;\ne) Uma entidade;\n4) Os grupos definidos na alínea e) do ponto 3).", "463")
+        self.assertEqual(ref.target_id, f"{CT}#b1/art-463/n-1/al-e")
+
+        # DRE prints some names of acts as links (Decreto Legislativo Regional n.º 28/2011/A,
+        # art. 31.º; Código dos Contratos Públicos, art. 472.º; Decreto-Lei n.º 75/2003, art. 8.º).
+        link = '<a href="https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406"><u>Lei n.º 41/2013</u></a>'
+        ref, = targets(f"nos termos do artigo 1.º da {link}, de 26 de junho.")
+        self.assertEqual(ref.instrument, CPC)
+        for text in ('previstas no artigo 285.º da <a href="https://data.europa.eu/eli/dir/2014/23/oj?locale=pt"><u>Diretiva 2014/23/UE</u></a>, e',
+                     'nos termos do artigo 285.º da Directiva n.º <a href="https://backoffice.diariodarepublica.pt/eurlex.asp?ano=2001"><u>2001/16/CE</u></a>.'):
+            ref, = targets(text)
+            self.assertEqual((ref.status, ref.target_id), (M.EU, None), text)
 
         ref, = targets("nos termos do n.º 2 da Base XVIII da Lei n.º 52/2012, de 5 de setembro.")
         self.assertEqual(ref.status, M.EXTERNAL_NAMED)
@@ -664,6 +703,20 @@ class Pipeline(unittest.TestCase):
         findings = [json.loads(line) for line in gzip.open(out / "findings.jsonl.gz", "rt", encoding="utf-8")]
         self.assertEqual([e for row in findings for e in schema.errors(row, schema.load("finding"))], [])
 
+    def test_a_linked_name_is_quoted_as_the_source_has_it_and_shown_without_its_tags(self):
+        with Workspace() as ws:
+            quote = ws.link_a_name()
+            extract_and_resolve(log=quiet)
+            ref = ws.reference("b1/art-1937/al-d", quote)
+            self.assertEqual((ref["status"], ref["target_id"].split("/")[-2:]), (M.RESOLVED_REVOKED, ["art-2192", "n-3"]))
+            generate(log=quiet)
+            self._pretend_lean_passed()
+            analyze(log=quiet)
+            report = json.loads((build_reports(log=quiet) / "report.json").read_text(encoding="utf-8"))
+        shown, = (d for d in report["defects"] if d["quote"] == quote)
+        self.assertIn("⟦n.º 3 do artigo 2192.º do Código Civil⟧", shown["context"])
+        self.assertIn('cites "n.º 3 do artigo 2192.º do Código Civil"', shown["explanation"])
+
 
 class Names(unittest.TestCase):
     def test_an_explicit_series_selects_only_that_portaria(self):
@@ -1127,6 +1180,15 @@ class NotTodaysText(unittest.TestCase):
         self.assertFalse(_REPUBLISHES.search("São republicados em anexo o título IV do livro IV do Código Civil, os capítulos III, IV e V do Decreto-Lei n.º 185/93, de 22 de Maio"))
         # Decreto-Lei n.º 191-B/79, artigo 1.º: the wording it gives to another act, heading in capitals.
         self.assertTrue(_EMBEDDED_HEADING.search("4 - ...\nARTIGO 10.º\n(Casos especiais de retroacção e contagem)\nOs contribuintes abrangidos pelo n.º 1 do artigo 4.º"))
+        # Decreto-Lei n.º 24/2024, art. 7.º: the first quoted article opens with a quotation mark.
+        text = "passam a ter a seguinte redação:\n\"Artigo 2.º\n[...]\n7 - A alínea g) do n.º 1.\nArtigo 3.º\n[...]\""
+        self.assertEqual(_quoted_spans(text), [(text.index("\"Artigo"), len(text))])
+        # Decreto Legislativo Regional n.º 6/2024/M, art. 102.º: the article goes on after each quotation.
+        first, second = "\"Artigo 41.º\n[...]\n1 - [...]\n7 - [...]\"\n", "\"Artigo 4.º\n[...]\n1 - O recrutamento.\"\n"
+        text = f"1 - O artigo 41.º passa a ter a seguinte redação:\n{first}2 - O artigo 4.º passa a ter a seguinte redação:\n{second}3 - O disposto no n.º 4."
+        self.assertEqual([text[lo:hi] for lo, hi in _quoted_spans(text)], [first, second])
+        breaks = text.replace("\n", "<br/>").replace("2 - O artigo", "2 – O artigo")
+        self.assertEqual([breaks[lo:hi] for lo, hi in _quoted_spans(breaks)], [q.replace("\n", "<br/>") for q in (first, second)])
 
     def test_member_of_an_enumeration_whose_last_member_names_the_article(self):
         from types import SimpleNamespace

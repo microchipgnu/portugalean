@@ -137,7 +137,7 @@ def board_data(full: dict, read: dict, proofs: dict[str, tuple[str, bool]]) -> d
         candidates.append({
             "i": defect["id"], "k": RULES.index(defect["rule"]), "w": where(defect["source"]["path"]),
             "s": instrument(source), "t": instrument(target) if target != source else -1,
-            "q": defect["quote"], "c": defect["context"], "f": defect["resolution"]["confidence"],
+            "q": re.sub(r"<[^<>]*>", "", defect["quote"]), "c": defect["context"], "f": defect["resolution"]["confidence"],
             "l": 1 if (defect["formal"] or {}).get("kernel_checked") else 0,
             "v": 1 if defect["classification"] == "verified_structural_defect" else 0,
             "r": [list(r[:3]) for r in readings],

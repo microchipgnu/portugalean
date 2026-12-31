@@ -105,7 +105,7 @@ class Law:
         if not a:
             return {"error": f"Não existe: artigo {article} ({code})."}
         c = self.c
-        cites = [{"quote": r["quote"], "target": c.label(r["target_id"]), "status": r["status"]} for r in c.outgoing.get(a["id"], []) if r["status"] in LINKED and c.article_of(r["target_id"])]
+        cites = [{"quote": plain(r["quote"]), "target": c.label(r["target_id"]), "status": r["status"]} for r in c.outgoing.get(a["id"], []) if r["status"] in LINKED and c.article_of(r["target_id"])]
         cited = [c.label(r["source_id"]) for r in c.citations_of(a["id"])]
         return {
             **self.summary(slug, a), "id": a["id"], "version_date": a["version_date"], "text": plain(a["text"] or ""),

@@ -687,6 +687,16 @@ the neighbouring-reference query.
   35.º", Código do IVA, art. 82.º, n.º 1) is read like the same list of alíneas (retraca,
   #159, from the recall sample). In the whole corpus 299 references replace 237; none goes
   into or out of `target_missing` or `resolved_revoked`, and no candidate moves.
+- The same measure on 400 articles of the other acts (datasets/recall/, second sample) found the
+  program reading the citing act where DRE prints the name of the act as a link, and taking the
+  numbers of an annex's parts and of a table for the article's own. Both are rules now, and the
+  new wording an article gives between straight quotation marks is read as quoted. The script
+  of the first sample compared article, número and letter; for the second it compares the act
+  too, which is how the links were found. In the whole corpus the references of 173 articles
+  change: 405,490 for 405,509, one candidate off the board (F-1c00d99da6, Código dos Valores
+  Mobiliários, art. 377.º-D, rejected by its reader for this very error) and one onto it
+  (Decreto Legislativo Regional n.º 28/2011/A, art. 31.º, which cites the repealed art. 8.º
+  of Decreto Legislativo Regional n.º 47/2008/A). The nine codes did not change.
 - A pull request from outside (antonio-mendes, #2) widened the budget rule: once the
   budget's year is over, a citation of what was repealed after the budget was published is
   `historical`, unless the citing article was added to the budget after that repeal (Lei
@@ -741,9 +751,9 @@ the neighbouring-reference query.
    AI agent; none has been read by a lawyer (CONTRIBUTING.md). Each class of false alarm found becomes a resolver rule. The classes
    already known and not handled are in docs/limitations.md.
 3. **DRE is told of the errors of consolidation** that the samples found. The owner decides.
-4. **A person checks the recall sample.** Two AI agents marked it (datasets/recall/): the grammar
-   found 718 of 722 citations, and the four it missed are read now. The acts outside the nine
-   codes have no sample yet.
+4. **A person checks the recall samples.** Two AI agents marked each (datasets/recall/): the
+   grammar found 718 of 722 citations in the nine codes, and 811 of 874 outside quoted wording in
+   the other acts, where 55 of the 63 misses are one misprinted list.
 5. **Resolve references to chapters, sections and annexes**, and citations made from
    articles kept under a fragment id.
 6. **A snapshot every day**, compared with the one before: the rest of the monitoring design.

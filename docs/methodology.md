@@ -101,7 +101,16 @@ Rules that keep false positives out, each found by reading real cases:
 - **Quoted text is not the law speaking.** Citations inside «…» (amending text quoted by an
   approving law) are `unsupported`. So is what follows an article heading printed inside an
   article, which is the new wording of another act given without quotation marks (`Artigo
-  10.º`; `ARTIGO 10.º` in older acts).
+  10.º`; `ARTIGO 10.º` in older acts) or between straight ones (`"Artigo 2.º`, Decreto-Lei
+  n.º 24/2024, art. 7.º). Between straight ones it ends where a line closes them and the citing
+  article goes on with its own next number (Decreto Legislativo Regional n.º 6/2024/M, art. 102.º).
+- **A numbered point, an annex and a table have their own numbers.** `n.º 2 da parte I do anexo I` (Decreto-Lei
+  n.º 225/2003, art. 4.º), `alínea c) da parte 2 do referido anexo` (Decreto-Lei n.º 150/2015,
+  art. 30.º) and `n.os 3, 4 e 5 da tabela` (Portaria n.º 298/2017, annex, art. 1.º) are not a
+  número or a letter of the citing article, and `artigos 6.º, 7.º, 8.º, 9.º, 10.º e 13.º da tabela
+  anexa à Reforma Aduaneira` (Decreto-Lei n.º 335/97, art. 5.º) are not articles of the citing
+  act. Nor is `alínea a) do ponto 13) do n.º 1 do artigo 3.º` (Lei n.º 41/2024, annex, art. 4.º) a
+  letter of art. 4.º. They are `ambiguous`: what they cite is not indexed.
 - **Open sets are not enumerated.** `artigos 481.º e seguintes` counts as a reference to the
   first article only; plural relative forms (`números anteriores`) are `unsupported`.
 - **Approving decrees speak of the past.** Their unqualified article numbers are
@@ -200,6 +209,10 @@ Rules that keep false positives out, each found by reading real cases:
   Convention and both ends of `230.º-EEEE a 230.º-IIII` (Portaria n.º 86/2026/1).
   Some four-letter labels have only a fragment id in the snapshot. Their presence
   prevents a missing-target claim even where no indexed target can be assigned.
+- **The name of an act may be a link.** DRE prints `artigo 7.º do <a href="..."><u>Decreto
+  Legislativo Regional n.º 44/2008/A</u></a>` (Decreto Legislativo Regional n.º 28/2011/A,
+  art. 31.º). The tags are read as blanks; without that the citation went to the citing act.
+  The quotation keeps the source characters.
 - **Keep EU links within their own tags.** A damaged opening tag in Decreto-Lei
   n.º 152/2009, art. 4.º, used to swallow citations up to a later link. The parser
   recognises the damaged EUR-Lex format only with a delimited number. The quotation

@@ -20,6 +20,7 @@ from ptlaw.analysis import model as M
 from ptlaw.analysis.crosscheck import repeal_note
 from ptlaw.analysis.findings import load_lean
 from ptlaw.db import connect
+from ptlaw.parsers.references import unlink_names
 
 SCHEMA_ID = "ptlaw-report/1"
 
@@ -139,7 +140,7 @@ def collect(*, db_path: Path | None = None) -> tuple[dict, list[dict]]:
         published = _as_published(cross.get(uid), article_id, note if target and target["principal"] else None)
         defects.append({
             "rank": row["rank"], "id": row["id"], "classification": row["classification"], "rule": row["rule"],
-            "source": evidence["source"], "quote": evidence["quote"], "context": _context(row["article_text"], row["start"], row["end"]),
+            "source": evidence["source"], "quote": evidence["quote"], "context": _context(unlink_names(row["article_text"]), row["start"], row["end"]),
             "expected_target": evidence["expected_target"],
             "resolution": evidence["resolution"] | ({"nearest_existing_provision": {"path": target["path"], "status": target["status"]}} if target else {}),
             "temporal": evidence.get("temporal"), "explanation": row["explanation"],
