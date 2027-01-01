@@ -1,0 +1,19 @@
+{
+ "finding": "F-3e493bafb8",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "A prova de baixa por doença ou férias e da tripulação anterior remetia para as exceções à condição de trabalho na embarcação imobilizada no artigo 6.º, n.º 1, alínea b), na redação original do regulamento anexo à Portaria n.º 114/2020, artigo 9.º, n.º 4, alínea b). O artigo 4.º da Portaria n.º 204-A/2020 introduz um n.º 1 sem alíneas e o ponto 3 da Declaração de Retificação n.º 40/2020 explicita a passagem do anterior n.º 1 para o n.º 2, que conserva a alínea b). O artigo 5.º daquela portaria atribui efeitos retroativos à entrada em vigor dos regulamentos. As alterações de 258/2020 (artigo 6.º) e 286-A/2020 (artigo 4.º) mantêm o artigo 9.º, n.º 4, por reticências, mesmo durante as reaberturas das candidaturas. Há, pois, uma divergência de numeração dentro do próprio período de aplicação, não apenas uma remissão antiga para lei posterior. Contudo, artigo 1.º da Portaria n.º 114/2020 e artigo 7.º do regulamento delimitam o apoio a paragens de 2020; a eventual aplicação residual a pagamentos ou processos antigos não está determinada. O n.º 6 do artigo 9.º previa inclusive entrega diferida de documentos. Não tratar como defeito atual confirmado nem como simples referência histórica correta.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2027-01-01",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/portaria/114-2020-133459193",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/204-a-2020-141182903",
+  "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/40-2020-145440391",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/258-2020-147096352",
+  "https://diariodarepublica.pt/dr/detalhe/portaria/286-a-2020-151064804"
+ ]
+}
