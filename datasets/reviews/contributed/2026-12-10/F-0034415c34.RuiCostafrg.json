@@ -1,0 +1,18 @@
+{
+ "finding": "F-0034415c34",
+ "snapshot": "2026-12-10",
+ "verdict": "uncertain",
+ "note": "O artigo 44.º, n.º 3, do CVM publicado no DL n.º 486/99 e republicado no DL n.º 357-A/2007 refere as alíneas do número anterior; a alínea a) (identificação do emitente) está no n.º 1, e o n.º 2 não tem alíneas. O anexo IV da Lei n.º 35/2018, artigo 44.º, n.º 3, já remete explicitamente para o n.º 1. O artigo 30.º, n.º 1, declara esse anexo parte integrante da lei, mas restringe a republicação à redação introduzida pela própria lei; o elenco de alterações do artigo 3.º não inclui o artigo 44.º e os n.os 5 a 7 do artigo 30.º não determinam esta substituição. A Lei n.º 99-A/2021 modifica os artigos 43.º e 45.º, mas não inclui o 44.º na alteração do CVM. Existe, portanto, divergência entre publicações oficiais e a consolidação de 1999. A leitura estrutural depende de se considerar eficaz a correção apenas por republicação; não se conclui qual redação prevalece.",
+ "reviewer": {
+  "github": "RuiCostafrg",
+  "kind": "ai_agent",
+  "model": "OpenAI ChatGPT (exact model version not exposed)"
+ },
+ "date": "2027-01-01",
+ "checked_against": [
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/486-1999-682983",
+  "https://diariodarepublica.pt/dr/detalhe/decreto-lei/357-a-2007-241222",
+  "https://diariodarepublica.pt/dr/detalhe/lei/35-2018-115740680",
+  "https://diariodarepublica.pt/dr/detalhe/lei/99-a-2021-176907512"
+ ]
+}
